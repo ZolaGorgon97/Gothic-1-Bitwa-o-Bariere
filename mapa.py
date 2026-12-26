@@ -1,0 +1,163 @@
+# Mapy: wysokosci, gory, woda, drogi, mosty (src/teren.h) + ziemia wypieczona w teksturach, swiat, woda i Bariera. Uklady wlasne.
+import math,heapq,sys,io,struct,numpy as np,gen
+from PIL import Image,ImageDraw
+from multiprocessing import Pool
+Q=50; CELL=200
+R2=lambda x,z:[(x,z),(1-x,1-z)]
+MX=lambda x,z:[(x,z),(1-x,z)]
+M4=lambda x,z:[(x,z),(1-x,1-z),(1-x,z),(x,1-z)]
+R4=lambda x,z:[(x,z),(1-z,x),(1-x,1-z),(z,1-x)]
+# jez: x,z,promien,gleboko; rz: lamana,polowa szerokosci; gor: lamana,promien,wysokosc; brod: punkt
+D=[dict(n='Dolina Rudy',S=20000,k=5,op=R2,st=[(.16,.16),(.84,.84)],ore=[(.28,.72),(.72,.28),(.5,.5)],cel=2,
+  jez=[(.19,.41,900,1),(.40,.13,520,0),(.63,.55,480,0)],rz=[([(-.03,.62),(.12,.58),(.26,.50),(.36,.40),(.44,.29),(.52,.15),(.61,-.03)],330)],
+  gor=[([(.05,.92),(.14,.88)],2000,1250),([(.36,.67),(.43,.60)],950,850),([(.31,.30),(.33,.27)],620,520),([(.02,.30),(.03,.36)],800,700)],brod=[(.065,.60),(.57,.055)],tr=('OCODFLGRAS','NCODFLGRASDA','OCODFLSAND','OWODWAMOUNTAINCLOSE'),wo='OWODSEA_A0'),
+ dict(n='Mokradła',S=20000,k=5,op=R2,st=[(.5,.14),(.5,.86)],ore=[(.22,.5),(.78,.5),(.5,.5)],cel=2,
+  jez=[(.27,.29,1150,1),(.75,.32,1000,1),(.10,.66,900,1),(.48,.375,560,0),(.36,.53,480,0),(.10,.40,560,0),(.62,.43,420,0),(.90,.16,700,0)],rz=[],
+  gor=[([(.05,.14),(.10,.07)],1500,1000),([(.62,.62),(.66,.56)],750,650),([(.03,.50),(.05,.53)],800,700)],brod=[],tr=('NCODFLGRASDA','OCODFLGRAS','NCODPASTONEMUD','OWODWAMOUNTAINCLOSE'),wo='SWAMP_A0'),
+ dict(n='Trzy Obozy',S=24000,k=5,op=MX,st=[(.5,.15),(.15,.8),(.85,.8)],ore=[(.5,.5),(.36,.48),(.64,.48),(.5,.74)],cel=0,
+  jez=[(.27,.31,1100,1),(.5,.90,1100,1),(.42,.62,520,0),(.08,.56,560,0)],rz=[([(-.03,.47),(.07,.45),(.16,.41),(.25,.33)],330),([(.5,1.03),(.5,.9)],300)],
+  gor=[([(.05,.20),(.10,.27)],1500,1200),([(.33,.62),(.36,.70)],900,850),([(.43,.36),(.45,.33)],620,560),([(.30,.05),(.34,.02)],1100,900)],brod=[(.04,.46)],tr=('NCODFLGRAS','OWODFLGRASSMI','OCODFLSAND','OWODWADARKSTONE'),wo='OWODSEA_A0'),
+ dict(n='Kocioł',S=26000,k=5,op=M4,st=[(.15,.15),(.85,.85),(.85,.15),(.15,.85)],ore=[(.5,.5),(.5,.22),(.5,.78),(.22,.5),(.78,.5)],cel=0,
+  jez=[(.335,.215,950,1),(.13,.40,800,1),(.42,.09,520,0),(.40,.50,450,0)],rz=[([(.35,-.03),(.33,.07),(.345,.14),(.335,.2)],310)],
+  gor=[([(.43,.34),(.37,.37),(.34,.43)],1000,1300),([(.5,.0),(.5,.05)],1300,1000),([(.0,.5),(.05,.5)],1300,1000),([(.25,.30),(.28,.33)],560,500)],brod=[(.335,.05)],tr=('OWODFLGRASSMI','NCODFLGRAS','ORKODFLFLOORWAY06','NCODPAGREYROCKI01'),wo='OWODSEA_A0'),
+ dict(n='Cztery Krainy',S=36000,k=5,op=R4,st=[(.5,.14),(.86,.5),(.5,.86),(.14,.5)],ore=[(.36,.17),(.83,.36),(.64,.83),(.17,.64),(.5,.35),(.65,.5),(.5,.65),(.35,.5)],cel=-1,
+  jez=[(.5,.5,2700,1),(.21,.10,1300,1),(.67,.15,650,0),(.41,.27,600,0),(.60,.38,520,0),(.93,.06,900,1)],rz=[([(.5,.5),(.43,.43),(.37,.36),(.29,.30),(.25,.21),(.14,.16),(.06,.05),(-.03,-.03)],370)],
+  gor=[([(.60,.25),(.66,.31)],1500,1400),([(.05,.27),(.10,.34)],1700,1400),([(.33,.02),(.37,.05)],1400,1100),([(.42,.38),(.45,.36)],620,560),([(.74,.21),(.77,.26)],1100,1000)],brod=[(.19,.185),(.40,.395)],tr=('OCODFLGRAS','OWODFLGRASSMI','OCODFLSAND','OWODWAMOUNTAINCLOSE'),wo='OWODSEA_A0')]
+def st(v,a,b): t=np.clip((v-a)/(b-a),0,1); return t*t*(3-2*t)
+def szum(n,S,cm,sd,okt=4):
+    r=np.random.default_rng(sd); o=np.zeros((n,n)); w=0; a=1.
+    for k in range(okt):
+        q=max(2,int(S/cm*2**k)); o+=a*np.asarray(Image.fromarray(r.random((q+1,q+1)).astype(np.float32)).resize((n,n),Image.BICUBIC)); w+=a; a*=.5
+    o/=w; return np.clip((o-.5)*1.9+.5,0,1)
+def odl(X,Z,L): # odleglosc od lamanej
+    b=np.full(X.shape,1e9)
+    for (ax,az),(bx,bz) in zip(L[:-1],L[1:]):
+        dx,dz=bx-ax,bz-az; t=np.clip(((X-ax)*dx+(Z-az)*dz)/max(dx*dx+dz*dz,1),0,1); b=np.minimum(b,np.hypot(X-ax-t*dx,Z-az-t*dz))
+    return b
+def zbuduj(m):
+    c=D[m]; S=c['S']; n=S//Q+1; g=np.arange(n)*float(Q); X,Z=np.meshgrid(g,g); G=S//CELL; sn=lambda p:(p[0]*S,p[1]*S); sk=lambda p:((int(p[0]/CELL)+.5)*CELL,(int(p[1]/CELL)+.5)*CELL)
+    ST=[sn(p) for p in c['st']]; np_=len(ST); O=[]
+    for s in ST: # zrodlo przy kwaterze
+        dx,dz=S/2-s[0],S/2-s[1]; l=math.hypot(dx,dz); dx/=l; dz/=l; O.append(sk((s[0]+dx*1700-dz*1500,s[1]+dz*1700+dx*1500)))
+    O+=[sk(sn(p)) for p in c['ore']]
+    wx=X+(szum(n,S,1700,m*50+1)-.5)*900; wz=Z+(szum(n,S,1700,m*50+2)-.5)*900
+    wolne=np.full((n,n),1e9) # >0: poza strefami, ktore musza byc rowne
+    for s in ST:
+        wolne=np.minimum(wolne,np.hypot(X-s[0],Z-s[1])-2900); dx,dz=S/2-s[0],S/2-s[1]; l=math.hypot(dx,dz); dx/=l; dz/=l
+        for a,b,r in((dz*3300+dx*400,-dx*3300+dz*400,1100),(-dx*900-dz*3200,-dz*900+dx*3200,1000)): wolne=np.minimum(wolne,np.hypot(X-s[0]-a,Z-s[1]-b)-r)
+    for o in O: wolne=np.minimum(wolne,np.hypot(X-o[0],Z-o[1])-900)
+    d=np.full((n,n),-1e9); gl=np.zeros((n,n)); jeziora=[]
+    def wm(q,deep):
+        nonlocal d,gl; gl=np.where(q>-300,np.maximum(gl,deep),gl); d=np.maximum(d,q)
+    for x,z,r,deep in c['jez']:
+        for p in dict.fromkeys((round(a,4),round(b,4)) for a,b in c['op'](x,z)): p=sn(p); wm(r-np.hypot(wx-p[0],wz-p[1]),deep); jeziora.append((p,r,deep))
+    for L,w in c['rz']:
+        for k in range(len(c['op'](0,0))): wm(w-odl(wx,wz,[sn(c['op'](*p)[k]) for p in L]),1)
+    d=np.minimum(d,wolne)
+    dep=np.clip(d*.24,0,210); dep=np.where(gl>0,dep,np.minimum(dep,58)); 
+    for p in c['brod']:
+        for q in c['op'](*p): q=sn(q); dep=np.minimum(dep,60+400*st(np.hypot(X-q[0],Z-q[1]),420,900))
+    mt=np.zeros((n,n)); gr=1-np.abs(szum(n,S,1500,m*50+5,5)*2-1); mx_=X+(szum(n,S,1300,m*50+6)-.5)*900; mz=Z+(szum(n,S,1300,m*50+7)-.5)*900
+    for L,r,h in c['gor']:
+        for k in range(len(c['op'](0,0))): q=1-odl(mx_,mz,[sn(c['op'](*p)[k]) for p in L])/r; mt=np.maximum(mt,h*st(q,0,.95)*(.55+.6*gr))
+    mt*=st(wolne,0,700)*st(-d,60,700)
+    # drogi: najtansza trasa po komorkach; istniejaca droga jest tansza, wiec trasy sie lacza
+    I=lambda A:A[CELL//Q//2::CELL//Q,CELL//Q//2::CELL//Q][:G,:G]
+    kos=1+szum(G,S,2200,m*50+9,3)*3.2+np.where(I(mt)>60,60,0)+np.where(I(dep)>35,3,0)+np.where(I(dep)>62,16,0); e=np.minimum(np.arange(G),G-1-np.arange(G)); kos+=np.where(np.minimum(e[:,None],e[None])<4,20,0)
+    for o in O: ax,az=int(o[0]/CELL),int(o[1]/CELL); kos[az-1:az+2,ax-1:ax+2]+=25
+    def trasa(a,b):
+        s=(int(a[1]/CELL),int(a[0]/CELL)); t=(int(b[1]/CELL),int(b[0]/CELL)); K={s:0}; F={}; H=[(0,s)]
+        while H:
+            f,u=heapq.heappop(H)
+            if u==t: break
+            for i,j in((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
+                v=(u[0]+i,u[1]+j)
+                if not(1<=v[0]<G-1 and 1<=v[1]<G-1): continue
+                q=K[u]+kos[v]*(1.414 if i and j else 1)
+                if q<K.get(v,1e18): K[v]=q; F[v]=u; heapq.heappush(H,(q+math.hypot(v[0]-t[0],v[1]-t[1]),v))
+        p=[t]
+        while p[-1]!=s: p.append(F[p[-1]])
+        for u in p: kos[u]=min(kos[u],1.)*.55
+        p=np.array([((j+.5)*CELL,(i+.5)*CELL) for i,j in p[::-1]],float)
+        for _ in range(7): p[1:-1]=(p[:-2]+2*p[1:-1]+p[2:])/4
+        return p
+    dr=[]; mid=O[np_:]
+    if c['cel']>=0: dr+=[(s,mid[c['cel']]) for s in ST]
+    else: dr+=[(ST[i],ST[(i+1)%np_]) for i in range(np_)]
+    for k,o in enumerate(mid):
+        if k!=c['cel']: dr+=[(ST[i],o) for i in sorted(range(np_),key=lambda i:math.dist(ST[i],o))[:1 if c['cel']<0 else 2]]
+    T=[]
+    for a,b in dr:
+        p=trasa(a,b); q=(np.hypot(*(p-a).T)>1150)&(np.hypot(*(p-b).T)>(1150 if b in ST else 400)); T.append(p[q])
+    rd=np.full((n,n),1e9)
+    for p in T: rd=np.minimum(rd,odl(X,Z,[tuple(q) for q in p]))
+    mt*=st(rd,260,900)
+    # mosty tam, gdzie droga trafia na glebie
+    mo=[]; sam=lambda A,x,z:A[min(n-1,max(0,int(round(z/Q)))),min(n-1,max(0,int(round(x/Q))))]
+    for p in T:
+        t=np.linspace(0,len(p)-1,(len(p)-1)*8+1); x=np.interp(t,np.arange(len(p)),p[:,0]); z=np.interp(t,np.arange(len(p)),p[:,1]); w=np.array([sam(dep,a,b)>50 for a,b in zip(x,z)]); i=0
+        while i<len(w):
+            if not w[i]: i+=1; continue
+            j=i
+            while j<len(w) and w[max(0,j-1):j+12].any(): j+=1
+            if any(sam(dep,x[k],z[k])>62 for k in range(i,min(j,len(w)))):
+                a=np.array((x[max(0,i-6)],z[max(0,i-6)])); b=np.array((x[min(len(w)-1,j+4)],z[min(len(w)-1,j+4)]))
+                if not any(odl(np.array([(a+b)[0]/2]),np.array([(a+b)[1]/2]),[tuple(u),tuple(v)])[0]<450 for u,v in mo): mo.append((a,b))
+            i=j+1
+    bu=(szum(n,S,3800,m*50+11,3)-.5)*170+(szum(n,S,1100,m*50+12,3)-.5)*60; bu*=st(wolne,0,1300)*st(-d,-50,1000)*(.45+.55*st(rd,150,900))
+    ed=np.minimum(np.minimum(X,S-X),np.minimum(Z,S-Z)); Y=(bu+mt)*st(ed,0,700)-dep*st(ed,0,150)*1.15
+    # klasy komorek: 0 lad, 1 plytka woda, 2 glebia, 3 gora, 4 most
+    cx=(np.arange(G)+.5)*CELL; CX,CZ=np.meshgrid(cx,cx); K=np.zeros((G,G),int); K[I(dep)>24]=1; K[I(dep)>62]=2; K[I(mt)>95]=3
+    for a,b in mo: K[(odl(CX,CZ,[tuple(a),tuple(b)])<290)&(K!=0)]=4
+    ok=K%4<2; ok&=~((K==2)|(K==3)); ok[:1]=ok[-1:]=False; ok[:,:1]=ok[:,-1:]=False
+    vis=np.zeros_like(ok); s=(int(ST[0][1]/CELL),int(ST[0][0]/CELL)); H=[s]; vis[s]=1
+    while H:
+        u=H.pop()
+        for i,j in((1,0),(-1,0),(0,1),(0,-1)):
+            v=(u[0]+i,u[1]+j)
+            if 0<=v[0]<G and 0<=v[1]<G and ok[v] and not vis[v]: vis[v]=1; H.append(v)
+    for q in ST+[(o[0]+400,o[1]) for o in O]: assert vis[int(q[1]/CELL),int(q[0]/CELL)],('odciete',m,q)
+    zam=ok&~vis; K[zam&(K==1)]=2; K[zam&(K==0)]=3
+    # legowiska wodnych bestii: plycizna przy wodzie, daleko od kwater; rodzaj po kolei, po rowno dla kazdego
+    leg=[]; op=len(c['op'](0,0)); ty=0; j=0
+    lista=[]; 
+    for x,z,r,deep in c['jez']:
+        w=[sn(p) for p in dict.fromkeys((round(a,4),round(b,4)) for a,b in c['op'](x,z))]; pk=[]
+        for p in w:
+            q=(K==1)&vis&(np.hypot(CX-p[0],CZ-p[1])<r+500); 
+            for s in ST: q&=np.hypot(CX-s[0],CZ-s[1])>4700
+            if q.any(): i=np.argmin(np.where(q,np.hypot(CX-S/2,CZ-S/2)+np.hypot(CX-p[0],CZ-p[1])*.5,1e9)); pk.append((CX.flat[i],CZ.flat[i]))
+        if len(pk)==len(w): leg+=[(a,b,(0,1,2)[ty%3] if deep else 2) for a,b in pk]; ty+=1
+    return dict(c=c,m=m,S=S,n=n,G=G,ST=ST,O=O,T=T,mo=mo,Y=Y,K=K,leg=leg,dep=dep,mt=mt,rd=rd,d=d,wolne=wolne,bu=bu)
+def wezly(Y,dep): # wezly siatki 400; dno pod woda nie moze wystawac nad tafle
+    a=Y[::8,::8].round(); g=np.pad(dep,4,mode='edge'); m=np.max([g[4+i:4+i+Y.shape[0]:8,4+j:4+j+Y.shape[1]:8] for i in(-4,-2,0,2,4) for j in(-4,-2,0,2,4)],0)
+    return np.where(m>38,np.minimum(a,-60),a)
+def siatka4(Y,dep): # siatka swiata ma oczka 400; wezly co 200 leza dokladnie na jej trojkatach
+    a=wezly(Y,dep); h=np.zeros((a.shape[0]*2-1,)*2); h[::2,::2]=a; h[::2,1::2]=(a[:,1:]+a[:,:-1])/2; h[1::2,::2]=(a[1:]+a[:-1])/2; h[1::2,1::2]=(a[1:,1:]+a[:-1,:-1])/2; return h.round().astype(int)
+def naglowek(W):
+    o=['// wygenerowane przez mapa.py: uklad map']; j=lambda v:','.join('%g'%round(x,1) for x in v)
+    for w in W:
+        m=w['m']; h=siatka4(w['Y'],w['dep'])
+        o.append('static const short HT%d[]={%s};'%(m,','.join(map(str,h.ravel())))); s=''.join(map(str,w['K'].ravel())); o.append('static const char TK%d[]=%s;'%(m,'\n'.join('"%s"'%s[i:i+2000] for i in range(0,len(s),2000))))
+        o.append('static const float KS%d[]={%s};static const float KO%d[]={%s};static const float KL%d[]={%s};'%(m,j(v for p in w['ST'] for v in p),m,j(v for p in w['O'] for v in p),m,j(v for p in w['leg'] for v in p) or '0'))
+        r=[]; 
+        for p in w['T']: r+=[len(p)]+[v for q in p for v in q]
+        o.append('static const float KR%d[]={%s,0};'%(m,j(r)))
+    f=lambda n,t:'static const %s*const %s[]={%s};'%(t,n,','.join('%s%d'%(n,w['m']) for w in W))
+    o+=[f('HT','short'),f('TK','char'),f('KS','float'),f('KO','float'),f('KL','float'),f('KR','float')]
+    N=len(W); o.append('static const int NMAP=%d;static const int MS[]={%s},MP[]={%s},NO[]={%s},NL_[]={%s};'%(N,j(w['S'] for w in W),j(len(w['ST']) for w in W),j(len(w['O']) for w in W),j(len(w['leg']) for w in W)))
+    o.append('static const char*MN[]={%s};'%','.join('"%s"'%w['c']['n'] for w in W)); open('src/teren.h','w',encoding='utf-8').write('\n'.join(o)+'\n')
+def rob(m):
+    w=zbuduj(m); w['c']=None; np.savez('build/mapa%d.npz'%m,**{k:w[k] for k in('Y','dep','mt','rd','d','bu')}); return w
+if __name__=='__main__':
+    with Pool(5) as p: W=p.map(rob,range(5)); [w.update(c=D[w['m']]) for w in W]
+    naglowek(W); im=Image.new('RGB',(1800,1200)); d=ImageDraw.Draw(im)
+    for w in W:
+        Y=w['Y']; gz,gx=np.gradient(Y,Q); sh=np.clip(135+(gx+gz)*150,30,255); r=np.dstack([sh*.75,sh*.85,sh*.5]); s=np.clip(w['mt']/150,0,1)[...,None]; r=r*(1-s)+np.dstack([sh]*3)*s
+        r[w['dep']>24]=(90,140,170); r[w['dep']>62]=(30,70,130); r[w['rd']<170]=(200,170,110); q=Image.fromarray(r.astype(np.uint8)[::-1]).resize((590,590)); e=ImageDraw.Draw(q); k=590/w['S']; f=lambda p:(p[0]*k,590-p[1]*k)
+        for a,b in w['mo']: e.line([f(a),f(b)],fill=(255,60,0),width=5)
+        for p in w['ST']: x,y=f(p); e.ellipse((x-9,y-9,x+9,y+9),fill=(255,0,0))
+        for p in w['O']: x,y=f(p); e.ellipse((x-5,y-5,x+5,y+5),fill=(70,70,255))
+        for x,z,t in w['leg']: x,y=f((x,z)); e.text((x-3,y-5),'TWK'[t],fill=(255,255,0))
+        im.paste(q,(w['m']%3*600,w['m']//3*600)); print(w['m'],'mosty',len(w['mo']),[int(math.dist(a,b)) for a,b in w['mo']],'drogi',len(w['T']),'legowiska',len(w['leg']),'klasy',np.bincount(w['K'].ravel()),'Y',int(Y.min()),int(Y.max()))
+    im.save('out/a.png')

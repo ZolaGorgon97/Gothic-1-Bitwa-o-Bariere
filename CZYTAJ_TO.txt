@@ -1,0 +1,133 @@
+BITWA O BARIERĘ
+===============
+Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
+
+URUCHOMIENIE
+Plik "Bitwa o Bariere.bat" w folderze gry (tam, gdzie są foldery Data i system).
+
+INSTALACJA Z PACZKI
+Skopiuj zawartość archiwum do folderu Gothica. Usuwanie: "Usun Bitwa o Bariere.bat".
+Rozdzielczość jest ustawiona na 1920x1080. Zmienisz ją w system\GothicRTS_ust.ini
+(zVidResFullscreenX i zVidResFullscreenY).
+
+CEL
+Zniszcz twierdze wszystkich wrogów. Tracisz swoją twierdzę - przegrywasz.
+
+STEROWANIE
+Lewy przycisk            zaznaczanie, ramka, dwuklik = wszystkie jednostki tego typu
+Prawy przycisk           ruch, atak, punkt zbiórki dla budynku
+F + lewy przycisk        marsz z atakiem (na drzewie: wojsko je ścina, bez zysku drewna)
+M                        muzyka włącz/wyłącz
+G                        stój
+Q                        cała armia (dwa razy szybko: kamera do armii)
+E                        wszyscy bohaterowie (dwa razy szybko: kamera do nich)
+Tab                      następny oddział
+Ctrl+1..9 / 1..9         zapisz / wybierz grupę (dwa razy szybko: kamera do grupy)
+Z / X / C / V            zakładki: Budynki / Wojsko / Magia / Bohaterowie
+B / N                    następne koszary / następna wieża magów (u orków kwatera)
+U                        ulepsz chatę (zaznaczoną albo pierwszą nieulepszoną)
+T                        kamera na miejsce ostatniego ataku
+H lub spacja             kamera na kwaterę
+WASD, strzałki, krawędzie  przesuwanie kamery (także klik na minimapie)
+Kamera patrzy pod kątem (izometrycznie), a minimapa jest obrócona tak samo jak ekran.
+Kółko, PageUp/PageDown   przybliżanie
+P                        pauza; kamera i wydawanie rozkazów działają dalej
+Esc                      pauza i opcje: głośność, kamera, tempo
+Prawy na ikonie          anulowanie budowy lub szkolenia
+~ (klawisz pod Esc)      konsola
+F1 - F5                  moce (pasek po lewej), potem lewy przycisk wskazuje miejsce
+
+ODDZIAŁY
+Koszary i wieża magów szkolą całe oddziały. Liczba przy nazwie mówi, ilu ich jest:
+piechota 15, łucznicy 12, straż 10, bestie 9, magnaci i magowie 6. Golem i bohater są sami.
+Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
+ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
+Kliknięcie jednego żołnierza zaznacza cały oddział. Kilka oddziałów ustawia się w linii,
+łucznicy i magowie za piechotą. Pasek nad banerem pokazuje zdrowie całego oddziału.
+
+BOHATEROWIE I AURY
+Każdy bohater wzmacnia atak i obronę wojska wokół siebie, tym mocniej, im sam jest silniejszy.
+Aury kilku bohaterów się sumują. Zasięg pokazuje złoty krąg, a premię liczby nad oddziałem
+(atak / obrona). Siłę aury widać też po najechaniu na bohatera w zakładce Bohaterowie.
+
+DOWÓDCY
+Każdy oddział prowadzi dowódca z imieniem nad głową, np. Bloodwyn dowodzi Cieniami, a Lares
+Szkodnikami. Ta sama postać nie dowodzi naraz dwoma Twoimi oddziałami. Gdy wszyscy dowódcy
+danego typu już walczą, kolejny oddział dostaje dowódcę bez imienia.
+Żołnierze w oddziale mają różne twarze.
+
+MAPY I TEREN
+Dolina Rudy i Mokradła są dla 2 graczy, Trzy Obozy dla 3, Kocioł i Cztery Krainy dla 4.
+Cztery Krainy to największa mapa: jezioro na środku, cztery rzeki i osobna kraina dla każdej
+frakcji. Nie ma na niej jaskiń. Granicą każdej mapy jest magiczna Bariera.
+Bajorka i płycizny można przejść, ale wojsko idzie tam wolniej. Głębokiej wody i gór nie da się
+przejść: szukaj mostów albo obejścia. Na wodzie i na górach nie można budować.
+Przy wodzie żyją topielce, węże błotne i krwiopijcy.
+
+BUDYNKI
+Kliknięcie budynku otwiera jego zakładkę: koszary - Wojsko, wieża magów - Magia,
+kwatera - Bohaterowie (u orków Wojsko), pozostałe - Budynki.
+Chatę można ulepszyć (przycisk pod nią albo klawisz U) za 100 rudy i 200 drewna.
+Ulepszona daje 30 do limitu populacji zamiast 10.
+Ty nie masz ogólnego limitu populacji, komputer zatrzymuje się na 100.
+
+MOCE
+Są darmowe, ale się odnawiają. Na początku meczu trzeba na nie poczekać. Komputer też ich używa.
+Wszyscy                  Deszcz ognia, Przyzwanie demona (60 s), Armia nieumarłych (60 s)
+Stary Obóz               Straż zamkowa, Dostawa zza Bariery
+Nowy Obóz                Lodowa fala, Uzdrowienie
+Obóz na Bagnie           Sen, Kontrola umysłu (na stałe przejmuje oddział wroga)
+Orkowie                  Szał bojowy, Trzęsienie ziemi
+Demona nie da się już wyszkolić, jest tylko mocą. Przywołani nie zajmują populacji.
+
+KONSOLA
+Wpisz komendę i naciśnij Enter. Strzałka w górę przywraca ostatnią, Esc zamyka.
+marvin                   +5000 rudy i drewna (albo tyle, ile wpiszesz: marvin 800)
+gomez                    +50 do limitu populacji (albo np. gomez 20)
+pomoc                    lista komend
+
+ZASADY
+- Każdy gracz ma jedną twierdzę, od początku meczu. Drugiej nie da się zbudować.
+- Kwatera każdej frakcji jest też rafinerią, wyznacza strefę budowy i szkoli bohaterów.
+- Każda kwatera i kopalnia ma własną strefę oraz 3 kopaczy. Kopacze pojawiają się sami,
+  za darmo (także ponad limit populacji), i sami zbierają rudę oraz drewno.
+  Strefę widać przy stawianiu kopalni i po jej zaznaczeniu.
+- Dom podnosi limit populacji o 10, a ulepszony o 30.
+- Każda kolejna chata wygląda inaczej: frakcja ma 3 odmiany, które się zmieniają po kolei.
+- Wieża strażnicza strzela do 3 różnych wrogów naraz. Nie zajmuje populacji.
+- Koszary: piechota, łucznicy, wilki, strażnicy, magnaci.
+- Wieża magów lub chata guru: magowie i golemy.
+- Orkowie nie mają koszar ani chaty szamanów: wszystko szkoli Kwatera wodza.
+  Szkoli o 60% szybciej, bo zastępuje trzy budynki.
+- Chata leśniczego: 2 leśniczych sadzi i ścina drzewa w swojej strefie (do 26 drzew).
+  Sadzonka dorasta około 70 sekund. Leśniczy pojawiają się sami i za darmo.
+- Magowie i bohaterowie rzucający czary rażą obszar: w środku pełna siła, na brzegu połowa.
+  Swoich nie ranią.
+- Mgła wojny: czarne miejsca są nieodkryte, w przyciemnionych nie widać wrogich jednostek.
+  Raz zobaczony budynek wroga zostaje widoczny.
+- Najdalej widzą psy i wilki, potem zwiadowcy, czyli lekka piechota: Cień, Szkodnik,
+  Nowicjusz i Ork zwiadowca.
+- Dzikie stwory atakują każdego, kto podejdzie za blisko: wilki, ścierwojady, kretoszczury,
+  jaszczury, zębacze, topielce i cieniostwory. Które spotkasz, zależy od mapy.
+- Jaskinie wypuszczają nowego wilka co 90 sekund, najwyżej 4 naraz. Budynek postawiony
+  obok jaskini to zatrzymuje.
+- Drogi łączą kwatery ze środkiem mapy i ze złożami. Są ozdobą, nie przyspieszają marszu.
+- Drzewo ma 150 drewna. Wyczerpane przewraca się i zwalnia miejsce pod budowę.
+  Drzewa niszczy też magia.
+- W menu wybierasz mapę (2, 2, 3 lub 4 graczy), frakcję, wrogów, trudność i tempo gry.
+
+MUZYKA
+Esc, potem przycisk przy napisie "Utwór": lista muzyki. Są na niej koncert In Extremo
+i 8 motywów z Twojego Gothica, domyślnie na 20% głośności.
+Własne pliki (mp3, wav, wma) wgraj do folderu "Muzyka RTS" w folderze gry. Miejsce czeka na:
+  Jesseeka.mp3, Gothic 2 - Natura.mp3, Gothic 2 - Dolina Kopalni.mp3
+Dopóki ich nie wgrasz, lista pokazuje przy nich "(brak pliku)". Paczka nie zawiera nagrań.
+
+GŁOSY
+Jednostki odzywają się przy zaznaczeniu, rozkazie i ataku nagraniami z Twojej gry.
+Bohaterowie mówią własnymi kwestiami, reszta głosem swojej postaci. Orkowie, wilki,
+golemy i demony mają swoje odgłosy.
+
+UWAGA
+Archiwum zawiera modele i obrazki wycięte z Twojej kopii gry. Jest do własnego użytku,
+nie publikuj go w internecie.

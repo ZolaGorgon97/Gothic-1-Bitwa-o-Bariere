@@ -1,0 +1,28 @@
+# Gothic 1: Bitwa o Barierę
+
+Nieoficjalny, fanowski mod, który dodaje do Gothica 1 tryb strategii czasu rzeczywistego:
+cztery frakcje, budowa bazy, oddziały z dowódcami, bohaterowie, moce i pięć map otoczonych Barierą.
+
+To repozytorium zawiera tylko kod moda, skrypty budujące i instrukcję. **Nie ma tu żadnych plików
+z gry**: modeli, tekstur, nagrań ani muzyki. Skrypty biorą je z Twojej własnej kopii Gothica.
+Zbudowanej paczki nie rozpowszechniaj, bo zawiera elementy gry.
+
+## Wymagania
+- Gothic 1 (Steam, wersja 1.08k_mod)
+- Python 3.12 z pakietami `zenkit`, `numpy` i `Pillow`
+- kompilator zig 0.17.1 oraz nagłówki `gothic-api` i `union-api` z gitlab.com/union-framework
+
+## Budowanie
+Ścieżki do gry, narzędzi i folderu moda są wpisane w skryptach (`D:/Steam/...`, `E:/Claude/...`).
+Najpierw zmień je na swoje.
+
+1. `python wyt.py`, `python mapa.py`, `python swiat.py`: dane świata, układy map i ich wygląd
+2. `python bud.py`, `python teren.py`, `python zbiorka.py`, `python baner.py`, `python ikony.py`: budynki, ziemia, banery i ikony
+3. `bash build.sh`: wtyczka
+4. `python pack.py`, `python install.py`: archiwum i instalacja (`python install.py usun` cofa instalację)
+
+`bash simtest.sh` rozgrywa 30 meczów kontrolnych bez uruchamiania gry.
+
+Sterowanie i zasady opisuje [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
+
+Gothic jest własnością jego twórców i wydawcy. Mod nie jest z nimi powiązany.

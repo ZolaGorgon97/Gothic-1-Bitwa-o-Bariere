@@ -1,0 +1,14 @@
+# nic z gry ani zbudowanych paczek
+out/
+build/
+backup/
+*.mod
+*.TEX
+*.MRM
+*.3DS
+*.WAV
+*.mp3
+*.zip
+*.npz
+*.pkl
+__pycache__/

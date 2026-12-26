@@ -1,0 +1,8 @@
+﻿Wgraj tutaj swoje pliki mp3, wav lub wma. W grze: Esc, potem przycisk przy napisie "Utwór".
+
+Te trzy nazwy mają już miejsce na liście:
+Jesseeka.mp3
+Gothic 2 - Natura.mp3
+Gothic 2 - Dolina Kopalni.mp3
+
+Inne pliki pojawią się na liście pod swoją nazwą.
