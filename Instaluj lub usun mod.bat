@@ -46,6 +46,7 @@ function Open-Paczka{
 function Stop-Tu($kod){ if($script:tymcz -and (Test-Path -LiteralPath $script:tymcz)){ Remove-Item -LiteralPath $script:tymcz -Recurse -Force -ErrorAction SilentlyContinue }; if(-not $cicho){ [void](Read-Host "`nNaciśnij Enter, aby zamknąć okno") }; exit $kod }
 function Install-Mod($g){
   if(-not(Test-Path -LiteralPath (Join-Path $pliki 'Data\GothicRTS.mod'))){ Open-Paczka }
+  if(-not(Test-Path -LiteralPath (Join-Path $pliki 'Data\GothicRTS.mod')) -and (Test-Path -LiteralPath (Join-Path $tu 'BUDOWANIE.md'))){ throw "MOD NIE ZOSTAŁ ZAINSTALOWANY: to jest sam kod źródłowy z GitHuba, bez plików moda.`n`n  Rozpakowanie nic tu nie da. Potrzebna jest gotowa paczka od autora, plik `"Bitwa o Bariere ... .zip`",`n  w której obok tego instalatora jest folder `"pliki`".`n  Kto umie budować z kodu, znajdzie opis w pliku BUDOWANIE.md." }
   if(-not(Test-Path -LiteralPath (Join-Path $pliki 'Data\GothicRTS.mod'))){ throw "MOD NIE ZOSTAŁ ZAINSTALOWANY: archiwum nie jest rozpakowane.`n`n  1. Zamknij to okno.`n  2. Kliknij pobrany plik zip prawym przyciskiem i wybierz `"Wyodrębnij wszystkie...`".`n  3. Otwórz nowy folder i uruchom w nim `"Instaluj lub usun mod.bat`"." }
   if((Get-Item -LiteralPath "$g\system\GothicMod.exe").Length -ne 8518352){ Write-Host 'Uwaga: to inna wersja Gothica niż ta ze Steama (1.08k_mod). Mod się w niej nie uruchomi, ale sama gra dalej będzie działać.' -ForegroundColor Yellow }
   Write-Host 'Kopiuję pliki...'; New-Item -ItemType Directory -Force "$g\Muzyka RTS"|Out-Null
