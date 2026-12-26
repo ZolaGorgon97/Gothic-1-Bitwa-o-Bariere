@@ -1,3 +1,4 @@
+import os
 # Ikony budynkow: obrazki 256x256 ze swiatlem, cieniem i terenem frakcji -> 3 atlasy 1024 (4x4)
 import sys,math,numpy as np
 from concurrent.futures import ProcessPoolExecutor
@@ -87,9 +88,14 @@ def mapka(m): # miniatura mapy ze sklejonych tekstur ziemi, obrocona jak na mini
 def main():
     from swiat import zapisz1
     L=[n for n in LISTA if not sys.argv[1:] or n in sys.argv[1:]]
-    with ProcessPoolExecutor(6) as ex: R=list(ex.map(obraz,L))
+    from mapa import D as MP; C=O+'../build/ikb_%d.png'
+    if L==[] and sys.argv[1:]==['mapy'] and os.path.exists(C%(len(LISTA)-1)): L=LISTA; R=[Image.open(C%i).convert('RGBA') for i in range(len(LISTA))] # same miniatury map, budynki z poprzedniego razu
+    else:
+        if sys.argv[1:]==['mapy']: L=LISTA
+        with ProcessPoolExecutor(6) as ex: R=list(ex.map(obraz,L))
+        if len(L)==len(LISTA): [r.save(C%i) for i,r in enumerate(R)]
     if len(L)==len(LISTA):
-        R+=[mapka(m) for m in range(5)]
+        R+=[mapka(m) for m in range(len(MP))]
         for k in range(3):
             A=np.zeros((1024,1024,4),np.uint8)
             for i,r in enumerate(R[k*16:k*16+16]): A[i//4*256:i//4*256+256,i%4*256:i%4*256+256]=np.asarray(r)

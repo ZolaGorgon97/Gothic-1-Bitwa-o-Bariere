@@ -120,7 +120,7 @@ struct World{
  void natura(){static const int T0[4][3]={{SCIER,ZEB,KRETO},{KRETO,JASZ,SCIER},{SCIER,JASZ,CIEN},{KRETO,ZEB,CIEN}};
   static const int WT[3]={TOPI,WAZ,KRWIO},WI[3]={3,2,4};for(int i=0;i<NL_[map];i++){const float*q=KL[map]+i*3;int t=int(q[2]);L.push_back({{q[0],q[1]},WT[t],WI[t],0,90});for(int k=0;k<WI[t];k++)stwor((int)L.size()-1);}
   if(map==4){static const int TK4[]={WILK,WILK,WILK,WILK,SCIER,SCIER,SCIER,KRETO,KRETO,KRETO,ZEB,ZEB,JASZ,JASZ,CIEN,CIEN};for(int t:TK4)legowisko(t,t==CIEN?1:t==ZEB||t==JASZ?3:4,0);return;}
-  legowisko(WILK,4,1);for(int t:T0[map])legowisko(t,t==CIEN?1:t==SCIER||t==KRETO?4:3,0);}
+  legowisko(WILK,4,1);for(int t:T0[map<4?map:MW[map]&3])legowisko(t,t==CIEN?1:t==SCIER||t==KRETO?4:3,0);}
  // --- posterunki: flagi, ktore przejmuje sie wojskiem; daja strefe budowy i mozna z nich zrobic twierdze ---
  static constexpr float OZONE=3600,FLR=950,FLT=10; static constexpr int FLM=5; // strefa budowy, zasieg i czas przejmowania, odstep w polach zostawiony na twierdze
  static bool wPlacu(const Bld&b,int x,int z){return b.type==FLA&&x>=b.cx-3-1&&x<b.cx+7+1&&z>=b.cz-3-1&&z<b.cz+7+1;}
@@ -133,9 +133,10 @@ struct World{
    for(int b=z-6;b<z+6&&ok;b++)for(int a=x-6;a<x+6&&ok;a++)ok=!ter(a,b)&&!blk[b][a]&&d[b*G+a];if(!ok)continue;
    float lo=1e9f,hi=-1e9f;for(int b=-5;b<=5;b++)for(int a=-5;a<=5;a++){float h=wys({p.x+a*CELL,p.z+b*CELL});lo=std::min(lo,h);hi=std::max(hi,h);}if(hi-lo>170)continue;
    float r=1e9f;for(auto&o:O)r=std::min(r,dist(p,o.p));K.push_back({x,z,p,(hi-lo)*8+std::max(0.f,r-2600)*.6f+std::max(0.f,900-odDrogi(p))});}
+  for(int i=0;i<NF_[map];i++){const float*q=KF[map]+i*2;int x=int(q[0]/CELL)-2,z=int(q[1]/CELL)-2;bool ok=x>4&&z>4&&x<G-8&&z<G-8;for(int b=z-1;b<z+5&&ok;b++)for(int a=x-1;a<x+5&&ok;a++)ok=!ter(a,b)&&!blk[b][a];if(ok)addB(NEU,FLA,x,z);} // flagi z edytora
   auto daj=[&](auto cena){int bi=-1;float bd=1e9f;for(size_t i=0;i<K.size();i++){bool ok=1;for(auto&b:B)ok&=dist(b.p,K[i].p)>=5200;if(!ok)continue;float c=cena(K[i].p);if(c>=1e8f)continue;c+=K[i].w;if(c<bd)bd=c,bi=(int)i;}if(bi<0)return false;addB(NEU,FLA,K[bi].x-2,K[bi].z-2);return true;};
-  for(int i=0;i<np;i++)daj([&](V p){float a=dist(p,pl[i].start),w=1e9f;for(int k=0;k<np;k++)if(k!=i)w=std::min(w,dist(p,pl[k].start));return w<a+900?1e9f:fabsf(a-6800)*1.5f;}); // blizszy kazdemu graczowi
-  for(int k=0,n=map==4?4:np==2?1:2;k<n;k++)daj([&](V p){float a=1e9f,b=1e9f;for(int i=0;i<np;i++){float d=dist(p,pl[i].start);if(d<a)b=a,a=d;else b=std::min(b,d);}return (b-a)*1.5f;}); // sporne, po rowno od dwoch graczy
+  if(!NF_[map])for(int i=0;i<np;i++)daj([&](V p){float a=dist(p,pl[i].start),w=1e9f;for(int k=0;k<np;k++)if(k!=i)w=std::min(w,dist(p,pl[k].start));return w<a+900?1e9f:fabsf(a-6800)*1.5f;}); // blizszy kazdemu graczowi
+  if(!NF_[map])for(int k=0,n=map==4?4:np==2?1:2;k<n;k++)daj([&](V p){float a=1e9f,b=1e9f;for(int i=0;i<np;i++){float d=dist(p,pl[i].start);if(d<a)b=a,a=d;else b=std::min(b,d);}return (b-a)*1.5f;}); // sporne, po rowno od dwoch graczy
   // kazda flaga ma bryle rudy w zasiegu przyszlej twierdzy i kopalni: gdy brakuje, dostawiamy ja obok placu
   for(size_t f=0;f<B.size();f++){V c=B[f].p;float r=1e9f;for(auto&o:O)r=std::min(r,dist(o.p,c));if(r<=2400)continue;int bx=-1,bz=0;float bd=1e9f;
    for(int z=int(c.z/CELL)-12;z<=int(c.z/CELL)+12;z++)for(int x=int(c.x/CELL)-12;x<=int(c.x/CELL)+12;x++){V p{(x+.5f)*CELL,(z+.5f)*CELL};float e=dist(p,c);if(e<1700||e>2350||x<6||z<6||x>=G-6||z>=G-6)continue;bool ok=1;for(int b=z-3;b<=z+3&&ok;b++)for(int a=x-3;a<=x+3&&ok;a++)ok=!ter(a,b)&&!blk[b][a]&&d[b*G+a];for(auto&b:B)ok&=!wPlacu(b,x-2,z-2)&&!wPlacu(b,x+2,z-2)&&!wPlacu(b,x-2,z+2)&&!wPlacu(b,x+2,z+2);if(!ok)continue;
@@ -153,7 +154,8 @@ struct World{
   for(int i=0;i<NO[m];i++)ore({KO[m][i*2],KO[m][i*2+1]});
   drogi();posterunki();natura();
   for(int i=0;i<np;i++){V s=pl[i].start;float dx=c.x-s.x,dz=c.z-s.z,l=len(dx,dz);dx/=l;dz/=l;grove({s.x+dz*3300+dx*400,s.z-dx*3300+dz*400},1000,34);grove({s.x-dx*900-dz*3200,s.z-dz*900+dx*3200},900,24);}
-  int n=m==4?34:np==2?9:np*4;for(int i=0;i<n;i++){V g{rng.r(.1f,.9f)*S,rng.r(.1f,.9f)*S};bool ok=1;for(int k=0;k<np;k++)if(dist(g,pl[k].start)<3800)ok=0;for(auto&l:L)if(dist(g,l.p)<900)ok=0;if(ok)grove(g,rng.r(500,1000),14);}
+  for(int i=0;i<NG_[m];i++){const float*q=KG[m]+i*3;grove({q[0],q[1]},q[2],int(q[2]*q[2]/42000)+3);}
+  int n=NG_[m]?0:m==4?34:np==2?9:np*4;for(int i=0;i<n;i++){V g{rng.r(.1f,.9f)*S,rng.r(.1f,.9f)*S};bool ok=1;for(int k=0;k<np;k++)if(dist(g,pl[k].start)<3800)ok=0;for(auto&l:L)if(dist(g,l.p)<900)ok=0;if(ok)grove(g,rng.r(500,1000),14);}
   for(int i=0;i<np;i++){V s=pl[i].start;addB(i,HQ,int(s.x/CELL)-5,int(s.z/CELL)-5);float dx=c.x-s.x,dz=c.z-s.z,l=len(dx,dz);for(int k=0;k<3;k++)addU(i,WORK,{s.x+dx/l*1500+(k-1)*160,s.z+dz/l*1500});oddzial(i,INF,{s.x+dx/l*1800,s.z+dz/l*1800});recount(i);}}
  void recount(int i){int c=0;float p=0;for(auto&b:B)if(b.on&&b.own==i)c+=b.type==HQ?20:b.type==DOM?(b.lvl?DOMP*3:DOMP):0;for(auto&u:U)if(u.on&&u.own==i&&u.zycie<=0)p+=popF(pl[i].fac,u.type);pl[i].cap=pl[i].human?std::min(c+pl[i].capB,300):std::min(c,MAXP)+pl[i].capB; /* gracz najwyzej 300, komputer MAXP */pl[i].pop=(int)ceilf(p-.01f);}
  int qpop(int i){int n=0;for(auto&q:pl[i].q)for(auto&j:q)n+=popS(j.type);return n;}

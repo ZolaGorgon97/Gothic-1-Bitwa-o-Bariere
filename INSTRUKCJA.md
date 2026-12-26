@@ -1,6 +1,6 @@
 # Instrukcja gry
 
-Instrukcja do wersji 3.1. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
+Instrukcja do wersji 3.2. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
 
 ## Cel
 
@@ -92,6 +92,20 @@ Zobaczysz wykresy armii, surowców, zabitych i budynków. Najedź na nie myszką
 minuty. Po wygranej możesz kliknąć „Graj dalej” i zostać na mapie.
 
 ![Wykres po meczu](zrzuty/wykres.jpg)
+
+## Edytor map
+
+Edytor działa na komputerze, na którym [mod jest budowany z kodu](BUDOWANIE.md). Nie ma go w paczce z modem.
+
+1. Kliknij dwa razy `Edytor map.bat`. Edytor otworzy się w przeglądarce.
+2. Namaluj ląd, wodę i góry, a potem ustaw bazy (od 2 do 4), rudę, posterunki, lasy i drogi.
+   Droga przez głęboką wodę dostanie most.
+3. Zajrzyj na listę „Sprawdzenie” i popraw uwagi.
+4. Zamknij grę i kliknij „Zbuduj i zainstaluj”. Trwa to około półtorej minuty.
+
+Mapa pojawi się w menu „Nowa gra”. W grze mieszczą się najwyżej 3 własne mapy.
+
+![Edytor map](zrzuty/edytor.jpg)
 
 ## Opcje i własna muzyka
 

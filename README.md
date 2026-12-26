@@ -15,7 +15,7 @@ Grasz Ty przeciwko komputerowi, na jednej z pięciu map otoczonych Barierą.
 
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod).
 
-**Masz paczkę z modem** (`Bitwa o Bariere 3.1.zip`)?
+**Masz paczkę z modem** (`Bitwa o Bariere 3.2.zip`)?
 
 1. Wypakuj cały zip do dowolnego folderu.
 2. Kliknij dwa razy **`Instaluj lub usun mod.bat`**.
@@ -46,6 +46,7 @@ gry, ale wymaga to znajomości Pythona: [instrukcja dla zaawansowanych](BUDOWANI
 - **Moce:** deszcz ognia, przyzwanie demona, armia nieumarłych i moce własne każdej frakcji
 - **Posterunki:** przejmujesz flagi, budujesz wokół nich i zamieniasz je w kolejne twierdze
 - **Żywy świat:** mgła wojny, rzeki z mostami, jaskinie z wilkami i dzikie stwory
+- **Edytor map:** rysujesz własną mapę i grasz na niej ([jak to działa](INSTRUKCJA.md#edytor-map))
 - **Po meczu:** wykresy armii, surowców, zabitych i budynków, a po wygranej możesz grać dalej
 
 ## Zrzuty ekranu
@@ -56,8 +57,8 @@ gry, ale wymaga to znajomości Pythona: [instrukcja dla zaawansowanych](BUDOWANI
 | Baza i wojsko Starego Obozu przy Barierze | Kwatera orków z wieżami strażniczymi |
 | ![Świątynia Obozu na Bagnie](zrzuty/bagno.jpg) | ![Przejmowanie posterunku](zrzuty/posterunek.jpg) |
 | Obóz na Bagnie i jego duże oddziały | Przejmowanie posterunku |
-| ![Wykres po meczu](zrzuty/wykres.jpg) | |
-| Wykresy po meczu | |
+| ![Wykres po meczu](zrzuty/wykres.jpg) | ![Edytor map](zrzuty/edytor.jpg) |
+| Wykresy po meczu | Edytor map |
 
 ## Licencja i prawa
 

@@ -29,7 +29,7 @@ def pola(m):
     return _m[m]
 def ziemia(m,X,Z,w,f):
     c=D[m]; g1,g2,dirt,rock=c['tr']; n0,n1,n2,n3=(f('n%d'%i) for i in range(4))
-    if m==4: # cztery krainy: trawy, skaly, bagna, jalowa ziemia
+    if c['w']==4: # cztery krainy: trawy, skaly, bagna, jalowa ziemia
         S=c['S']; x=X/S-.5+(n0-.5)*.16; z=Z/S-.5+(n1-.5)*.12; T=(('OCODFLGRAS','OWODFLGRASSDA','OCODFLSAND'),('PCODFLSWAMP01','OCODFLDARKDIRTSTONE','PCODFLSWAMP02'),('ORKODFLFLOORWAY06','ORKODFLFLOOR01','ORKODFLFLOOR03'),('NCODFLGRAS','NCODFLGREY01LI','NCODFLGREY04'))
         k=np.stack([-z,x,z,-x],-1)*14; k=np.exp(k-k.max(-1,keepdims=True)); k/=k.sum(-1,keepdims=True); C=0
         for i,(a,b,e) in enumerate(T):
@@ -41,13 +41,13 @@ def kafel(a):
     m,i,j=a; c=D[m]; k=c['k']; L=c['S']/k; w=pola(m); s=L/(PX-2*GT); v=(np.arange(PX)+.5-GT)*s; X,Z=np.meshgrid(np.clip(i*L+v,0,c['S']-1),np.clip((j+1)*L-v,0,c['S']-1)); f=lambda n:pob(w[n],X,Z)
     dr=np.random.default_rng(m*1000+i*10+j).random((PX,PX)); n2,n3=f('n2'),f('n3'); C=ziemia(m,X,Z,w,f); sl,mt,d,dep,rd=f('sl'),f('mt'),f('d'),f('dep'),f('rd'); rock=c['tr'][3]
     # rumosz i skala
-    C=mix(C,kaf('NCODWASTONEMUD' if m!=3 else 'NCODPASTONEMUD',X,Z,700,.95),st(mt+120*(n2-.5),8,75)*.85); R=mix(kaf(rock,X,Z,1300,1.12),kaf('NCODWADARKROCK01',X+300,Z,900,1.05),st(n2,.5,.7)*.6)
+    C=mix(C,kaf('NCODWASTONEMUD' if c['w']!=3 else 'NCODPASTONEMUD',X,Z,700,.95),st(mt+120*(n2-.5),8,75)*.85); R=mix(kaf(rock,X,Z,1300,1.12),kaf('NCODWADARKROCK01',X+300,Z,900,1.05),st(n2,.5,.7)*.6)
     C=mix(C,R,np.maximum(st(mt+170*(n2-.5)+60*(n3-.5),70,190),st(sl+.3*(n3-.5),.5,.8)))
     # brzeg: wilgotny piach, dalej mul i ciemne dno
-    br=d+260*(n2-.5)+90*(n3-.5); pi='NCODFLDIRT' if m==1 else 'OCODFLSAND'
+    br=d+260*(n2-.5)+90*(n3-.5); pi='NCODFLDIRT' if c['w']==1 else 'OCODFLSAND'
     C=mix(C,kaf(pi,X,Z,700,.92),st(br,-260,-40)*(mt<60)*.9); C=mix(C,C*np.float32((.55,.6,.58)),st(d+60*(n3-.5),-50,60)); C=mix(C,kaf('NCODFLLAKE01',X,Z,800,.6),st(dep,35,95)); C=mix(C,C*np.float32((.35,.5,.6)),st(dep,70,190))
     # droga: ubita ziemia, dwie koleiny, trawa posrodku, kamyki i nierowny skraj
-    e=rd+150*(n2-.5)+75*(n3-.5); dk={0:('OCODFLLIGHTGROUNDLI','OCODFLSAND'),1:('NCODFLDIRT','OCODFLLIGHTGROUNDLI'),2:('OCODFLLIGHTGROUNDLI','NCODFLDIRT'),3:('OCODFLSAND','OCODFLLIGHTGROUNDLI'),4:('OCODFLLIGHTGROUNDLI','NCODFLDIRT')}[m]
+    e=rd+150*(n2-.5)+75*(n3-.5); dk={0:('OCODFLLIGHTGROUNDLI','OCODFLSAND'),1:('NCODFLDIRT','OCODFLLIGHTGROUNDLI'),2:('OCODFLLIGHTGROUNDLI','NCODFLDIRT'),3:('OCODFLSAND','OCODFLLIGHTGROUNDLI'),4:('OCODFLLIGHTGROUNDLI','NCODFLDIRT')}[c['w']]
     r=mix(kaf(dk[0],X,Z,620,.98),kaf(dk[1],X,Z,540,.92),st(f('n1')+.4*(n3-.5),.42,.6)); r*=(1-.30*np.exp(-((rd+30*(n3-.5)-88)/30)**2)+.08*np.exp(-((rd-45)/22)**2))[...,None]
     r=mix(r,kaf('NCODWASTONEMUD',X,Z,520,1.1),st(n3*.7+n2*.3,.68,.8)*.6); r=mix(r,ziemia(m,X,Z,w,f)*.9,np.exp(-(rd/26)**2)*st(n2,.42,.62)*.75); su=1-st(dep,20,60)
     C=mix(C,C*.8,st(-e,-330,-190)*.6*su); C=mix(C,r,st(-e+30*(dr-.5),-215,-150)*su)
@@ -76,7 +76,7 @@ def pary(n,W): return 'static const std::vector<V> %s[%d]={%s};\n'%(n,len(W),','
 def woda(): # tafla z miekka linia brzegu: przezroczystosc wprost z glebokosci
     for m,c in enumerate(D):
         w=pola(m); S=c['S']; G=S//400; dep=w['dep']; v=(np.arange(1024)+.5)*S/1024; X,Z=np.meshgrid(v,v); d=pob(dep,X,Z); n=pob(w['n3'],X,Z)-.5
-        a=kaf(('OWODSEA_A0','SWAMP_A0')[m==1],X,Z,1500)*(1.35,1.3)[m==1]+np.float32(((4,16,20),(8,18,10))[m==1]); a=a*(1.12-.42*st(d,60,220))[...,None]; e=np.exp(-((d-42+20*n)/9)**2)[...,None]; a=a+(np.float32((205,220,215))-a)*e*.35
+        a=kaf(('OWODSEA_A0','SWAMP_A0')[c['w']==1],X,Z,1500)*(1.35,1.3)[c['w']==1]+np.float32(((4,16,20),(8,18,10))[c['w']==1]); a=a*(1.12-.42*st(d,60,220))[...,None]; e=np.exp(-((d-42+20*n)/9)**2)[...,None]; a=a+(np.float32((205,220,215))-a)*e*.35
         al=st(d+18*n,28,58)*(120+75*st(d,60,200)); zapisz1(Image.fromarray(np.dstack([np.clip(a,0,255),al]).astype(np.uint8),'RGBA'),'RTS_WODA%d'%m,'DXT3')
         B={}; k=0 # kawalki 12x12 oczek, bo silnik ma limit przezroczystych trojkatow
         for z in range(G):
@@ -124,13 +124,16 @@ def kopce(): # ziemny podest pod budynkiem na pochylosci
 if __name__=='__main__':
     co=sys.argv[1:] or ['tex','swiat','woda','most','bar','kop']
     if 'tex' in co:
-        for f in glob.glob(gen.O+'RTS_M[0-9]_*')+glob.glob(gen.O+'RTS_DROGA*'): os.remove(f)
-        Z=[(m,i,j) for m,c in enumerate(D) for i in range(c['k']) for j in range(c['k'])]; A=Image.new('RGB',(1860,1240))
+        wl='wlasne' in co
+        for f in glob.glob(gen.O+('RTS_M[5-9]_*' if wl else 'RTS_M[0-9]_*')): os.remove(f)
+        Z=[(m,i,j) for m,c in enumerate(D) if m>4 or not wl for i in range(c['k']) for j in range(c['k'])]; A=Image.new('RGB',(1860,1860))
         with Pool(8) as p:
             for m,i,j,im in p.imap_unordered(kafel,Z): k=D[m]['k']; q=600//k; A.paste(im.resize((q,q)),(m%3*620+i*q,m//3*620+(k-1-j)*q))
         A.save('out/a.png')
+    for t in('RTS_WODA','RTS_WOD','RTS_MOST','RTS_BAR'): # pozostalosci po usunietych mapach
+        for f in glob.glob(gen.O+t+'[5-9]*'): os.remove(f)
     if 'woda' in co: woda()
     if 'bar' in co: bariera()
     if 'kop' in co: kopce()
-    if 'most' in co: mosty([zbuduj(m) for m in range(5)])
+    if 'most' in co: mosty([zbuduj(m) for m in range(len(D))])
     if 'swiat' in co: print('swiat',swiat())

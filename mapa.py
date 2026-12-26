@@ -1,5 +1,5 @@
 # Mapy: wysokosci, gory, woda, drogi, mosty (src/teren.h) + ziemia wypieczona w teksturach, swiat, woda i Bariera. Uklady wlasne.
-import math,heapq,sys,io,struct,numpy as np,gen
+import math,heapq,sys,io,struct,glob,json,numpy as np,gen
 from PIL import Image,ImageDraw
 from multiprocessing import Pool
 Q=50; CELL=200
@@ -23,6 +23,14 @@ D=[dict(n='Dolina Rudy',S=20000,k=5,op=R2,st=[(.16,.16),(.84,.84)],ore=[(.28,.72
  dict(n='Cztery Krainy',S=36000,k=5,op=R4,st=[(.5,.14),(.86,.5),(.5,.86),(.14,.5)],ore=[(.36,.17),(.83,.36),(.64,.83),(.17,.64),(.5,.35),(.65,.5),(.5,.65),(.35,.5)],cel=-1,
   jez=[(.5,.5,2700,1),(.21,.10,1300,1),(.67,.15,650,0),(.41,.27,600,0),(.60,.38,520,0),(.93,.06,900,1)],rz=[([(.5,.5),(.43,.43),(.37,.36),(.29,.30),(.25,.21),(.14,.16),(.06,.05),(-.03,-.03)],370)],
   gor=[([(.60,.25),(.66,.31)],1500,1400),([(.05,.27),(.10,.34)],1700,1400),([(.33,.02),(.37,.05)],1400,1100),([(.42,.38),(.45,.36)],620,560),([(.74,.21),(.77,.26)],1100,1000)],brod=[(.19,.185),(.40,.395)],tr=('OCODFLGRAS','OWODFLGRASSMI','OCODFLSAND','OWODWAMOUNTAINCLOSE'),wo='OWODSEA_A0')]
+# wlasne mapy z edytora: mapy/*.json, najwyzej 3; 'w' wskazuje mape, z ktorej pochodzi styl ziemi i wody
+for _i,_c in enumerate(D): _c['w']=_i
+for _p in sorted(glob.glob('E:/Claude/gothic-rts/mapy/*.json'))[:3]:
+    _j=json.load(open(_p,encoding='utf-8')); _w=_j['styl']; _f=lambda L:[(x/_j['S'],z/_j['S']) for x,z in L]
+    D.append(dict(n=_j['nazwa'],S=_j['S'],k=5,op=lambda x,z:[(x,z)],st=_f(_j['bazy']),ore=_f(_j['ruda']),cel=0,jez=[],rz=[],gor=[],brod=[],tr=D[_w]['tr'],wo=D[_w]['wo'],w=_w,wl=_j,plik=_p))
+def edt(M): # odleglosc (w komorkach) od najblizszej komorki spoza maski
+    n=M.shape[0]; i=np.arange(n); f=np.where(M,1e6,0.); q=(i[:,None]-i[None])**2; a=np.min(f[:,None,:]+q[None],2); return np.sqrt(np.min(a.T[:,None,:]+q[None],2).T)
+def gladko(A,n): return np.asarray(Image.fromarray(np.pad(A,1,mode='edge').astype(np.float32)).resize((n,n),Image.BICUBIC,box=(.5,.5,A.shape[1]+1.5,A.shape[0]+1.5)),float)
 def st(v,a,b): t=np.clip((v-a)/(b-a),0,1); return t*t*(3-2*t)
 def szum(n,S,cm,sd,okt=4):
     r=np.random.default_rng(sd); o=np.zeros((n,n)); w=0; a=1.
@@ -53,14 +61,19 @@ def zbuduj(m):
         for p in dict.fromkeys((round(a,4),round(b,4)) for a,b in c['op'](x,z)): p=sn(p); wm(r-np.hypot(wx-p[0],wz-p[1]),deep); jeziora.append((p,r,deep))
     for L,w in c['rz']:
         for k in range(len(c['op'](0,0))): wm(w-odl(wx,wz,[sn(c['op'](*p)[k]) for p in L]),1)
+    wl=c.get('wl'); gora=None
+    if wl: # teren namalowany w edytorze: 0 lad, 1 plytka woda, 2 gleboka woda, 3 gora
+        P_=np.array([int(q) for q in wl['teren']]).reshape(G,G); wo_=(P_==1)|(P_==2); fa=(szum(n,S,900,m*50+3)-.5)*160
+        d=(gladko(np.where(wo_,edt(wo_),-edt(~wo_)),n)*CELL)+fa; gb=gladko(np.where(P_==2,edt(P_==2),-edt(P_!=2)),n)*CELL+fa*.5; gl=np.ones((n,n)); d=np.where(gb>0,np.maximum(d,170+gb),np.minimum(d,245)); gora=gladko(np.where(P_==3,edt(P_==3),-edt(P_!=3)),n)*CELL
     d=np.minimum(d,wolne)
-    dep=np.clip(d*.24,0,210); dep=np.where(gl>0,dep,np.minimum(dep,58)); 
+    dep=np.clip(d*.24,0,210); dep=np.where(gl>0,dep,np.minimum(dep,58)); dep=dep if gora is None else np.where(gb>-60,np.maximum(dep,np.where(wolne>300,np.clip(66+gb*.24,0,210),0)*(gb>0)),np.minimum(dep,56))
     for p in c['brod']:
         for q in c['op'](*p): q=sn(q); dep=np.minimum(dep,60+400*st(np.hypot(X-q[0],Z-q[1]),420,900))
     mt=np.zeros((n,n)); gr=1-np.abs(szum(n,S,1500,m*50+5,5)*2-1); mx_=X+(szum(n,S,1300,m*50+6)-.5)*900; mz=Z+(szum(n,S,1300,m*50+7)-.5)*900
     for L,r,h in c['gor']:
         for k in range(len(c['op'](0,0))): q=1-odl(mx_,mz,[sn(c['op'](*p)[k]) for p in L])/r; mt=np.maximum(mt,h*st(q,0,.95)*(.55+.6*gr))
-    mt*=st(wolne,0,700)*st(-d,60,700)
+    if gora is not None: mt=np.clip((gora+60)*1.15,0,1500)*(.6+.55*gr)*st(-d,40,300)*st(wolne,0,400)
+    else: mt*=st(wolne,0,700)*st(-d,60,700)
     # drogi: najtansza trasa po komorkach; istniejaca droga jest tansza, wiec trasy sie lacza
     I=lambda A:A[CELL//Q//2::CELL//Q,CELL//Q//2::CELL//Q][:G,:G]
     kos=1+szum(G,S,2200,m*50+9,3)*3.2+np.where(I(mt)>60,60,0)+np.where(I(dep)>35,3,0)+np.where(I(dep)>62,16,0); e=np.minimum(np.arange(G),G-1-np.arange(G)); kos+=np.where(np.minimum(e[:,None],e[None])<4,20,0)
@@ -82,13 +95,24 @@ def zbuduj(m):
         for _ in range(7): p[1:-1]=(p[:-2]+2*p[1:-1]+p[2:])/4
         return p
     dr=[]; mid=O[np_:]
-    if c['cel']>=0: dr+=[(s,mid[c['cel']]) for s in ST]
+    if wl:
+        if wl['auto']: dr+=[(s,(S/2,S/2)) for s in ST]+[(min(ST,key=lambda s:math.dist(s,o)),o) for o in mid]
+    elif c['cel']>=0: dr+=[(s,mid[c['cel']]) for s in ST]
     else: dr+=[(ST[i],ST[(i+1)%np_]) for i in range(np_)]
     for k,o in enumerate(mid):
-        if k!=c['cel']: dr+=[(ST[i],o) for i in sorted(range(np_),key=lambda i:math.dist(ST[i],o))[:1 if c['cel']<0 else 2]]
+        if k!=c['cel'] and not wl: dr+=[(ST[i],o) for i in sorted(range(np_),key=lambda i:math.dist(ST[i],o))[:1 if c['cel']<0 else 2]]
     T=[]
     for a,b in dr:
         p=trasa(a,b); q=(np.hypot(*(p-a).T)>1150)&(np.hypot(*(p-b).T)>(1150 if b in ST else 400)); T.append(p[q])
+    if wl:
+        for L in wl['drogi']:
+            if len(L)<2: continue
+            p=np.array(L,float)
+            for _ in range(3): p=np.vstack([p[:1]]+[np.array([a*.75+b*.25,a*.25+b*.75]) for a,b in zip(p[:-1],p[1:])]+[p[-1:]])
+            w=np.r_[0,np.cumsum(np.hypot(*np.diff(p,axis=0).T))]; t=np.arange(0,w[-1],200.); p=np.c_[np.interp(t,w,p[:,0]),np.interp(t,w,p[:,1])]
+            q=np.min([np.hypot(*(p-s).T) for s in ST],0)>1150
+            for o in O: q&=np.hypot(*(p-o).T)>400
+            if q.sum()>2: T.append(p[q])
     rd=np.full((n,n),1e9)
     for p in T: rd=np.minimum(rd,odl(X,Z,[tuple(q) for q in p]))
     mt*=st(rd,260,900)
@@ -116,7 +140,8 @@ def zbuduj(m):
         for i,j in((1,0),(-1,0),(0,1),(0,-1)):
             v=(u[0]+i,u[1]+j)
             if 0<=v[0]<G and 0<=v[1]<G and ok[v] and not vis[v]: vis[v]=1; H.append(v)
-    for q in ST+[(o[0]+400,o[1]) for o in O]: assert vis[int(q[1]/CELL),int(q[0]/CELL)],('odciete',m,q)
+    for q in ST+[(o[0]+400,o[1]) for o in O]: 
+        if not vis[int(q[1]/CELL),int(q[0]/CELL)]: raise SystemExit('BLAD: na mapie "%s" baza albo ruda w punkcie %d, %d jest odcieta gorami lub woda'%(c['n'],q[0],q[1]))
     zam=ok&~vis; K[zam&(K==1)]=2; K[zam&(K==0)]=3
     # legowiska wodnych bestii: plycizna przy wodzie, daleko od kwater; rodzaj po kolei, po rowno dla kazdego
     leg=[]; op=len(c['op'](0,0)); ty=0; j=0
@@ -128,6 +153,10 @@ def zbuduj(m):
             for s in ST: q&=np.hypot(CX-s[0],CZ-s[1])>4700
             if q.any(): i=np.argmin(np.where(q,np.hypot(CX-S/2,CZ-S/2)+np.hypot(CX-p[0],CZ-p[1])*.5,1e9)); pk.append((CX.flat[i],CZ.flat[i]))
         if len(pk)==len(w): leg+=[(a,b,(0,1,2)[ty%3] if deep else 2) for a,b in pk]; ty+=1
+    if wl: # bestie wodne na plyciznach, z dala od baz i od siebie
+        q=(K==1)&vis
+        for s in ST: q&=np.hypot(CX-s[0],CZ-s[1])>4700
+        while len(leg)<2*np_ and q.any(): i=np.argmin(np.where(q,np.hypot(CX-S/2,CZ-S/2),1e9)); leg.append((CX.flat[i],CZ.flat[i],len(leg)%3)); q&=np.hypot(CX-leg[-1][0],CZ-leg[-1][1])>3000
     return dict(c=c,m=m,S=S,n=n,G=G,ST=ST,O=O,T=T,mo=mo,Y=Y,K=K,leg=leg,dep=dep,mt=mt,rd=rd,d=d,wolne=wolne,bu=bu)
 def wezly(Y,dep): # wezly siatki 400; dno pod woda nie moze wystawac nad tafle
     a=Y[::8,::8].round(); g=np.pad(dep,4,mode='edge'); m=np.max([g[4+i:4+i+Y.shape[0]:8,4+j:4+j+Y.shape[1]:8] for i in(-4,-2,0,2,4) for j in(-4,-2,0,2,4)],0)
@@ -143,15 +172,17 @@ def naglowek(W):
         r=[]; 
         for p in w['T']: r+=[len(p)]+[v for q in p for v in q]
         o.append('static const float KR%d[]={%s,0};'%(m,j(r)))
+    wl=lambda w,k:(w['c'].get('wl') or {}).get(k,[])
+    for w in W: o.append('static const float KG%d[]={%s};static const float KF%d[]={%s};'%(w['m'],j(v for p in wl(w,'drzewa') for v in p) or '0',w['m'],j(v for p in wl(w,'flagi') for v in p) or '0'))
     f=lambda n,t:'static const %s*const %s[]={%s};'%(t,n,','.join('%s%d'%(n,w['m']) for w in W))
-    o+=[f('HT','short'),f('TK','char'),f('KS','float'),f('KO','float'),f('KL','float'),f('KR','float')]
-    N=len(W); o.append('static const int NMAP=%d;static const int MS[]={%s},MP[]={%s},NO[]={%s},NL_[]={%s};'%(N,j(w['S'] for w in W),j(len(w['ST']) for w in W),j(len(w['O']) for w in W),j(len(w['leg']) for w in W)))
+    o+=[f('HT','short'),f('TK','char'),f('KS','float'),f('KO','float'),f('KL','float'),f('KR','float'),f('KG','float'),f('KF','float')]
+    N=len(W); o.append('static const int NMAP=%d;static const int MS[]={%s},MP[]={%s},NO[]={%s},NL_[]={%s},NG_[]={%s},NF_[]={%s},MW[]={%s};'%(N,j(w['S'] for w in W),j(len(w['ST']) for w in W),j(len(w['O']) for w in W),j(len(w['leg']) for w in W),j(len(wl(w,'drzewa')) for w in W),j(len(wl(w,'flagi')) for w in W),j(w['c']['w'] for w in W)))
     o.append('static const char*MN[]={%s};'%','.join('"%s"'%w['c']['n'] for w in W)); open('src/teren.h','w',encoding='utf-8').write('\n'.join(o)+'\n')
 def rob(m):
     w=zbuduj(m); w['c']=None; np.savez('build/mapa%d.npz'%m,**{k:w[k] for k in('Y','dep','mt','rd','d','bu')}); return w
 if __name__=='__main__':
-    with Pool(5) as p: W=p.map(rob,range(5)); [w.update(c=D[w['m']]) for w in W]
-    naglowek(W); im=Image.new('RGB',(1800,1200)); d=ImageDraw.Draw(im)
+    with Pool(5) as p: W=p.map(rob,range(len(D))); [w.update(c=D[w['m']]) for w in W]
+    naglowek(W); im=Image.new('RGB',(1800,1800)); d=ImageDraw.Draw(im)
     for w in W:
         Y=w['Y']; gz,gx=np.gradient(Y,Q); sh=np.clip(135+(gx+gz)*150,30,255); r=np.dstack([sh*.75,sh*.85,sh*.5]); s=np.clip(w['mt']/150,0,1)[...,None]; r=r*(1-s)+np.dstack([sh]*3)*s
         r[w['dep']>24]=(90,140,170); r[w['dep']>62]=(30,70,130); r[w['rd']<170]=(200,170,110); q=Image.fromarray(r.astype(np.uint8)[::-1]).resize((590,590)); e=ImageDraw.Draw(q); k=590/w['S']; f=lambda p:(p[0]*k,590-p[1]*k)

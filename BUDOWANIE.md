@@ -41,3 +41,5 @@ zobacz [Instalacja](README.md#instalacja).
 Instalację cofa `python install.py usun`. Zbudowanej paczki nie rozpowszechniaj, bo zawiera elementy gry.
 
 `bash simtest.sh` rozgrywa 30 meczów kontrolnych bez uruchamiania gry.
+
+Edytor map uruchamia `Edytor map.bat` albo `python edytor.py`. Własne mapy zapisuje w folderze `mapy`.

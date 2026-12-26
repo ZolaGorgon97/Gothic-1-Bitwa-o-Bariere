@@ -12,3 +12,4 @@ backup/
 *.npz
 *.pkl
 __pycache__/
+mapy/

@@ -93,6 +93,15 @@ Bajorka i płycizny można przejść, ale wojsko idzie tam wolniej. Głębokiej 
 przejść: szukaj mostów albo obejścia. Na wodzie i na górach nie można budować.
 Przy wodzie żyją topielce, węże błotne i krwiopijcy.
 
+EDYTOR MAP
+Edytor działa na komputerze, na którym mod jest budowany z kodu. Samej paczce z modem nie towarzyszy.
+1. Kliknij dwa razy "Edytor map.bat" w folderze z kodem moda. Edytor otworzy się w przeglądarce.
+2. Namaluj ląd, wodę i góry, a potem ustaw bazy (2-4), rudę, posterunki, lasy i drogi.
+   Droga przez głęboką wodę dostanie most.
+3. Zajrzyj na listę "Sprawdzenie" i popraw uwagi.
+4. Zamknij grę i kliknij "Zbuduj i zainstaluj". Trwa to około półtorej minuty.
+Mapa pojawi się w menu "Nowa gra". W grze mieszczą się najwyżej 3 własne mapy.
+
 BUDYNKI
 Kliknięcie budynku otwiera jego zakładkę: koszary - Wojsko, wieża magów - Magia,
 kwatera - Bohaterowie (u orków Wojsko), pozostałe - Budynki.
