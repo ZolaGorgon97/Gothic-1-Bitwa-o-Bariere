@@ -79,7 +79,10 @@ def stan(co):
         try: ST[co]=json.load(open(SF%co))
         except Exception: ST[co]={}
     return ST[co]
-def aktualne(co,m): return stan(co).get(str(m),[0])[0]==klucz(m,'swiat.py') # czy pliki tej mapy sa z tej samej mapy i skryptu
+def pliki(co,m): # stan z poprzedniego razu nic nie znaczy, jesli pliki mapy zostaly skasowane
+    if co=='tex': return len(glob.glob(gen.O+'RTS_M%d_*'%m))==D[m]['k']**2
+    return os.path.exists(gen.O+'RTS_WODA%d-C.TEX'%m) and len(glob.glob(gen.O+'RTS_WOD%d_*.3DS'%m))==len(stan(co)[str(m)][1])
+def aktualne(co,m): return stan(co).get(str(m),[0])[0]==klucz(m,'swiat.py') and pliki(co,m) # czy pliki tej mapy sa z tej samej mapy i skryptu
 def zapamietaj(co,m,v=0): stan(co)[str(m)]=[klucz(m,'swiat.py'),v]; json.dump(ST[co],open(SF%co,'w'))
 def pary(n,W): return 'static const std::vector<V> %s[%d]={%s};\n'%(n,len(W),','.join('{'+','.join('{%d,%d}'%tuple(p) for p in w)+'}' for w in W))
 def woda1(m): # tafla z miekka linia brzegu: przezroczystosc wprost z glebokosci
