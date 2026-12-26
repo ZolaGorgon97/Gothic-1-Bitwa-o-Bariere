@@ -47,7 +47,8 @@ static float HARTD=1.45f,HARTH=.65f; // szklana armata: obrazenia i zdrowie
 // ulepszenia twierdzy po 3 poziomy: Nowy Oboz +UND obrazen calego wojska, Stary Oboz stale dostawy od krola
 static float LECZ=60;static const float LECT=8,LECR=1000; // leczenie: zdrowie na maga (razy jego sila), co ile sekund, zasieg
 static float BARP=.1f;static const float BARC=6,BARN=8;static const int UBR[3]={300,500,750},UBW[3]={200,350,500}; // Bagno: bariera BARP zdrowia za poziom; wraca po BARC s bez ciosow, pelna w BARN s
-static float UND=.15f;static const int ULP=3,UNR[3]={300,500,800},UNW[3]={200,350,550},USR[3]={250,450,700},USW[3]={200,350,500};static int KROLR=180,KROLD=120;static const float UPT=35,KROLT=60;
+static float UND=.15f;static const int ULP=3,UNR[3]={300,500,800},UNW[3]={200,350,550},USR[3]={250,450,700},USW[3]={200,350,500};static int KROLR=270,KROLD=180;static float KROLS=.2f; // KROLS: o ile szybciej szkoli Stary Oboz za kazdy poziom dostaw
+static const float UPT=35,KROLT=60;
 // Orkowie: mniej liczne oddzialy, ale kazdy wojownik duzo potezniejszy (mnoznik zdrowia i sily)
 static float ORKS=1.9f,ORKH=1.75f; // sila, zdrowie
 // Bagno: najliczniejsze oddzialy w grze, pojedynczy wojownik troche slabszy
@@ -259,7 +260,7 @@ struct World{
    if(!n){b.cd=.25f;continue;}b.cd=TCD;for(int j=0;j<n;j++){V q=U[c[j]].p;P.push_back({b.p,uref(c[j]),q,0,std::max(.15f,dist(b.p,q)/2600),std::max(1,int(TDMG*.6f*(.85f+.3f*rng.f()))),0,b.own,bref((int)i),0,700});}ev(EV_SHOT,b.p,ARCH,-1-b.own);}
   for(auto&b:B)if(b.on){b.age+=dt;if(b.ul>=0&&(b.ul+=dt)>=ulT(b)){b.ul=-1;b.lvl++;if(b.type==HQ)pl[b.own].ulv=b.lvl;if(b.type==DOM)b.hp+=b.maxhp,b.maxhp*=2;recount(b.own);ev(EV_ULEP,b.p,b.own,b.type);}if(b.hurt>0)b.hurt-=dt;else if(b.hp<b.maxhp){b.hurt=.5f;b.hp=std::min(b.maxhp,b.hp+b.maxhp/200);}}
   for(int i=0;i<np;i++){Player&p=pl[i];if(!p.alive)continue;if(p.bJob>=0&&!p.bReady){p.bT+=dt;if(p.bT>=BD[p.bJob].time){p.bReady=1;ev(EV_READY,p.start,i,p.bJob);}}
-   for(int b=0;b<NB;b++){auto&q=p.q[b];if(q.empty())continue;q[0].t+=dt*(p.fac==3&&b==HQ?ORKQ:1.f)*(1+.5f*std::max(0,count(i,b,1)-1));if(q[0].t>=czasS(q[0].type)){int t=q[0].type;q.erase(q.begin());spawn(i,t,b);}}
+   for(int b=0;b<NB;b++){auto&q=p.q[b];if(q.empty())continue;q[0].t+=dt*(p.fac==3&&b==HQ?ORKQ:p.fac==0?1+KROLS*p.ulv:1.f)*(1+.5f*std::max(0,count(i,b,1)-1));if(q[0].t>=czasS(q[0].type)){int t=q[0].type;q.erase(q.begin());spawn(i,t,b);}}
    if(p.fac==0&&p.ulv&&(p.krol+=dt)>=KROLT){p.krol=0;p.ore+=KROLR*p.ulv;p.wood+=KROLD*p.ulv;ev(EV_KROL,p.start,i,p.ulv);} // dostawa od krola
    p.think-=dt;if(p.think<=0){p.think=1;workers(i);if(!p.human){ai(i);if(MOCE)aiMoce(i);}}for(int k=0;k<NPW;k++)if(p.pcd[k]>0)p.pcd[k]-=dt;}}
  void spawn(int own,int t,int b){int bi=-1,n=0;for(size_t i=0;i<B.size();i++)if(B[i].on&&B[i].own==own&&B[i].type==b&&(bi<0||rng.n()%++n==0||B[i].hasRally))bi=(int)i;if(bi<0)return;Bld&h=B[bi];float R=BD[b].size*CELL*.5f+110;V c{S*.5f,S*.5f};float dx=c.x-h.p.x,dz=c.z-h.p.z,l=std::max(1.f,len(dx,dz));int u=oddzial(own,t,{h.p.x+dx/l*R*1.2f,h.p.z+dz/l*R*1.2f});if(u<0)return;recount(own);ev(EV_NEW,U[u].p,own,t);

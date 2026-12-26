@@ -78,7 +78,8 @@ Chatę można ulepszyć (przycisk pod nią albo klawisz U) za 100 rudy i 200 dre
 Ulepszona daje 30 do limitu populacji zamiast 10.
 Twierdzę też można ulepszyć: zaznacz ją i kliknij przycisk albo naciśnij U.
 - Nowy Obóz (3 poziomy): każdy daje całemu wojsku +15% obrażeń.
-- Stary Obóz (3 poziomy): król przysyła co minutę 180 rudy i 120 drewna za każdy poziom.
+- Stary Obóz (3 poziomy): król przysyła co minutę 270 rudy i 180 drewna za każdy poziom,
+  a wojsko szkoli się o 20% szybciej za każdy poziom.
 - Obóz na Bagnie (3 poziomy): każdy daje wojownikom i bohaterom barierę wartą 10% ich zdrowia.
   Ciosy zdejmują najpierw barierę (niebieski pasek). Po 6 s bez ciosów sama się odnawia.
 - Orkowie: raz, za 900 rudy i 700 drewna: 9 kopaczy zamiast 3.
