@@ -16,7 +16,7 @@ Grasz Ty przeciwko komputerowi, na jednej z pięciu map otoczonych Barierą.
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
 i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-1. Pobierz **[Bitwa-o-Bariere-3.6-instalator.zip](../../releases/download/v3.6.1/Bitwa-o-Bariere-3.6-instalator.zip)** (32 MB).
+1. Pobierz **[Bitwa-o-Bariere-3.7-instalator.zip](../../releases/download/v3.7/Bitwa-o-Bariere-3.7-instalator.zip)** (32 MB).
 2. Wypakuj cały zip: prawy przycisk na pliku, „Wyodrębnij wszystkie...”.
 3. Kliknij dwa razy **`Instaluj lub usun mod.bat`**, wpisz **1** i naciśnij Enter.
 4. Poczekaj kilka minut. Instalator sam znajdzie Gothica, złoży moda i zrobi skrót na pulpicie.
@@ -49,9 +49,12 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 - **Oddziały w szyku:** każdy prowadzi dowódca z banerem frakcji
 - **Bohaterowie:** ich aury wzmacniają wojsko w pobliżu i się sumują
 - **Moce:** deszcz ognia, przyzwanie demona, armia nieumarłych i moce własne każdej frakcji
+- **Superbroń:** Kopiec rudy co 4 minuty daje wielki wybuch magicznej rudy. Komputer też jej używa
 - **Posterunki:** przejmujesz flagi, budujesz wokół nich i zamieniasz je w kolejne twierdze
 - **Żywy świat:** mgła wojny, rzeki z mostami, jaskinie z wilkami i dzikie stwory
 - **Edytor map:** rysujesz własną mapę i grasz na niej ([jak to działa](INSTRUKCJA.md#edytor-map))
+- **Muzyka z internetu:** film z YouTube gra w małym odtwarzaczu obok minimapy, a plik mp3 albo radio w tle
+- **Okno albo pełny ekran:** do wyboru w Opcjach, razem z rozdzielczością
 - **Po meczu:** wykresy armii, surowców, zabitych i budynków, a po wygranej możesz grać dalej
 
 ## Zrzuty ekranu
@@ -62,6 +65,8 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 | Baza i wojsko Starego Obozu przy Barierze | Kwatera orków z wieżami strażniczymi |
 | ![Świątynia Obozu na Bagnie](zrzuty/bagno.jpg) | ![Przejmowanie posterunku](zrzuty/posterunek.jpg) |
 | Obóz na Bagnie i jego duże oddziały | Przejmowanie posterunku |
+| ![Kopiec rudy i aura bohatera](zrzuty/kopiec.jpg) | ![Superbroń tuż przed wybuchem](zrzuty/wybuch.jpg) |
+| Kopiec rudy i aura bohatera | Superbroń tuż przed wybuchem |
 | ![Wykres po meczu](zrzuty/wykres.jpg) | ![Edytor map](zrzuty/edytor.jpg) |
 | Wykresy po meczu | Edytor map |
 

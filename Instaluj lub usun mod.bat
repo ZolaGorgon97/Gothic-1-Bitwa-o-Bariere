@@ -73,6 +73,7 @@ function Install-Mod($g){
 function Remove-Mod($g){
   Clear-Modele $g
   $n=0; foreach($p in $nasze){ $f=Join-Path $g $p; if(Test-Path -LiteralPath $f){ Remove-Item -LiteralPath $f -Force; $n++ } }
+  $f=Join-Path $g 'system\GothicRTS_yt'; if(Test-Path -LiteralPath $f){ Remove-Item -LiteralPath $f -Recurse -Force -ErrorAction SilentlyContinue }
   $m="$g\Muzyka RTS"; if(Test-Path -LiteralPath $m){ if(@(Get-ChildItem -LiteralPath $m -Force).Count){ Write-Host "Twoja muzyka została w folderze: $m" }else{ Remove-Item -LiteralPath $m } }
   if($env:BOB_CICHO -ne 'bezskrotu'){ foreach($d in @(Get-Pulpity)){ foreach($n in 'Bitwa o Bariere',$nazwa){ $k=Join-Path $d "$n.lnk"; if(Test-Path -LiteralPath $k){ try{ if((New-Object -ComObject WScript.Shell).CreateShortcut($k).TargetPath -eq "$g\system\GothicMod.exe"){ Remove-Item -LiteralPath $k } }catch{ Write-Host "Skrót usuń sam: $k" } } } } }
   if($n){ Write-Host 'Mod usunięty. Gothic i jego zapisy są nietknięte.' -ForegroundColor Green }else{ Write-Host 'Mod nie był zainstalowany.' }

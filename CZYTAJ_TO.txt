@@ -56,10 +56,10 @@ WASD, strzałki, krawędzie  przesuwanie kamery (także klik na minimapie)
 Kamera patrzy pod kątem (izometrycznie), a minimapa jest obrócona tak samo jak ekran.
 Kółko, PageUp/PageDown   przybliżanie
 P                        pauza; kamera i wydawanie rozkazów działają dalej
-Esc                      menu pauzy, a w nim opcje: głośność, kamera, tempo, rozdzielczość
+Esc                      menu pauzy, a w nim opcje: głośność, kamera, tempo, rozdzielczość, okno
 Prawy na ikonie          anulowanie budowy lub szkolenia
 ~ (klawisz pod Esc)      konsola
-F1 - F6                  moce (pasek po lewej), potem lewy przycisk wskazuje miejsce
+F1 - F7                  moce (pasek po lewej), potem lewy przycisk wskazuje miejsce
 
 ODDZIAŁY
 Koszary i wieża magów szkolą całe oddziały. Liczba przy nazwie mówi, ilu ich jest:
@@ -119,6 +119,12 @@ Twierdzę też można ulepszyć: zaznacz ją i kliknij przycisk albo naciśnij U
 - Orkowie: raz, za 900 rudy i 700 drewna: 9 kopaczy zamiast 3.
 Twój limit populacji rośnie najwyżej do 300, a komputera do 100.
 
+SUPERBROŃ: KOPIEC RUDY
+Budynek w zakładce Magia: 700 rudy i 400 drewna, jeden na gracza. Wymaga wieży magów (orkowie nie).
+Co 4 minuty daje wybuch magicznej rudy: ostatnia ikona na pasku mocy (F6, w Obozie na Bagnie F7).
+Wskaż odkryte miejsce, a po 4 sekundach eksplozja rani wrogie wojsko i budynki w wielkim kręgu,
+najmocniej w środku. Swoich nie rani. Komputer też buduje kopiec i strzela, gra wtedy ostrzega.
+
 MOCE
 Są darmowe, ale się odnawiają. Odblokowuje je wieża magów (Komnata Magów, Chata Guru). Gdy ją
 stracisz, moce znów są zablokowane. Orkowie mają je od początku. Komputer też ich używa.
@@ -169,13 +175,21 @@ ZASADY
   Drzewa niszczy też magia.
 - W menu "Nowa gra" wybierasz mapę (2, 2, 3 lub 4 graczy), frakcję, wrogów, trudność i tempo gry.
 
+OBRAZ
+Opcje, wiersz "Obraz": pełny ekran albo okno, które można przesuwać, rozciągać i zwijać.
+Gra zapamiętuje wybór. Obok zmienisz rozdzielczość; w oknie najostrzejszy obraz daje niższa niż monitora.
+
 MUZYKA
 Esc, Opcje, potem przycisk przy napisie "Utwór": lista muzyki. Są na niej koncert In Extremo
-i 8 motywów z Twojego Gothica, domyślnie na 20% głośności.
+i 8 motywów z Twojego Gothica, domyślnie na 20% głośności. Suwaki działają teraz ciszej:
+100% to 40% dawnej głośności muzyki i 7,5% dawnej głośności dźwięków i głosów.
+Jeśli czegoś nie słychać, przesuń suwak wyżej.
 Własną muzykę (mp3, wav, wma) dodasz przyciskiem "Dodaj" w opcjach pod Esc. Gra skopiuje pliki
 do folderu "Muzyka RTS" w folderze gry. Usunięcie pliku z tego folderu usuwa utwór z listy.
 "Otwórz link" w Opcjach: bezpośredni link do pliku mp3 albo radia internetowego zagra w samej grze.
-Film z YouTube otworzy się w przeglądarce, a muzyka gry ucichnie. Gra niczego nie pobiera na dysk.
+Film z YouTube zagra w małym, widocznym odtwarzaczu u góry, obok minimapy, z paskiem do przewijania
+i głośnością. Potrzebny jest internet i składnik Windows "WebView2" (Windows 11 ma go od razu).
+Gra łączy się wtedy z YouTube. Filmu nie zapisuje, a pliki odtwarzacza trzyma w system\GothicRTS_yt.
 Muzykę gry włączysz z powrotem klawiszem M.
 
 JĘZYK

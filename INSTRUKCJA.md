@@ -1,6 +1,6 @@
 # Instrukcja gry
 
-Instrukcja do wersji 3.6. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
+Instrukcja do wersji 3.7. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
 
 ## Cel
 
@@ -31,7 +31,7 @@ Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią 
 | `Z` `X` `C` `V` | Zakładki: Budynki, Wojsko, Magia, Bohaterowie |
 | `B` / `N` | Następne koszary / następna wieża magów |
 | `U` | Ulepszenie chaty, twierdzy albo posterunku |
-| `F1`-`F6` | Moce, potem lewy przycisk wskazuje miejsce |
+| `F1`-`F7` | Moce i superbroń, potem lewy przycisk wskazuje miejsce |
 | `H` lub spacja / `T` | Kamera na twierdzę / na miejsce ostatniego ataku |
 | `WASD`, strzałki, krawędzie ekranu | Przesuwanie kamery |
 | Kółko, `PageUp` / `PageDown` | Przybliżanie |
@@ -69,6 +69,17 @@ Są darmowe, ale się odnawiają. Gdy stracisz wieżę magów, znów są zabloko
 | Nowy Obóz | Lodowa fala, Uzdrowienie |
 | Obóz na Bagnie | Sen, Kontrola umysłu, Wielkie Przyzwanie |
 | Orkowie | Szał bojowy, Trzęsienie ziemi |
+
+## Superbroń: Kopiec rudy
+
+- Budujesz go w zakładce Magia za 700 rudy i 400 drewna, najwyżej jeden na gracza. Najpierw potrzebna jest wieża magów,
+  tylko orkowie jej nie wymagają.
+- Co 4 minuty daje wybuch: to ostatnia ikona na pasku mocy (`F6`, a w Obozie na Bagnie `F7`).
+- Wskaż odkryte miejsce. Po 4 sekundach eksplozja rani wrogie wojsko i budynki w wielkim kręgu, najmocniej w środku.
+  Swoich nie rani.
+- Komputer też buduje kopiec. Przed jego strzałem zobaczysz ostrzeżenie i czerwony krąg, więc wyprowadź wojsko.
+
+![Superbroń tuż przed wybuchem](zrzuty/wybuch.jpg)
 
 ## Oddziały i bohaterowie
 
@@ -111,10 +122,11 @@ Mapa pojawi się w menu „Nowa gra”. W grze mieszczą się najwyżej 3 własn
 
 ## Opcje i własna muzyka
 
-- Głośność, tempo, kamerę i rozdzielczość zmienisz w Opcjach, z menu głównego albo po naciśnięciu `Esc`.
+- Głośność, tempo, kamerę, rozdzielczość i grę w oknie zmienisz w Opcjach, z menu głównego albo po naciśnięciu `Esc`.
 - Własną muzykę (mp3, wav, wma) dodasz tam przyciskiem „Dodaj”.
-- „Otwórz link” gra bezpośredni link do pliku mp3 albo radia internetowego w samej grze. Film z YouTube otworzy się
-  w przeglądarce, a muzyka gry ucichnie. Gra niczego nie pobiera na dysk. Muzykę gry włączysz z powrotem klawiszem `M`.
+- „Otwórz link” gra w samej grze film z YouTube, plik mp3 albo radio internetowe. Film widać w małym odtwarzaczu obok
+  minimapy, z paskiem do przewijania i głośnością. Potrzebny jest internet i składnik Windows WebView2 (Windows 11 ma go
+  od razu), a gra łączy się wtedy z YouTube. Filmu nie zapisuje. Muzykę gry włączysz z powrotem klawiszem `M`.
 - Język napisów: polski, angielski, niemiecki, rosyjski albo ukraiński. Głosy postaci są takie jak w Twoim Gothicu.
 
 ## Konsola

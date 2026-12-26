@@ -71,6 +71,12 @@ def jaskinia(): # skalny kopiec z ciemnym wylotem na (-x,-z)
     for y0,y1,l in((0,330,30),):
         p=[np.array([-l*q+b*q,y,-l*q-b*q],float) for b,y in((-260,y0),(260,y0),(260,y1),(-260,y1))]; m=[(np.array([p[a] for a in t]),np.zeros((3,2)),'RTS_CIEN.TGA') for t in((0,1,2),(0,2,3),(0,2,1),(0,3,2))]
     return R+m+g('ORC_SKELETON_V1',1.2,-330,-250,30,2)
+def kopiec(): # superbron: kopa rudy Magow Wody, krysztaly na szczycie i krag ognisk
+    R=[(p*np.array([1,1.35,1]),u,t) for p,u,t in put(G('NC_OREHEAP'),fit=1000,y=-15)]
+    for x,z,y,s,a in((0,0,330,1.5,0),(-150,-190,200,1.25,1.9),(190,-90,215,1.2,3.6),(60,220,190,1.3,5),(-260,120,110,1.1,2.4),(270,190,70,1.,.7)): R+=[(p*np.array([1,1.9,1])-np.array([0,y*.9,0]),u,t) for p,u,t in put(G('MIN_ORE_BIG_V1'),s=s,x=x,z=z,y=y,yaw=a)]
+    for i in range(6): a=i*60+30; R+=g('PC_LOB_FIREBOWL',1.15,520*math.cos(deg(a)),520*math.sin(deg(a)),a)
+    for i in range(12): a=i*30+15; R+=g('MIN_LOB_STONE_V2_30',1,510*math.cos(deg(a)),510*math.sin(deg(a)),a*3,-20,110+(i*37)%50)
+    return R
 def korony(tr): # liscie dwustronne
     return tr+[(p[[0,2,1]],np.asarray(u)[[0,2,1]],t) for p,u,t in tr if 'LISC' in t]
 def zapisz(tr,name,czesc=0):
@@ -109,5 +115,6 @@ if __name__=='__main__':
             if 'TOP' in t: a=np.cross(p[1]-p[0],p[2]-p[0]); a=a/(np.linalg.norm(a)+1e-6)*2.5; R.append((p[[0,2,1]]+a,np.asarray(u)[[0,2,1]],t))
         R=[(p,u,t.replace('MOWOTREETOP','RTS_LISC')) for p,u,t in R]
         print('RTS_TREE%d'%i,zapisz(R,'RTS_TREE%d'%i))
+    print('RTS_SUP0',zapisz(kopiec(),'RTS_SUP0'))
     j=jaskinia(); print('RTS_JASK',zapisz(j,'RTS_JASK')); im.paste(render(j,380,yaw=-.785,pit=.6),(6*380,3*380))
     im.save('out/bud.png')

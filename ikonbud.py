@@ -6,7 +6,7 @@ from PIL import Image,ImageFilter
 from czesci import tex
 import ikony
 O='E:/Claude/gothic-rts/out/'
-LISTA=[f'RTS_{b}{f}' for f in range(4) for b in('HQ','DOM','DOMB','DOMC','KOP','KOS','MAG','LES','WIE') if not(b=='KOS' and f==3)]
+LISTA=[f'RTS_{b}{f}' for f in range(4) for b in('HQ','DOM','DOMB','DOMC','KOP','KOS','MAG','LES','WIE') if not(b=='KOS' and f==3)]+['RTS_SUP0']
 MIP={}; ZN=float(__import__('os').environ.get('ZN','-1'))
 def mip(n,l):
     if n not in MIP:

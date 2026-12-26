@@ -131,6 +131,10 @@ Nie udało się otworzyć przeglądarki. | Could not open the browser. | Browser
 Otwórz link | Open link | Link öffnen | Открыть ссылку | Відкрити посилання
 Ten adres otworzy się w przeglądarce, a muzyka gry ucichnie. | This address opens in your browser and game music goes silent. | Diese Adresse öffnet sich im Browser, die Spielmusik verstummt. | Этот адрес откроется в браузере, а музыка игры стихнет. | Ця адреса відкриється в браузері, а музика гри стихне.
 Plik mp3 albo radio internetowe zagra w samej grze. | An mp3 file or internet radio plays right in the game. | Eine mp3-Datei oder ein Internetradio spielt direkt im Spiel. | Файл mp3 или интернет-радио заиграет прямо в игре. | Файл mp3 або інтернет-радіо заграє просто в грі.
+Film zagra w małym okienku w rogu gry. | The video plays in a small window in the corner of the game. | Das Video läuft in einem kleinen Fenster in der Spielecke. | Видео заиграет в маленьком окне в углу игры. | Відео заграє в маленькому віконці в кутку гри.
+Autor nie pozwala grać tego filmu poza YouTube. | The author doesn't allow this video outside YouTube. | Der Autor erlaubt dieses Video nur auf YouTube. | Автор не разрешает смотреть это видео вне YouTube. | Автор не дозволяє дивитися це відео поза YouTube.
+Nie udało się włączyć odtwarzacza. | Could not start the player. | Der Player ließ sich nicht starten. | Не удалось запустить проигрыватель. | Не вдалося запустити програвач.
+Głośność | Volume | Lautstärke | Громкость | Гучність
 Tego linku gra nie odtworzy. | The game can't play this link. | Diesen Link kann das Spiel nicht abspielen. | Игра не может воспроизвести эту ссылку. | Гра не може відтворити це посилання.
 Muzyka z linku się urwała | Music from the link stopped | Die Musik vom Link ist abgebrochen | Музыка по ссылке прервалась | Музика за посиланням обірвалася
 Łączę... | Connecting... | Verbinde... | Соединение... | З'єднання...
@@ -155,6 +159,9 @@ Wolne | Slow | Langsam | Медленно | Повільно
 Normalne | Normal | Normal | Обычно | Звичайно
 Szybkie | Fast | Schnell | Быстро | Швидко
 Rozdzielczość | Resolution | Auflösung | Разрешение | Роздільність
+Obraz | Display | Anzeige | Экран | Екран
+Pełny ekran | Full screen | Vollbild | Полный экран | Повний екран
+W oknie | Windowed | Fenster | В окне | У вікні
 Zastosuj | Apply | Anwenden | Применить | Застосувати
 obecna | current | aktuell | текущее | поточна
 Język | Language | Sprache | Язык | Мова
@@ -363,3 +370,13 @@ Trzęsienie ziemi | Earthquake | Erdbeben | Землетрясение | Зем�
 Przez 5 sekund niszczy budynki wroga | Destroys enemy buildings for 5 seconds | Zerstört 5 Sekunden lang feindliche Gebäude | 5 секунд разрушает здания врага | 5 секунд руйнує будівлі ворога
 Wielkie Przyzwanie | Great Invocation | Große Anrufung | Великий Призыв | Великий Заклик
 Wszyscy Twoi wojownicy: +35% siły i mniejsze rany, 25 s | All your warriors: +35% strength and lighter wounds, 25 s | Alle Deine Krieger: +35% Stärke und weniger Schaden, 25 s | Все ваши воины: +35% силы и меньше ран, 25 с | Усі ваші воїни: +35% сили і менше ран, 25 с
+Kopiec rudy | Ore Mound | Erzhaufen | Курган руды | Курган руди
+Superbroń: eksplozja magicznej rudy | Superweapon: magic ore explosion | Superwaffe: Explosion des magischen Erzes | Супероружие: взрыв магической руды | Суперзброя: вибух магічної руди
+Wybuch magicznej rudy | Magic Ore Blast | Magische Erzexplosion | Взрыв магической руды | Вибух магічної руди
+Wielka eksplozja niszczy wojsko i budynki wroga | A huge explosion destroys enemy troops and buildings | Eine gewaltige Explosion zerstört feindliche Truppen und Gebäude | Огромный взрыв уничтожает войска и здания врага | Величезний вибух знищує війська та будівлі ворога
+Możesz mieć tylko jeden kopiec | You can have only one mound | Du kannst nur einen Haufen besitzen | Можно иметь только один курган | Можна мати лише один курган
+Najpierw zbuduj kopiec rudy (zakładka Magia) | Build an Ore Mound first (Magic tab) | Baue zuerst einen Erzhaufen (Reiter Magie) | Сначала постройте курган руды (вкладка Магия) | Спочатку збудуйте курган руди (вкладка Магія)
+Kopiec rudy stoi i zbiera moc | The Ore Mound stands and is gathering power | Der Erzhaufen steht und sammelt Kraft | Курган руды построен и копит силу | Курган руди збудовано, він накопичує силу
+: powstał kopiec magicznej rudy! | : a Magic Ore Mound has been built! | : Ein magischer Erzhaufen wurde errichtet! | : построен курган магической руды! | : збудовано курган магічної руди!
+Magiczna ruda zaraz wybuchnie! | The magic ore is about to explode! | Das magische Erz explodiert gleich! | Магическая руда сейчас взорвётся! | Магічна руда зараз вибухне!
+Uwaga! Wróg odpala kopiec magicznej rudy! | Warning! The enemy is firing the Magic Ore Mound! | Achtung! Der Feind zündet den magischen Erzhaufen! | Внимание! Враг взрывает курган магической руды! | Увага! Ворог підриває курган магічної руди!
