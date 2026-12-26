@@ -40,6 +40,8 @@ F1 - F5                  moce (pasek po lewej), potem lewy przycisk wskazuje mie
 ODDZIAŁY
 Koszary i wieża magów szkolą całe oddziały. Liczba przy nazwie mówi, ilu ich jest:
 piechota 15, łucznicy 12, straż 10, bestie 9, magnaci i magowie 6. Golem i bohater są sami.
+Orków jest mniej: 9 zwiadowców, 7 kuszników, 6 wojowników, 5 psów, 4 elitarnych i 4 szamanów.
+Za to każdy z nich ma prawie 2 razy więcej zdrowia i siły.
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
@@ -71,10 +73,12 @@ Kliknięcie budynku otwiera jego zakładkę: koszary - Wojsko, wieża magów - M
 kwatera - Bohaterowie (u orków Wojsko), pozostałe - Budynki.
 Chatę można ulepszyć (przycisk pod nią albo klawisz U) za 100 rudy i 200 drewna.
 Ulepszona daje 30 do limitu populacji zamiast 10.
+Orkowie mogą też ulepszyć twierdzę za 900 rudy i 700 drewna: 9 kopaczy zamiast 3.
 Ty nie masz ogólnego limitu populacji, komputer zatrzymuje się na 100.
 
 MOCE
-Są darmowe, ale się odnawiają. Na początku meczu trzeba na nie poczekać. Komputer też ich używa.
+Są darmowe, ale się odnawiają. Odblokowuje je wieża magów (Komnata Magów, Chata Guru). Gdy ją
+stracisz, moce znów są zablokowane. Orkowie mają je od początku. Komputer też ich używa.
 Wszyscy                  Deszcz ognia, Przyzwanie demona (60 s), Armia nieumarłych (60 s)
 Stary Obóz               Straż zamkowa, Dostawa zza Bariery
 Nowy Obóz                Lodowa fala, Uzdrowienie
@@ -93,6 +97,7 @@ ZASADY
 - Kwatera każdej frakcji jest też rafinerią, wyznacza strefę budowy i szkoli bohaterów.
 - Każda kwatera i kopalnia ma własną strefę oraz 3 kopaczy. Kopacze pojawiają się sami,
   za darmo (także ponad limit populacji), i sami zbierają rudę oraz drewno.
+  Rudę odkuwają kilofem prosto z bryły magicznej rudy.
   Strefę widać przy stawianiu kopalni i po jej zaznaczeniu.
 - Dom podnosi limit populacji o 10, a ulepszony o 30.
 - Każda kolejna chata wygląda inaczej: frakcja ma 3 odmiany, które się zmieniają po kolei.

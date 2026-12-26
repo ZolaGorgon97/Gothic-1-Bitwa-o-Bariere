@@ -9,7 +9,7 @@ namespace sim{
 enum{HQ,DOM,KOP,KOS,MAG,LES,WIE,NB}; enum{WORK,INF,ARCH,BEAST,GUARD,LORD,MAGE,GOLEM,DEMON,WILK,SCIER,KRETO,JASZ,ZEB,TOPI,CIEN,WAZ,KRWIO,SZKIEL,ZOMBI,HERO0,NT=HERO0+8};
 enum{IDLE,MOVE,AMOVE,ATTACK,GORE,GWOOD,RET,PLANT}; const int CELL=200,MAXG=182;
 struct BDef{const char*name;int hp,size,ore,wood;float time;int icon;const char*desc;};
-static const BDef BD[NB]={{"Kwatera główna",3200,10,900,700,60,0,"Rafineria, strefa budowy, bohaterowie"},{"Dom",700,4,40,120,14,1,"+10 do limitu populacji"},{"Kopalnia",1200,6,100,150,18,2,"3 kopaczy pracujących w strefie"},{"Koszary",1500,6,180,220,25,3,"Piechota, łucznicy, bestie, straż"},{"Wieża magów",1000,4,350,250,32,4,"Magowie i golemy"},{"Chata leśniczego",700,5,40,100,16,5,"2 leśniczych: sadzą i ścinają drzewa"},{"Wieża strażnicza",550,3,120,160,18,6,"Strzela do 3 wrogów naraz"}};
+static const BDef BD[NB]={{"Kwatera główna",3200,10,900,700,60,0,"Rafineria, strefa budowy, bohaterowie"},{"Dom",700,4,40,120,14,1,"+10 do limitu populacji"},{"Kopalnia",1200,6,100,150,18,2,"3 kopaczy pracujących w strefie"},{"Koszary",1500,6,180,220,25,3,"Piechota, łucznicy, bestie, straż"},{"Wieża magów",1000,4,350,250,32,4,"Magowie, golemy i moce"},{"Chata leśniczego",700,5,40,100,16,5,"2 leśniczych: sadzą i ścinają drzewa"},{"Wieża strażnicza",550,3,120,160,18,6,"Strzela do 3 wrogów naraz"}};
 struct UDef{int hp,dmg;float range,cd,speed;int ore,wood;float time;int pop,from,icon;bool rng;};
 static const UDef UD[NT]={{70,5,130,1.2f,330,50,0,8,1,KOP,5,0},{130,14,150,1.1f,340,60,20,9,1,KOS,6,0},{85,12,1500,1.6f,340,60,60,11,1,KOS,7,1},{95,13,150,.8f,520,75,0,8,1,KOS,8,0},{240,24,160,1.1f,320,140,40,16,2,KOS,9,0},{360,38,170,1.1f,330,260,60,24,3,KOS,10,0},
  {110,34,1400,2.2f,310,220,40,20,2,MAG,11,1},{620,46,200,1.9f,230,320,80,30,4,MAG,13,0},{480,58,220,1.5f,380,420,60,36,5,MAG,14,0},
@@ -44,15 +44,19 @@ struct Unit{int kto=0,wz=0;bool on=0;int gen=0,type=0,own=0,hp=0,maxhp=0;V p{},g
 inline int ile(int t){static const int Q[]={1,15,12,9,10,6,6};return t<=MAGE?Q[t]:1;} inline int szer(int t){static const int Q[]={1,5,6,3,5,3,3};return t<=MAGE?Q[t]:4;}
 // Nowy Oboz: zaprawieni w walce, oddzialy maja wiecej zdrowia i sily (dobrane w balans.sh)
 static float HART=1.05f;
+// Orkowie: mniej liczne oddzialy, ale kazdy wojownik duzo potezniejszy (mnoznik zdrowia i sily)
+static float ORKS=1.9f;
+inline int ileF(int f,int t){static const int Q[]={1,9,7,5,6,4,4};return f==3&&t<=MAGE?Q[t]:ile(t);} inline int szerF(int f,int t){static const int Q[]={1,4,3,2,5,3,3};return f==3&&t<=MAGE?Q[t]:szer(t);}
 inline float wart(int t){static const float Q[]={1,6,6,4.5f,4.5f,3,3};return t<=MAGE?Q[t]:1;} inline float silaU(int t){return wart(t)/ile(t);}
 inline int kosR(int t){return ile(t)>1?int(UD[t].ore*wart(t)*.085f+.5f)*10:UD[t].ore;} inline int kosD(int t){return ile(t)>1?int(UD[t].wood*wart(t)*.085f+.5f)*10:UD[t].wood;}
-inline float czasS(int t){return UD[t].time*(ile(t)>1?wart(t)*.75f:1);} inline int popS(int t){return int(UD[t].pop*wart(t)+.5f);} inline float popJ(int t){return popS(t)/(float)ile(t);}
+inline float czasS(int t){return UD[t].time*(ile(t)>1?wart(t)*.75f:1);} inline int popS(int t){return int(UD[t].pop*wart(t)+.5f);} inline float popJ(int t){return popS(t)/(float)ile(t);} inline float popF(int f,int t){return popS(t)/(float)ileF(f,t);}
 // aura bohatera w procentach: atak z jego obrazen na sekunde, obrona z jego zdrowia; aury roznych bohaterow sie sumuja
 static const float AUR=1200; static float AURK[4]={1,1,1,1}; // mnoznik frakcji: kto ma jednego bohatera, ma mocniejsza aure
 inline int auraA(int t){return t<HERO0?0:int(UD[t].dmg/UD[t].cd/4*AURK[HF[t-HERO0]]+.5f);} inline int auraO(int t){return t<HERO0?0:int(UD[t].hp/50.f*AURK[HF[t-HERO0]]+.5f);}
 struct Bld{bool on=0;int gen=0,type=0,own=0,hp=0,maxhp=0,cx=0,cz=0;V p{},rally{};bool hasRally=0;float hurt=0,age=0,rec=0,cd=0;int var=0;int lvl=0;float ul=-1;}; // chata: lvl 1 = ulepszona, ul = postep ulepszania
-static const int ULR=100,ULD=200,DOMP=10; static const float ULT=20; // ulepszenie: koszt, czas; limit z chaty x3
-struct Tree{V p;int wood;int vis;float hit;float grow=1;int gen=0;float dead=0,fdir=0;};static const int TWOOD=150; struct Ore{V p;float t;int left;}; struct Nug{bool on;V p,from;float t;int src,claim;};
+static const int ULR=100,ULD=200,DOMP=10; static const int UTR=900,UTD=700; static const float UTT=45; // ulepszenie twierdzy orkow: koszt, czas
+static const float ULT=20; // ulepszenie: koszt, czas; limit z chaty x3
+struct Tree{V p;int wood;int vis;float hit;float grow=1;int gen=0;float dead=0,fdir=0;};static const int TWOOD=150; struct Ore{V p;float t;int left;};
 struct Proj{V a;int tgt;V b;float t,T;int dmg,kind,own,src;int id=0;float h=0;}; struct Ev{int k;V p;int a,b;};
 struct Job{int type;float t;}; struct Player{bool on=0,human=0,alive=0;int fac=0,ore=0,wood=0,pop=0,cap=0,kills=0,lost=0;V start{};int bJob=-1;float bT=0;bool bReady=0;std::vector<Job>q[NB];float think=0,wave=0;int waveN=0,capB=0,domN=0;float pcd[NPW]={};};
 enum{EV_DIE=1,EV_BDIE,EV_HIT,EV_SHOT,EV_READY,EV_BUILT,EV_NEW,EV_NOMONEY,EV_ATTACKED,EV_OUT,EV_ORE,EV_POP,EV_FELL,EV_CHOP,EV_RYK,EV_MOC,EV_METEOR,EV_WSTRZAS,EV_ULEP};
@@ -60,7 +64,7 @@ enum{EV_DIE=1,EV_BDIE,EV_HIT,EV_SHOT,EV_READY,EV_BUILT,EV_NEW,EV_NOMONEY,EV_ATTA
 struct Leg{V p;int typ,ile;bool jas;float t;}; // legowisko dzikich stworow; jas = jaskinia, ktora wypuszcza nowe wilki
 struct World{
  int map=0,S=0,G=0,np=0,winner=-1,odN=0;float time=0;Rng rng{12345};bool over=0;int diff=1;
- std::vector<Unit>U;std::vector<Bld>B;std::vector<Tree>T;std::vector<Ore>O;std::vector<Nug>N;std::vector<Proj>P;std::vector<Ev>E;Player pl[5];std::vector<Leg>L;std::vector<Burza>Z;std::vector<std::vector<V>>R; // R: drogi
+ std::vector<Unit>U;std::vector<Bld>B;std::vector<Tree>T;std::vector<Ore>O;std::vector<Proj>P;std::vector<Ev>E;Player pl[5];std::vector<Leg>L;std::vector<Burza>Z;std::vector<std::vector<V>>R; // R: drogi
  // mgla wojny gracza fogP: 0 nieznane, 1 odkryte, 2 widoczne teraz; budynek wroga raz zobaczony zostaje na mapie
  unsigned char fog[MAXG][MAXG];
  void see(V p,float R){int cx=int(p.x/CELL),cz=int(p.z/CELL),n=int(R/CELL)+1;for(int z=std::max(0,cz-n);z<=std::min(G-1,cz+n);z++)for(int x=std::max(0,cx-n);x<=std::min(G-1,cx+n);x++)if(dist({(x+.5f)*CELL,(z+.5f)*CELL},p)<=R)fog[z][x]=2;}
@@ -90,7 +94,7 @@ struct World{
   // oddzial, ktoremu budynek zajal miejsce, odsuwa sie w calosci
   std::vector<int>od;for(auto&u:U)if(u.on&&u.od&&!u.tgt&&u.own!=NEU&&(u.ord==IDLE||u.ord==MOVE||u.ord==AMOVE)){V q=u.ord==IDLE?u.home:u.goal;if(!fr(int(q.x/CELL),int(q.z/CELL))&&std::find(od.begin(),od.end(),u.od)==od.end())od.push_back(u.od);}
   for(int o:od){int f=-1;for(size_t k=0;k<U.size()&&f<0;k++)if(U[k].on&&U[k].od==o)f=(int)k;auto id=sklad(f);V g{};for(int k:id){V q=U[k].ord==IDLE?U[k].home:U[k].goal;g.x+=q.x/id.size();g.z+=q.z/id.size();}rozkaz(id,U[f].ord==AMOVE?AMOVE:MOVE,g);}return i;}
- float hart(int own,int t){return own>=0&&own<np&&pl[own].fac==1&&t>=INF&&t<=MAGE?HART:1.f;}
+ float hart(int own,int t){return own>=0&&own<np&&t>=INF&&t<=MAGE?pl[own].fac==1?HART:pl[own].fac==3?ORKS:1.f:1.f;}
  int addU(int own,int type,V p){int i=0;while(i<(int)U.size()&&U[i].on)i++;if(i==(int)U.size()){if(i>=4000)return -1;U.emplace_back();}Unit&u=U[i];int g=u.gen+1;u=Unit();u.gen=g;u.on=1;u.type=type;u.own=own;u.hp=u.maxhp=std::max(1,int(UD[type].hp*silaU(type)*hart(own,type)));u.p=freeNear(p,p);u.goal=u.home=u.p;u.scan=rng.f();return i;}
  V freeNear(V p,V from){int cx=int(p.x/CELL),cz=int(p.z/CELL);if(fr(cx,cz))return p;for(int r=1;r<G;r++){float bd=1e18f;V b{};bool ok=0;for(int z=cz-r;z<=cz+r;z++)for(int x=cx-r;x<=cx+r;x++){if(std::max(abs(x-cx),abs(z-cz))!=r||!fr(x,z))continue;V q{(x+.5f)*CELL,(z+.5f)*CELL};float d=dist(q,from)+dist(q,p);if(d<bd)bd=d,b=q,ok=1;}if(ok)return b;}return p;}
  void tree(float x,float z){int cx=int(x/CELL),cz=int(z/CELL);if(!in(cx,cz)||cx<1||cz<1||cx>G-2||cz>G-2||blk[cz][cx]||ter(cx,cz))return;if(odDrogi({x,z})<330)return;for(auto&l:L)if(l.jas&&dist(l.p,{x+500,z+500})<1300)return;for(auto&o:O)if(dist(o.p,{x,z})<900)return;for(int i=0;i<np;i++)if(dist(pl[i].start,{x,z})<1500)return;blk[cz][cx]=1;T.push_back({{(cx+.5f)*CELL,(cz+.5f)*CELL},TWOOD,int(rng.n()%5),0});}
@@ -109,15 +113,15 @@ struct World{
   static const int WT[3]={TOPI,WAZ,KRWIO},WI[3]={3,2,4};for(int i=0;i<NL_[map];i++){const float*q=KL[map]+i*3;int t=int(q[2]);L.push_back({{q[0],q[1]},WT[t],WI[t],0,90});for(int k=0;k<WI[t];k++)stwor((int)L.size()-1);}
   if(map==4){static const int TK4[]={WILK,WILK,WILK,WILK,SCIER,SCIER,SCIER,KRETO,KRETO,KRETO,ZEB,ZEB,JASZ,JASZ,CIEN,CIEN};for(int t:TK4)legowisko(t,t==CIEN?1:t==ZEB||t==JASZ?3:4,0);return;}
   legowisko(WILK,4,1);for(int t:T0[map])legowisko(t,t==CIEN?1:t==SCIER||t==KRETO?4:3,0);}
- void init(int m,const int*fac,int human,unsigned seed,int difficulty=1){map=m;S=MS[m];G=S/CELL;np=MP[m];winner=-1;over=0;time=0;odN=0;diff=difficulty;rng.s=seed|1;U.clear();B.clear();T.clear();O.clear();N.clear();P.clear();E.clear();memset(blk,0,sizeof blk);for(int z=0;z<G;z++)for(int x=0;x<G;x++){int t=ter(x,z);if(t==2||t==3)blk[z][x]=9;}memset(fog,0,sizeof fog);
+ void init(int m,const int*fac,int human,unsigned seed,int difficulty=1){map=m;S=MS[m];G=S/CELL;np=MP[m];winner=-1;over=0;time=0;odN=0;diff=difficulty;rng.s=seed|1;U.clear();B.clear();T.clear();O.clear();P.clear();E.clear();memset(blk,0,sizeof blk);for(int z=0;z<G;z++)for(int x=0;x<G;x++){int t=ter(x,z);if(t==2||t==3)blk[z][x]=9;}memset(fog,0,sizeof fog);
   V c{S*.5f,S*.5f};for(int i=0;i<5;i++)pl[i]=Player();L.clear();R.clear();Z.clear();
-  for(int i=0;i<np;i++){Player&p=pl[i];p.on=p.alive=1;p.fac=fac[i];p.human=i==human;{int k=i;if(m==4){static const int KR4[4]={2,3,1,0};static bool za[4];if(!i)for(bool&b:za)b=0;k=KR4[fac[i]&3];if(za[k])for(k=0;k<4&&(za[k]||[&]{for(int j=i+1;j<np;j++)if(KR4[fac[j]&3]==k)return 1;return 0;}());k++);if(k>3)for(k=0;za[k];k++);za[k]=1;}p.start={KS[m][k*2],KS[m][k*2+1]};}p.ore=600;p.wood=500;for(int k=0;k<NPW;k++)p.pcd[k]=PD[k].cd*.75f;p.wave=(diff==0?720:diff==1?510:330)+rng.r(0,60);}
+  for(int i=0;i<np;i++){Player&p=pl[i];p.on=p.alive=1;p.fac=fac[i];p.human=i==human;{int k=i;if(m==4){static const int KR4[4]={2,3,1,0};static bool za[4];if(!i)for(bool&b:za)b=0;k=KR4[fac[i]&3];if(za[k])for(k=0;k<4&&(za[k]||[&]{for(int j=i+1;j<np;j++)if(KR4[fac[j]&3]==k)return 1;return 0;}());k++);if(k>3)for(k=0;za[k];k++);za[k]=1;}p.start={KS[m][k*2],KS[m][k*2+1]};}p.ore=600;p.wood=500;for(int k=0;k<NPW;k++)p.pcd[k]=0;p.wave=(diff==0?720:diff==1?510:330)+rng.r(0,60);}
   for(int i=0;i<NO[m];i++)ore({KO[m][i*2],KO[m][i*2+1]});
   drogi();natura();
   for(int i=0;i<np;i++){V s=pl[i].start;float dx=c.x-s.x,dz=c.z-s.z,l=len(dx,dz);dx/=l;dz/=l;grove({s.x+dz*3300+dx*400,s.z-dx*3300+dz*400},1000,34);grove({s.x-dx*900-dz*3200,s.z-dz*900+dx*3200},900,24);}
   int n=m==4?34:np==2?9:np*4;for(int i=0;i<n;i++){V g{rng.r(.1f,.9f)*S,rng.r(.1f,.9f)*S};bool ok=1;for(int k=0;k<np;k++)if(dist(g,pl[k].start)<3800)ok=0;for(auto&l:L)if(dist(g,l.p)<900)ok=0;if(ok)grove(g,rng.r(500,1000),14);}
   for(int i=0;i<np;i++){V s=pl[i].start;addB(i,HQ,int(s.x/CELL)-5,int(s.z/CELL)-5);float dx=c.x-s.x,dz=c.z-s.z,l=len(dx,dz);for(int k=0;k<3;k++)addU(i,WORK,{s.x+dx/l*1500+(k-1)*160,s.z+dz/l*1500});oddzial(i,INF,{s.x+dx/l*1800,s.z+dz/l*1800});recount(i);}}
- void recount(int i){int c=0;float p=0;for(auto&b:B)if(b.on&&b.own==i)c+=b.type==HQ?20:b.type==DOM?(b.lvl?DOMP*3:DOMP):0;for(auto&u:U)if(u.on&&u.own==i&&u.zycie<=0)p+=popJ(u.type);pl[i].cap=(pl[i].human?c:std::min(c,MAXP))+pl[i].capB;pl[i].pop=(int)ceilf(p-.01f);}
+ void recount(int i){int c=0;float p=0;for(auto&b:B)if(b.on&&b.own==i)c+=b.type==HQ?20:b.type==DOM?(b.lvl?DOMP*3:DOMP):0;for(auto&u:U)if(u.on&&u.own==i&&u.zycie<=0)p+=popF(pl[i].fac,u.type);pl[i].cap=(pl[i].human?c:std::min(c,MAXP))+pl[i].capB;pl[i].pop=(int)ceilf(p-.01f);}
  int qpop(int i){int n=0;for(auto&q:pl[i].q)for(auto&j:q)n+=popS(j.type);return n;}
  int count(int own,int type,bool bld){int n=0;if(bld){for(auto&b:B)n+=b.on&&b.own==own&&b.type==type;}else for(auto&u:U)n+=u.on&&u.own==own&&u.type==type;return n;}
  int prod(int own,int t){int f=UD[t].from;return (f==KOS||f==MAG)&&pl[own].fac==3?HQ:f;}      // orkowie: kwatera = koszary i chata szamanow
@@ -130,24 +134,27 @@ struct World{
  bool train(int own,int t){if(t==WORK||(t>=DEMON&&t<HERO0))return 0;Player&p=pl[own];int b=prod(own,t);if(!p.alive||!has(own,b)||!heroOk(own,t)||p.q[b].size()>=8)return 0;if(p.pop+qpop(own)+popS(t)>p.cap){ev(EV_POP,p.start,own);return 0;}if(p.ore<kosR(t)||p.wood<kosD(t)){ev(EV_NOMONEY,p.start,own);return 0;}p.ore-=kosR(t);p.wood-=kosD(t);p.q[b].push_back({t,0});return 1;}
  bool untrain(int own,int t){Player&p=pl[own];auto&q=p.q[prod(own,t)];for(int i=(int)q.size()-1;i>=0;i--)if(q[i].type==t){q.erase(q.begin()+i);p.ore+=kosR(t);p.wood+=kosD(t);return 1;}return 0;}
  int MAXP=100; // limit populacji komputera; gracz nie ma ogolnego limitu
- bool ulepsz(int own,int i){Player&p=pl[own];if(i<0||i>=(int)B.size())return 0;Bld&b=B[i];if(!p.alive||!b.on||b.own!=own||b.type!=DOM||b.lvl||b.ul>=0)return 0;if(p.ore<ULR||p.wood<ULD){ev(EV_NOMONEY,p.start,own);return 0;}p.ore-=ULR;p.wood-=ULD;b.ul=0;return 1;}
+ bool mozeUl(const Bld&b){return b.type==DOM||(b.type==HQ&&pl[b.own].fac==3);} static int ulR(const Bld&b){return b.type==HQ?UTR:ULR;} static int ulD(const Bld&b){return b.type==HQ?UTD:ULD;} static float ulT(const Bld&b){return b.type==HQ?UTT:ULT;}
+ bool ulepsz(int own,int i){Player&p=pl[own];if(i<0||i>=(int)B.size())return 0;Bld&b=B[i];if(!p.alive||!b.on||b.own!=own||!mozeUl(b)||b.lvl||b.ul>=0)return 0;int r=ulR(b),d=ulD(b);if(p.ore<r||p.wood<d){ev(EV_NOMONEY,p.start,own);return 0;}p.ore-=r;p.wood-=d;b.ul=0;return 1;}
  int chata(int own){for(size_t i=0;i<B.size();i++)if(B[i].on&&B[i].own==own&&B[i].type==DOM&&!B[i].lvl&&B[i].ul<0)return(int)i;return -1;}
  bool startB(int own,int b){Player&p=pl[own];if(!p.alive||p.bJob>=0||!canBld(own,b)||!has(own,HQ))return 0;if(p.ore<BD[b].ore||p.wood<BD[b].wood){ev(EV_NOMONEY,p.start,own);return 0;}p.ore-=BD[b].ore;p.wood-=BD[b].wood;p.bJob=b;p.bT=0;p.bReady=0;return 1;}
  void cancelB(int own){Player&p=pl[own];if(p.bJob<0)return;p.ore+=BD[p.bJob].ore;p.wood+=BD[p.bJob].wood;p.bJob=-1;p.bReady=0;}
  float AOE=220,TRANGE=2100,TCD=1.5f;int TDMG=16,TW=1,MOCE=1;static constexpr int TCEL=3; // magia obszarowa; wieza straznicza
- float ORKQ=1.6f; // kwatera orkow zastepuje koszary i chate szamanow, wiec szkoli szybciej
- static constexpr float ZONE=4800,MZONE=4100,OREZ=2600;static constexpr float LZONE=2600;static constexpr int CREW=3,LCREW=2,LTREES=26; // strefa budowy; strefa kopalni; grudki leca do 800 od zrodla; kopaczy na kopalnie
+ float ORKQ=2; // kwatera orkow zastepuje koszary i chate szamanow, wiec szkoli szybciej
+ static constexpr float ZONE=4800,MZONE=4100,OREZ=2600;static constexpr float LZONE=2600;static constexpr int CREW=3,CREWU=6,LCREW=2,LTREES=26; // strefa budowy; strefa kopalni; zasieg bryly rudy; kopaczy na kopalnie; dodatkowi po ulepszeniu twierdzy orkow
+ float UTAI=240; // od kiedy komputer ulepsza twierdze orkow
+ float RUDR=440,RUDT=1.f;int RUDW=13; // kopanie: odleglosc od srodka bryly, czas uderzenia, ruda z uderzenia
  bool cellOk(int own,int type,int x,int z){if(x<1||z<1||x>G-2||z>G-2||blk[z][x]||ter(x,z))return 0;V c{(x+.5f)*CELL,(z+.5f)*CELL};if(type==HQ){for(auto&b:B)if(b.on&&b.own!=own&&dist(b.p,c)<3500)return 0;return 1;}for(auto&b:B)if(b.on&&b.own==own&&b.type==HQ&&dist(b.p,c)<ZONE)return 1;return 0;}
  bool canPlace(int own,int type,int cx,int cz){int s=BD[type].size;for(int z=cz;z<cz+s;z++)for(int x=cx;x<cx+s;x++)if(!cellOk(own,type,x,z))return 0;for(auto&u:U)if(u.on&&u.own!=own&&u.p.x>cx*CELL&&u.p.x<(cx+s)*CELL&&u.p.z>cz*CELL&&u.p.z<(cz+s)*CELL)return 0;return 1;}
  bool place(int own,int cx,int cz){Player&p=pl[own];if(p.bJob<0||!p.bReady||!canPlace(own,p.bJob,cx,cz))return 0;int i=addB(own,p.bJob,cx,cz);ev(EV_BUILT,B[i].p,own,p.bJob);p.bJob=-1;p.bReady=0;recount(own);return 1;}
- void order(int i,int ord,V g,int tgt=0,int res=-1){Unit&u=U[i];unclaim(i);u.ord=ord;u.goal=g;u.tgt=tgt;u.res=res;u.path.clear();u.pi=0;u.repath=0;u.stuck=0;u.work=0;if(ord==MOVE||ord==AMOVE)u.home=g;}
+ void order(int i,int ord,V g,int tgt=0,int res=-1){Unit&u=U[i];u.ord=ord;u.goal=g;u.tgt=tgt;u.res=res;u.path.clear();u.pi=0;u.repath=0;u.stuck=0;u.work=0;if(ord==MOVE||ord==AMOVE)u.home=g;}
  // miejsce k w bloku n zolnierzy: x w bok, z do przodu (szereg 0 stoi z przodu, niepelny szereg jest wysrodkowany)
  static V wSzyku(int k,int n,int w,float dx,float dz){int r=(n+w-1)/w,a=k/w,c=a==r-1?n-w*a:w;return{(k%w-(c-1)*.5f)*dx,((r-1)*.5f-a)*dz};}
  static float odsX(int t){return t==BEAST?175.f:t==GOLEM||t==DEMON?230.f:120.f;} static float odsZ(int t){return t==BEAST?230.f:t==GOLEM||t==DEMON?230.f:135.f;}
  // dowodca stoi przed frontem, reszta w rownych szeregach
  V miejsce(int k,int n,int t,bool dow,int w=0){if(!w)w=szer(t);if(dow&&!k)return{0,((n-1+w-1)/w-1)*.5f*odsZ(t)+165};return wSzyku(k-dow,n-dow,w,odsX(t),odsZ(t));}
  // szuka najblizszego miejsca, w ktorym caly szyk stoi na wolnym terenie; w ciasnocie zweza go do kolumny
- bool zmiesc(V&C,int&w,int n,int t,bool dow,V d,const std::vector<V>&zaj){V s0=freeNear(C,C);int w0=szer(t);
+ bool zmiesc(V&C,int&w,int n,int t,bool dow,V d,const std::vector<V>&zaj){V s0=freeNear(C,C);int w0=w;
   auto pas=[&](V c,int ws,bool omijaj){if(!fr(int(c.x/CELL),int(c.z/CELL)))return 0;for(int k=0;k<n;k++){V a=miejsce(k,n,t,dow,ws),e{c.x+d.z*a.x+d.x*a.z,c.z-d.x*a.x+d.z*a.z};if(e.x<150||e.z<150||e.x>S-150||e.z>S-150||!fr(int(e.x/CELL),int(e.z/CELL))||!los(c,e))return 0;if(omijaj)for(auto&z:zaj)if(dist(z,e)<95)return 0;}return 1;};
   struct Pr{int w;float r;bool om,wid;};int wk=std::min(w0,3);const Pr PR[]={{w0,600,1,1},{wk,600,1,1},{w0,2000,1,1},{wk,2000,1,1},{w0,2000,0,1},{wk,2000,0,1},{w0,2400,0,0},{wk,2400,0,0}};
   for(auto&q:PR)for(float r=0;r<=q.r;r+=100){int m=r<1?1:std::max(8,int(r*6.283f/160));for(int k=0;k<m;k++){float a=k*6.2832f/m;V c{(r<1?C.x:s0.x)+sinf(a)*r,(r<1?C.z:s0.z)+cosf(a)*r};if(!pas(c,q.w,q.om)||(q.wid&&r>=1&&!los(s0,c)))continue;C=c;w=q.w;return 1;}}
@@ -164,14 +171,13 @@ struct World{
   std::vector<V>zaj;if(!tgt){std::vector<char>w(U.size());for(int i:id)w[i]=1;for(size_t i=0;i<U.size();i++)if(U[i].on&&!w[i]&&U[i].od&&U[i].own==U[id[0]].own&&dist(U[i].goal,g)<4500)zaj.push_back(U[i].ord==IDLE?U[i].home:U[i].goal);}
   size_t j=0;for(size_t r=0;r<rz.size();r++)for(int c=0;c<rz[r];c++,j++){Gr&q=o[j];V C{(c-(rz[r]-1)*.5f)*780,((rz.size()-1)*.5f-r)*760};int n=(int)q.u.size();V S0{g.x+bok.x*C.x+dx*C.z,g.z+bok.z*C.x+dz*C.z};
    auto przod=[&](int i){return U[i].p.x*dx+U[i].p.z*dz;};auto wbok=[&](int i){return U[i].p.x*bok.x+U[i].p.z*bok.z;};bool dow=0;
-   std::sort(q.u.begin(),q.u.end(),[&](int a,int b){return U[a].dow!=U[b].dow?U[a].dow:przod(a)>przod(b);});dow=q.od&&U[q.u[0]].dow;int w=szer(q.t);if(!tgt&&q.od)zmiesc(S0,w,n,q.t,dow,{dx,dz},zaj);for(int a=dow;a<n;a+=w)std::sort(q.u.begin()+a,q.u.begin()+std::min(n,a+w),[&](int x,int y){return wbok(x)<wbok(y);});
+   std::sort(q.u.begin(),q.u.end(),[&](int a,int b){return U[a].dow!=U[b].dow?U[a].dow:przod(a)>przod(b);});dow=q.od&&U[q.u[0]].dow;int ow=U[q.u[0]].own,w=szerF(ow<np?pl[ow].fac:0,q.t);if(!tgt&&q.od)zmiesc(S0,w,n,q.t,dow,{dx,dz},zaj);for(int a=dow;a<n;a+=w)std::sort(q.u.begin()+a,q.u.begin()+std::min(n,a+w),[&](int x,int y){return wbok(x)<wbok(y);});
    std::vector<V>dr;if(!tgt&&q.od){Unit d;d.p=q.c;pathBudget=std::max(pathBudget,1);path(d,S0);dr=d.path;} // jedna droga dla calego oddzialu, zolnierze ida nia rownolegle
    for(int m=0;m<n;m++){int i=q.u[m];V a=miejsce(m,n,q.t,dow,w),of{bok.x*a.x+dx*a.z,bok.z*a.x+dz*a.z};V e{std::max(150.f,std::min(S-150.f,S0.x+of.x)),std::max(150.f,std::min(S-150.f,S0.z+of.z))};if(tgt){order(i,ord,g,cel[m%cel.size()]);U[i].face=9;continue;}
     if(q.od)zaj.push_back(e);order(i,ord,e);Unit&u=U[i];u.face=kat;if(dr.empty()||!q.od)continue;V k=u.p,f=freeNear(e,u.p);std::vector<V>pp;bool ok=1;for(size_t z=0;z<dr.size()&&ok;z++){V x=z+1==dr.size()?f:V{dr[z].x+of.x,dr[z].z+of.z};if(z+1<dr.size())for(float s:{1.f,.6f,.3f,0.f}){x={dr[z].x+of.x*s,dr[z].z+of.z*s};if(fr(int(x.x/CELL),int(x.z/CELL))&&los(k,x))break;}ok=los(k,x);pp.push_back(x);k=x;}if(ok)u.path=pp,u.repath=.7f;}}}
- int oddzial(int own,int t,V p){int n=ile(t),od=n>1?++odN:0,f=-1;float dx=S*.5f-p.x,dz=S*.5f-p.z,l=std::max(1.f,len(dx,dz));dx/=l;dz/=l;for(int k=0;k<n;k++){V b=miejsce(k,n,t,n>1);int u=addU(own,t,{p.x+dz*b.x+dx*b.z,p.z-dx*b.x+dz*b.z});if(u<0)break;U[u].od=od;U[u].wz=k+od*5;U[u].dir=U[u].face=atan2f(dx,dz);if(!k){f=u;if(n>1)dowodca(u),U[u].tren=t==BEAST;}}return f;}
+ int oddzial(int own,int t,V p){int fa=own<np?pl[own].fac:0,n=ileF(fa,t),od=n>1?++odN:0,f=-1;float dx=S*.5f-p.x,dz=S*.5f-p.z,l=std::max(1.f,len(dx,dz));dx/=l;dz/=l;for(int k=0;k<n;k++){V b=miejsce(k,n,t,n>1,szerF(fa,t));int u=addU(own,t,{p.x+dz*b.x+dx*b.z,p.z-dx*b.x+dz*b.z});if(u<0)break;U[u].od=od;U[u].wz=k+od*5;U[u].dir=U[u].face=atan2f(dx,dz);if(!k){f=u;if(n>1)dowodca(u),U[u].tren=t==BEAST;}}return f;}
  void dowodca(int i){Unit&u=U[i];u.dow=1;u.hp+=u.maxhp;u.maxhp*=2;if(u.own<0||u.own>=np||u.type<INF||u.type>MAGE)return;int f=pl[u.own].fac;for(int k=0;k<4&&DW[f][u.type-1][k].n;k++){int id=1+f*24+(u.type-1)*4+k;bool w=1;for(auto&x:U)if(x.on&&x.own==u.own&&x.kto==id)w=0;if(w){u.kto=id;break;}}}
  std::vector<int>sklad(int i){std::vector<int>r;for(size_t k=0;k<U.size();k++)if((int)k==i||(U[i].od&&U[k].on&&U[k].od==U[i].od&&U[k].own==U[i].own))r.push_back((int)k);return r;}
- void unclaim(int i){for(auto&n:N)if(n.claim==i)n.claim=-1;}
  // --- A* ---
  struct Nd{float f;int i;bool operator<(const Nd&o)const{return f>o.f;}};
  bool los(V a,V b){float d=dist(a,b);int n=int(d/60)+1;for(int i=0;i<=n;i++){float t=i/(float)n,x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;if(!fr(int(x/CELL),int(z/CELL)))return 0;}return 1;}
@@ -191,7 +197,7 @@ struct World{
   else{V sx{u.p.x+(dx>0?sp:-sp),u.p.z},sz{u.p.x,u.p.z+(dz>0?sp:-sp)};bool ax=fabsf(dx)>30&&fr(int(sx.x/CELL),int(sx.z/CELL)),az=fabsf(dz)>30&&fr(int(sz.x/CELL),int(sz.z/CELL));if(ax&&(!az||fabsf(dx)>=fabsf(dz)))u.p=sx;else if(az)u.p=sz;
    u.stuck+=dt;if(u.stuck>.4f){u.path.clear();u.repath=0;u.stuck=0;V f=freeNear(u.p,u.p);u.p={(floorf(f.x/CELL)+.5f)*CELL,(floorf(f.z/CELL)+.5f)*CELL};}}return 0;}
  // --- walka ---
- void hurt(int r,int d,int by,int src){V p;int own;float R;if(!tinfo(r,p,own,R))return;if(auto*t=gt(r)){V f=p;if(auto*u=gu(src))f=u->p;t->hit=.3f;ev(EV_CHOP,p);cut(*t,d,f);return;}if(auto*u=gu(r)){if(u->aO){float q=d*100.f/(100+u->aO);d=std::max(1,int(q+rng.f()));}u->hp-=d;u->hurt=2;if(u->stan==2)u->sen=0;if(own==NEU){if(src)for(auto&x:U)if(x.on&&x.own==NEU&&x.mine==u->mine&&!x.tgt)x.tgt=src;}else if(u->ord==IDLE&&u->type!=WORK&&src&&edge(u->p,src)<3500){for(int k:sklad(int(u-&U[0])))if(U[k].ord==IDLE&&U[k].sen<=0){V h=U[k].home;order(k,AMOVE,h);U[k].tgt=src;}}if(u->hp<=0){u->on=0;if(u->dow&&u->od){int b=-1;float bd=1e9f;for(size_t k=0;k<U.size();k++)if(U[k].on&&U[k].od==u->od&&U[k].own==u->own&&dist(U[k].p,u->p)<bd)bd=dist(U[k].p,u->p),b=(int)k;if(b>=0)dowodca(b);}unclaim(int(u-&U[0]));pl[own].lost++;pl[by].kills++;ev(EV_DIE,p,int(u-&U[0]),own);recount(own);}}
+ void hurt(int r,int d,int by,int src){V p;int own;float R;if(!tinfo(r,p,own,R))return;if(auto*t=gt(r)){V f=p;if(auto*u=gu(src))f=u->p;t->hit=.3f;ev(EV_CHOP,p);cut(*t,d,f);return;}if(auto*u=gu(r)){if(u->aO){float q=d*100.f/(100+u->aO);d=std::max(1,int(q+rng.f()));}u->hp-=d;u->hurt=2;if(u->stan==2)u->sen=0;if(own==NEU){if(src)for(auto&x:U)if(x.on&&x.own==NEU&&x.mine==u->mine&&!x.tgt)x.tgt=src;}else if(u->ord==IDLE&&u->type!=WORK&&src&&edge(u->p,src)<3500){for(int k:sklad(int(u-&U[0])))if(U[k].ord==IDLE&&U[k].sen<=0){V h=U[k].home;order(k,AMOVE,h);U[k].tgt=src;}}if(u->hp<=0){u->on=0;if(u->dow&&u->od){int b=-1;float bd=1e9f;for(size_t k=0;k<U.size();k++)if(U[k].on&&U[k].od==u->od&&U[k].own==u->own&&dist(U[k].p,u->p)<bd)bd=dist(U[k].p,u->p),b=(int)k;if(b>=0)dowodca(b);}pl[own].lost++;pl[by].kills++;ev(EV_DIE,p,int(u-&U[0]),own);recount(own);}}
   else if(auto*b=gb(r)){b->hp-=d;b->hurt=3;if(b->hp<=0){b->on=0;mark(b->cx,b->cz,BD[b->type].size,0);ev(EV_BDIE,p,int(b-&B[0]),own);pl[by].kills++;int t=b->type;if(!has(own,t)){for(auto&j:pl[own].q[t])pl[own].ore+=kosR(j.type)/2;pl[own].q[t].clear();}recount(own);if(t==HQ&&!has(own,HQ))elim(own);}}
   if(pl[own].human)ev(EV_ATTACKED,p,own);if(!pl[own].human&&pl[own].alive)defend(own,p,src);}
  void elim(int o){pl[o].alive=0;ev(EV_OUT,pl[o].start,o);for(size_t i=0;i<U.size();i++)if(U[i].on&&U[i].own==o){U[i].on=0;ev(EV_DIE,U[i].p,(int)i,o);}for(size_t i=0;i<B.size();i++)if(B[i].on&&B[i].own==o){B[i].on=0;mark(B[i].cx,B[i].cz,BD[B[i].type].size,0);ev(EV_BDIE,B[i].p,(int)i,o);}int n=0,w=-1;for(int i=0;i<np;i++)if(pl[i].alive)n++,w=i;if(n<=1)over=1,winner=w;}
@@ -205,7 +211,7 @@ struct World{
  bool plantOk(V q){int cx=int(q.x/CELL),cz=int(q.z/CELL);if(cx<3||cz<3||cx>G-4||cz>G-4||ter(cx,cz))return 0;for(int z=-1;z<2;z++)for(int x=-1;x<2;x++)if(blk[cz+z][cx+x])return 0;for(auto&t:T)if((t.wood>0||t.grow<1)&&dist(t.p,q)<390)return 0;for(auto&o:O)if(dist(o.p,q)<1000)return 0;for(size_t i=0;i<B.size();i++)if(B[i].on&&edge(q,bref((int)i))<450)return 0;return 1;}
  bool spot(V m,V&q){for(int k=0;k<16;k++){float a=rng.r(0,6.283f),r=rng.r(700,LZONE-100);V c{(int((m.x+cosf(a)*r)/CELL)+.5f)*CELL,(int((m.z+sinf(a)*r)/CELL)+.5f)*CELL};if(plantOk(c)){q=c;return 1;}}return 0;}
  bool plant(V q){if(!plantOk(q))return 0;for(auto&u:U)if(u.on&&dist(u.p,q)<130)return 0;Tree t{q,0,int(rng.n()%5),0};t.grow=0;size_t i=0;while(i<T.size()&&!(T[i].wood<=0&&T[i].grow>=1&&T[i].dead>9))i++;if(i==T.size()){if(i>=4000)return 0;T.push_back(t);}else{t.gen=T[i].gen+1;T[i]=t;}blk[int(q.z/CELL)][int(q.x/CELL)]=1;return 1;}
- bool crewed(const Bld&b){return drop(b)||b.type==LES;} int cmax(const Bld&b){return b.type==LES?LCREW:CREW;} float zoneR(const Bld&b){return b.type==LES?LZONE:MZONE;}
+ bool crewed(const Bld&b){return drop(b)||b.type==LES;} int cmax(const Bld&b){return b.type==LES?LCREW:CREW+(b.type==HQ&&b.lvl?CREWU:0);} float zoneR(const Bld&b){return b.type==LES?LZONE:MZONE;}
  int nearTree(V p,float R=1e9f){int b=-1;float bd=R;for(size_t i=0;i<T.size();i++)if(T[i].wood>0&&reach(T[i].p)){float d=dist(p,T[i].p);if(d<bd)bd=d,b=(int)i;}return b;}
  int nearOre(V p){int b=-1;float bd=1e9f;for(size_t i=0;i<O.size();i++){float d=dist(p,O[i].p);if(d<bd)bd=d,b=(int)i;}return b;}
  int nearDrop(int own,V p){int b=0;float bd=1e9f;for(size_t i=0;i<B.size();i++)if(B[i].on&&B[i].own==own&&drop(B[i])){float d=dist(p,B[i].p);if(d<bd)bd=d,b=bref((int)i);}return b;}
@@ -217,12 +223,14 @@ struct World{
   if(u.ord==PLANT){if(dist(u.p,u.goal)<290){u.path.clear();u.dir=atan2f(u.goal.x-u.p.x,u.goal.z-u.p.z);u.work+=dt;u.atk=.3f;if(u.work>2.5f){plant(u.goal);u.ord=IDLE;}}else if(walk(u,u.goal,dt)||(u.back+=dt)>20)u.ord=IDLE,u.path.clear();return;}
   if(u.carry>=(u.ctype?42:50)){u.lastOrd=u.ord;u.lastRes=u.res;int r=u.res;order(i,RET,u.p,0,r);return;}
   if(u.ord==GWOOD){if(u.res<0||u.res>=(int)T.size()||T[u.res].wood<=0||dist(T[u.res].p,mb->p)>zoneR(*mb)){if(u.fores&&u.carry){int r=u.res;order(i,RET,u.p,0,r);return;}u.res=zoneTree(mb->p,u.p,zoneR(*mb));u.path.clear();if(u.res<0){u.ord=IDLE;return;}}Tree&t=T[u.res];if(dist(u.p,t.p)<290){u.stuck=0;u.path.clear();u.dir=atan2f(t.p.x-u.p.x,t.p.z-u.p.z);u.work+=dt;u.atk=.3f;if(u.work>1.0f){u.work=0;t.hit=.3f;if(u.ctype!=1)u.carry=0;u.ctype=1;int w=std::min(14,t.wood);u.carry+=w;ev(EV_CHOP,t.p);cut(t,w,u.p);}}else if(walk(u,t.p,dt)){u.work+=1;if(u.work>25){u.work=0;float a=rng.r(0,6.283f),r=rng.r(0,zoneR(*mb));u.res=zoneTree(mb->p,{mb->p.x+cosf(a)*r,mb->p.z+sinf(a)*r},zoneR(*mb));}}return;}
-  // ruda: zrodlo wyrzuca grudki, kopacz je podnosi
-  if(u.res<0)u.res=zoneOre(mb->p);if(u.res<0){u.ord=IDLE;return;}int c=-1;for(size_t k=0;k<N.size();k++)if(N[k].on&&N[k].claim==i)c=(int)k;if(c<0){float bd=1e9f;for(size_t k=0;k<N.size();k++)if(N[k].on&&N[k].claim<0&&N[k].src==u.res){float d=dist(u.p,N[k].p);if(d<bd)bd=d,c=(int)k;}if(c>=0)N[c].claim=i,u.path.clear();}
-  if(c<0){if(dist(u.p,O[u.res].p)>750)walk(u,O[u.res].p,dt);return;}if(dist(u.p,N[c].p)<140){if(N[c].t<1)return;u.path.clear();u.work+=dt;u.atk=.3f;if(u.work>.8f){u.work=0;N[c].on=0;N[c].claim=-1;if(u.ctype!=0)u.carry=0;u.ctype=0;u.carry=50;ev(EV_ORE,u.p);}}else if(walk(u,N[c].p,dt)&&dist(u.p,N[c].p)>=140){N[c].p=u.p;}}
+  // ruda: kopacz podchodzi do bryly na wlasne miejsce i odkuwa ja kilofem, uderzenie po uderzeniu
+  if(u.res<0)u.res=zoneOre(mb->p);if(u.res<0){u.ord=IDLE;return;}V o=O[u.res].p;float od=dist(u.p,o);
+  if(od<RUDR+110&&(od<RUDR+40||u.path.empty()||u.pi+1>=u.path.size())){u.stuck=0;u.back=0;u.path.clear();u.dir=atan2f(o.x-u.p.x,o.z-u.p.z);u.work+=dt;u.atk=.3f;if(u.work>=RUDT){u.work=0;if(u.ctype!=0)u.carry=0;u.ctype=0;u.carry+=RUDW;ev(EV_ORE,{o.x-sinf(u.dir)*250,o.z-cosf(u.dir)*250},i);}return;}
+  // miejsce przy bryle: od strony kopalni, kazdy kopacz obok innego
+  if(u.path.empty()){V b=u.p;float bw=1e9f;for(int k=0;k<16;k++){float a=k*.3927f;V q{o.x+sinf(a)*RUDR,o.z+cosf(a)*RUDR};if(!fr(int(q.x/CELL),int(q.z/CELL)))continue;float w=dist(q,u.p);for(size_t z=0;z<U.size();z++)if((int)z!=i&&U[z].on&&U[z].type==WORK&&U[z].ord==GORE&&U[z].res==u.res&&dist(U[z].ord==GORE&&!U[z].path.empty()?U[z].goal:U[z].p,q)<130)w+=3000;if(w<bw)bw=w,b=q;}u.goal=b;}
+  if(walk(u,u.goal,dt)&&dist(u.p,o)>=RUDR+110)u.back+=1;}
  void tick(float dt){if(over)return;time+=dt;pathBudget=14;srednie();if((aurT-=dt)<=0)aury();
-  for(size_t s=0;s<O.size();s++){Ore&o=O[s];o.t-=dt;if(o.t<=0){o.t=2.6f;int n=0;for(auto&k:N)n+=k.on&&k.src==(int)s;if(n<10){float a=rng.r(0,6.283f),r=rng.r(480,800);V q{o.p.x+cosf(a)*r,o.p.z+sinf(a)*r};if(fr(int(q.x/CELL),int(q.z/CELL))){size_t k=0;while(k<N.size()&&N[k].on)k++;Nug g{1,q,o.p,0,(int)s,-1};if(k==N.size())N.push_back(g);else N[k]=g;}}}}
-  for(auto&n:N)if(n.on)n.t+=dt; for(auto&t:T){if(t.hit>0)t.hit-=dt;if(t.grow<1){t.grow+=dt/70;if(t.grow>=1)t.grow=1,t.wood=TWOOD;}else if(t.wood<=0)t.dead+=dt;}
+  for(auto&t:T){if(t.hit>0)t.hit-=dt;if(t.grow<1){t.grow+=dt/70;if(t.grow>=1)t.grow=1,t.wood=TWOOD;}else if(t.wood<=0)t.dead+=dt;}
   for(size_t i=0;i<U.size();i++){Unit&u=U[i];if(!u.on)continue;u.moving=0;if(u.szal>0)u.szal-=dt;if(u.zycie>0&&(u.zycie-=dt)<=0){u.on=0;ev(EV_DIE,u.p,(int)i,u.own);continue;}if(u.sen>0){u.sen-=dt;u.atk=0;u.stuck=0;if(u.sen<=0)u.stan=0;continue;}u.cd-=dt;u.scan-=dt;if(u.atk>0)u.atk-=dt;if(u.hurt>0)u.hurt-=dt;
    switch(u.ord){case MOVE:{if(walk(u,u.goal,dt))u.ord=IDLE,u.home=u.p,u.back=0;else if(dist(u.p,u.goal)<900&&(u.back+=dt)>5)u.ord=IDLE,u.home=u.od?u.goal:u.p,u.back=0,u.path.clear();break;}case ATTACK:if(!fight((int)i,dt)){u.ord=IDLE;u.home=u.p;}break;
     case AMOVE:case IDLE:if(u.ord==AMOVE&&u.od&&!u.tgt&&dist(u.p,u.goal)<900&&(u.back+=dt)>6){u.ord=IDLE;u.home=u.goal;u.back=0;u.path.clear();break;}if(u.type==WORK){if(u.ord==AMOVE&&walk(u,u.goal,dt))u.ord=IDLE;break;}if(u.scan<=0){u.scan=.45f;if(!gb(u.tgt)||1){int t=nearest(u,u.own==NEU?1100.f:u.ord==AMOVE?1900.f:1500.f);if(t){if(!u.tgt&&u.own==NEU)ev(EV_RYK,u.p,u.type);u.tgt=t;}else if(u.tgt&&edge(u.p,u.tgt)>2600)u.tgt=0;}}if(u.tgt&&u.ord==IDLE&&dist(u.p,u.home)>(u.own==NEU?1900:2600))u.tgt=0,u.scan=2;if(u.tgt&&fight((int)i,dt))break;if(u.ord==AMOVE){if(walk(u,u.goal,dt))u.ord=IDLE,u.home=u.p;}else if(dist(u.p,u.home)>(u.own==NEU||u.od?70:500)){walk(u,u.home,dt);if((u.back+=dt)>9){u.back=0;u.home=u.p;u.path.clear();}}else{u.back=0;if(u.face<8&&u.own!=NEU)u.dir=u.face;if(u.own==NEU){u.hp=std::min(u.maxhp,u.hp+(rng.n()%60==0));if((u.work-=dt)<=0){u.work=rng.r(5,16);V c=L[u.mine].p;u.home={c.x+rng.r(-380,300),c.z+rng.r(-380,300)};}}}break;
@@ -237,14 +245,16 @@ struct World{
   for(size_t i=0;i<B.size();i++){Bld&b=B[i];if(!b.on||b.type!=WIE)continue;b.cd-=dt;if(b.cd>0||b.age<1.2f)continue;int c[TCEL];float cd[TCEL];int n=0;
    for(size_t k=0;k<U.size();k++)if(U[k].on&&U[k].own!=b.own){float d=dist(U[k].p,b.p)+(U[k].type==WORK?600:0);if(d>TRANGE)continue;if(n==TCEL&&d>=cd[TCEL-1])continue;int j=n<TCEL?n++:TCEL-1;c[j]=(int)k;cd[j]=d;while(j&&cd[j]<cd[j-1]){std::swap(cd[j],cd[j-1]);std::swap(c[j],c[j-1]);j--;}}
    if(!n){b.cd=.25f;continue;}b.cd=TCD;for(int j=0;j<n;j++){V q=U[c[j]].p;P.push_back({b.p,uref(c[j]),q,0,std::max(.15f,dist(b.p,q)/2600),std::max(1,int(TDMG*.6f*(.85f+.3f*rng.f()))),0,b.own,bref((int)i),0,700});}ev(EV_SHOT,b.p,ARCH,-1-b.own);}
-  for(auto&b:B)if(b.on){b.age+=dt;if(b.ul>=0&&(b.ul+=dt)>=ULT){b.ul=-1;b.lvl=1;b.hp+=b.maxhp;b.maxhp*=2;recount(b.own);ev(EV_ULEP,b.p,b.own);}if(b.hurt>0)b.hurt-=dt;else if(b.hp<b.maxhp){b.hurt=.5f;b.hp=std::min(b.maxhp,b.hp+b.maxhp/200);}}
+  for(auto&b:B)if(b.on){b.age+=dt;if(b.ul>=0&&(b.ul+=dt)>=ulT(b)){b.ul=-1;b.lvl=1;if(b.type==DOM)b.hp+=b.maxhp,b.maxhp*=2;recount(b.own);ev(EV_ULEP,b.p,b.own,b.type);}if(b.hurt>0)b.hurt-=dt;else if(b.hp<b.maxhp){b.hurt=.5f;b.hp=std::min(b.maxhp,b.hp+b.maxhp/200);}}
   for(int i=0;i<np;i++){Player&p=pl[i];if(!p.alive)continue;if(p.bJob>=0&&!p.bReady){p.bT+=dt;if(p.bT>=BD[p.bJob].time){p.bReady=1;ev(EV_READY,p.start,i,p.bJob);}}
    for(int b=0;b<NB;b++){auto&q=p.q[b];if(q.empty())continue;q[0].t+=dt*(p.fac==3&&b==HQ?ORKQ:1.f)*(1+.5f*std::max(0,count(i,b,1)-1));if(q[0].t>=czasS(q[0].type)){int t=q[0].type;q.erase(q.begin());spawn(i,t,b);}}
    p.think-=dt;if(p.think<=0){p.think=1;workers(i);if(!p.human){ai(i);if(MOCE)aiMoce(i);}}for(int k=0;k<NPW;k++)if(p.pcd[k]>0)p.pcd[k]-=dt;}}
  void spawn(int own,int t,int b){int bi=-1,n=0;for(size_t i=0;i<B.size();i++)if(B[i].on&&B[i].own==own&&B[i].type==b&&(bi<0||rng.n()%++n==0||B[i].hasRally))bi=(int)i;if(bi<0)return;Bld&h=B[bi];float R=BD[b].size*CELL*.5f+110;V c{S*.5f,S*.5f};float dx=c.x-h.p.x,dz=c.z-h.p.z,l=std::max(1.f,len(dx,dz));int u=oddzial(own,t,{h.p.x+dx/l*R*1.2f,h.p.z+dz/l*R*1.2f});if(u<0)return;recount(own);ev(EV_NEW,U[u].p,own,t);
   if(h.hasRally)rozkaz(sklad(u),AMOVE,h.rally);else{V c{},q{};float bw=-1;for(int k=0;k<24;k++){float o=rng.r(-1500,1500),d=R+rng.r(450,1500);q={h.p.x+dx/l*d-dz/l*o,h.p.z+dz/l*d+dx/l*o};float w=1200;for(auto&x:U)if(x.on&&x.type!=WORK&&x.od!=U[u].od)w=std::min(w,dist(x.home,q));for(size_t z=0;z<B.size();z++)if(B[z].on)w=std::min(w,edge(q,bref((int)z))+300);for(auto&x:T)if(x.wood>0)w=std::min(w,dist(x.p,q)+300);if(w>bw)bw=w,c=q;}rozkaz(sklad(u),MOVE,c);}}
  // --- moce ---
- bool mocOk(int o,int k){return k>=0&&k<NPW&&pl[o].alive&&(PD[k].fac<0||PD[k].fac==pl[o].fac)&&pl[o].pcd[k]<=0;}
+ // moce odblokowuje wieza magow; orkowie maja je od poczatku, bo ich twierdza szkoli szamanow
+ bool mocWieza(int o){return pl[o].fac==3||has(o,MAG);}
+ bool mocOk(int o,int k){return mocWieza(o)&&k>=0&&k<NPW&&pl[o].alive&&(PD[k].fac<0||PD[k].fac==pl[o].fac)&&pl[o].pcd[k]<=0;}
  int przyzwij(int o,int t,V p,float r,float zyc){float a=rng.r(0,6.283f);int u=addU(o,t,{std::max(300.f,std::min(S-300.f,p.x+cosf(a)*r)),std::max(300.f,std::min(S-300.f,p.z+sinf(a)*r))});if(u>=0){U[u].zycie=zyc;ev(EV_NEW,U[u].p,o,t);}return u;}
  bool moc(int o,int k,V p){if(!mocOk(o,k))return 0;Player&g=pl[o];float r=PD[k].r;
   if(k==PW_KONTR){std::vector<std::pair<float,int>>c;for(size_t i=0;i<U.size();i++){Unit&u=U[i];if(u.on&&u.own!=o&&u.type<HERO0&&u.type!=WORK&&u.zycie<=0&&dist(u.p,p)<r)c.push_back({dist(u.p,p),(int)i});}if(c.empty())return 0;std::sort(c.begin(),c.end());{std::vector<std::pair<float,int>>d;int a=c[0].second;for(int i:sklad(a))d.push_back({0.f,i});if(U[a].own==NEU){int od=++odN;for(size_t i=1;i<c.size()&&d.size()<3;i++)if(U[c[i].second].own==NEU&&U[c[i].second].type==U[a].type)d.push_back(c[i]);for(auto&x:d)U[x.second].od=od;}c=d;}
@@ -260,7 +270,7 @@ struct World{
    if(z.t<=0){Z[i]=Z.back();Z.pop_back();}else i++;}}
  int ilu(V p,float r,int o,bool moi,bool ranni=0){int n=0;for(auto&u:U)if(u.on&&u.type!=WORK&&dist(u.p,p)<r&&(moi?u.own==o:u.own!=o&&u.own!=NEU)&&(!ranni||u.hp<u.maxhp*6/10)&&u.sen<=0)n++;return n;}
  void aiMoce(int o){Player&g=pl[o];if(time<(diff==0?420:diff==1?300:220)||rng.f()>(diff==0?.08f:diff==1?.2f:.4f))return;if(mocOk(o,PW_DOSTAWA)){moc(o,PW_DOSTAWA,g.start);return;}
-  int k=rng.n()%NPW;if(!mocOk(o,k))return;std::vector<int>w;for(size_t i=0;i<U.size();i++){V q;int ow;float R;if(U[i].on&&U[i].own==o&&U[i].type!=WORK&&U[i].tgt&&tinfo(U[i].tgt,q,ow,R)&&ow>=0&&ow<NEU&&ow!=o&&edge(U[i].p,U[i].tgt)<1700)w.push_back((int)i);}if(w.size()<8)return;Unit&u=U[w[rng.n()%w.size()]];V q;int ow;float R;tinfo(u.tgt,q,ow,R);bool bud=u.tgt>>28==2;float r=PD[k].r;
+  int k=rng.n()%NPW;if(!mocOk(o,k))return;std::vector<int>w;for(size_t i=0;i<U.size();i++){V q;int ow;float R;if(U[i].on&&U[i].own==o&&U[i].type!=WORK&&U[i].tgt&&tinfo(U[i].tgt,q,ow,R)&&ow>=0&&ow<NEU&&ow!=o&&edge(U[i].p,U[i].tgt)<1700)w.push_back((int)i);}if(w.size()<(g.fac==3?5u:8u))return;Unit&u=U[w[rng.n()%w.size()]];V q;int ow;float R;tinfo(u.tgt,q,ow,R);bool bud=u.tgt>>28==2;float r=PD[k].r;
   bool tak=k==PW_OGIEN?bud||ilu(q,r,o,0)>=12:k==PW_TRZES?bud:k==PW_LECZ?ilu(q=u.p,r,o,1,1)>=10:k==PW_SZAL?ilu(q=u.p,r,o,1)>=18:k==PW_LOD||k==PW_SEN?ilu(q,r,o,0)>=12:k==PW_KONTR?ilu(q,r,o,0)>=6:(q=u.p,bud||ilu(u.p,1500,o,0)>=10);if(tak)moc(o,k,q);}
  // --- AI ---
  void defend(int o,V p,int src){if(!src)return;for(size_t i=0;i<U.size();i++){Unit&u=U[i];if(u.on&&u.own==o&&u.type!=WORK&&u.ord==IDLE&&dist(u.p,p)<5000)order((int)i,AMOVE,p);}}
@@ -284,14 +294,16 @@ struct World{
   if(!any&&p.bJob<0){p.ore=std::max(p.ore,std::min(BD[KOP].ore,p.ore+5));p.wood=std::max(p.wood,std::min(BD[KOP].wood,p.wood+5));}} // bez kopalni: powolna pomoc, zeby nie utknac
  void ai(int o){Player&p=pl[o];int w=count(o,WORK,0),kop=0,kos=count(o,KOS,1),mg=count(o,MAG,1);bool orc=p.fac==3;if(orc)mg=1;for(auto&b:B)kop+=b.on&&b.own==o&&drop(b);int mk=time<330?2:time<600?3:diff+3;
   if(p.bReady&&!aiPlace(o))cancelB(o);
-  int want=-1;if(!kop)want=KOP;else if(p.cap-p.pop-qpop(o)<10&&p.cap<MAXP){bool tr=0;for(auto&b:B)tr|=b.on&&b.own==o&&b.ul>=0;int c=count(o,DOM,1)>=3?chata(o):-1;if(c<0)want=DOM;else if(!tr&&p.ore>=ULR&&p.wood>=ULD)ulepsz(o,c);}else if(!orc&&!kos)want=KOS;else if(kop<std::min(mk,2))want=KOP;else if(time>270&&!mg)want=MAG;else if(kop<mk)want=KOP;else if(time>240&&count(o,LES,1)<(time>700?2:1))want=LES;else if(!orc&&kos<2&&time>420)want=KOS;else if(time>360&&count(o,WIE,1)<std::min(TW,time>1000?2:1))want=WIE;
+  // orkowie: ulepszenie twierdzy, gdy uzbieraja nadwyzke
+  if(orc&&time>UTAI&&p.ore>=UTR&&p.wood>=UTD)for(size_t i=0;i<B.size();i++)if(B[i].on&&B[i].own==o&&B[i].type==HQ&&!B[i].lvl&&B[i].ul<0)ulepsz(o,(int)i);
+  int want=-1;if(!kop)want=KOP;else if(p.cap-p.pop-qpop(o)<10&&p.cap<MAXP){bool tr=0;for(auto&b:B)tr|=b.on&&b.own==o&&b.type==DOM&&b.ul>=0;int c=count(o,DOM,1)>=3?chata(o):-1;if(c<0)want=DOM;else if(!tr&&p.ore>=ULR&&p.wood>=ULD)ulepsz(o,c);}else if(!orc&&!kos)want=KOS;else if(kop<std::min(mk,2))want=KOP;else if(time>270&&!mg)want=MAG;else if(kop<mk)want=KOP;else if(time>240&&count(o,LES,1)<(time>700?2:1))want=LES;else if(!orc&&kos<2&&time>420)want=KOS;else if(time>360&&count(o,WIE,1)<std::min(TW,time>1000?2:1))want=WIE;
   if(want>=0&&p.bJob<0&&p.ore>=BD[want].ore&&p.wood>=BD[want].wood)startB(o,want);
   bool save=want>=0&&want!=DOM&&want!=WIE&&p.bJob<0&&(want==KOP||time<400);
   if(!save||time>400){int src=orc?HQ:KOS;if(has(o,src)&&p.q[src].size()<2){float r=rng.f();int t=time<200?(r<.5f?INF:r<.8f?ARCH:BEAST):(r<.2f?INF:r<.45f?ARCH:r<.6f?BEAST:r<.88f?GUARD:LORD);if(p.ore>kosR(t)+40&&p.wood>=kosD(t))train(o,t);}
    if(mg&&(!orc||time>300)&&p.q[orc?HQ:MAG].size()<(orc?2:1)&&p.ore>300){float r=rng.f();int t=r<.68f?MAGE:GOLEM;if(p.ore>=kosR(t)&&p.wood>=kosD(t))train(o,t);}
    if(time>300&&p.ore>650&&(orc||p.q[HQ].empty()))for(int h=0;h<8;h++)if(HF[h]==p.fac&&heroOk(o,HERO0+h)){train(o,HERO0+h);break;}}
   // fale ataku
-  float army=0;for(auto&u:U)if(u.on&&u.own==o&&u.type!=WORK&&u.ord!=AMOVE)army+=popJ(u.type);p.wave-=1;int need=(diff==0?8:diff==1?11:13)+p.waveN*4;need=std::min(need,std::max(8,std::min(46,(p.cap-w)*6/10)));
+  float army=0;for(auto&u:U)if(u.on&&u.own==o&&u.type!=WORK&&u.ord!=AMOVE)army+=popF(p.fac,u.type);p.wave-=1;int need=(diff==0?8:diff==1?11:13)+p.waveN*4;need=std::min(need,std::max(8,std::min(46,(p.cap-w)*6/10)));
   if((p.wave<=0&&army>=need)||(p.pop>=p.cap-3&&p.cap>=60&&army>30)){int t=-1;float bd=1e9f;for(size_t i=0;i<B.size();i++)if(B[i].on&&B[i].own!=o){float d=dist(B[i].p,p.start)*(B[i].type==HQ?.8f:1.f);if(d<bd)bd=d,t=(int)i;}if(t>=0){p.waveN++;p.wave=diff==0?240:diff==1?165:100;std::vector<int>w;for(size_t i=0;i<U.size();i++)if(U[i].on&&U[i].own==o&&U[i].type!=WORK)w.push_back((int)i);rozkaz(w,AMOVE,B[t].p);}}}
 };
 }
