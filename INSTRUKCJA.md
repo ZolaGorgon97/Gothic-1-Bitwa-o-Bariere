@@ -1,6 +1,6 @@
 # Instrukcja gry
 
-[English](MANUAL.md) · **Polski**
+[English](MANUAL.md) · **Polski** · [Deutsch](MANUAL.de.md) · [Русский](MANUAL.ru.md) · [Українська](MANUAL.uk.md)
 
 Instrukcja do wersji 3.7.1. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
 

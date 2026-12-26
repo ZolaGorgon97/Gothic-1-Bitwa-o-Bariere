@@ -23,6 +23,8 @@
 
 The installer contains no Gothic files. It builds the mod on your computer from your own copy of the game, which is why it takes a while. "Code → Download ZIP" and "Source code (zip)" are the source code only: you cannot install the mod from them.
 
+**How to play:** [game manual](MANUAL.md)
+
 ## Language
 
 On first launch the mod follows the language of Windows. To change it, choose "Options" (Polish: "Opcje") in the main menu and use the arrows in the "Language" (Polish: "Język") row. The voices stay as they are in your copy of Gothic.

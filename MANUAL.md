@@ -1,6 +1,6 @@
 # Game manual
 
-**English** · [Polski](INSTRUKCJA.md)
+**English** · [Polski](INSTRUKCJA.md) · [Deutsch](MANUAL.de.md) · [Русский](MANUAL.ru.md) · [Українська](MANUAL.uk.md)
 
 Manual for version 3.7.1.
 
