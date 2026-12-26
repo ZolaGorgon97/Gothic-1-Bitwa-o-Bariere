@@ -26,3 +26,7 @@ Najpierw zmień je na swoje.
 Sterowanie i zasady opisuje [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
 
 Gothic jest własnością jego twórców i wydawcy. Mod nie jest z nimi powiązany.
+
+## Licencja
+Kod moda i skrypty są dostępne na licencji [MIT](LICENSE). Licencja nie obejmuje Gothica: jego nazwy,
+postaci, modeli, tekstur, nagrań i muzyki ani paczek zbudowanych z plików gry.
