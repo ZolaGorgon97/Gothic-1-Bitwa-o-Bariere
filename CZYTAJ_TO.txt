@@ -42,6 +42,8 @@ Koszary i wieża magów szkolą całe oddziały. Liczba przy nazwie mówi, ilu i
 piechota 15, łucznicy 12, straż 10, bestie 9, magnaci i magowie 6. Golem i bohater są sami.
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
+Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
+Oddziały Nowego Obozu mają o 5% więcej zdrowia i siły.
 Kliknięcie jednego żołnierza zaznacza cały oddział. Kilka oddziałów ustawia się w linii,
 łucznicy i magowie za piechotą. Pasek nad banerem pokazuje zdrowie całego oddziału.
 
