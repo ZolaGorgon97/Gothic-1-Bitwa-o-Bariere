@@ -21,11 +21,12 @@ Zniszcz twierdze wszystkich wrogów. Tracisz ostatnią twierdzę - przegrywasz.
 KONIEC MECZU
 Po meczu zobaczysz wykresy: armia, surowce, zabici i budynki, każdy gracz swoim kolorem.
 Najedź myszką na wykres, żeby odczytać wartości z danej minuty. Po wygranej możesz kliknąć
-"Graj dalej" i zostać na mapie.
+"Graj dalej" i zostać na mapie. Mecz skończy się wtedy dopiero, gdy stracisz ostatnią twierdzę.
 
 POSTERUNKI
 Na każdej mapie stoją flagi. Postaw przy niej wojsko na 10 sekund, a będzie Twoja (kopacze i
 przywołane stwory nie przejmują). Gdy przy fladze stoją dwie strony, przejmowanie czeka.
+Blisko każdej flagi leży bryła rudy, więc warto postawić tam kopalnię.
 Wokół swojej flagi możesz budować. Zaznacz ją i naciśnij U, żeby za 900 rudy i 700 drewna zrobić
 z niej drugą twierdzę. Przejęcie flagi przez wroga przerywa budowę. Po zniszczonej twierdzy
 zostaje niczyja flaga. Przegrywasz dopiero po stracie ostatniej twierdzy.
@@ -69,7 +70,7 @@ Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
 Magowie, guru i szamani sami leczą: każdy co około 8 s najciężej rannego sojusznika w pobliżu.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
-Oddziały Nowego Obozu biją o 56% mocniej, ale mają o 35% mniej zdrowia.
+Oddziały Nowego Obozu biją o 46% mocniej, ale mają o 35% mniej zdrowia.
 Kliknięcie jednego żołnierza zaznacza cały oddział. Kilka oddziałów ustawia się w linii,
 łucznicy i magowie za piechotą. Pasek nad banerem pokazuje zdrowie całego oddziału.
 
@@ -104,7 +105,7 @@ Twierdzę też można ulepszyć: zaznacz ją i kliknij przycisk albo naciśnij U
 - Obóz na Bagnie (3 poziomy): każdy daje wojownikom i bohaterom barierę wartą 10% ich zdrowia.
   Ciosy zdejmują najpierw barierę (niebieski pasek). Po 6 s bez ciosów sama się odnawia.
 - Orkowie: raz, za 900 rudy i 700 drewna: 9 kopaczy zamiast 3.
-Ty nie masz ogólnego limitu populacji, komputer zatrzymuje się na 100.
+Twój limit populacji rośnie najwyżej do 300, a komputera do 100.
 
 MOCE
 Są darmowe, ale się odnawiają. Odblokowuje je wieża magów (Komnata Magów, Chata Guru). Gdy ją
@@ -120,14 +121,15 @@ Demona nie da się już wyszkolić, jest tylko mocą. Przywołani nie zajmują p
 KONSOLA
 Wpisz komendę i naciśnij Enter. Strzałka w górę przywraca ostatnią, Esc zamyka.
 marvin                   +5000 rudy i drewna (albo tyle, ile wpiszesz: marvin 800)
-gomez                    +50 do limitu populacji (albo np. gomez 20)
+gomez                    +50 do limitu populacji, najwyżej do 300 (albo np. gomez 20)
 pomoc                    lista komend
 
 ZASADY
 - Każdy gracz zaczyna z jedną twierdzą. Następne powstają tylko z przejętych posterunków.
 - Kwatera każdej frakcji jest też rafinerią, wyznacza strefę budowy i szkoli bohaterów.
-- Każda kwatera i kopalnia ma własną strefę oraz 3 kopaczy. Kopacze pojawiają się sami,
-  za darmo (także ponad limit populacji), i sami zbierają rudę oraz drewno.
+- Robotnicy dzielą się na kopaczy i leśników. Pojawiają się sami i za darmo, także ponad limit
+  populacji.
+- Każda kwatera i kopalnia ma własną strefę oraz 3 kopaczy, którzy wydobywają tylko rudę.
   Rudę odkuwają kilofem prosto z bryły magicznej rudy.
   Strefę widać przy stawianiu kopalni i po jej zaznaczeniu.
 - Dom podnosi limit populacji o 10, a ulepszony o 30.
@@ -136,9 +138,10 @@ ZASADY
 - Koszary: piechota, łucznicy, wilki, strażnicy, magnaci.
 - Wieża magów lub chata guru: magowie i golemy.
 - Orkowie nie mają koszar ani chaty szamanów: wszystko szkoli Kwatera wodza.
-  Szkoli o 60% szybciej, bo zastępuje trzy budynki.
-- Chata leśniczego: 2 leśniczych sadzi i ścina drzewa w swojej strefie (do 26 drzew).
-  Sadzonka dorasta około 70 sekund. Leśniczy pojawiają się sami i za darmo.
+  Szkoli dwa oddziały naraz, każdy o 50% szybciej, bo zastępuje trzy budynki.
+- Chata leśniczego: 3 leśników sadzi i ścina drzewa w swojej strefie (do 26 drzew). To główne
+  źródło drewna, więc postaw ją na początku, blisko lasu. Kosztuje tylko 80 rudy.
+  Sadzonka dorasta około 70 sekund.
 - Magowie i bohaterowie rzucający czary rażą obszar: w środku pełna siła, na brzegu połowa.
   Swoich nie ranią.
 - Mgła wojny: czarne miejsca są nieodkryte, w przyciemnionych nie widać wrogich jednostek.

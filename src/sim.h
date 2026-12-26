@@ -9,7 +9,7 @@ namespace sim{
 enum{HQ,DOM,KOP,KOS,MAG,LES,WIE,FLA,NB}; enum{WORK,INF,ARCH,BEAST,GUARD,LORD,MAGE,GOLEM,DEMON,WILK,SCIER,KRETO,JASZ,ZEB,TOPI,CIEN,WAZ,KRWIO,SZKIEL,ZOMBI,HERO0,NT=HERO0+8};
 enum{IDLE,MOVE,AMOVE,ATTACK,GORE,GWOOD,RET,PLANT}; const int CELL=200,MAXG=182;
 struct BDef{const char*name;int hp,size,ore,wood;float time;int icon;const char*desc;};
-static const BDef BD[NB]={{"Kwatera główna",3200,10,900,700,60,0,"Rafineria, strefa budowy, bohaterowie"},{"Dom",700,4,40,120,14,1,"+10 do limitu populacji"},{"Kopalnia",1200,6,100,150,18,2,"3 kopaczy pracujących w strefie"},{"Koszary",1500,6,180,220,25,3,"Piechota, łucznicy, bestie, straż"},{"Wieża magów",1000,4,350,250,32,4,"Magowie, golemy i moce"},{"Chata leśniczego",700,5,40,100,16,5,"2 leśniczych: sadzą i ścinają drzewa"},{"Wieża strażnicza",550,3,120,160,18,6,"Strzela do 3 wrogów naraz"},{"Posterunek",1000,4,0,0,0,7,"Strefa budowy wokół flagi"}};
+static const BDef BD[NB]={{"Kwatera główna",3200,10,900,700,60,0,"Rafineria, strefa budowy, bohaterowie"},{"Dom",700,4,40,120,14,1,"+10 do limitu populacji"},{"Kopalnia",1200,6,100,150,18,2,"3 kopaczy wydobywa rudę w strefie"},{"Koszary",1500,6,180,220,25,3,"Piechota, łucznicy, bestie, straż"},{"Wieża magów",1000,4,350,250,32,4,"Magowie, golemy i moce"},{"Chata leśniczego",700,5,80,0,14,5,"Jedyne źródło drewna: 3 leśników"},{"Wieża strażnicza",550,3,120,160,18,6,"Strzela do 3 wrogów naraz"},{"Posterunek",1000,4,0,0,0,7,"Strefa budowy wokół flagi"}};
 struct UDef{int hp,dmg;float range,cd,speed;int ore,wood;float time;int pop,from,icon;bool rng;};
 static const UDef UD[NT]={{70,5,130,1.2f,330,50,0,8,1,KOP,5,0},{130,14,150,1.1f,340,60,20,9,1,KOS,6,0},{85,12,1500,1.6f,340,60,60,11,1,KOS,7,1},{95,13,150,.8f,520,75,0,8,1,KOS,8,0},{240,24,160,1.1f,320,140,40,16,2,KOS,9,0},{360,38,170,1.1f,330,260,60,24,3,KOS,10,0},
  {110,34,1400,2.2f,310,220,40,20,2,MAG,11,1},{620,46,200,1.9f,230,320,80,30,4,MAG,13,0},{480,58,220,1.5f,380,420,60,36,5,MAG,14,0},
@@ -43,7 +43,7 @@ struct Unit{int kto=0,wz=0;bool on=0;int gen=0,type=0,own=0,hp=0,maxhp=0;V p{},g
 // oddzialy: liczebnosc, szerokosc szeregu i wartosc w dawnych pojedynczych zolnierzach (koszt, populacja, sila)
 inline int ile(int t){static const int Q[]={1,15,12,9,10,6,6};return t<=MAGE?Q[t]:1;} inline int szer(int t){static const int Q[]={1,5,6,3,5,3,3};return t<=MAGE?Q[t]:4;}
 // Nowy Oboz: zaprawieni w walce, oddzialy maja wiecej zdrowia i sily (dobrane w balans.sh)
-static float HARTD=1.56f,HARTH=.65f; // szklana armata: obrazenia i zdrowie
+static float HARTD=1.46f,HARTH=.65f; // szklana armata: obrazenia i zdrowie
 // ulepszenia twierdzy po 3 poziomy: Nowy Oboz +UND obrazen calego wojska, Stary Oboz stale dostawy od krola
 static float LECZ=60;static const float LECT=8,LECR=1000; // leczenie: zdrowie na maga (razy jego sila), co ile sekund, zasieg
 static float BARP=.1f;static const float BARC=6,BARN=8;static const int UBR[3]={300,500,750},UBW[3]={200,350,500}; // Bagno: bariera BARP zdrowia za poziom; wraca po BARC s bez ciosow, pelna w BARN s
@@ -135,7 +135,12 @@ struct World{
    float r=1e9f;for(auto&o:O)r=std::min(r,dist(p,o.p));K.push_back({x,z,p,(hi-lo)*8+std::max(0.f,r-2600)*.6f+std::max(0.f,900-odDrogi(p))});}
   auto daj=[&](auto cena){int bi=-1;float bd=1e9f;for(size_t i=0;i<K.size();i++){bool ok=1;for(auto&b:B)ok&=dist(b.p,K[i].p)>=5200;if(!ok)continue;float c=cena(K[i].p);if(c>=1e8f)continue;c+=K[i].w;if(c<bd)bd=c,bi=(int)i;}if(bi<0)return false;addB(NEU,FLA,K[bi].x-2,K[bi].z-2);return true;};
   for(int i=0;i<np;i++)daj([&](V p){float a=dist(p,pl[i].start),w=1e9f;for(int k=0;k<np;k++)if(k!=i)w=std::min(w,dist(p,pl[k].start));return w<a+900?1e9f:fabsf(a-6800)*1.5f;}); // blizszy kazdemu graczowi
-  for(int k=0,n=map==4?4:np==2?1:2;k<n;k++)daj([&](V p){float a=1e9f,b=1e9f;for(int i=0;i<np;i++){float d=dist(p,pl[i].start);if(d<a)b=a,a=d;else b=std::min(b,d);}return (b-a)*1.5f;});} // sporne, po rowno od dwoch graczy
+  for(int k=0,n=map==4?4:np==2?1:2;k<n;k++)daj([&](V p){float a=1e9f,b=1e9f;for(int i=0;i<np;i++){float d=dist(p,pl[i].start);if(d<a)b=a,a=d;else b=std::min(b,d);}return (b-a)*1.5f;}); // sporne, po rowno od dwoch graczy
+  // kazda flaga ma bryle rudy w zasiegu przyszlej twierdzy i kopalni: gdy brakuje, dostawiamy ja obok placu
+  for(size_t f=0;f<B.size();f++){V c=B[f].p;float r=1e9f;for(auto&o:O)r=std::min(r,dist(o.p,c));if(r<=2400)continue;int bx=-1,bz=0;float bd=1e9f;
+   for(int z=int(c.z/CELL)-12;z<=int(c.z/CELL)+12;z++)for(int x=int(c.x/CELL)-12;x<=int(c.x/CELL)+12;x++){V p{(x+.5f)*CELL,(z+.5f)*CELL};float e=dist(p,c);if(e<1700||e>2350||x<6||z<6||x>=G-6||z>=G-6)continue;bool ok=1;for(int b=z-3;b<=z+3&&ok;b++)for(int a=x-3;a<=x+3&&ok;a++)ok=!ter(a,b)&&!blk[b][a]&&d[b*G+a];for(auto&b:B)ok&=!wPlacu(b,x-2,z-2)&&!wPlacu(b,x+2,z-2)&&!wPlacu(b,x-2,z+2)&&!wPlacu(b,x+2,z+2);if(!ok)continue;
+    float lo=1e9f,hi=-1e9f;for(int b=-2;b<=2;b++)for(int a=-2;a<=2;a++){float h=wys({p.x+a*CELL,p.z+b*CELL});lo=std::min(lo,h);hi=std::max(hi,h);}float q=(hi-lo)*6+fabsf(e-2000)+std::max(0.f,650-odDrogi(p))*2;if(q<bd)bd=q,bx=x,bz=z;}
+   if(bx>=0)ore({(bx+.5f)*CELL,(bz+.5f)*CELL});}}
  void przejmij(Bld&b,int o){int st=b.own;b.own=o;b.zaj=0;b.zajO=-1;b.sporny=0;b.ul=-1;b.hasRally=0;b.hp=b.maxhp;ev(EV_FLAGA,b.p,o,st);}
  void flagi(float dt){for(size_t i=0;i<B.size();i++){Bld&b=B[i];if(!b.on||b.type!=FLA)continue;int n[4]={0,0,0,0};for(auto&u:U)if(u.on&&u.own<np&&u.type!=WORK&&u.zycie<=0&&dist(u.p,b.p)<FLR)n[u.own]++;int k=-1,ile=0;for(int o=0;o<np;o++)if(n[o])k=o,ile++;b.sporny=ile>1;
    if(ile==1&&k!=b.own){if(b.zajO!=k)b.zajO=k,b.zaj=0;if((b.zaj+=dt/FLT)>=1)przejmij(b,k);}else if(ile<2&&b.zaj>0&&(b.zaj-=dt/FLT)<=0)b.zaj=0,b.zajO=-1;}}
@@ -150,7 +155,7 @@ struct World{
   for(int i=0;i<np;i++){V s=pl[i].start;float dx=c.x-s.x,dz=c.z-s.z,l=len(dx,dz);dx/=l;dz/=l;grove({s.x+dz*3300+dx*400,s.z-dx*3300+dz*400},1000,34);grove({s.x-dx*900-dz*3200,s.z-dz*900+dx*3200},900,24);}
   int n=m==4?34:np==2?9:np*4;for(int i=0;i<n;i++){V g{rng.r(.1f,.9f)*S,rng.r(.1f,.9f)*S};bool ok=1;for(int k=0;k<np;k++)if(dist(g,pl[k].start)<3800)ok=0;for(auto&l:L)if(dist(g,l.p)<900)ok=0;if(ok)grove(g,rng.r(500,1000),14);}
   for(int i=0;i<np;i++){V s=pl[i].start;addB(i,HQ,int(s.x/CELL)-5,int(s.z/CELL)-5);float dx=c.x-s.x,dz=c.z-s.z,l=len(dx,dz);for(int k=0;k<3;k++)addU(i,WORK,{s.x+dx/l*1500+(k-1)*160,s.z+dz/l*1500});oddzial(i,INF,{s.x+dx/l*1800,s.z+dz/l*1800});recount(i);}}
- void recount(int i){int c=0;float p=0;for(auto&b:B)if(b.on&&b.own==i)c+=b.type==HQ?20:b.type==DOM?(b.lvl?DOMP*3:DOMP):0;for(auto&u:U)if(u.on&&u.own==i&&u.zycie<=0)p+=popF(pl[i].fac,u.type);pl[i].cap=(pl[i].human?c:std::min(c,MAXP))+pl[i].capB;pl[i].pop=(int)ceilf(p-.01f);}
+ void recount(int i){int c=0;float p=0;for(auto&b:B)if(b.on&&b.own==i)c+=b.type==HQ?20:b.type==DOM?(b.lvl?DOMP*3:DOMP):0;for(auto&u:U)if(u.on&&u.own==i&&u.zycie<=0)p+=popF(pl[i].fac,u.type);pl[i].cap=pl[i].human?std::min(c+pl[i].capB,300):std::min(c,MAXP)+pl[i].capB; /* gracz najwyzej 300, komputer MAXP */pl[i].pop=(int)ceilf(p-.01f);}
  int qpop(int i){int n=0;for(auto&q:pl[i].q)for(auto&j:q)n+=popS(j.type);return n;}
  int count(int own,int type,bool bld){int n=0;if(bld){for(auto&b:B)n+=b.on&&b.own==own&&b.type==type;}else for(auto&u:U)n+=u.on&&u.own==own&&u.type==type;return n;}
  int prod(int own,int t){int f=UD[t].from;return (f==KOS||f==MAG)&&pl[own].fac==3?HQ:f;}      // orkowie: kwatera = koszary i chata szamanow
@@ -160,6 +165,7 @@ struct World{
  int queued(int own,int t){int n=0;for(auto&q:pl[own].q)for(auto&j:q)n+=j.type==t;return n;}
  bool canBld(int own,int b){return b!=HQ&&b!=FLA&&!(pl[own].fac==3&&(b==KOS||b==MAG));}
  // --- polecenia gracza ---
+ int slots(int own,int b){return pl[own].fac==3&&b==HQ?2:1;} // orkowie szkola dwa oddzialy naraz
  bool train(int own,int t){if(t==WORK||(t>=DEMON&&t<HERO0))return 0;Player&p=pl[own];int b=prod(own,t);if(!p.alive||!has(own,b)||!heroOk(own,t)||p.q[b].size()>=8)return 0;if(p.pop+qpop(own)+popS(t)>p.cap){ev(EV_POP,p.start,own);return 0;}if(p.ore<kosR(t)||p.wood<kosD(t)){ev(EV_NOMONEY,p.start,own);return 0;}p.ore-=kosR(t);p.wood-=kosD(t);p.q[b].push_back({t,0});return 1;}
  bool untrain(int own,int t){Player&p=pl[own];auto&q=p.q[prod(own,t)];for(int i=(int)q.size()-1;i>=0;i--)if(q[i].type==t){q.erase(q.begin()+i);p.ore+=kosR(t);p.wood+=kosD(t);return 1;}return 0;}
  int MAXP=100; // limit populacji komputera; gracz nie ma ogolnego limitu
@@ -170,10 +176,10 @@ struct World{
  bool startB(int own,int b){Player&p=pl[own];if(!p.alive||p.bJob>=0||!canBld(own,b)||!has(own,HQ))return 0;if(p.ore<BD[b].ore||p.wood<BD[b].wood){ev(EV_NOMONEY,p.start,own);return 0;}p.ore-=BD[b].ore;p.wood-=BD[b].wood;p.bJob=b;p.bT=0;p.bReady=0;return 1;}
  void cancelB(int own){Player&p=pl[own];if(p.bJob<0)return;p.ore+=BD[p.bJob].ore;p.wood+=BD[p.bJob].wood;p.bJob=-1;p.bReady=0;}
  float AOE=220,TRANGE=2100,TCD=1.5f;int TDMG=16,TW=1,MOCE=1;static constexpr int TCEL=3; // magia obszarowa; wieza straznicza
- float ORKQ=2; // kwatera orkow zastepuje koszary i chate szamanow, wiec szkoli szybciej
- static constexpr float ZONE=4800,MZONE=4100,OREZ=2600;static constexpr float LZONE=2600;static constexpr int CREW=3,CREWU=6,LCREW=2,LTREES=26; // strefa budowy; strefa kopalni; zasieg bryly rudy; kopaczy na kopalnie; dodatkowi po ulepszeniu twierdzy orkow
+ float ORKQ=1.5f; // kwatera orkow zastepuje koszary i chate szamanow, wiec szkoli szybciej
+ static constexpr float ZONE=4800,MZONE=4100,OREZ=2600;static constexpr float LZONE=2600;static constexpr int CREW=3,CREWU=6,LTREES=26;static inline int LCREW=3; // strefa budowy; strefa kopalni; zasieg bryly rudy; kopaczy na kopalnie; dodatkowi po ulepszeniu twierdzy orkow
  float UTAI=240; // od kiedy komputer ulepsza twierdze orkow
- float RUDR=440,RUDT=1.f;int RUDW=13; // kopanie: odleglosc od srodka bryly, czas uderzenia, ruda z uderzenia
+ float RUDR=440,RUDT=1.f;int RUDW=5; // kopanie: odleglosc od srodka bryly, czas uderzenia, ruda z uderzenia
  bool cellOk(int own,int type,int x,int z){if(x<1||z<1||x>G-2||z>G-2||blk[z][x]||ter(x,z))return 0;for(auto&b:B)if(b.on&&wPlacu(b,x,z))return 0;V c{(x+.5f)*CELL,(z+.5f)*CELL};if(type==HQ){for(auto&b:B)if(b.on&&b.own!=own&&dist(b.p,c)<3500)return 0;return 1;}for(auto&b:B)if(b.on&&b.own==own&&(b.type==HQ?dist(b.p,c)<ZONE:b.type==FLA&&dist(b.p,c)<OZONE))return 1;return 0;}
  bool canPlace(int own,int type,int cx,int cz){int s=BD[type].size;for(int z=cz;z<cz+s;z++)for(int x=cx;x<cx+s;x++)if(!cellOk(own,type,x,z))return 0;for(auto&u:U)if(u.on&&u.own!=own&&u.p.x>cx*CELL&&u.p.x<(cx+s)*CELL&&u.p.z>cz*CELL&&u.p.z<(cz+s)*CELL)return 0;return 1;}
  bool place(int own,int cx,int cz){Player&p=pl[own];if(p.bJob<0||!p.bReady||!canPlace(own,p.bJob,cx,cz))return 0;int i=addB(own,p.bJob,cx,cz);ev(EV_BUILT,B[i].p,own,p.bJob);p.bJob=-1;p.bReady=0;recount(own);return 1;}
@@ -255,7 +261,7 @@ struct World{
  void gather(int i,float dt){Unit&u=U[i];Bld*mb=gb(u.mine);if(!mb){u.ord=IDLE;u.path.clear();return;}
   if(u.ord==RET){int d=u.mine;if(edge(u.p,d)<170){(u.ctype?pl[u.own].wood:pl[u.own].ore)+=u.carry;pl[u.own].zeb+=u.carry;u.carry=0;int o=u.lastOrd,r=u.lastRes;if(o==GWOOD&&(r<0||r>=(int)T.size()||T[r].wood<=0||dist(T[r].p,gb(d)->p)>MZONE))r=zoneTree(gb(d)->p,u.p);if(u.fores)u.ord=IDLE,u.path.clear();else order(i,o,u.p,0,r);}else walk(u,gb(d)->p,dt);return;}
   if(u.ord==PLANT){if(dist(u.p,u.goal)<290){u.path.clear();u.dir=atan2f(u.goal.x-u.p.x,u.goal.z-u.p.z);u.work+=dt;u.atk=.3f;if(u.work>2.5f){plant(u.goal);u.ord=IDLE;}}else if(walk(u,u.goal,dt)||(u.back+=dt)>20)u.ord=IDLE,u.path.clear();return;}
-  if(u.carry>=(u.ctype?42:50)){u.lastOrd=u.ord;u.lastRes=u.res;int r=u.res;order(i,RET,u.p,0,r);return;}
+  if(u.carry>=(u.ctype?42:RUDW*4)){u.lastOrd=u.ord;u.lastRes=u.res;int r=u.res;order(i,RET,u.p,0,r);return;}
   if(u.ord==GWOOD){if(u.res<0||u.res>=(int)T.size()||T[u.res].wood<=0||dist(T[u.res].p,mb->p)>zoneR(*mb)){if(u.fores&&u.carry){int r=u.res;order(i,RET,u.p,0,r);return;}u.res=zoneTree(mb->p,u.p,zoneR(*mb));u.path.clear();if(u.res<0){u.ord=IDLE;return;}}Tree&t=T[u.res];if(dist(u.p,t.p)<290){u.stuck=0;u.path.clear();u.dir=atan2f(t.p.x-u.p.x,t.p.z-u.p.z);u.work+=dt;u.atk=.3f;if(u.work>1.0f){u.work=0;t.hit=.3f;if(u.ctype!=1)u.carry=0;u.ctype=1;int w=std::min(14,t.wood);u.carry+=w;ev(EV_CHOP,t.p);cut(t,w,u.p);}}else if(walk(u,t.p,dt)){u.work+=1;if(u.work>25){u.work=0;float a=rng.r(0,6.283f),r=rng.r(0,zoneR(*mb));u.res=zoneTree(mb->p,{mb->p.x+cosf(a)*r,mb->p.z+sinf(a)*r},zoneR(*mb));}}return;}
   // ruda: kopacz podchodzi do bryly na wlasne miejsce i odkuwa ja kilofem, uderzenie po uderzeniu
   if(u.res<0)u.res=zoneOre(mb->p);if(u.res<0){u.ord=IDLE;return;}V o=O[u.res].p;float od=dist(u.p,o);
@@ -281,7 +287,7 @@ struct World{
    if(!n){b.cd=.25f;continue;}b.cd=TCD;for(int j=0;j<n;j++){V q=U[c[j]].p;P.push_back({b.p,uref(c[j]),q,0,std::max(.15f,dist(b.p,q)/2600),std::max(1,int(TDMG*.6f*(.85f+.3f*rng.f()))),0,b.own,bref((int)i),0,700});}ev(EV_SHOT,b.p,ARCH,-1-b.own);}
   flagi(dt);for(auto&b:B)if(b.on){b.age+=dt;if(b.ul>=0&&(b.ul+=dt)>=ulT(b)){b.ul=-1;if(b.type==FLA){twierdza(int(&b-&B[0]));continue;}b.lvl++;if(b.type==HQ){int&w=pl[b.own].ulv;w=std::max(w,b.lvl);if(pl[b.own].fac<3)for(auto&q:B)if(q.on&&q.own==b.own&&q.type==HQ)q.lvl=w;}if(b.type==DOM)b.hp+=b.maxhp,b.maxhp*=2;recount(b.own);ev(EV_ULEP,b.p,b.own,b.type);}if(b.hurt>0)b.hurt-=dt;else if(b.hp<b.maxhp){b.hurt=.5f;b.hp=std::min(b.maxhp,b.hp+b.maxhp/200);}}
   for(int i=0;i<np;i++){Player&p=pl[i];if(!p.alive)continue;if(p.bJob>=0&&!p.bReady){p.bT+=dt;if(p.bT>=BD[p.bJob].time){p.bReady=1;ev(EV_READY,p.start,i,p.bJob);}}
-   for(int b=0;b<NB;b++){auto&q=p.q[b];if(q.empty())continue;q[0].t+=dt*(p.fac==3&&b==HQ?ORKQ:p.fac==0?1+KROLS*p.ulv:1.f)*(1+.5f*std::max(0,count(i,b,1)-1));if(q[0].t>=czasS(q[0].type)){int t=q[0].type;q.erase(q.begin());spawn(i,t,b);}}
+   for(int b=0;b<NB;b++){auto&q=p.q[b];for(int k=std::min((int)q.size(),slots(i,b))-1;k>=0;k--){q[k].t+=dt*(p.fac==3&&b==HQ?ORKQ:p.fac==0?1+KROLS*p.ulv:1.f)*(1+.5f*std::max(0,count(i,b,1)-1));if(q[k].t>=czasS(q[k].type)){int t=q[k].type;q.erase(q.begin()+k);spawn(i,t,b);}}}
    if(p.fac==0&&p.ulv&&(p.krol+=dt)>=KROLT){p.krol=0;p.ore+=KROLR*p.ulv;p.wood+=KROLD*p.ulv;p.zeb+=(KROLR+KROLD)*p.ulv;ev(EV_KROL,p.start,i,p.ulv);} // dostawa od krola
    p.think-=dt;if(p.think<=0){p.think=1;workers(i);if(!p.human){ai(i);if(MOCE)aiMoce(i);}}for(int k=0;k<NPW;k++)if(p.pcd[k]>0)p.pcd[k]-=dt;}}
  void spawn(int own,int t,int b){int bi=-1,n=0;for(size_t i=0;i<B.size();i++)if(B[i].on&&B[i].own==own&&B[i].type==b&&(bi<0||rng.n()%++n==0||B[i].hasRally))bi=(int)i;if(bi<0)return;Bld&h=B[bi];float R=BD[b].size*CELL*.5f+110;V c{S*.5f,S*.5f};float dx=c.x-h.p.x,dz=c.z-h.p.z,l=std::max(1.f,len(dx,dz));int u=oddzial(own,t,{h.p.x+dx/l*R*1.2f,h.p.z+dz/l*R*1.2f});if(u<0)return;recount(own);ev(EV_NEW,U[u].p,own,t);
@@ -312,32 +318,28 @@ struct World{
  void defend(int o,V p,int src){if(!src)return;for(size_t i=0;i<U.size();i++){Unit&u=U[i];if(u.on&&u.own==o&&u.type!=WORK&&u.ord==IDLE&&dist(u.p,p)<5000)order((int)i,AMOVE,p);}}
  bool aiPlace(int o){Player&p=pl[o];int b=p.bJob,s=BD[b].size;V h=p.start;for(auto&x:B)if(x.on&&x.own==o&&x.type==HQ)h=x.p;if(b==KOP){float bd=1e9f;V a=h;for(auto&x:B)if(x.on&&x.own==o&&(x.type==HQ||x.type==FLA)){int k=nearOre(x.p);if(k<0)continue;float c=dist(x.p,O[k].p)+(x.type==FLA?2500:0);if(x.type==FLA&&c>6000)continue;for(auto&y:B)if(y.on&&y.own==o&&drop(y)&&dist(y.p,O[k].p)<MZONE)c+=3000;if(c<bd)bd=c,a={O[k].p.x*.5f+x.p.x*.5f,O[k].p.z*.5f+x.p.z*.5f};}h=a;}
   if(b==WIE){float dx=S*.5f-h.x,dz=S*.5f-h.z,l=std::max(1.f,len(dx,dz));float a=(count(o,WIE,1)%3-1)*.6f;h={h.x+(dx*cosf(a)-dz*sinf(a))/l*2500,h.z+(dx*sinf(a)+dz*cosf(a))/l*2500};}
-  float bd=1e18f;int bx=-1,bz=0;int cx=int(h.x/CELL)-s/2,cz=int(h.z/CELL)-s/2;for(int z=cz-20;z<=cz+20;z++)for(int x=cx-20;x<=cx+20;x++){if(!canPlace(o,b,x,z))continue;bool gap=1;for(int k=-1;k<=s&&gap;k++)if(!fr(x+k,z-1)||!fr(x+k,z+s)||!fr(x-1,z+k)||!fr(x+s,z+k))gap=0;if(!gap)continue;V c{(x+s*.5f)*CELL,(z+s*.5f)*CELL};float d=dist(c,h);for(auto&q:O)if(dist(q.p,c)<1000)d+=3000;if(b==KOP){if(zoneOre(c)<0)d+=4000;int nt=0;for(auto&t:T)nt+=t.wood>0&&dist(t.p,c)<=MZONE;d+=std::max(0,16-nt)*150.f;}if(d<bd)bd=d,bx=x,bz=z;}return bx>=0&&place(o,bx,bz);}
+  float bd=1e18f;int bx=-1,bz=0;int cx=int(h.x/CELL)-s/2,cz=int(h.z/CELL)-s/2;for(int z=cz-20;z<=cz+20;z++)for(int x=cx-20;x<=cx+20;x++){if(!canPlace(o,b,x,z))continue;bool gap=1;for(int k=-1;k<=s&&gap;k++)if(!fr(x+k,z-1)||!fr(x+k,z+s)||!fr(x-1,z+k)||!fr(x+s,z+k))gap=0;if(!gap)continue;V c{(x+s*.5f)*CELL,(z+s*.5f)*CELL};float d=dist(c,h);for(auto&q:O)if(dist(q.p,c)<1000)d+=3000;if(b==KOP){if(zoneOre(c)<0)d+=4000;}if(b==LES){int nt=0;for(auto&t:T)nt+=t.wood>0&&dist(t.p,c)<=LZONE;d+=std::max(0,22-nt)*200.f;for(auto&y:B)if(y.on&&y.own==o&&y.type==LES&&dist(y.p,c)<LZONE)d+=2500;}if(d<bd)bd=d,bx=x,bz=z;}return bx>=0&&place(o,bx,bz);}
  // kazda kopalnia i kwatera ma wlasna strefe i zaloge CREW kopaczy; braki uzupelnia sama i za darmo
  void workers(int o){Player&p=pl[o];int w=0;bool any=0;
   for(size_t i=0;i<U.size();i++){Unit&u=U[i];if(!u.on||u.own!=o||u.type!=WORK)continue;w+=!u.fores;if(auto*h=gb(u.mine))if((h->type==LES)==u.fores)continue;u.mine=0;float bd=1e9f;
    for(size_t k=0;k<B.size();k++)if(B[k].on&&B[k].own==o&&crewed(B[k])&&(B[k].type==LES)==u.fores&&crew(bref((int)k))<cmax(B[k])){float d=dist(u.p,B[k].p);if(d<bd)bd=d,u.mine=bref((int)k);}if(u.mine)u.ord=IDLE,u.res=-1,u.path.clear();else u.fores=0;}
   for(size_t k=0;k<B.size();k++){Bld&b=B[k];if(!b.on||b.own!=o||!crewed(b))continue;any|=drop(b);int m=bref((int)k);if(crew(m)>=cmax(b)){b.rec=0;continue;}b.rec+=1;if(b.rec<UD[WORK].time)continue;b.rec=0;
    V c{S*.5f,S*.5f};float R=BD[b.type].size*CELL*.5f+130,dx=c.x-b.p.x,dz=c.z-b.p.z,l=std::max(1.f,len(dx,dz));V q{b.p.x+dx/l*R*1.2f,b.p.z+dz/l*R*1.2f};int u=addU(o,WORK,q);if(u<0)continue;U[u].mine=m;U[u].fores=b.type==LES;w+=!U[u].fores;recount(o);ev(EV_NEW,U[u].p,o,WORK);}
-  int nw=0;for(auto&u:U)if(u.on&&u.own==o&&u.type==WORK&&!u.fores){int k=u.ord==RET?u.lastOrd:u.ord;nw+=k==GWOOD;}
-  float wf=std::max(.2f,std::min(.8f,.45f+(p.ore-p.wood)/1500.f));int wn=int(w*wf+.5f);
   for(size_t i=0;i<U.size();i++){Unit&u=U[i];if(!u.on||u.own!=o||u.type!=WORK)continue;Bld*b=gb(u.mine);if(!b||u.ord==RET)continue;
    if(u.fores){if(u.ord!=IDLE)continue;if(u.carry){order((int)i,RET,u.p);continue;}V q;bool sp=treesIn(b->p,LZONE,1)<LTREES&&spot(b->p,q);int t=zoneTree(b->p,u.p,LZONE);
     if(sp&&(u.lastJob!=PLANT||t<0)){order((int)i,PLANT,q);u.back=0;u.lastJob=PLANT;}else if(t>=0){order((int)i,GWOOD,u.p,0,t);u.lastJob=GWOOD;}continue;}
-   bool idle=u.ord!=GORE&&u.ord!=GWOOD;if(!idle&&u.carry)continue;int k=zoneOre(b->p),t=-1;
-   if(idle||(u.ord==GORE&&nw<wn))if(nw<wn||k<0)t=zoneTree(b->p,u.p);
-   if(t>=0){order((int)i,GWOOD,u.p,0,t);nw++;}else if(k>=0&&(idle||(u.ord==GWOOD&&nw>wn))){if(!idle)nw--;order((int)i,GORE,u.p,0,k);}}
+   if(u.ord==GORE)continue;int k=zoneOre(b->p);if(k>=0)order((int)i,GORE,u.p,0,k);} // kopacze tylko od rudy, drewno zbieraja lesnicy
   if(!any&&p.bJob<0){p.ore=std::max(p.ore,std::min(BD[KOP].ore,p.ore+5));p.wood=std::max(p.wood,std::min(BD[KOP].wood,p.wood+5));}} // bez kopalni: powolna pomoc, zeby nie utknac
  void ai(int o){Player&p=pl[o];int w=count(o,WORK,0),kop=0,kos=count(o,KOS,1),mg=count(o,MAG,1);bool orc=p.fac==3;if(orc)mg=1;for(auto&b:B)kop+=b.on&&b.own==o&&drop(b);int mk=time<330?2:time<600?3:diff+3;
   if(p.bReady&&!aiPlace(o))cancelB(o);
   // orkowie: ulepszenie twierdzy, gdy uzbieraja nadwyzke
   if(p.fac<3&&time>210+p.ulv*130)for(size_t i=0;i<B.size();i++)if(B[i].on&&B[i].own==o&&B[i].type==HQ&&B[i].lvl<ULP&&B[i].ul<0&&p.ore>=ulR(B[i])+60&&p.wood>=ulD(B[i])+40)ulepsz(o,(int)i);
   if(orc&&time>UTAI&&p.ore>=UTR&&p.wood>=UTD)for(size_t i=0;i<B.size();i++)if(B[i].on&&B[i].own==o&&B[i].type==HQ&&!B[i].lvl&&B[i].ul<0)ulepsz(o,(int)i);
-  int want=-1;if(!kop)want=KOP;else if(p.cap-p.pop-qpop(o)<10&&p.cap<MAXP){bool tr=0;for(auto&b:B)tr|=b.on&&b.own==o&&b.type==DOM&&b.ul>=0;int c=count(o,DOM,1)>=3?chata(o):-1;if(c<0)want=DOM;else if(!tr&&p.ore>=ULR&&p.wood>=ULD)ulepsz(o,c);}else if(!orc&&!kos)want=KOS;else if(kop<std::min(mk,2))want=KOP;else if(time>270&&!mg)want=MAG;else if(kop<mk)want=KOP;else if(time>240&&count(o,LES,1)<(time>700?2:1))want=LES;else if(!orc&&kos<2&&time>420)want=KOS;else if(time>360&&count(o,WIE,1)<std::min(TW,time>1000?2:1))want=WIE;
+  int les=count(o,LES,1);int want=-1;if(!kop)want=KOP;else if(!les)want=LES;else if(p.cap-p.pop-qpop(o)<10&&p.cap<MAXP){bool tr=0;for(auto&b:B)tr|=b.on&&b.own==o&&b.type==DOM&&b.ul>=0;int c=count(o,DOM,1)>=3?chata(o):-1;if(c<0)want=DOM;else if(!tr&&p.ore>=ULR&&p.wood>=ULD)ulepsz(o,c);}else if(!orc&&!kos)want=KOS;else if(les<2&&time>90)want=LES;else if(kop<std::min(mk,2))want=KOP;else if(les<(time>500?4:3)&&p.wood<250&&time>240)want=LES;else if(time>270&&!mg)want=MAG;else if(kop<mk)want=KOP;else if(!orc&&kos<2&&time>420)want=KOS;else if(time>360&&count(o,WIE,1)<std::min(TW,time>1000?2:1))want=WIE;
   if(want>=0&&p.bJob<0&&p.ore>=BD[want].ore&&p.wood>=BD[want].wood)startB(o,want);
   bool save=want>=0&&want!=DOM&&want!=WIE&&p.bJob<0&&(want==KOP||time<400);
-  if(!save||time>400){int src=orc?HQ:KOS;if(has(o,src)&&p.q[src].size()<2){float r=rng.f();int t=time<200?(r<.5f?INF:r<.8f?ARCH:BEAST):(r<.2f?INF:r<.45f?ARCH:r<.6f?BEAST:r<.88f?GUARD:LORD);if(p.ore>kosR(t)+40&&p.wood>=kosD(t))train(o,t);}
-   if(mg&&(!orc||time>300)&&p.q[orc?HQ:MAG].size()<(orc?2:1)&&p.ore>300){float r=rng.f();int t=r<.68f?MAGE:GOLEM;if(p.ore>=kosR(t)&&p.wood>=kosD(t))train(o,t);}
+  if(!save||time>400){int src=orc?HQ:KOS;if(has(o,src)&&p.q[src].size()<(orc?3:2)){float r=rng.f();int t=time<200?(r<.5f?INF:r<.8f?ARCH:BEAST):(r<.2f?INF:r<.45f?ARCH:r<.6f?BEAST:r<.88f?GUARD:LORD);if(p.ore>kosR(t)+40&&p.wood>=kosD(t))train(o,t);}
+   if(mg&&(!orc||time>300)&&p.q[orc?HQ:MAG].size()<(orc?3:1)&&p.ore>300){float r=rng.f();int t=r<.68f?MAGE:GOLEM;if(p.ore>=kosR(t)&&p.wood>=kosD(t))train(o,t);}
    if(time>300&&p.ore>650&&(orc||p.q[HQ].empty()))for(int h=0;h<8;h++)if(HF[h]==p.fac&&heroOk(o,HERO0+h)){train(o,HERO0+h);break;}}
   // posterunki: wolny oddzial idzie po najblizsza flage, a bogaty gracz stawia druga twierdze
   if((p.flT-=1)<=0&&time>(diff==0?260:diff==1?170:120)){p.flT=diff==0?70:diff==1?40:25;int f=-1;float bd=11000;for(size_t i=0;i<B.size();i++)if(B[i].on&&B[i].type==FLA&&B[i].own!=o){bool zle=0;for(auto&q:B)zle|=q.on&&q.own!=o&&q.type==HQ&&dist(q.p,B[i].p)<4300;float d=dist(B[i].p,p.start)+(B[i].own==NEU?0:1500);if(!zle&&d<bd)bd=d,f=(int)i;}
