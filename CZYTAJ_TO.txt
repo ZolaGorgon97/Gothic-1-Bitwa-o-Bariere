@@ -41,11 +41,12 @@ ODDZIAŁY
 Koszary i wieża magów szkolą całe oddziały. Liczba przy nazwie mówi, ilu ich jest:
 piechota 15, łucznicy 12, straż 10, bestie 9, magnaci i magowie 6. Golem i bohater są sami.
 Orków jest mniej: 9 zwiadowców, 7 kuszników, 6 wojowników, 5 psów, 4 elitarnych i 4 szamanów.
-Za to każdy z nich ma prawie 2 razy więcej zdrowia i siły.
+Za to każdy z nich jest prawie 2 razy silniejszy i ma o 75% więcej zdrowia.
 Obóz na Bagnie ma największe oddziały: 22 nowicjuszy, 17 łuczników, 15 strażników, 13 wilków,
 9 mistrzów straży i 9 guru. Pojedynczy wojownik jest za to o 15% słabszy.
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
+Magowie, guru i szamani sami leczą: każdy co około 8 s najciężej rannego sojusznika w pobliżu.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
 Oddziały Nowego Obozu biją o 45% mocniej, ale mają o 35% mniej zdrowia.
 Kliknięcie jednego żołnierza zaznacza cały oddział. Kilka oddziałów ustawia się w linii,
@@ -78,6 +79,8 @@ Ulepszona daje 30 do limitu populacji zamiast 10.
 Twierdzę też można ulepszyć: zaznacz ją i kliknij przycisk albo naciśnij U.
 - Nowy Obóz (3 poziomy): każdy daje całemu wojsku +15% obrażeń.
 - Stary Obóz (3 poziomy): król przysyła co minutę 180 rudy i 120 drewna za każdy poziom.
+- Obóz na Bagnie (3 poziomy): każdy daje wojownikom i bohaterom barierę wartą 10% ich zdrowia.
+  Ciosy zdejmują najpierw barierę (niebieski pasek). Po 6 s bez ciosów sama się odnawia.
 - Orkowie: raz, za 900 rudy i 700 drewna: 9 kopaczy zamiast 3.
 Ty nie masz ogólnego limitu populacji, komputer zatrzymuje się na 100.
 
