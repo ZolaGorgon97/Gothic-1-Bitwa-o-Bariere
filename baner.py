@@ -4,7 +4,7 @@ from gen import *
 from PIL import Image,ImageDraw,ImageFilter
 import random
 def plotno(f):
-    K=[((128,22,20),(226,178,70)),((28,62,120),(214,226,236)),((38,84,40),(222,206,120)),((58,40,28),(214,190,150))][f]; s=4; W,H=128*s,256*s
+    K=[((128,22,20),(226,178,70)),((28,62,120),(214,226,236)),((38,84,40),(222,206,120)),((58,40,28),(214,190,150)),((122,116,104),(66,60,52))][f]; s=4; W,H=128*s,256*s
     im=Image.new('RGB',(W,H),K[0]); d=ImageDraw.Draw(im); c=K[1]; q=lambda *p:[(x*s,y*s) for x,y in p]
     d.rectangle((5*s,5*s,W-5*s,H),outline=c,width=4*s)
     if f==0: # baszta z blankami
@@ -20,6 +20,8 @@ def plotno(f):
     if f==3: # slady trzech pazurow i dwa kly
         for x in(40,62,84): d.polygon(q((x+12,60),(x+17,66),(x-2,150),(x-8,158)),fill=c)
         for m in(1,-1): d.polygon(q((64+m*34,172),(64+m*18,172),(64+m*20,204)),fill=c)
+    if f==4: # niczyj: szare plotno z golym kregiem
+        d.ellipse((34*s,82*s,94*s,142*s),outline=c,width=7*s); d.line(q((64,60),(64,164)),fill=c,width=6*s)
     im=im.resize((128,256),Image.LANCZOS); a=np.array(im).astype(float); R=np.random.RandomState(f); n=np.array(Image.fromarray((R.rand(64,32)*255).astype(np.uint8)).resize((128,256),Image.BICUBIC))/255.
     a*=(.72+.4*n)[...,None]*(1+.07*((np.arange(256)[:,None]+np.arange(128)[None])%2))[...,None]*(1.08-.35*(np.arange(256)/255.)**3)[:,None,None]
     al=np.full((256,128),255,np.uint8); r=random.Random(f)

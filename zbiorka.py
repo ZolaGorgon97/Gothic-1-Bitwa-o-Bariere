@@ -23,5 +23,13 @@ def zb(f):
     for n,x,z,s,a in(('MIN_LOB_STONE_V2_30',-55,20,150,10),('MIN_LOB_STONE_V2_30',50,30,130,120),('MIN_LOB_STONE_V2_30',5,-55,140,230)):
         for p,u,t in g(n,1,x,z,a,-25,s): b.tri(t if isinstance(t,str) else t,tuple(map(tuple,np.asarray(p))),tuple(map(tuple,np.asarray(u))))
     b.write('RTS_ZB%d'%f)
+def posterunek(): # podstawa flagi: kamienny krag, ognisko, skrzynie i beczki z modeli gry
+    R=[]
+    for i in range(14):
+        a=i*360/14; R+=g('MIN_LOB_STONE_V2_30',1,345*np.cos(np.radians(a)),345*np.sin(np.radians(a)),a*3,-22,105+(i*37)%50)
+    for i in range(7): a=i*360/7+20; R+=g('MIN_LOB_STONE_V2_30',1,95*np.cos(np.radians(a)),95*np.sin(np.radians(a)),a*5,-20,95+(i*31)%40)
+    R+=g('OC_FIREPLACE_V2',1,-190,-150,0,0,130)
+    R+=g('DT_CRATE_V1',1,200,130,20,0,105)+g('DT_CRATE_V2',1,120,215,-15,0,95)+g('OC_BARREL_V1',1,235,10,0,0,80)+g('OC_BARREL_V2',1,-215,130,0,0,85)
+    zapisz(R,'RTS_FLA'); return R
 if __name__=='__main__':
-    obrecz(); [zb(f) for f in range(4)]
+    obrecz(); teren.zapisz(baner.plotno(4),'RTS_BAN4'); [zb(f) for f in range(5)]; posterunek()

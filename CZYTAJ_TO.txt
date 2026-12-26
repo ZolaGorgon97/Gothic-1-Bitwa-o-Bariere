@@ -16,7 +16,18 @@ Menu, zakładka Opcje (albo Esc w grze): wybierz strzałkami i kliknij "Zastosuj
 od razu. Bez potwierdzenia po 15 sekundach wraca poprzednia.
 
 CEL
-Zniszcz twierdze wszystkich wrogów. Tracisz swoją twierdzę - przegrywasz.
+Zniszcz twierdze wszystkich wrogów. Tracisz ostatnią twierdzę - przegrywasz.
+
+POSTERUNKI
+Na każdej mapie stoją flagi. Postaw przy niej wojsko na 10 sekund, a będzie Twoja (kopacze i
+przywołane stwory nie przejmują). Gdy przy fladze stoją dwie strony, przejmowanie czeka.
+Wokół swojej flagi możesz budować. Zaznacz ją i naciśnij U, żeby za 900 rudy i 700 drewna zrobić
+z niej drugą twierdzę. Przejęcie flagi przez wroga przerywa budowę. Po zniszczonej twierdzy
+zostaje niczyja flaga. Przegrywasz dopiero po stracie ostatniej twierdzy.
+
+PASKI
+Czerwony: życie, niebieski: bariera Obozu na Bagnie, żółty: drewno w ścinanym drzewie.
+Kreska pod paskiem ma kolor gracza.
 
 STEROWANIE
 Lewy przycisk            zaznaczanie, ramka, dwuklik = wszystkie jednostki tego typu
@@ -46,14 +57,14 @@ ODDZIAŁY
 Koszary i wieża magów szkolą całe oddziały. Liczba przy nazwie mówi, ilu ich jest:
 piechota 15, łucznicy 12, straż 10, bestie 9, magnaci i magowie 6. Golem i bohater są sami.
 Orków jest mniej: 9 zwiadowców, 7 kuszników, 6 wojowników, 5 psów, 4 elitarnych i 4 szamanów.
-Za to każdy z nich jest prawie 2 razy silniejszy i ma o 75% więcej zdrowia.
+Za to każdy z nich jest prawie 2 razy silniejszy i ma o 62% więcej zdrowia.
 Obóz na Bagnie ma największe oddziały: 22 nowicjuszy, 17 łuczników, 15 strażników, 13 wilków,
-9 mistrzów straży i 9 guru. Pojedynczy wojownik jest za to o 15% słabszy.
+9 mistrzów straży i 9 guru. Pojedynczy wojownik jest za to o 13% słabszy.
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
 Magowie, guru i szamani sami leczą: każdy co około 8 s najciężej rannego sojusznika w pobliżu.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
-Oddziały Nowego Obozu biją o 45% mocniej, ale mają o 35% mniej zdrowia.
+Oddziały Nowego Obozu biją o 56% mocniej, ale mają o 35% mniej zdrowia.
 Kliknięcie jednego żołnierza zaznacza cały oddział. Kilka oddziałów ustawia się w linii,
 łucznicy i magowie za piechotą. Pasek nad banerem pokazuje zdrowie całego oddziału.
 
@@ -83,8 +94,8 @@ Chatę można ulepszyć (przycisk pod nią albo klawisz U) za 100 rudy i 200 dre
 Ulepszona daje 30 do limitu populacji zamiast 10.
 Twierdzę też można ulepszyć: zaznacz ją i kliknij przycisk albo naciśnij U.
 - Nowy Obóz (3 poziomy): każdy daje całemu wojsku +15% obrażeń.
-- Stary Obóz (3 poziomy): król przysyła co minutę 270 rudy i 180 drewna za każdy poziom,
-  a wojsko szkoli się o 20% szybciej za każdy poziom.
+- Stary Obóz (3 poziomy): król przysyła co minutę 200 rudy i 130 drewna za każdy poziom,
+  a wojsko szkoli się o 6% szybciej za każdy poziom.
 - Obóz na Bagnie (3 poziomy): każdy daje wojownikom i bohaterom barierę wartą 10% ich zdrowia.
   Ciosy zdejmują najpierw barierę (niebieski pasek). Po 6 s bez ciosów sama się odnawia.
 - Orkowie: raz, za 900 rudy i 700 drewna: 9 kopaczy zamiast 3.
@@ -108,7 +119,7 @@ gomez                    +50 do limitu populacji (albo np. gomez 20)
 pomoc                    lista komend
 
 ZASADY
-- Każdy gracz ma jedną twierdzę, od początku meczu. Drugiej nie da się zbudować.
+- Każdy gracz zaczyna z jedną twierdzą. Następne powstają tylko z przejętych posterunków.
 - Kwatera każdej frakcji jest też rafinerią, wyznacza strefę budowy i szkoli bohaterów.
 - Każda kwatera i kopalnia ma własną strefę oraz 3 kopaczy. Kopacze pojawiają się sami,
   za darmo (także ponad limit populacji), i sami zbierają rudę oraz drewno.

@@ -5,7 +5,7 @@ D='D:/Steam/steamapps/common/Gothic/_work/DATA/scripts/_compiled/GOTHIC.DAT'
 S=open('E:/Claude/gothic-rts/src/plugin.cpp',encoding='utf8').read()
 i=S.index('static const ND NI'); L=re.findall(r'\{"(\w+)",\d,(?:"(\w+)"|0)\}',S[i:S.index('};',S.index('ND NH',i))])
 JED=[L[k*9:k*9+9] for k in range(4)]; BOH=L[36:44]
-DZIKIE='WOLF SCAVENGER MOLERAT WARAN SNAPPER LURKER SHADOWBEAST'.split(); NIEUM=['SKELETON','ZOMBIE']
+DZIKIE='WOLF SCAVENGER MOLERAT WARAN SNAPPER LURKER SHADOWBEAST'.split(); NIEUM=['SKELETON','ZOMBIE']; WODNE=['SWAMPSHARK','BLOODFLY']
 def wczytaj():
     v=zenkit.DaedalusVm.load(D); cur={}
     v.register_external_default(lambda s:None)
@@ -14,7 +14,7 @@ def wczytaj():
     v.register_external('MDL_SETVISUAL',lambda n,m:cur.update(mds=m),DI,str)
     v.register_external('EQUIPITEM',lambda n,it:cur.setdefault('it',[]).append(it),DI,int)
     R={}
-    for n in dict.fromkeys([x[0] for x in L]+DZIKIE+NIEUM):
+    for n in dict.fromkeys([x[0] for x in L]+DZIKIE+NIEUM+WODNE):
         cur.clear(); s=v.get_symbol_by_name(n)
         try: a=v.alloc_instance(s,DT.NPC)
         except Exception as e: print('pomijam',n); R[n]={}; continue
