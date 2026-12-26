@@ -5,7 +5,7 @@ set "BOB_PLIK=%~f0"
 set "BOB_CO=%~1"
 set "BOB_GRA=%~2"
 set "BOB_CICHO=%~3"
-powershell -NoProfile -Command "$t=[IO.File]::ReadAllText($env:BOB_PLIK); Invoke-Expression $t.Substring($t.LastIndexOf('#'+'POCZATEK'))" & exit /b
+powershell -NoProfile -Command "$t=[IO.File]::ReadAllText($env:BOB_PLIK); Invoke-Expression $t.Substring($t.LastIndexOf('#'+'POCZATEK'))" && exit /b 0 || exit /b 1
 
 #POCZATEK
 $ErrorActionPreference='Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8
