@@ -6,10 +6,27 @@ Grasz Ty przeciwko komputerowi, na jednej z pięciu map otoczonych Barierą.
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/bitwa.jpg)
 
-**[Instrukcja gry](INSTRUKCJA.md)** · **[Wydania i lista zmian](../../releases)** · **[Budowanie moda](#budowanie)**
+**[Instalacja](#instalacja)** · **[Instrukcja gry](INSTRUKCJA.md)** · **[Lista zmian](../../releases)**
 
 > To repozytorium zawiera kod, skrypty budujące i zrzuty ekranu. **Nie ma tu gotowego moda do pobrania ani
 > plików gry.** Modele, tekstury, nagrania i muzykę skrypty biorą z Twojej własnej kopii Gothica.
+
+## Instalacja
+
+**Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod).
+
+**Masz paczkę z modem** (`Bitwa o Bariere 3.1.zip`)?
+
+1. Wypakuj cały zip do dowolnego folderu.
+2. Kliknij dwa razy **`Instaluj lub usun mod.bat`**.
+3. Wpisz **1** i naciśnij Enter. Instalator sam znajdzie Gothica i zrobi skrót na pulpicie.
+4. Uruchom grę skrótem **Bitwa o Barierę**.
+
+Żeby usunąć moda, uruchom ten sam plik i wpisz **2**. Zwykły Gothic i jego zapisy zostają bez zmian.
+
+**Nie masz paczki?** Na tej stronie jej nie ma, bo zawiera pliki z Gothica, których nie wolno rozpowszechniać.
+Przycisk „Code → Download ZIP” pobiera sam kod, nie gotowego moda. Paczkę można zbudować samemu z własnej kopii
+gry, ale wymaga to znajomości Pythona: [instrukcja dla zaawansowanych](BUDOWANIE.md).
 
 ## Frakcje
 
@@ -41,30 +58,6 @@ Grasz Ty przeciwko komputerowi, na jednej z pięciu map otoczonych Barierą.
 | Obóz na Bagnie i jego duże oddziały | Przejmowanie posterunku |
 | ![Wykres po meczu](zrzuty/wykres.jpg) | |
 | Wykresy po meczu | |
-
-## Wymagania
-
-- Windows i Gothic 1 (Steam, wersja 1.08k_mod)
-- Python 3.12 z pakietami `zenkit`, `numpy` i `Pillow`
-- bash, np. z Git for Windows
-- kompilator zig 0.17.1 oraz nagłówki `gothic-api` i `union-api` z gitlab.com/union-framework
-
-## Budowanie
-
-Ścieżki do gry, narzędzi i folderu moda są wpisane w skryptach (`D:/Steam/...`, `E:/Claude/...`).
-Najpierw zmień je na swoje, a potem uruchom kolejno:
-
-1. **Świat i mapy:** `python wyt.py`, `python mapa.py`, `python swiat.py`
-2. **Budynki, ziemia i banery:** `python bud.py`, `python teren.py`, `python zbiorka.py`, `python baner.py`
-3. **Ikony i czcionka:** `python ikony.py`, `python ikonbud.py`, `python ikonpost.py`, `python czcionka.py`
-4. **Wtyczka:** `bash build.sh`
-5. **Archiwum i instalacja:** `python pack.py`, `python install.py`
-6. **Paczka z instalatorem (opcjonalnie):** `python paczka.py`
-
-`python install.py usun` cofa instalację. Plik `Instaluj lub usun mod.bat` działa tylko obok folderu
-`pliki` z paczki zbudowanej w kroku 6. Zbudowanej paczki nie rozpowszechniaj, bo zawiera elementy gry.
-
-`bash simtest.sh` rozgrywa 30 meczów kontrolnych bez uruchamiania gry.
 
 ## Licencja i prawa
 
