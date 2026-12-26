@@ -21,6 +21,11 @@ Najpierw zmień je na swoje.
 3. `bash build.sh`: wtyczka
 4. `python pack.py`, `python install.py`: archiwum i instalacja (`python install.py usun` cofa instalację)
 
+5. `python paczka.py`: zip do własnego użytku z instalatorem
+
+`Instaluj lub usun mod.bat` instaluje albo usuwa moda jednym plikiem. Sam znajduje Gothica ze Steama.
+Działa tylko obok folderu `pliki` z paczki zbudowanej w kroku 5, bo w repozytorium nie ma gotowego moda.
+
 `bash simtest.sh` rozgrywa 30 meczów kontrolnych bez uruchamiania gry.
 
 Sterowanie i zasady opisuje [CZYTAJ_TO.txt](CZYTAJ_TO.txt).

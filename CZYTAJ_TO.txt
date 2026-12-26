@@ -2,13 +2,18 @@ BITWA O BARIERĘ
 ===============
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 
-URUCHOMIENIE
-Plik "Bitwa o Bariere.bat" w folderze gry (tam, gdzie są foldery Data i system).
+INSTALACJA I USUWANIE
+1. Rozpakuj całe archiwum w dowolne miejsce.
+2. Kliknij dwa razy "Instaluj lub usun mod.bat" i wpisz 1 (zainstaluj) albo 2 (usuń).
+Plik sam znajdzie Gothica ze Steama i zrobi skrót na pulpicie. Usuwanie nie rusza gry,
+zapisów ani Twojej muzyki. Mod usuniesz też plikiem "Usun Bitwa o Bariere.bat" w folderze gry.
 
-INSTALACJA Z PACZKI
-Skopiuj zawartość archiwum do folderu Gothica. Usuwanie: "Usun Bitwa o Bariere.bat".
-Rozdzielczość jest ustawiona na 1920x1080. Zmienisz ją w system\GothicRTS_ust.ini
-(zVidResFullscreenX i zVidResFullscreenY).
+URUCHOMIENIE
+Skrót "Bitwa o Barierę" na pulpicie albo "Bitwa o Bariere.bat" w folderze gry.
+
+ROZDZIELCZOŚĆ
+Menu, zakładka Opcje (albo Esc w grze): wybierz strzałkami i kliknij "Zastosuj". Zmiana działa
+od razu. Bez potwierdzenia po 15 sekundach wraca poprzednia.
 
 CEL
 Zniszcz twierdze wszystkich wrogów. Tracisz swoją twierdzę - przegrywasz.
@@ -32,7 +37,7 @@ WASD, strzałki, krawędzie  przesuwanie kamery (także klik na minimapie)
 Kamera patrzy pod kątem (izometrycznie), a minimapa jest obrócona tak samo jak ekran.
 Kółko, PageUp/PageDown   przybliżanie
 P                        pauza; kamera i wydawanie rozkazów działają dalej
-Esc                      pauza i opcje: głośność, kamera, tempo
+Esc                      pauza i opcje: głośność, kamera, tempo, rozdzielczość
 Prawy na ikonie          anulowanie budowy lub szkolenia
 ~ (klawisz pod Esc)      konsola
 F1 - F6                  moce (pasek po lewej), potem lewy przycisk wskazuje miejsce

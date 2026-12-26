@@ -1,0 +1,52 @@
+@echo off
+title Bitwa o Bariere
+set "BOB_PLIK=%~f0"
+set "BOB_CO=%~1"
+set "BOB_GRA=%~2"
+set "BOB_CICHO=%~3"
+powershell -NoProfile -Command "$t=[IO.File]::ReadAllText($env:BOB_PLIK); Invoke-Expression $t.Substring($t.LastIndexOf('#'+'POCZATEK'))"
+set "BOB_KOD=%errorlevel%"
+if "%BOB_CICHO%"=="" pause
+exit /b %BOB_KOD%
+
+#POCZATEK
+$ErrorActionPreference='Stop'; [Console]::OutputEncoding=[Text.Encoding]::UTF8
+$nazwa='Bitwa o Barierę'; $tu=Split-Path $env:BOB_PLIK; $pliki=Join-Path $tu 'pliki'; $cicho=$env:BOB_CICHO -ne ''
+$nasze='Data\GothicRTS.mod','system\GothicRTS.flt','system\GothicRTS.ico','system\GothicRTS.ini','system\GothicRTS_ust.ini','system\GothicRTS_opcje.ini','system\GothicRTS.log','Bitwa o Bariere.bat','Usun Bitwa o Bariere.bat','Muzyka RTS\Jak dodac muzyke.txt'
+function Test-Gra($p){ $p -and (Test-Path -LiteralPath (Join-Path $p 'system\GothicMod.exe')) }
+function Find-Gra{
+  if($env:BOB_GRA){ if(Test-Gra $env:BOB_GRA){return $env:BOB_GRA}; return }
+  if(Test-Gra $tu){ return $tu }
+  $s=@(); foreach($k in 'HKCU:\Software\Valve\Steam','HKLM:\SOFTWARE\WOW6432Node\Valve\Steam'){ $v=Get-ItemProperty $k -ErrorAction SilentlyContinue; if($v){ $s+=$v.SteamPath,$v.InstallPath } }
+  foreach($d in @($s|Where-Object{$_})){ $f=Join-Path $d 'steamapps\libraryfolders.vdf'; if(Test-Path -LiteralPath $f){ $s+=[regex]::Matches([IO.File]::ReadAllText($f),'"path"\s+"([^"]+)"')|ForEach-Object{$_.Groups[1].Value.Replace('\\','\')} } }
+  foreach($d in $s|Where-Object{$_}){ $g=Join-Path $d 'steamapps\common\Gothic'; if(Test-Gra $g){ return (Get-Item -LiteralPath $g).FullName } }
+  Write-Host 'Nie znalazłem Gothica 1 w Steamie. Wskaż jego folder (ten, w którym są Data i system).'
+  Add-Type -AssemblyName System.Windows.Forms; $o=New-Object Windows.Forms.FolderBrowserDialog; $o.Description='Wskaż folder Gothica 1'
+  if($o.ShowDialog() -eq 'OK'){ if(Test-Gra $o.SelectedPath){ return $o.SelectedPath }; Write-Host 'W tym folderze nie ma pliku system\GothicMod.exe.' }
+}
+function Get-Skrot{ Join-Path ([Environment]::GetFolderPath('Desktop')) "$nazwa.lnk" }
+function Install-Mod($g){
+  if(-not(Test-Path -LiteralPath (Join-Path $pliki 'Data\GothicRTS.mod'))){ throw 'Brakuje folderu "pliki". Najpierw rozpakuj całe archiwum, dopiero potem uruchom ten plik.' }
+  if((Get-Item -LiteralPath "$g\system\GothicMod.exe").Length -ne 8518352){ Write-Host 'Uwaga: to inna wersja Gothica niż ta ze Steama (1.08k_mod). Mod może w niej nie działać.' -ForegroundColor Yellow }
+  Write-Host 'Kopiuję pliki...'; New-Item -ItemType Directory -Force "$g\Muzyka RTS"|Out-Null
+  Get-ChildItem -LiteralPath $pliki -Recurse -File|ForEach-Object{ Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $g $_.FullName.Substring($pliki.Length+1)) -Force }
+  $e=Get-CimInstance Win32_VideoController|Where-Object{$_.CurrentHorizontalResolution -ge 1024 -and $_.CurrentVerticalResolution -ge 720}|Select-Object -First 1
+  if($e){ $u="$g\system\GothicRTS_ust.ini"; $l=[Text.Encoding]::GetEncoding(28591); $t=[IO.File]::ReadAllText($u,$l); $t=$t -replace '(?m)^zVidResFullscreenX=\d+',"zVidResFullscreenX=$($e.CurrentHorizontalResolution)" -replace '(?m)^zVidResFullscreenY=\d+',"zVidResFullscreenY=$($e.CurrentVerticalResolution)"; [IO.File]::WriteAllText($u,$t,$l) }
+  if($env:BOB_CICHO -ne 'bezskrotu'){ $s=(New-Object -ComObject WScript.Shell).CreateShortcut((Get-Skrot)); $s.TargetPath="$g\system\GothicMod.exe"; $s.Arguments='-game:GothicRTS.ini -ini:GothicRTS_ust.ini'; $s.WorkingDirectory="$g\system"; $s.IconLocation="$g\system\GothicRTS.ico,0"; $s.Save() }
+  Write-Host "Gotowe. Uruchom grę skrótem `"$nazwa`" na pulpicie." -ForegroundColor Green
+}
+function Remove-Mod($g){
+  $n=0; foreach($p in $nasze){ $f=Join-Path $g $p; if(Test-Path -LiteralPath $f){ Remove-Item -LiteralPath $f -Force; $n++ } }
+  $m="$g\Muzyka RTS"; if(Test-Path -LiteralPath $m){ if(@(Get-ChildItem -LiteralPath $m -Force).Count){ Write-Host "Twoja muzyka została w folderze: $m" }else{ Remove-Item -LiteralPath $m } }
+  $k=Get-Skrot; if($env:BOB_CICHO -ne 'bezskrotu' -and (Test-Path -LiteralPath $k)){ if((New-Object -ComObject WScript.Shell).CreateShortcut($k).TargetPath -eq "$g\system\GothicMod.exe"){ Remove-Item -LiteralPath $k } }
+  if($n){ Write-Host 'Mod usunięty. Gothic i jego zapisy są nietknięte.' -ForegroundColor Green }else{ Write-Host 'Mod nie był zainstalowany.' }
+}
+try{
+  Write-Host "`n  BITWA O BARIERĘ`n  mod do Gothica 1`n"; $g=Find-Gra; if(-not $g){ throw 'Nie wybrano folderu z Gothikiem 1.' }
+  $g=$g.TrimEnd('\'); Write-Host "Gra: $g"; Write-Host $(if(Test-Path -LiteralPath "$g\system\GothicRTS.flt"){"Mod jest zainstalowany.`n"}else{"Mod nie jest zainstalowany.`n"})
+  $co=$env:BOB_CO; if(-not $co){ Write-Host "  1 - zainstaluj albo zaktualizuj`n  2 - usuń`n  3 - wyjdź`n"; $co=@{'1'='instaluj';'2'='usun'}[(Read-Host 'Wpisz numer i naciśnij Enter').Trim()] }
+  if($co -in 'instaluj','usun' -and (Get-Process GothicMod -ErrorAction SilentlyContinue)){ throw 'Gothic jest włączony. Zamknij grę i spróbuj jeszcze raz.' }
+  if($co -eq 'instaluj'){ Install-Mod $g }elseif($co -eq 'usun'){ Remove-Mod $g }else{ Write-Host 'Nic nie zmieniłem.' }
+  exit 0
+}catch [UnauthorizedAccessException]{ Write-Host 'Windows nie pozwala zapisać w folderze gry. Kliknij ten plik prawym przyciskiem i wybierz "Uruchom jako administrator".' -ForegroundColor Red; exit 1 }
+catch{ Write-Host $_.Exception.Message -ForegroundColor Red; exit 1 }
