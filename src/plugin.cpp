@@ -1,7 +1,8 @@
 // GothicRTS - wtyczka do Gothic 1 (1.08k_mod). Ladowana przez Miles (*.flt), dziala tylko z -game:GothicRTS.ini
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include <mmsystem.h>
+#include <commdlg.h>
+#include <objbase.h>
 #include <windowsx.h>
 #include <mmsystem.h>
 #include <cstdio>
@@ -75,8 +76,25 @@ static const char*OPLIK(){return TST?"GothicRTS_opcje_test.ini":"GothicRTS_opcje
 struct Utw{int typ;std::string id,naz;std::wstring plik;};static std::vector<Utw>UT;static std::string gUtw="CS_INEXTREMO";static bool wybL=0;static int wybS=0;static std::string wybH;
 static std::string doU8(const std::wstring&w){char b[600];int n=WideCharToMultiByte(CP_UTF8,0,w.c_str(),-1,b,600,0,0);return n>0?b:"";}
 static void utwory(){UT.clear();UT.push_back({0,"CS_INEXTREMO","In Extremo - Herr Mannelig"});static const char*D[][2]={{"SYS_MENU","Gothic - menu"},{"OW_DAY_STD","Gothic - Kolonia"},{"OC_DAY_STD","Gothic - Stary Obóz"},{"NCI_DAY_STD","Gothic - Nowy Obóz"},{"PSI_DAY_STD","Gothic - Obóz na Bagnie"},{"ORC_DAY_STD","Gothic - Orkowie"},{"OLM_DAY_STD","Gothic - Stara Kopalnia"},{"OC_DAY_FGT","Gothic - walka"}};for(auto&d:D)UT.push_back({1,d[0],d[1]});
- static const char*L[]={"Jesseeka","Gothic 2 - Natura","Gothic 2 - Dolina Kopalni"};for(auto l:L)UT.push_back({2,l,l});
  wchar_t b[MAX_PATH];MultiByteToWideChar(CP_ACP,0,SYS.c_str(),-1,b,MAX_PATH);std::wstring f=std::wstring(b)+L"..\\Muzyka RTS\\";WIN32_FIND_DATAW d;HANDLE h=FindFirstFileW((f+L"*").c_str(),&d);if(h==INVALID_HANDLE_VALUE)return;do{std::wstring n=d.cFileName;size_t k=n.rfind(L'.');if(k==std::wstring::npos||(d.dwFileAttributes&FILE_ATTRIBUTE_DIRECTORY))continue;std::wstring e=n.substr(k);if(_wcsicmp(e.c_str(),L".mp3")&&_wcsicmp(e.c_str(),L".wav")&&_wcsicmp(e.c_str(),L".wma"))continue;std::string u=doU8(n.substr(0,k));bool ma=0;for(auto&x:UT)if(x.typ==2&&!_stricmp(x.id.c_str(),u.c_str())){if(x.plik.empty())x.plik=f+n;ma=1;}if(!ma&&UT.size()<200)UT.push_back({2,u,u,f+n});}while(FindNextFileW(h,&d));FindClose(h);}
+// dodawanie wlasnych utworow: okno wyboru pliku w osobnym watku, plik kopiowany do folderu "Muzyka RTS"
+static volatile LONG dodSt=0;static int dodN=0,dodZ=0;static std::string dodId;static bool dodMin=0;static wchar_t dodB[32768];
+static std::wstring folderM(){wchar_t b[MAX_PATH];MultiByteToWideChar(CP_ACP,0,SYS.c_str(),-1,b,MAX_PATH);return std::wstring(b)+L"..\\Muzyka RTS\\";}
+static LONGLONG rozm(const std::wstring&f){WIN32_FILE_ATTRIBUTE_DATA a;return GetFileAttributesExW(f.c_str(),GetFileExInfoStandard,&a)&&!(a.dwFileAttributes&FILE_ATTRIBUTE_DIRECTORY)?((LONGLONG)a.nFileSizeHigh<<32)+a.nFileSizeLow:-1;}
+static void kopiuj(const std::wstring&z){size_t b=z.find_last_of(L"\\/"),k=z.rfind(L'.');if(b==std::wstring::npos||k==std::wstring::npos||k<b){dodZ++;return;}std::wstring e=z.substr(k),n=z.substr(b+1,k-b-1);LONGLONG r=rozm(z);
+ if(r<=0||(_wcsicmp(e.c_str(),L".mp3")&&_wcsicmp(e.c_str(),L".wav")&&_wcsicmp(e.c_str(),L".wma"))){dodZ++;return;}std::wstring f=folderM(),m=n;CreateDirectoryW(f.c_str(),0);
+ for(int i=2;i<100;i++){bool zaj=0;LONGLONG q=-1;for(auto x:{L".mp3",L".wav",L".wma"}){LONGLONG w=rozm(f+m+x);if(w>=0){zaj=1;if(!_wcsicmp(x,e.c_str()))q=w;}}
+  if(q==r||(!zaj&&CopyFileW(z.c_str(),(f+m+e).c_str(),1))){dodN++;dodId=doU8(m);return;}if(!zaj)break;m=n+L" ("+std::to_wstring(i)+L")";}dodZ++;}
+static void rozdziel(int of){const wchar_t*p=dodB+of;if(of&&!dodB[of-1]){std::wstring k=dodB;if(k.back()!=L'\\')k+=L'\\';for(;*p;p+=wcslen(p)+1)kopiuj(k+p);}else kopiuj(dodB);}
+static UINT_PTR CALLBACK dodHak(HWND d,UINT m,WPARAM,LPARAM){if(m==WM_INITDIALOG){HWND p=GetParent(d);SetWindowPos(p,HWND_TOPMOST,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE);SetForegroundWindow(p);}return 0;}
+static DWORD WINAPI dodWatek(void*h){CoInitializeEx(0,COINIT_APARTMENTTHREADED);OPENFILENAMEW o={sizeof o};dodB[0]=0;o.lpstrFile=dodB;o.nMaxFile=32768;o.lpstrFilter=L"Muzyka (mp3, wav, wma)\0*.mp3;*.wav;*.wma\0";o.lpstrTitle=L"Bitwa o Barierę: wybierz utwory";
+ o.Flags=OFN_EXPLORER|OFN_FILEMUSTEXIST|OFN_NOCHANGEDIR|OFN_ALLOWMULTISELECT|OFN_HIDEREADONLY|OFN_ENABLEHOOK;o.lpfnHook=dodHak;
+ if(GetOpenFileNameW(&o))rozdziel(o.nFileOffset);else if(CommDlgExtendedError())dodZ=-1;
+ CoUninitialize();if(dodMin)ShowWindowAsync((HWND)h,SW_RESTORE);SetForegroundWindow((HWND)h);InterlockedExchange(&dodSt,2);return 0;}
+static void dodaj(){if(dodSt)return;dodN=dodZ=0;dodId="";HWND h=hwnd();RECT a;GetWindowRect(h,&a);MONITORINFO m={sizeof m};GetMonitorInfoA(MonitorFromWindow(h,2),&m);dodMin=a.left<=m.rcMonitor.left&&a.top<=m.rcMonitor.top&&a.right>=m.rcMonitor.right&&a.bottom>=m.rcMonitor.bottom;wybL=1;wybH="Wybierz pliki w otwartym oknie";dodSt=1;
+ if(dodMin)ShowWindow(h,SW_MINIMIZE);HANDLE t=CreateThread(0,0,dodWatek,h,0,0);if(t)CloseHandle(t);else{dodSt=0;wybH="Nie udało się otworzyć okna wyboru";}}
+static void dodKoniec(){if(dodSt!=2)return;dodSt=0;utwory();for(size_t i=0;i<UT.size();i++)if(dodN&&UT[i].typ==2&&UT[i].id==dodId){gUtw=dodId;musOn=1;wybS=(int)i/9;}
+ wybH=dodZ<0?"Nie udało się otworzyć okna wyboru":dodN==1&&!dodZ?"Dodano: "+dodId:dodN?"Dodano utwory: "+std::to_string(dodN)+(dodZ?", pominięto: "+std::to_string(dodZ):""):dodZ?"Nie udało się dodać. Pasują tylko pliki mp3, wav i wma":"";lg("dodawanie muzyki: dodane %d, pominiete %d, pelny ekran %d",dodN,dodZ,dodMin);}
 static const Utw*utwor(){for(auto&u:UT)if(u.id==gUtw&&(u.typ<2||!u.plik.empty()))return&u;return UT.empty()?0:&UT[0];}
 static void opcjeCzytaj(){{char b[600];GetPrivateProfileStringA("OPCJE","utwor","CS_INEXTREMO",b,600,(SYS+OPLIK()).c_str());gUtw=b;utwory();}std::string f=SYS+OPLIK();for(auto&o:OPC)*o.v=std::max(0,std::min(o.mx,(int)GetPrivateProfileIntA("OPCJE",o.n,*o.v,f.c_str())));musOn=musI!=0;}
 static void opcjeZapisz(){static int st[8];static bool ma=0;musI=musOn;bool zm=0;for(int i=0;i<7;i++){if(ma&&st[i]!=*OPC[i].v){zm=1;WritePrivateProfileStringA("OPCJE",OPC[i].n,std::to_string(*OPC[i].v).c_str(),(SYS+OPLIK()).c_str());}st[i]=*OPC[i].v;}ma=1;{static std::string o;static bool m2=0;if(m2&&o!=gUtw)WritePrivateProfileStringA("OPCJE","utwor",gUtw.c_str(),(SYS+OPLIK()).c_str());o=gUtw;m2=1;}if(zm&&TST)lg("opcje zapisane: muzyka %d dzwieki %d glosy %d przewijanie %d krawedzie %d tempo %d",gMus,gDzw,gGlos,gPrz,gKraw,tempoSel);}
@@ -218,9 +236,9 @@ static void slot(int i,float x0,float y0,int ic,const char*name,int ore,int wood
  if(prog>=0&&!ready){rect(x+4*K,y+4*K,s-8*K,(h-8*K)*(1-prog),0xA0000000);textf(x+s/2,y+28*K,28*K,0xFFFFFFFF,1,"%d%%",int(prog*100));}if(ready)text(x+s/2,y+32*K,"GOTOWE",22*K,0xFF90FF90,1);if(qn>0)textf(x+9*K,y+5*K,23*K,0xFFFFE070,0,"%d",qn);
  float t=17*K;while(tw(name,t)>s-12*K)t*=.95f;rect(x+4*K,y+h-24*K,s-8*K,19*K,0xA0000000);text(x+s/2,y+h-24*K+(17*K-t)*.5f,name,t,ok?0xFFF0E0B8:0xFF8A8278,1);if(o){tip1=name;tip2=desc?desc:"";tipO=ore;tipW=wood;}}
 static std::string skroc(std::string t,float w,float sz){if(tw(t.c_str(),sz)<=w)return t;while(t.size()>1&&tw((t+"...").c_str(),sz)>w){do t.pop_back();while(!t.empty()&&(t.back()&0xC0)==0x80);if(!t.empty()&&(t.back()&0x80))t.pop_back();}return t+"...";}
-static void wybor(float cx,float cy){float w=640*K,x=cx-w/2,y=cy-325*K;board(x-40*K,y-10*K,w+80*K,680*K);text(cx,y+14*K,"Wybierz muzykę",36*K,0xFFFFE0A0,1);y+=76*K;const int N=9;int st=((int)UT.size()+N-1)/N;wybS=std::max(0,std::min(st-1,wybS));const Utw*ak=utwor();
- for(int i=wybS*N;i<(int)UT.size()&&i<wybS*N+N;i++,y+=48*K){Utw&q=UT[i];bool br=q.typ==2&&q.plik.empty();if(button(x,y,w,44*K,skroc(q.naz+(br?"  (brak pliku)":""),w-90*K,22*K).c_str(),&q==ak)){if(br)wybH="Wgraj plik "+q.naz+".mp3 do folderu Muzyka RTS w folderze gry";else{gUtw=q.id;musOn=1;wybH="";}}}
- y=cy-325*K+76*K+N*48*K+4*K;text(cx,y,wybH.empty()?"Własne pliki mp3, wav i wma wgraj do folderu Muzyka RTS":skroc(wybH,w,18*K).c_str(),18*K,wybH.empty()?0xFFB8A888:0xFFFFB070,1);y+=34*K;
+static void wybor(float cx,float cy){float w=640*K,x=cx-w/2,y=cy-355*K;board(x-40*K,y-10*K,w+80*K,734*K);text(cx,y+14*K,"Wybierz muzykę",36*K,0xFFFFE0A0,1);y+=76*K;const int N=9;int st=((int)UT.size()+N-1)/N;wybS=std::max(0,std::min(st-1,wybS));const Utw*ak=utwor();
+ for(int i=wybS*N;i<(int)UT.size()&&i<wybS*N+N;i++,y+=48*K){Utw&q=UT[i];if(button(x,y,w,44*K,skroc(q.naz,w-90*K,22*K).c_str(),&q==ak)){gUtw=q.id;musOn=1;wybH="";}}
+ y=cy-355*K+76*K+N*48*K+4*K;if(button(x,y,w,48*K,"Dodaj utwór z dysku"))dodaj();y+=56*K;text(cx,y,wybH.empty()?"Możesz dodać pliki mp3, wav i wma":skroc(wybH,w,18*K).c_str(),18*K,wybH.empty()?0xFFB8A888:0xFFFFB070,1);y+=34*K;
  if(st>1){if(button(x,y,150*K,48*K,"Wstecz"))wybS=(wybS+st-1)%st;if(button(x+w-150*K,y,150*K,48*K,"Dalej"))wybS=(wybS+1)%st;textf(cx,y+52*K,18*K,0xFFB8A888,1,"Strona %d z %d",wybS+1,st);}if(button(cx-150*K,y,300*K,48*K,"Gotowe"))wybL=0;}
 static int suwA=-1;
 static bool suwak(int id,float x,float y,float w,const char*n,int&v){text(x,y,n,22*K,0xFFFFE8B0);float bx=x+190*K,bw=w-270*K,h=22*K,by=y+3*K;if(click(bx-10*K,by-6*K,bw+20*K,h+12*K))suwA=id;bool k=0;if(suwA==id){v=std::max(0,std::min(100,int((mx-bx)/bw*100+.5f)));if(!lb){suwA=-1;k=1;}}
@@ -318,7 +336,7 @@ static void ui(){VW=F(rnd(),0xC,int);VH=F(rnd(),0x10,int);K=VH/900.f;int bl=2,ze
   if(mode==3){board(cx-240*K,cy-185*K,480*K,350*K);bool w=W.winner==me;text(cx,cy-155*K,w?"Zwycięstwo!":"Porażka",44*K,w?0xFFFFE070:0xFFFF7060,1);textf(cx,cy-98*K,20*K,0xFFD8C8A0,1,"Czas %d:%02d   Zabici %d   Straty %d",int(W.time)/60,int(W.time)%60,W.pl[me].kills,W.pl[me].lost);
    if(button(cx-180*K,cy-26*K,360*K,52*K,"Menu główne")){clearScene();mode=0;}if(button(cx-180*K,cy+38*K,360*K,52*K,"Wyjdź z gry"))WYJ();}
   else if(mode==2&&wybL)wybor(cx,cy);else if(mode==2){float w=640*K,x=cx-w/2,y=cy-325*K;board(x-40*K,y-10*K,w+80*K,680*K);text(cx,y+14*K,"Pauza",40*K,0xFFFFE0A0,1);y+=82*K;
-   text(x,y+8*K,"Utwór",22*K,0xFFFFE8B0);{const Utw*u=utwor();if(button(x+190*K,y,450*K,42*K,skroc(u?u->naz:"-",350*K,22*K).c_str())){utwory();wybL=1;wybH="";for(size_t i=0;i<UT.size();i++)if(&UT[i]==utwor())wybS=int(i)/9;}}y+=54*K;suwak(0,x,y,w,"Głośność muzyki",gMus);if(suwA==0)musOn=1;y+=44*K;if(suwak(1,x,y,w,"Dźwięki",gDzw))snd("BOWSHOOT",{0,0},.6f,1);y+=44*K;if(suwak(2,x,y,w,"Głosy postaci",gGlos)&&gGlos)powiedz(W.pl[me].fac,INF,0);y+=44*K;suwak(3,x,y,w,"Szybkość kamery",gPrz);y+=50*K;
+   text(x,y+8*K,"Utwór",22*K,0xFFFFE8B0);{const Utw*u=utwor();if(button(x+530*K,y,110*K,42*K,"Dodaj"))dodaj();if(button(x+190*K,y,332*K,42*K,skroc(u?u->naz:"-",262*K,22*K).c_str())){utwory();wybL=1;wybH="";for(size_t i=0;i<UT.size();i++)if(&UT[i]==utwor())wybS=int(i)/9;}}y+=54*K;suwak(0,x,y,w,"Głośność muzyki",gMus);if(suwA==0)musOn=1;y+=44*K;if(suwak(1,x,y,w,"Dźwięki",gDzw))snd("BOWSHOOT",{0,0},.6f,1);y+=44*K;if(suwak(2,x,y,w,"Głosy postaci",gGlos)&&gGlos)powiedz(W.pl[me].fac,INF,0);y+=44*K;suwak(3,x,y,w,"Szybkość kamery",gPrz);y+=50*K;
    text(x,y+8*K,"Krawędzie ekranu",22*K,0xFFFFE8B0);if(button(x+190*K,y,450*K,42*K,gKraw?"Przesuwają kamerę":"Nie przesuwają kamery",gKraw))gKraw=!gKraw;y+=52*K;
    text(x,y+8*K,"Tempo gry",22*K,0xFFFFE8B0);static const char*TT[3]={"Wolne","Normalne","Szybkie"};for(int i=0;i<3;i++)if(button(x+190*K+i*152*K,y,146*K,42*K,TT[i],tempoSel==i))tempoSel=i;y+=66*K;
    if(button(cx-180*K,y,360*K,50*K,"Wróć do gry"))mode=1;y+=58*K;if(button(cx-180*K,y,360*K,50*K,"Menu główne")){clearScene();mode=0;}y+=58*K;if(button(cx-180*K,y,360*K,50*K,"Wyjdź z gry"))WYJ();}
@@ -366,7 +384,7 @@ static float dmGl(float g){return g<=.001f?0.f:std::max(0.f,1+12.6f*log10f(g)*10
 static int TC hkSnd3D(void*t,void*fx,void*vob,int slot,float*p){if(!gDzw||!fx)return 0;if(TST){static std::vector<std::string>z;const char*c=F(fx,0x18,const char*);std::string k=c?c:"?";if(z.size()<40&&std::find(z.begin(),z.end(),k)==z.end()){z.push_back(k);lg("dzwiek silnika: %s",k.c_str());}}float q[8];if(p)memcpy(q,p,32);else T_<>(0x5E6020,(void*)q);q[1]*=gDzw*.01f;return T_<int>(0x4E37D0,t,fx,vob,slot,(float*)(gDzw==100?p:q));}
 static void patch(unsigned a,const void*d,int n);static void hakDzwiek(){static bool ok=0;if(ok||!sndOk())return;ok=1;unsigned*v=*(unsigned**)G(void*,0x8CEE4C);if(v[12]==0x4E37D0){unsigned a=(unsigned)hkSnd3D;patch((unsigned)&v[12],&a,4);}else lg("inny system dzwieku");}
 static void music(float dt){hakDzwiek();static float t=0;static void*f=0;static int h=0;static std::string cur="-",co;static int typ=-1,gl0=-1;static bool cisza=0;
- const Utw*u=utwor();bool gra=musOn&&gMus>0&&u;std::string chce=gra?u->id:"";t-=dt;if(t>0&&chce==cur&&gMus==gl0)return;t=1;if(!sndOk())return;void*s=G(void*,0x8CEE4C),*d=dmus();float gv=gMus*.01f;
+ dodKoniec();const Utw*u=utwor();bool gra=musOn&&gMus>0&&u;std::string chce=gra?u->id:"";t-=dt;if(t>0&&chce==cur&&gMus==gl0)return;t=1;if(!sndOk())return;void*s=G(void*,0x8CEE4C),*d=dmus();float gv=gMus*.01f;
  if(!cisza){cisza=1;if(d)T_<>(0x4DCBF0,d);else lg("brak DirectMusic");}
  if(chce!=cur){if(typ==0&&h){T_<>(0x4E4610,s,&h);h=0;}if(typ==1&&d)T_<>(0x4DCBF0,d);if(typ==2){mci(L"close rtsmuz");}typ=-1;cur=chce;if(gra){typ=u->typ;DWORD t0=GetTickCount();
    if(typ==1){if(d){T_<>(0x4DCC80,d,dmGl(gv));ZS z(u->id.c_str());int ok=0;T_<>(0x4DB850,d,&z,0,&ok);}}

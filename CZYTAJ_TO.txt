@@ -121,9 +121,8 @@ ZASADY
 MUZYKA
 Esc, potem przycisk przy napisie "Utwór": lista muzyki. Są na niej koncert In Extremo
 i 8 motywów z Twojego Gothica, domyślnie na 20% głośności.
-Własne pliki (mp3, wav, wma) wgraj do folderu "Muzyka RTS" w folderze gry. Miejsce czeka na:
-  Jesseeka.mp3, Gothic 2 - Natura.mp3, Gothic 2 - Dolina Kopalni.mp3
-Dopóki ich nie wgrasz, lista pokazuje przy nich "(brak pliku)". Paczka nie zawiera nagrań.
+Własną muzykę (mp3, wav, wma) dodasz przyciskiem "Dodaj" w opcjach pod Esc. Gra skopiuje pliki
+do folderu "Muzyka RTS" w folderze gry. Usunięcie pliku z tego folderu usuwa utwór z listy.
 
 GŁOSY
 Jednostki odzywają się przy zaznaczeniu, rozkazie i ataku nagraniami z Twojej gry.

@@ -25,6 +25,7 @@ def run(a):
         k=a[i]; i+=1
         if k=='start':
             p=subprocess.Popen([S+'GothicMod.exe','-game:GothicRTS.ini','-ini:GothicRTS_ust.ini']+['-zwindow','-rtstest'],cwd=S); open(PF,'w').write(str(p.pid)); print('pid',p.pid)
+        elif k=='pelny': p=subprocess.Popen([S+'GothicMod.exe','-game:GothicRTS.ini','-ini:GothicRTS_ust.ini','-rtstest'],cwd=S); open(PF,'w').write(str(p.pid)); print('pid',p.pid)
         elif k=='bat':
             os.startfile('D:/Steam/steamapps/common/Gothic/Bitwa o Bariere.bat'); t=time.time()
             while time.time()-t<8:
@@ -49,6 +50,22 @@ def run(a):
         elif k=='drag': h=win()[0][1]; focus(h); mv(h,float(a[i]),float(a[i+1])); u.mouse_event(2,0,0,0,0); time.sleep(.1); mv(h,float(a[i+2]),float(a[i+3])); time.sleep(.1); u.mouse_event(4,0,0,0,0); i+=4; time.sleep(.15)
         elif k=='key': v=int(a[i],0); i+=1; focus(win()[0][1]); u.keybd_event(v,u.MapVirtualKeyW(v,0),0,0); time.sleep(.1); u.keybd_event(v,u.MapVirtualKeyW(v,0),2,0); time.sleep(.1)
         elif k=='wheel': u.mouse_event(0x800,0,0,int(a[i])&0xFFFFFFFF,0); i+=1; time.sleep(.2)
+        elif k=='okno': # wpisuje sciezki w oknie wyboru pliku naszej gry i zatwierdza (pusty tekst = Anuluj)
+            f=a[i]; i+=1; t=time.time(); d=0
+            while time.time()-t<12 and not d:
+                r=[]
+                def cb(h,_):
+                    p=W.DWORD(); u.GetWindowThreadProcessId(h,C.byref(p)); n=C.create_unicode_buffer(40); u.GetClassNameW(h,n,40)
+                    if p.value==pid() and n.value=='#32770' and u.IsWindowVisible(h): r.append(h)
+                    return True
+                u.EnumWindows(C.WINFUNCTYPE(C.c_bool,W.HWND,W.LPARAM)(cb),0); d=r[0] if r else 0; time.sleep(.2)
+            if not d: print('brak okna wyboru'); continue
+            time.sleep(1.2); t=C.create_unicode_buffer(200); u.GetWindowTextW(d,t,200); print('okno wyboru:',ascii(t.value),'na wierzchu',u.GetForegroundWindow()==d)
+            u.SendMessageW.argtypes=[W.HWND,W.UINT,W.WPARAM,W.LPARAM]
+            if f:
+                e=u.GetDlgItem(d,0x47C); b=C.create_unicode_buffer(f); u.SendMessageW(e,0xC,0,C.cast(b,C.c_void_p).value); time.sleep(.2)
+            u.PostMessageW(d,0x111,1 if f else 2,0); time.sleep(.5)
+        elif k=='stan': h=win()[0]; print('okna',[(x[2],x[3]) for x in win()],'zminimalizowana',u.IsIconic(h[1]),'aktywna',u.GetForegroundWindow()==h[1])
         elif k=='wins': print(win())
         elif k=='stop': subprocess.run(['taskkill','/F','/PID',str(pid())],capture_output=True); print('zamknieta')
 run(sys.argv[1:])
