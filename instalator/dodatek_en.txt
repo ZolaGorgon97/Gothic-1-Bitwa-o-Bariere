@@ -1,0 +1,11 @@
+HOW IT WORKS
+There are no Gothic files in this package. The installer builds the mod on your computer from your own game,
+which is why installation takes a few minutes. It needs 1.5 GB of free space on the system drive (only during
+installation). Start regular Gothic at least once beforehand.
+If something goes wrong, the game stays untouched and the details are in BitwaOBariere_log.txt in the %TEMP%
+folder. The first launch of the game may take longer.
+
+The "program" folder contains Python (license in program\python\LICENSE.txt) and the libraries numpy, Pillow and
+ZenKit (licenses in the .dist-info folders in program\python\Lib\site-packages). The plugin uses gothic-api and
+union-api: license in program\gotowe\LICENCJA_union.txt. The mod's code is under the MIT license.
+

@@ -29,7 +29,9 @@ for f in os.listdir(V):
     if re.match(r'(numpy|pillow|PIL|zenkit)',f): shutil.copytree(V+f,D+'Lib/site-packages/'+f,ignore=shutil.ignore_patterns('__pycache__','tests','*.pyi','*.lib','*.pdb'))
 shutil.copy(R+'Instaluj lub usun mod.bat',B)
 shutil.copy('E:/Claude/tools/union/gothic-api/LICENSE',P+'gotowe/LICENCJA_union.txt'); shutil.copy(H+'LICENSE',P+'gotowe/LICENCJA_moda.txt')
-t=open(R+'CZYTAJ_TO.txt',encoding='utf-8').read(); assert t.count('URUCHOMIENIE\n')==1; open(B+'CZYTAJ TO.txt','w',encoding='utf-8-sig',newline='\r\n').write(t.replace('URUCHOMIENIE\n',open(T+'dodatek.txt',encoding='utf-8').read()+'URUCHOMIENIE\n'))
+for a,b,n,d,u,w in(('CZYTAJ_TO.txt','CZYTAJ TO.txt','URUCHOMIENIE\n','dodatek.txt','\nUWAGA\n','W tej paczce nie ma plików gry. Są za to w modzie złożonym na Twoim komputerze (Data\\GothicRTS.mod):\njest on do własnego użytku, nie publikuj go w internecie.\n'),
+    ('READ_ME.txt','READ ME.txt','STARTING THE GAME\n','dodatek_en.txt','\nNOTE\n','This package contains no game files. The mod built on your computer (Data\\GothicRTS.mod) does:\nit is for your own use, do not publish it on the internet.\n')):
+    t=open(R+a,encoding='utf-8').read(); assert t.count(n)==1 and t.count(u)==1; t=t[:t.index(u)]+u+w; open(B+b,'w',encoding='utf-8-sig',newline='\r\n').write(t.replace(n,open(T+d,encoding='utf-8').read()+n))
 print('folder gotowy',round(sum(os.path.getsize(os.path.join(a,f)) for a,_,c in os.walk(B) for f in c)/1e6),'MB')
 ZF='E:/Claude/gothic-rts/out/Bitwa o Bariere %s - instalator.zip'%WER
 with zipfile.ZipFile(ZF,'w',zipfile.ZIP_DEFLATED) as z:
