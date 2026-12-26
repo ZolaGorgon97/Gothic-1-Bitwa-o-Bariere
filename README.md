@@ -26,7 +26,7 @@ i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji języ
 Żeby usunąć moda, uruchom ten sam plik i wpisz **2**. Zwykły Gothic i jego zapisy zostają bez zmian.
 
 **Nie masz paczki?** Na tej stronie jej nie ma, bo zawiera pliki z Gothica, których nie wolno rozpowszechniać.
-Przycisk „Code → Download ZIP” pobiera sam kod, nie gotowego moda. Paczkę można zbudować samemu z własnej kopii
+„Code → Download ZIP” i „Source code (zip)” przy wydaniach to **sam kod: nie da się z niego zainstalować moda**. Paczkę można zbudować samemu z własnej kopii
 gry, ale wymaga to znajomości Pythona: [instrukcja dla zaawansowanych](BUDOWANIE.md).
 
 ## Frakcje
