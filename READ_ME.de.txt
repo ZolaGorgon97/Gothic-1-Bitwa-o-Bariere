@@ -1,0 +1,218 @@
+KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
+=======================================
+Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
+Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
+Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
+
+INSTALLIEREN UND ENTFERNEN
+1. Entpacke das ganze Archiv: Rechtsklick auf die Zip-Datei, dann "Alle extrahieren...".
+2. Doppelklicke auf "Instaluj lub usun mod.bat" und gib 1 (installieren) oder 2 (entfernen) ein.
+Die Datei findet Gothic von Steam selbst und legt eine Verknüpfung auf den Desktop.
+Das Fenster verwendet die Sprache deines Windows. Beim Entfernen bleiben das Spiel, deine Spielstände
+und deine Musik unberührt. Du kannst die Mod auch mit "Usun Bitwa o Bariere.bat" im Spielordner entfernen.
+
+SPIEL STARTEN
+Verknüpfung "Bitwa o Bariere" auf dem Desktop. Falls sie fehlt, starte "Bitwa o Bariere.bat"
+im Spielordner.
+
+SPRACHE
+Optionen, Zeile "Sprache": Deutsch, Englisch, Russisch, Ukrainisch und Polnisch. Beim ersten Start
+übernimmt die Mod die Sprache von Windows. Die Stimmen sind die aus deinem Gothic.
+
+AUFLÖSUNG
+Hauptmenü, Optionen (oder Esc und Optionen im Spiel): mit den Pfeilen auswählen und "Anwenden" klicken.
+Die Änderung wirkt sofort. Ohne Bestätigung kehrt nach 15 Sekunden die vorherige zurück.
+
+ZIEL
+Zerstöre die Festungen aller Gegner. Verlierst du deine letzte Festung, hast du verloren.
+
+ENDE DER PARTIE
+Nach der Partie siehst du Diagramme: Armee, Rohstoffe, Getötete und Gebäude, jeder Spieler in seiner
+Farbe. Zeige mit der Maus auf ein Diagramm, um die Werte einer bestimmten Minute abzulesen. Nach einem
+Sieg kannst du "Weiterspielen" klicken und auf der Karte bleiben. Die Partie endet dann erst, wenn du
+deine letzte Festung verlierst.
+
+POSTEN
+Auf jeder Karte stehen Fahnen. Lass Truppen 10 Sekunden an einer Fahne stehen, und sie gehört dir
+(Buddler und beschworene Kreaturen können sie nicht erobern). Stehen zwei Seiten an der Fahne, wartet
+die Eroberung. Nahe jeder Fahne liegt ein Erzbrocken, dort lohnt sich also eine Mine.
+Um deine eigene Fahne herum kannst du bauen. Wähle sie aus und drücke U, um sie für 900 Erz und
+700 Holz zu einer zweiten Festung auszubauen. Erobert der Gegner die Fahne, bricht der Bau ab. Eine
+zerstörte Festung hinterlässt eine neutrale Fahne. Du verlierst erst mit deiner letzten Festung.
+
+BALKEN
+Rot: Leben, blau: Barriere des Sumpflagers, gelb: Holz im gefällten Baum.
+Der Strich unter dem Balken hat die Farbe des Spielers.
+
+STEUERUNG
+Linke Maustaste          auswählen, Rahmen ziehen, Doppelklick = alle Einheiten dieses Typs
+Rechte Maustaste         bewegen, angreifen, Sammelpunkt eines Gebäudes
+F + linke Maustaste      Angriffsmarsch (auf einen Baum: Truppen fällen ihn, ohne Holz zu bekommen)
+M                        Musik an/aus
+G                        Halt
+Q                        ganze Armee (zweimal schnell: Kamera zur Armee)
+E                        alle Helden (zweimal schnell: Kamera zu ihnen)
+Tab                      nächster Trupp
+Strg+1..9 / 1..9         Gruppe speichern / auswählen (zweimal schnell: Kamera zur Gruppe)
+Z / X / C / V            Reiter: Gebäude / Truppen / Magie / Helden
+B / N                    nächste Kaserne / nächster Magierturm (bei Orks das Hauptquartier)
+U                        Haus ausbauen (das ausgewählte oder das erste nicht ausgebaute)
+T                        Kamera zum letzten Angriff
+H oder Leertaste         Kamera zum Hauptquartier
+WASD, Pfeile, Ränder     Kamera bewegen (auch per Klick auf die Minikarte)
+Die Kamera blickt schräg (isometrisch), und die Minikarte ist genauso gedreht wie der Bildschirm.
+Mausrad, Bild auf/ab     Zoom
+P                        Pause; Kamera und Befehle funktionieren weiter
+Esc                      Pausenmenü mit Optionen: Lautstärke, Kamera, Tempo, Auflösung, Fenster
+Rechtsklick auf Symbol   Bau oder Ausbildung abbrechen
+~ (Taste unter Esc)      Konsole
+F1 - F7                  Kräfte (Leiste links), danach mit der linken Maustaste einen Ort wählen
+
+TRUPPS
+Kaserne und Magierturm bilden ganze Trupps aus. Die Zahl beim Namen ist ihre Größe:
+Infanterie 15, Bogenschützen 12, Garde 10, Bestien 9, Erzbarone und Magier 6. Golems und Helden sind allein.
+Orks sind weniger: 9 Späher, 7 Armbrustschützen, 6 Krieger, 5 Hunde, 4 Elite-Orks und 4 Schamanen.
+Dafür ist jeder von ihnen fast 2-mal stärker und hat 62% mehr Leben.
+Das Sumpflager hat die größten Trupps: 22 Novizen, 17 Bogenschützen, 15 Templer, 13 Wölfe,
+9 Templermeister und 9 Gurus. Der einzelne Krieger ist dafür 13% schwächer.
+Ein Trupp steht und marschiert in geraden Reihen. Vorn geht ein Anführer mit dem Banner der Fraktion:
+Er hat doppelt so viel Leben und schlägt härter zu. Fällt er, hebt ein anderer Soldat das Banner auf.
+Magier, Gurus und Schamanen heilen selbst: jeder etwa alle 8 s den am schwersten verletzten Verbündeten
+in der Nähe.
+An Gebäuden und Bäumen sucht ein Trupp Platz für die ganze Formation und wird bei Enge schmaler.
+Trupps des Neuen Lagers schlagen 46% härter zu, haben aber 35% weniger Leben.
+Ein Klick auf einen Soldaten wählt den ganzen Trupp aus. Mehrere Trupps stellen sich in einer Linie auf,
+Bogenschützen und Magier hinter der Infanterie. Der Balken über dem Banner zeigt das Leben des Trupps.
+
+HELDEN UND AUREN
+Jeder Held verstärkt Angriff und Verteidigung der Truppen um sich herum, je stärker er selbst ist,
+desto mehr. Die Auren mehrerer Helden addieren sich. Die Reichweite zeigt ein goldener Kreis, den Bonus
+zeigen die Zahlen über dem Trupp (Angriff / Verteidigung). Die Stärke einer Aura siehst du auch, wenn du
+im Reiter Helden auf einen Helden zeigst.
+
+ANFÜHRER
+Jeden Trupp führt ein Anführer mit Namen über dem Kopf: Bloodwyn zum Beispiel führt die Schatten und
+Lares die Banditen. Dieselbe Figur führt nie zwei deiner Trupps gleichzeitig. Kämpfen schon alle
+Anführer eines Typs, bekommt der nächste Trupp einen Anführer ohne Namen.
+Die Soldaten eines Trupps haben verschiedene Gesichter.
+
+KARTEN UND GELÄNDE
+Erztal und Sumpfland sind für 2 Spieler, Drei Lager für 3, Kessel und Vier Länder für 4.
+Vier Länder ist die größte Karte: ein See in der Mitte, vier Flüsse und ein eigenes Land für jede
+Fraktion. Höhlen gibt es dort nicht. Die Grenze jeder Karte ist die magische Barriere.
+Tümpel und seichtes Wasser kann man durchqueren, aber langsamer. Tiefes Wasser und Berge sind nicht
+passierbar: Suche Brücken oder einen Umweg. Auf Wasser und Bergen kann man nicht bauen.
+Am Wasser leben Lurker, Sumpfhaie und Blutfliegen.
+
+KARTENEDITOR
+Der Editor funktioniert auf einem Computer, auf dem die Mod aus dem Quellcode gebaut wird. In diesem
+Paket ist er nicht enthalten.
+1. Wähle im Hauptmenü "Karteneditor".
+2. Male Land, Wasser und Berge, setze dann Lager (2-4), Erz, Posten, Wälder und Straßen.
+   Eine Straße durch tiefes Wasser wird zur Brücke.
+3. Sieh dir die Liste "Prüfung" an und behebe die Hinweise.
+4. Klicke auf "Karte bauen". Das Spiel schließt sich etwa eine halbe Minute und startet dann von selbst.
+Eine Karte kann klein, mittel oder groß sein. Die rechte Maustaste entfernt Objekte, Strg+Z macht eine
+Änderung rückgängig. Die Karte erscheint im Menü "Neues Spiel". Es passen höchstens 3 eigene Karten.
+
+GEBÄUDE
+Ein Klick auf ein Gebäude öffnet seinen Reiter: Kaserne - Truppen, Magierturm - Magie,
+Hauptquartier - Helden (bei Orks Truppen), die übrigen - Gebäude.
+Ein Haus lässt sich für 100 Erz und 200 Holz ausbauen (Knopf darunter oder Taste U).
+Ausgebaut erhöht es das Bevölkerungslimit um 30 statt um 10.
+Auch die Festung lässt sich ausbauen: auswählen und den Knopf klicken oder U drücken.
+- Neues Lager (3 Stufen): jede gibt der ganzen Armee +15% Schaden.
+- Altes Lager (3 Stufen): Der König schickt jede Minute 200 Erz und 130 Holz pro Stufe,
+  und Truppen werden pro Stufe 6% schneller ausgebildet.
+- Sumpflager (3 Stufen): jede gibt Kriegern und Helden eine Barriere im Wert von 10% ihres Lebens.
+  Treffer verbrauchen zuerst die Barriere (blauer Balken). Nach 6 s ohne Treffer erneuert sie sich.
+- Orks: einmal, für 900 Erz und 700 Holz: 9 Buddler statt 3.
+Dein Bevölkerungslimit steigt höchstens auf 300, das des Computers auf 100.
+
+SUPERWAFFE: ERZHAUFEN
+Ein Gebäude im Reiter Magie: 700 Erz und 400 Holz, eines pro Spieler. Es braucht einen Magierturm
+(bei Orks nicht). Alle 4 Minuten gibt es eine magische Erzexplosion: das letzte Symbol der Leiste (F6,
+im Sumpflager F7). Wähle einen aufgedeckten Ort. Nach 4 Sekunden verletzt die Explosion gegnerische
+Truppen und Gebäude in einem riesigen Kreis, am stärksten in der Mitte. Eigene verletzt sie nicht.
+Auch der Computer baut einen Erzhaufen und feuert; das Spiel warnt dich dann.
+
+KRÄFTE
+Sie sind kostenlos, müssen sich aber aufladen. Der Magierturm schaltet sie frei (Kammer der Magier,
+Guru-Hütte). Verlierst du ihn, sind die Kräfte wieder gesperrt. Orks haben sie von Anfang an.
+Auch der Computer setzt sie ein.
+Alle                     Feuerregen, Dämon beschwören (60 s), Armee der Toten (60 s)
+Altes Lager              Burgwache, Lieferung von draußen
+Neues Lager              Eiswelle, Heilung
+Sumpflager               Schlaf, Gedankenkontrolle (übernimmt einen gegnerischen Trupp dauerhaft),
+                         Große Anrufung (ganze Armee: +35% Stärke und leichtere Wunden für 25 s)
+Orks                     Kampfrausch, Erdbeben
+Den Dämon kann man nicht ausbilden, er ist nur eine Kraft. Beschworene zählen nicht zur Bevölkerung.
+
+KONSOLE
+Gib einen Befehl ein und drücke die Eingabetaste. Pfeil nach oben holt den letzten zurück, Esc schließt.
+marvin                   +5000 Erz und Holz (oder so viel, wie du eingibst: marvin 800)
+gomez                    +50 zum Bevölkerungslimit, höchstens bis 300 (oder z. B. gomez 20)
+pomoc                    Liste der Befehle
+
+REGELN
+- Jeder Spieler beginnt mit einer Festung. Weitere entstehen nur aus eroberten Posten.
+- Das Hauptquartier jeder Fraktion ist auch Raffinerie, bestimmt die Bauzone und bildet Helden aus.
+- Arbeiter sind entweder Buddler oder Förster. Sie erscheinen von selbst und kostenlos, auch über das
+  Bevölkerungslimit hinaus.
+- Jedes Hauptquartier und jede Mine hat eine eigene Zone und 3 Buddler, die nur Erz abbauen.
+  Sie schlagen es mit der Spitzhacke direkt aus dem Brocken aus magischem Erz.
+  Die Zone siehst du beim Platzieren einer Mine und wenn du sie auswählst.
+- Ein Haus erhöht das Bevölkerungslimit um 10, ausgebaut um 30.
+- Jedes neue Haus sieht anders aus: Jede Fraktion hat 3 Varianten, die sich abwechseln.
+- Ein Wachturm schießt auf 3 verschiedene Gegner gleichzeitig. Er zählt nicht zur Bevölkerung.
+- Kaserne: Infanterie, Bogenschützen, Wölfe, Gardisten, Erzbarone.
+- Magierturm oder Guru-Hütte: Magier und Golems.
+- Orks haben weder Kaserne noch Schamanenhütte: Alles bildet der Häuptlingssitz aus.
+  Er bildet zwei Trupps gleichzeitig aus, jeden 50% schneller, weil er drei Gebäude ersetzt.
+- Försterhütte: 3 Förster pflanzen und fällen Bäume in ihrer Zone (bis zu 26 Bäume). Sie ist die
+  Hauptquelle für Holz, also baue sie gleich am Anfang nahe am Wald. Sie kostet nur 80 Erz.
+  Ein Setzling wächst etwa 70 Sekunden.
+- Magier und zaubernde Helden treffen eine Fläche: in der Mitte volle Stärke, am Rand die Hälfte.
+  Eigene verletzen sie nicht.
+- Nebel des Krieges: Schwarze Stellen sind unentdeckt, in abgedunkelten sieht man keine Gegner.
+  Ein einmal gesehenes gegnerisches Gebäude bleibt sichtbar.
+- Am weitesten sehen Hunde und Wölfe, danach die Späher, also die leichte Infanterie: Schatten, Bandit,
+  Novize und Ork-Späher.
+- Wilde Kreaturen greifen jeden an, der zu nahe kommt: Wölfe, Scavenger, Molerats, Warane, Snapper,
+  Lurker und Schattenläufer. Welche du triffst, hängt von der Karte ab.
+- Höhlen lassen alle 90 Sekunden einen neuen Wolf heraus, höchstens 4 gleichzeitig. Ein Gebäude neben
+  der Höhle verhindert das.
+- Straßen verbinden die Hauptquartiere mit der Kartenmitte und dem Erz. Sie sind Dekoration und
+  beschleunigen den Marsch nicht.
+- Ein Baum enthält 150 Holz. Ist er aufgebraucht, fällt er um und macht Platz zum Bauen.
+  Auch Magie zerstört Bäume.
+- Im Menü "Neues Spiel" wählst du Karte (2, 2, 3 oder 4 Spieler), Fraktion, Gegner, Schwierigkeit und
+  Spieltempo.
+
+ANZEIGE
+Optionen, Zeile "Anzeige": Vollbild oder ein Fenster, das du verschieben, ziehen und minimieren kannst.
+Das Spiel merkt sich deine Wahl. Daneben änderst du die Auflösung; im Fenster ist das Bild am schärfsten,
+wenn sie niedriger ist als die des Monitors.
+
+MUSIK
+Esc, Optionen, dann der Knopf neben "Titel": die Musikliste. Darin sind das Konzert von In Extremo und
+8 Themen aus deinem Gothic, standardmäßig mit 20% Lautstärke. Die Mod ist absichtlich leise: 100% am Regler
+sind 40% der vollen Lautstärke bei Musik und 7,5% bei Geräuschen und Stimmen.
+Hörst du etwas nicht, schiebe den Regler höher.
+Eigene Musik (mp3, wav, wma) fügst du in den Optionen unter Esc mit dem Knopf "Neu" hinzu. Das Spiel
+kopiert die Dateien in den Ordner "Muzyka RTS" im Spielordner. Löschst du dort eine Datei, verschwindet
+der Titel aus der Liste.
+"Link öffnen" in den Optionen: Ein direkter Link zu einer mp3-Datei oder einem Webradio spielt im Spiel.
+Ein YouTube-Video läuft in einem kleinen, sichtbaren Player oben neben der Minikarte, mit Leiste zum Spulen
+und Lautstärke. Nötig sind Internet und die Windows-Komponente "WebView2" (in Windows 11 enthalten).
+Das Spiel verbindet sich dann mit YouTube. Es speichert das Video nicht, und die Dateien des Players
+liegen in system\GothicRTS_yt. Mit M schaltest du die Spielmusik wieder ein.
+
+STIMMEN
+Einheiten sprechen beim Auswählen, bei Befehlen und beim Angriff mit Aufnahmen aus deinem Spiel.
+Helden haben eigene Sätze, die übrigen die Stimme ihrer Figur. Orks, Wölfe, Golems und Dämonen haben
+eigene Laute.
+
+HINWEIS
+Dieses Paket enthält keine Spieldateien. Die auf deinem Computer gebaute Mod (Data\GothicRTS.mod) schon:
+Sie ist nur für dich bestimmt, veröffentliche sie nicht im Internet.

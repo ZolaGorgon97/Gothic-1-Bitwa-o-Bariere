@@ -1,0 +1,11 @@
+SO FUNKTIONIERT ES
+Dieses Paket enthält keine Dateien aus Gothic. Das Installationsprogramm baut die Mod auf deinem Computer aus
+deinem eigenen Spiel, deshalb dauert die Installation einige Minuten. Es braucht 1,5 GB freien Speicher auf dem
+Systemlaufwerk (nur während der Installation). Starte das normale Gothic vorher mindestens einmal.
+Klappt etwas nicht, bleibt das Spiel unverändert, und Einzelheiten stehen in BitwaOBariere_log.txt im Ordner
+%TEMP%. Der erste Start des Spiels kann länger dauern.
+
+Der Ordner "program" enthält Python (Lizenz in program\python\LICENSE.txt) und die Bibliotheken numpy, Pillow und
+ZenKit (Lizenzen in den .dist-info-Ordnern in program\python\Lib\site-packages). Das Plugin nutzt gothic-api und
+union-api: Lizenz in program\gotowe\LICENCJA_union.txt. Der Code der Mod steht unter der MIT-Lizenz.
+
