@@ -1,6 +1,6 @@
 # zrob_instalator.py: robi zip z instalatorem, ktory sklada moda u gracza. W zipie nie ma plikow gry. Kod bierze z kopii na GitHub (bez wlasnych map).
 import os,re,shutil,sys,zipfile,zenkit
-R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='3.7'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
+R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='3.7.1'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
 B=T+'paczka/'; P=B+'program/'
 if os.path.isdir(B): shutil.rmtree(B)
 os.makedirs(P+'skrypty'); os.makedirs(P+'gotowe')
@@ -9,7 +9,7 @@ for m in'wyt orkobj beben art mapa swiat bud teren zbiorka baner ikony ikonbud i
     open(P+'skrypty/'+m+'.py','w',encoding='utf-8').write(s)
 shutil.copy(T+'voby.py',P+'skrypty/'); shutil.copy(H+'src/plugin.cpp',P+'skrypty/')
 open(P+'skladaj.py','w',encoding='utf-8').write(open(T+'skladaj.py',encoding='utf-8').read().replace('@WERSJA@',WER))
-shutil.copy(CZ+'build/GothicRTS.dll',P+'gotowe/')
+shutil.copy(T+'napisy.py',P); shutil.copy(CZ+'build/GothicRTS.dll',P+'gotowe/')
 for f in('teren.h','woda.h','mosty.h','font.h'): shutil.copy(CZ+'src/'+f,P+'gotowe/')
 shutil.copy(T+'ikona.py',P+'skrypty/'); shutil.copy(R+'Jak dodac muzyke.txt',P+'gotowe/')
 v=zenkit.Vfs(); v.mount_disk(CZ+'out/GothicRTS.mod'); L=[]

@@ -1,7 +1,9 @@
 # Budowanie moda z kodu
 
+[English](BUILDING.md) · **Polski**
+
 Ta strona jest dla osób, które znają Pythona i wiersz poleceń. Do samego grania wystarczy instalator:
-zobacz [Instalacja](README.md#instalacja).
+zobacz [Instalacja](README.pl.md#instalacja).
 
 ## Czego potrzebujesz
 

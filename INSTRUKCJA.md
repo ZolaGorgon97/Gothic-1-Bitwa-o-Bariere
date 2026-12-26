@@ -1,6 +1,8 @@
 # Instrukcja gry
 
-Instrukcja do wersji 3.7. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
+[English](MANUAL.md) · **Polski**
+
+Instrukcja do wersji 3.7.1. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
 
 ## Cel
 

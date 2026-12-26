@@ -1,4 +1,5 @@
 # skladaj.py GRA CEL: sklada moda z plikow Gothica gracza. CEL/pliki ma potem ten sam uklad co gotowa paczka. Gry nie zmienia.
+from napisy import t as NAP
 import sys,os,re,shutil,subprocess,time,ctypes,struct
 TU=os.path.dirname(os.path.abspath(__file__)); GRA,CEL=(os.path.abspath(p) for p in sys.argv[1:3]); W=os.path.join(CEL,'praca'); PL=os.path.join(CEL,'pliki'); T0=time.time()
 sys.stdout.reconfigure(encoding='utf-8',errors='replace')
@@ -7,12 +8,12 @@ def krotka(p): # biblioteka do archiwow gry nie zna liter spoza jezyka systemu, 
     if p.isascii(): return p
     b=ctypes.create_unicode_buffer(1024); n=ctypes.windll.kernel32.GetShortPathNameW(p,b,1024); return b.value if n else p
 for f in('Data/worlds.VDF','Data/meshes.VDF','Data/anims.VDF','Data/Textures.vdf','_work/DATA/scripts/_compiled/GOTHIC.DAT','system/GothicGame.ini'):
-    if not os.path.exists(os.path.join(GRA,f)): koniec('W folderze gry brakuje pliku '+f+'.\nW Steamie wybierz: Gothic > Właściwości > Zainstalowane pliki > Sprawdź spójność plików gry.')
-if not os.path.exists(os.path.join(GRA,'system/GOTHIC.INI')): koniec('Uruchom najpierw raz zwykłego Gothica i zamknij go, a potem spróbuj jeszcze raz.')
+    if not os.path.exists(os.path.join(GRA,f)): koniec(NAP('W folderze gry brakuje pliku %s.\nW Steamie wybierz: Gothic > Właściwości > Zainstalowane pliki > Sprawdź spójność plików gry.')%f)
+if not os.path.exists(os.path.join(GRA,'system/GOTHIC.INI')): koniec(NAP('Uruchom najpierw raz zwykłego Gothica i zamknij go, a potem spróbuj jeszcze raz.'))
 for f in('palab.ttf','georgiab.ttf'):
-    if not os.path.exists('C:/Windows/Fonts/'+f): koniec('W Windowsie brakuje czcionki '+f+'.')
+    if not os.path.exists('C:/Windows/Fonts/'+f): koniec(NAP('W Windowsie brakuje czcionki %s.')%f)
 os.makedirs(W+'/build/k',exist_ok=True); os.makedirs(W+'/out',exist_ok=True); os.makedirs(W+'/src',exist_ok=True)
-if shutil.disk_usage(CEL).free<1.5e9: koniec('Za mało miejsca na dysku z plikami tymczasowymi. Potrzeba 1,5 GB.')
+if shutil.disk_usage(CEL).free<1.5e9: koniec(NAP('Za mało miejsca na dysku z plikami tymczasowymi. Potrzeba 1,5 GB.'))
 class MS(ctypes.Structure): _fields_=[('n',ctypes.c_ulong),('o',ctypes.c_ulong)]+[(c,ctypes.c_ulonglong) for c in'abcdefg']
 ms=MS(); ms.n=ctypes.sizeof(MS); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(ms)); N=max(1,min(7,(os.cpu_count() or 2)-1,int(ms.b/1.6e9)))
 q=lambda p:p.replace('\\','/').replace("'","\\'"); g,w=q(krotka(GRA)),q(W)
@@ -29,9 +30,9 @@ for f in os.listdir(TU+'/skrypty'):
 # krok: (skrypt, od czego zalezy, opis)
 K=[('wyt','','mapa Gothica'),('orkobj','','miasto orków'),('voby','','obiekty świata'),('beben','','bębny'),('art','','kursory i znaki'),('mapa','','układ map'),
    ('bud','wyt orkobj voby beben','budynki'),('teren','wyt','ziemia obozów'),('baner','wyt art','banery'),('zbiorka','bud teren baner','posterunki'),('swiat','mapa wyt teren','świat, woda i Bariera (najdłuższy krok)'),
-   ('czcionka','art','czcionka'),('tytul','czcionka','tytuł w menu'),('ikony','bud art zbiorka','ikony'),('ikonbud','ikony swiat','ikony budynków i map'),('ikonpost','ikonbud','portrety'),('pack','ikonpost swiat tytul zbiorka baner','archiwum moda')]
+   ('czcionka','art','czcionka'),('tytul','czcionka wyt','tytuł w menu'),('ikony','bud art zbiorka','ikony'),('ikonbud','ikony swiat','ikony budynków i map'),('ikonpost','ikonbud','portrety'),('pack','ikonpost swiat tytul zbiorka baner','archiwum moda')]
 env={k:v for k,v in os.environ.items() if not k.startswith('PYTHON')}; env.update(PYTHONIOENCODING='utf-8',OPENBLAS_NUM_THREADS='1'); ZR=set(); IDA={}; LOG=open(CEL+'/skladanie.log','w',encoding='utf-8')
-print('Składam moda z plików Twojego Gothica. Potrwa to kilka minut, nie zamykaj okna.',flush=True)
+print(NAP('Składam moda z plików Twojego Gothica. Potrwa to kilka minut, nie zamykaj okna.'),flush=True)
 def stop():
     for p,_ in IDA.values(): subprocess.run(['taskkill','/PID',str(p.pid),'/T','/F'],capture_output=True)
 try:
@@ -43,15 +44,15 @@ try:
         for n,(p,t) in list(IDA.items()):
             if p.poll() is None: continue
             del IDA[n]; s=open(CEL+'/%s.log'%n,encoding='utf-8',errors='replace').read(); LOG.write('== %s kod %d %.1f s\n%s\n'%(n,p.returncode,time.time()-t,s)); LOG.flush()
-            if p.returncode: stop(); koniec('Nie udało się: %s.\n%s'%(dict((a,c) for a,b,c in K)[n],s.strip().splitlines()[-1][:300] if s.strip() else 'brak opisu błędu'))
-            ZR.add(n); print('  %2d/%d  %s'%(len(ZR),len(K),dict((a,c) for a,b,c in K)[n]),flush=True)
-except KeyboardInterrupt: stop(); koniec('Przerwane.')
+            if p.returncode: stop(); koniec(NAP('Nie udało się: %s.\n%s')%(NAP(dict((a,c) for a,b,c in K)[n]),s.strip().splitlines()[-1][:300] if s.strip() else NAP('brak opisu błędu')))
+            ZR.add(n); print('  %2d/%d  %s'%(len(ZR),len(K),NAP(dict((a,c) for a,b,c in K)[n])),flush=True)
+except KeyboardInterrupt: stop(); koniec(NAP('Przerwane.'))
 # wtyczka jest skompilowana dla tych samych map: dane musza sie zgadzac
 ROZ=[f for f in('teren.h','woda.h','mosty.h','font.h') if open(W+'/src/'+f,encoding='utf-8').read()!=open(TU+'/gotowe/'+f,encoding='utf-8').read()]
 if ROZ: LOG.write('inne dane niz we wtyczce: %s\n'%ROZ)
-if {'font.h'}&set(ROZ): print('Uwaga: Twój Gothic ma inną czcionkę, napisy mogą wyglądać gorzej.')
+if {'font.h'}&set(ROZ): print(NAP('Uwaga: Twój Gothic ma inną czcionkę, napisy mogą wyglądać gorzej.'))
 b=open(W+'/out/GothicRTS.mod','rb').read(); n=struct.unpack_from('<I',b,272)[0]; J=set(b[296+80*i:360+80*i].decode('latin1').strip() for i in range(n)); br=[x for x in open(TU+'/gotowe/spis.txt').read().split() if x not in J]
-if br: koniec('Złożony mod jest niepełny, brakuje: '+', '.join(br[:8]))
+if br: koniec(NAP('Złożony mod jest niepełny, brakuje: %s')%', '.join(br[:8]))
 for d in('Data','system','Muzyka RTS'): os.makedirs(PL+'/'+d,exist_ok=True)
 shutil.move(W+'/out/GothicRTS.mod',PL+'/Data/GothicRTS.mod'); shutil.copy(TU+'/gotowe/GothicRTS.dll',PL+'/system/GothicRTS.flt'); subprocess.run([sys.executable,'-E','-s','ikona.py',PL+'/system/GothicRTS.ico'],cwd=W,env=env,check=True); shutil.copy(TU+'/gotowe/Jak dodac muzyke.txt',PL+'/Muzyka RTS/Jak dodac muzyke.txt')
 def ust(t,sek,k,v): # zmienia wpis w ini albo go dodaje
@@ -66,4 +67,4 @@ for s,k,v in(('GAME','playLogoVideos',0),('SOUND','musicEnabled',1),('SOUND','mu
 open(PL+'/system/GothicRTS_ust.ini','w',encoding='latin1').write(t)
 open(PL+'/Bitwa o Bariere.bat','w',newline='\r\n').write('@echo off\ncd /d "%~dp0system"\nstart "" GothicMod.exe -game:GothicRTS.ini -ini:GothicRTS_ust.ini\n')
 shutil.copy(TU+'/gotowe/Usun Bitwa o Bariere.bat',PL+'/Usun Bitwa o Bariere.bat')
-m=round(time.time()-T0); LOG.write('razem %d s, pracownikow %d\n'%(m,N)); print('Mod złożony w %d min %d s.'%(m//60,m%60),flush=True)
+m=round(time.time()-T0); LOG.write('razem %d s, pracownikow %d\n'%(m,N)); print(NAP('Mod złożony w %d min %d s.')%(m//60,m%60),flush=True)

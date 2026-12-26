@@ -1,6 +1,6 @@
 # Gothic 1: Bitwa o Barierę – Установка мода
 
-[Polski](README.md#instalacja) · [English](INSTALL.en.md) · [Deutsch](INSTALL.de.md) · **Русский** · [Українська](INSTALL.uk.md)
+[Polski](README.pl.md#instalacja) · [English](INSTALL.en.md) · [Deutsch](INSTALL.de.md) · **Русский** · [Українська](INSTALL.uk.md)
 
 **«Битва за Барьер»** — неофициальный фанатский мод, который превращает Gothic 1 в стратегию в реальном времени. Тексты в игре есть на русском, украинском, английском, немецком и польском языках.
 
@@ -14,9 +14,9 @@
 
 ## Установка
 
-1. Скачайте **[Bitwa-o-Bariere-3.7-instalator.zip](../../releases/download/v3.7/Bitwa-o-Bariere-3.7-instalator.zip)** (32 МБ).
+1. Скачайте **[Bitwa-o-Bariere-3.7.1-instalator.zip](../../releases/download/v3.7.1/Bitwa-o-Bariere-3.7.1-instalator.zip)** (32 МБ).
 2. Распакуйте весь архив: щёлкните по файлу правой кнопкой и выберите «Извлечь все...».
-3. Дважды щёлкните по файлу **`Instaluj lub usun mod.bat`**. Окно установщика на польском языке.
+3. Дважды щёлкните по файлу **`Instaluj lub usun mod.bat`**. Окно будет на языке вашей Windows.
 4. Введите **1** и нажмите Enter.
 5. Подождите несколько минут и не закрывайте окно. Установщик найдёт Gothic, соберёт мод и создаст ярлык на рабочем столе.
 6. Запускайте игру ярлыком **Bitwa o Bariere**.
@@ -30,19 +30,6 @@
 ## Обновление и удаление
 
 Новую версию устанавливайте так же, старую удалять не нужно. Чтобы удалить мод, запустите тот же файл и введите **2**. Сама Gothic и ваши сохранения не изменятся.
-
-## Что означают сообщения на польском
-
-| Сообщение | Значение |
-|---|---|
-| `1 - zainstaluj albo zaktualizuj` | Установить или обновить |
-| `2 - usuń` | Удалить |
-| `3 - wyjdź` | Выйти |
-| `Wpisz numer i naciśnij Enter` | Введите номер и нажмите Enter |
-| `Gotowe. Uruchom grę skrótem...` | Готово. Мод установлен |
-| `Gothic jest włączony. Zamknij grę i spróbuj jeszcze raz.` | Gothic запущена. Закройте игру и попробуйте ещё раз |
-| `MOD NIE ZOSTAŁ ZAINSTALOWANY: archiwum nie jest rozpakowane.` | Мод не установлен: архив не распакован |
-| `Windows nie pozwala zapisać w folderze gry...` | Windows не разрешает запись в папку игры. Щёлкните по файлу правой кнопкой и выберите «Запуск от имени администратора» |
 
 ## Если что-то не получилось
 

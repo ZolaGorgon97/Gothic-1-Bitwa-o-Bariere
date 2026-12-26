@@ -1,6 +1,6 @@
 # Gothic 1: Bitwa o Barierę – Installing the mod
 
-[Polski](README.md#instalacja) · **English** · [Deutsch](INSTALL.de.md) · [Русский](INSTALL.ru.md) · [Українська](INSTALL.uk.md)
+[Polski](README.pl.md#instalacja) · **English** · [Deutsch](INSTALL.de.md) · [Русский](INSTALL.ru.md) · [Українська](INSTALL.uk.md)
 
 **Battle for the Barrier** is an unofficial fan mod that turns Gothic 1 into a real-time strategy game. The game text is available in English, German, Russian, Ukrainian and Polish.
 
@@ -14,9 +14,9 @@
 
 ## Installation
 
-1. Download **[Bitwa-o-Bariere-3.7-instalator.zip](../../releases/download/v3.7/Bitwa-o-Bariere-3.7-instalator.zip)** (32 MB).
+1. Download **[Bitwa-o-Bariere-3.7.1-instalator.zip](../../releases/download/v3.7.1/Bitwa-o-Bariere-3.7.1-instalator.zip)** (32 MB).
 2. Extract the whole zip: right-click the file and choose "Extract All...".
-3. Double-click **`Instaluj lub usun mod.bat`**. The installer window is in Polish.
+3. Double-click **`Instaluj lub usun mod.bat`**. The window uses the language of your Windows.
 4. Type **1** and press Enter.
 5. Wait a few minutes and do not close the window. The installer finds Gothic, builds the mod and puts a shortcut on your desktop.
 6. Start the game with the **Bitwa o Bariere** shortcut.
@@ -30,19 +30,6 @@ On first launch the mod follows the language of Windows. To change it, choose "O
 ## Updating and removing
 
 To update, install the new version the same way, without removing the old one. To remove the mod, run the same file and type **2**. Gothic itself and your saves stay unchanged.
-
-## What the Polish messages mean
-
-| Message | Meaning |
-|---|---|
-| `1 - zainstaluj albo zaktualizuj` | Install or update |
-| `2 - usuń` | Remove |
-| `3 - wyjdź` | Exit |
-| `Wpisz numer i naciśnij Enter` | Type a number and press Enter |
-| `Gotowe. Uruchom grę skrótem...` | Done. The mod is installed |
-| `Gothic jest włączony. Zamknij grę i spróbuj jeszcze raz.` | Gothic is running. Close the game and try again |
-| `MOD NIE ZOSTAŁ ZAINSTALOWANY: archiwum nie jest rozpakowane.` | The mod was not installed: the archive has not been extracted |
-| `Windows nie pozwala zapisać w folderze gry...` | Windows does not allow writing to the game folder. Right-click the file and choose "Run as administrator" |
 
 ## If something goes wrong
 
