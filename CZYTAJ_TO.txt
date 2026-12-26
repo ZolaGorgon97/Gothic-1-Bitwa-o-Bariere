@@ -5,13 +5,13 @@ Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
 
 INSTALACJA I USUWANIE
-1. Rozpakuj całe archiwum w dowolne miejsce.
+1. Rozpakuj całe archiwum: prawy przycisk na pliku zip, "Wyodrębnij wszystkie...".
 2. Kliknij dwa razy "Instaluj lub usun mod.bat" i wpisz 1 (zainstaluj) albo 2 (usuń).
 Plik sam znajdzie Gothica ze Steama i zrobi skrót na pulpicie. Usuwanie nie rusza gry,
 zapisów ani Twojej muzyki. Mod usuniesz też plikiem "Usun Bitwa o Bariere.bat" w folderze gry.
 
 URUCHOMIENIE
-Skrót "Bitwa o Barierę" na pulpicie albo "Bitwa o Bariere.bat" w folderze gry.
+Skrót "Bitwa o Bariere" na pulpicie. Jeśli go nie ma, uruchom "Bitwa o Bariere.bat" w folderze gry.
 
 ROZDZIELCZOŚĆ
 Menu główne, Opcje (albo Esc i Opcje w grze): wybierz strzałkami i kliknij "Zastosuj". Zmiana działa

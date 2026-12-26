@@ -21,7 +21,7 @@ i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji języ
 1. Wypakuj cały zip do dowolnego folderu.
 2. Kliknij dwa razy **`Instaluj lub usun mod.bat`**.
 3. Wpisz **1** i naciśnij Enter. Instalator sam znajdzie Gothica i zrobi skrót na pulpicie.
-4. Uruchom grę skrótem **Bitwa o Barierę**.
+4. Uruchom grę skrótem **Bitwa o Bariere**.
 
 Żeby usunąć moda, uruchom ten sam plik i wpisz **2**. Zwykły Gothic i jego zapisy zostają bez zmian.
 
