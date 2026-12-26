@@ -1,6 +1,8 @@
 BITWA O BARIERĘ
 ===============
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
+Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
+Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
 
 INSTALACJA I USUWANIE
 1. Rozpakuj całe archiwum w dowolne miejsce.
@@ -172,8 +174,13 @@ Esc, Opcje, potem przycisk przy napisie "Utwór": lista muzyki. Są na niej konc
 i 8 motywów z Twojego Gothica, domyślnie na 20% głośności.
 Własną muzykę (mp3, wav, wma) dodasz przyciskiem "Dodaj" w opcjach pod Esc. Gra skopiuje pliki
 do folderu "Muzyka RTS" w folderze gry. Usunięcie pliku z tego folderu usuwa utwór z listy.
-"Otwórz link" w Opcjach otwiera wklejony adres (np. film z muzyką) w przeglądarce i wycisza muzykę
-gry. Gra niczego nie pobiera. Na pełnym ekranie zminimalizuje się. Muzykę gry włączysz klawiszem M.
+"Otwórz link" w Opcjach: bezpośredni link do pliku mp3 albo radia internetowego zagra w samej grze.
+Film z YouTube otworzy się w przeglądarce, a muzyka gry ucichnie. Gra niczego nie pobiera na dysk.
+Muzykę gry włączysz z powrotem klawiszem M.
+
+JĘZYK
+Opcje, wiersz "Język": polski, angielski, niemiecki, rosyjski i ukraiński. Przy pierwszym uruchomieniu
+mod bierze język z Windowsa. Głosy postaci są takie jak w Twoim Gothicu.
 
 GŁOSY
 Jednostki odzywają się przy zaznaczeniu, rozkazie i ataku nagraniami z Twojej gry.

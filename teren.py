@@ -39,7 +39,7 @@ def siatka(f):
 def dxt3(q): # PIL psuje 4-bitowa alfe DXT3, wiec wpisujemy ja sami
     b=io.BytesIO(); q.save(b,'DDS',pixel_format='DXT3'); d=np.frombuffer(b.getvalue()[128:],np.uint8).copy().reshape(-1,16); w,h=q.size
     A=np.round(np.asarray(q)[...,3]/17.).astype(np.uint16).reshape(h//4,4,w//4,4).transpose(0,2,1,3).reshape(-1,4,4); r=A[...,0]|A[...,1]<<4|A[...,2]<<8|A[...,3]<<12
-    d[:,:8]=r.astype('<u2').view(np.uint8).reshape(-1,8); return d.tobytes()
+    d[:,:8]=np.ascontiguousarray(r.astype('<u2')).view(np.uint8).reshape(-1,8); return d.tobytes()
 def zapisz(im,n): # DXT3 z mipmapami (art.ztex ma tylko 16 poziomow i zero mipmap)
     M=[]; q=im
     while min(q.size)>=4:

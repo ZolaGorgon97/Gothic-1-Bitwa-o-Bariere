@@ -1,0 +1,365 @@
+# Tłumaczenia moda: polski | English | Deutsch | Русский | Українська
+# Znak ~ na początku albo końcu oznacza spację. %d, %s i %% muszą zostać w tej samej kolejności co po polsku.
+# Po zmianie: python jezyki.py, potem zbuduj moda.
+
+## muzyka
+Gothic - menu | Gothic - menu | Gothic - Menü | Gothic - меню | Gothic - меню
+Gothic - Kolonia | Gothic - Colony | Gothic - Kolonie | Gothic - Колония | Gothic - Колонія
+Gothic - Stary Obóz | Gothic - Old Camp | Gothic - Altes Lager | Gothic - Старый лагерь | Gothic - Старий табір
+Gothic - Nowy Obóz | Gothic - New Camp | Gothic - Neues Lager | Gothic - Новый лагерь | Gothic - Новий табір
+Gothic - Obóz na Bagnie | Gothic - Swamp Camp | Gothic - Sumpflager | Gothic - Болотный лагерь | Gothic - Болотяний табір
+Gothic - Orkowie | Gothic - Orcs | Gothic - Orks | Gothic - Орки | Gothic - Орки
+Gothic - Stara Kopalnia | Gothic - Old Mine | Gothic - Alte Mine | Gothic - Старая шахта | Gothic - Стара шахта
+Gothic - walka | Gothic - battle | Gothic - Kampf | Gothic - бой | Gothic - бій
+Bitwa o Barierę: wybierz utwory | Battle for the Barrier: choose tracks | Kampf um die Barriere: Musik auswählen | Битва за Барьер: выберите музыку | Битва за Бар'єр: виберіть музику
+Wybierz pliki w otwartym oknie | Choose files in the open window | Wähle Dateien im geöffneten Fenster | Выберите файлы в открытом окне | Виберіть файли у відкритому вікні
+Nie udało się otworzyć okna wyboru | Could not open the file window | Dateifenster ließ sich nicht öffnen | Не удалось открыть окно выбора | Не вдалося відкрити вікно вибору
+Dodano:~ | Added:~ | Hinzugefügt:~ | Добавлено:~ | Додано:~
+Dodano utwory:~ | Tracks added:~ | Titel hinzugefügt:~ | Добавлено треков:~ | Додано треків:~
+, pominięto:~ | , skipped:~ | , übersprungen:~ | , пропущено:~ | , пропущено:~
+Nie udało się dodać. Pasują tylko pliki mp3, wav i wma | Could not add. Only mp3, wav and wma files work | Nicht hinzugefügt. Nur mp3, wav und wma sind möglich | Не удалось добавить. Подходят только mp3, wav и wma | Не вдалося додати. Підходять лише mp3, wav і wma
+Wybierz muzykę | Choose music | Musik auswählen | Выбор музыки | Вибір музики
+Dodaj utwór z dysku | Add a track from disk | Titel von Festplatte hinzufügen | Добавить трек с диска | Додати трек із диска
+Możesz dodać pliki mp3, wav i wma | You can add mp3, wav and wma files | Möglich sind mp3, wav und wma | Можно добавить файлы mp3, wav и wma | Можна додати файли mp3, wav і wma
+Wstecz | Back | Zurück | Назад | Назад
+Dalej | Next | Weiter | Далее | Далі
+Strona %d z %d | Page %d of %d | Seite %d von %d | Страница %d из %d | Сторінка %d з %d
+Gotowe | Done | Fertig | Готово | Готово
+
+## panel
+Zniszcz wszystkie kwatery główne wroga! | Destroy all enemy headquarters! | Zerstöre alle feindlichen Hauptquartiere! | Уничтожьте все вражеские штабы! | Знищте всі ворожі штаби!
+Kopacze sami wydobywają rudę. Drewno zbierają leśnicy z chaty leśniczego | Diggers mine ore on their own. Foresters from the forester's hut gather wood | Buddler bauen Erz von selbst ab. Holz holen die Förster aus der Försterhütte | Рудокопы сами добывают руду. Древесину собирают лесники из хижины лесника | Рудокопи самі добувають руду. Деревину збирають лісники з хатини лісника
+Budynki | Buildings | Gebäude | Здания | Будівлі
+Wojsko | Army | Truppen | Войска | Військо
+Magia | Magic | Magie | Магия | Магія
+Bohaterowie | Heroes | Helden | Герои | Герої
+Wymaga:~ | Requires:~ | Benötigt:~ | Требуется:~ | Потрібно:~
+Wymaga: %s | Requires: %s | Benötigt: %s | Требуется: %s | Потрібно: %s
+Już w służbie | Already serving | Schon im Dienst | Уже на службе | Уже на службі
+Aura: + | Aura: + | Aura: + | Аура: + | Аура: +
+% ataku, + | % attack, + | % Angriff, + | % атаки, + | % атаки, +
+% obrony | % defence | % Abwehr | % защиты | % захисту
+Rafineria, koszary, szamani i bohaterowie | Refinery, barracks, shamans and heroes | Raffinerie, Kaserne, Schamanen und Helden | Переработка руды, казармы, шаманы и герои | Переробка руди, казарми, шамани та герої
+Strefa budowy | Building zone | Bauzone | Зона строительства | Зона будівництва
+Niczyj | Neutral | Neutral | Ничей | Нічий
+Posterunek wroga | Enemy outpost | Feindlicher Posten | Вражеский пост | Ворожий пост
+wokół flagi | around the flag | um die Flagge | вокруг флага | навколо прапора
+Przejmij wojskiem | Capture with troops | Mit Truppen erobern | Захватите войском | Захопіть військом
+Leśnicy %d/%d | Foresters %d/%d | Förster %d/%d | Лесники %d/%d | Лісники %d/%d
+Kopacze %d/%d | Diggers %d/%d | Buddler %d/%d | Рудокопы %d/%d | Рудокопи %d/%d
+W oddziale: %d | In squad: %d | Im Trupp: %d | В отряде: %d | У загоні: %d
+Dowódca: %s | Leader: %s | Anführer: %s | Командир: %s | Командир: %s
+Limit populacji +%d | Population limit +%d | Bevölkerung +%d | Лимит населения +%d | Ліміт населення +%d
+Obrażenia +%d%% | Damage +%d%% | Schaden +%d%% | Урон +%d%% | Шкода +%d%%
+Bariera +%d%% | Barrier +%d%% | Barriere +%d%% | Барьер +%d%% | Бар'єр +%d%%
+Król/min: %d/%d | King/min: %d/%d | König/Min.: %d/%d | Король/мин: %d/%d | Король/хв: %d/%d
+Budowa twierdzy %d%% | Building fortress %d%% | Festungsbau %d%% | Строится крепость %d%% | Будується фортеця %d%%
+Ulepszanie %d%% | Upgrading %d%% | Ausbau %d%% | Улучшение %d%% | Покращення %d%%
+Ulepszona | Upgraded | Ausgebaut | Улучшено | Покращено
+Zbuduj twierdzę [U] | Build fortress [U] | Festung bauen [U] | Построить крепость [U] | Збудувати фортецю [U]
+Ulepsz [U]: +15% obrażeń | Upgrade [U]: +15% damage | Ausbau [U]: +15% Schaden | Улучшить [U]: +15% урона | Покращити [U]: +15% шкоди
+Ulepsz [U]: dostawy króla | Upgrade [U]: king's supplies | Ausbau [U]: Königslieferung | Улучшить [U]: дары короля | Покращити [U]: дари короля
+Ulepsz [U]: bariera | Upgrade [U]: barrier | Ausbau [U]: Barriere | Улучшить [U]: барьер | Покращити [U]: бар'єр
+Ulepsz [U]: +6 kopaczy | Upgrade [U]: +6 diggers | Ausbau [U]: +6 Buddler | Улучшить [U]: +6 рудокопов | Покращити [U]: +6 рудокопів
+Ulepsz [U]: limit 30 | Upgrade [U]: limit 30 | Ausbau [U]: Limit 30 | Улучшить [U]: лимит 30 | Покращити [U]: ліміт 30
+Aura +%d%% at. +%d%% obr. | Aura +%d%% att. +%d%% def. | Aura +%d%% Ang. +%d%% Abw. | Аура +%d%% ат. +%d%% защ. | Аура +%d%% ат. +%d%% зах.
++%d%% ataku, +%d%% obr. | +%d%% attack, +%d%% def. | +%d%% Angr., +%d%% Abw. | +%d%% атаки, +%d%% защ. | +%d%% атаки, +%d%% зах.
+Oddziały: %d (%d) | Squads: %d (%d) | Trupps: %d (%d) | Отряды: %d (%d) | Загони: %d (%d)
+Zaznaczono: %d | Selected: %d | Ausgewählt: %d | Выбрано: %d | Вибрано: %d
+GOTOWE | READY | FERTIG | ГОТОВО | ГОТОВО
+
+## komunikaty w meczu
+Ustawiono punkt zbiórki | Rally point set | Sammelpunkt gesetzt | Точка сбора задана | Точку збору задано
+Posterunek sporny | Outpost contested | Posten umkämpft | За пост идёт бой | За пост іде бій
+Tracisz posterunek! | You are losing the outpost! | Du verlierst den Posten! | Вы теряете пост! | Ви втрачаєте пост!
+Przejmowanie | Capturing | Eroberung | Захват | Захоплення
+Wróg przejmuje | Enemy capturing | Feind erobert | Враг захватывает | Ворог захоплює
+Budowa twierdzy | Building fortress | Festungsbau | Строится крепость | Будується фортеця
+Strefa kopalni | Mine zone | Minenzone | Зона шахты | Зона шахти
+Ruda: %s | Ore: %s | Erz: %s | Руда: %s | Руда: %s
+tak | yes | ja | есть | є
+brak | none | keins | нет | немає
+Strefa leśniczych | Forester zone | Försterzone | Зона лесников | Зона лісників
+Drzewa: %d   Sadzonki: %d | Trees: %d   Saplings: %d | Bäume: %d   Setzlinge: %d | Деревья: %d   Саженцы: %d | Дерева: %d   Саджанці: %d
+Tu nie można budować | You can't build here | Hier kann nicht gebaut werden | Здесь нельзя строить | Тут не можна будувати
+Posterunek przejęty: możesz wokół niego budować | Outpost captured: you can build around it | Posten erobert: Du kannst dort bauen | Пост захвачен: вокруг него можно строить | Пост захоплено: навколо нього можна будувати
+Straciłeś posterunek! | You lost an outpost! | Posten verloren! | Вы потеряли пост! | Ви втратили пост!
+Dostawa od króla: +%d rudy, +%d drewna | King's delivery: +%d ore, +%d wood | Lieferung vom König: +%d Erz, +%d Holz | Поставка от короля: +%d руды, +%d древесины | Постачання від короля: +%d руди, +%d деревини
+Twierdza ulepszona: całe wojsko +15% obrażeń | Fortress upgraded: whole army +15% damage | Festung ausgebaut: alle Truppen +15% Schaden | Крепость улучшена: всё войско +15% урона | Фортецю покращено: усе військо +15% шкоди
+Król zwiększa dostawy, wojsko szkoli się szybciej | The king sends more supplies, troops train faster | Der König liefert mehr, Truppen werden schneller ausgebildet | Король увеличивает поставки, войска обучаются быстрее | Король збільшує постачання, військо навчається швидше
+Świątynia ulepszona: silniejsza bariera wojowników | Temple upgraded: stronger warrior barrier | Tempel ausgebaut: stärkere Barriere der Krieger | Храм улучшен: барьер воинов сильнее | Храм покращено: бар'єр воїнів сильніший
+Twierdza ulepszona: przybędzie 6 kopaczy | Fortress upgraded: 6 more diggers are coming | Festung ausgebaut: 6 weitere Buddler kommen | Крепость улучшена: придут ещё 6 рудокопов | Фортецю покращено: прийдуть ще 6 рудокопів
+Ulepszenie gotowe: +20 do limitu populacji | Upgrade ready: +20 population limit | Ausbau fertig: Bevölkerungslimit +20 | Улучшение готово: +20 к лимиту населения | Покращення готове: +20 до ліміту населення
+Budynek gotowy:~ | Building ready:~ | Gebäude fertig:~ | Здание готово:~ | Будівля готова:~
+Za mało surowców | Not enough resources | Zu wenig Rohstoffe | Не хватает ресурсов | Бракує ресурсів
+Limit populacji - zbuduj dom | Population limit - build a house | Bevölkerungslimit - baue ein Haus | Лимит населения - постройте дом | Ліміт населення - збудуйте дім
+Jesteśmy atakowani! (T - pokaż) | We are under attack! (T - show) | Wir werden angegriffen! (T - zeigen) | Нас атакуют! (T - показать) | Нас атакують! (T - показати)
+~- Twoja kwatera padła | ~- your headquarters has fallen | ~- Dein Hauptquartier ist gefallen | ~- ваш штаб пал | ~- ваш штаб упав
+~- wyeliminowani! | ~- eliminated! | ~- ausgeschaltet! | ~- уничтожены! | ~- знищені!
+~dołącza do walki | ~joins the fight | ~zieht in den Kampf | ~вступает в бой | ~вступає в бій
+Dostawa zza Bariery: +400 rudy, +300 drewna | Delivery from beyond the Barrier: +400 ore, +300 wood | Lieferung von jenseits der Barriere: +400 Erz, +300 Holz | Поставка из-за Барьера: +400 руды, +300 древесины | Постачання з-за Бар'єра: +400 руди, +300 деревини
+Wielkie Przyzwanie: całe wojsko silniejsze przez 25 s | Great Invocation: the whole army is stronger for 25 s | Große Anrufung: alle Truppen 25 s lang stärker | Великий Призыв: всё войско сильнее на 25 с | Великий Заклик: усе військо сильніше на 25 с
+Moce odblokuje budynek:~ | Powers are unlocked by:~ | Kräfte schaltet frei:~ | Силы откроет здание:~ | Сили відкриє будівля:~
+Ta moc jeszcze się odnawia | This power is still recharging | Diese Kraft lädt noch auf | Эта сила ещё восстанавливается | Ця сила ще відновлюється
+Odnawia się %d s | Recharges in %d s | Lädt %d s auf | Восстановление: %d с | Відновлення: %d с
+: wskaż miejsce, prawy przycisk anuluje | : choose a place, right click cancels | : Ort wählen, Rechtsklick bricht ab | : укажите место, правая кнопка - отмена | : вкажіть місце, права кнопка - скасувати
+Atak: wskaż cel lub miejsce | Attack: choose a target or place | Angriff: Ziel oder Ort wählen | Атака: укажите цель или место | Атака: вкажіть ціль або місце
+Nie masz jeszcze koszar | You have no barracks yet | Du hast noch keine Kaserne | У вас ещё нет казарм | У вас ще немає казарм
+Nie masz jeszcze wieży magów | You have no mage tower yet | Du hast noch keinen Magierturm | У вас ещё нет башни магов | У вас ще немає вежі магів
+Nie masz jeszcze bohatera | You have no hero yet | Du hast noch keinen Helden | У вас ещё нет героя | У вас ще немає героя
+Muzyka włączona | Music on | Musik an | Музыка включена | Музику ввімкнено
+Muzyka wyłączona | Music off | Musik aus | Музыка выключена | Музику вимкнено
+Nie masz chaty do ulepszenia | You have no house to upgrade | Kein Haus zum Ausbauen | Нет дома для улучшения | Немає хати для покращення
+Nie widzisz tego miejsca | You can't see that place | Diesen Ort siehst Du nicht | Это место не видно | Цього місця не видно
+Nie ma tu odpowiedniego celu | No valid target here | Hier ist kein passendes Ziel | Здесь нет подходящей цели | Тут немає відповідної цілі
+
+## konsola
++%d rudy i +%d drewna | +%d ore and +%d wood | +%d Erz und +%d Holz | +%d руды и +%d древесины | +%d руди і +%d деревини
+Limit populacji +%d, razem %d | Population limit +%d, total %d | Bevölkerungslimit +%d, gesamt %d | Лимит населения +%d, всего %d | Ліміт населення +%d, разом %d
+Limit populacji jest już najwyższy%.0d (%d) | Population limit is already at maximum%.0d (%d) | Bevölkerungslimit ist schon am Maximum%.0d (%d) | Лимит населения уже наибольший%.0d (%d) | Ліміт населення вже найбільший%.0d (%d)
+marvin [ile] - ruda i drewno,  gomez [ile] - limit populacji | marvin [n] - ore and wood,  gomez [n] - population limit | marvin [n] - Erz und Holz,  gomez [n] - Bevölkerungslimit | marvin [n] - руда и древесина,  gomez [n] - лимит населения | marvin [n] - руда і деревина,  gomez [n] - ліміт населення
+Nieznana komenda. Wpisz: pomoc | Unknown command. Type: pomoc | Unbekannter Befehl. Eingabe: pomoc | Неизвестная команда. Введите: pomoc | Невідома команда. Введіть: pomoc
+Konsola. Wpisz komendę i Enter. Lista komend: pomoc | Console. Type a command and press Enter. List: pomoc | Konsole. Befehl eingeben, dann Enter. Liste: pomoc | Консоль. Введите команду и Enter. Список: pomoc | Консоль. Введіть команду й Enter. Список: pomoc
+
+## opcje i link
+Zostawić %d x %d? | Keep %d x %d? | %d x %d behalten? | Оставить %d x %d? | Залишити %d x %d?
+Za %d s wróci poprzednia rozdzielczość | Previous resolution returns in %d s | In %d s kehrt die alte Auflösung zurück | Через %d с вернётся прежнее разрешение | Через %d с повернеться попередня роздільність
+Zostaw | Keep | Behalten | Оставить | Залишити
+Przywróć | Restore | Zurücksetzen | Вернуть | Повернути
+To nie wygląda na adres strony. | This doesn't look like a web address. | Das sieht nicht wie eine Webadresse aus. | Это не похоже на адрес сайта. | Це не схоже на адресу сайту.
+Nie udało się otworzyć przeglądarki. | Could not open the browser. | Browser ließ sich nicht öffnen. | Не удалось открыть браузер. | Не вдалося відкрити браузер.
+Otwórz link | Open link | Link öffnen | Открыть ссылку | Відкрити посилання
+Ten adres otworzy się w przeglądarce, a muzyka gry ucichnie. | This address opens in your browser and game music goes silent. | Diese Adresse öffnet sich im Browser, die Spielmusik verstummt. | Этот адрес откроется в браузере, а музыка игры стихнет. | Ця адреса відкриється в браузері, а музика гри стихне.
+Plik mp3 albo radio internetowe zagra w samej grze. | An mp3 file or internet radio plays right in the game. | Eine mp3-Datei oder ein Internetradio spielt direkt im Spiel. | Файл mp3 или интернет-радио заиграет прямо в игре. | Файл mp3 або інтернет-радіо заграє просто в грі.
+Tego linku gra nie odtworzy. | The game can't play this link. | Diesen Link kann das Spiel nicht abspielen. | Игра не может воспроизвести эту ссылку. | Гра не може відтворити це посилання.
+Muzyka z linku się urwała | Music from the link stopped | Die Musik vom Link ist abgebrochen | Музыка по ссылке прервалась | Музика за посиланням обірвалася
+Łączę... | Connecting... | Verbinde... | Соединение... | З'єднання...
+Przeglądarka | Browser | Browser | Браузер | Браузер
+Graj | Play | Abspielen | Играть | Грати
+Zatrzymaj:~ | Stop:~ | Stopp:~ | Остановить:~ | Зупинити:~
+Muzykę gry włączysz z powrotem klawiszem M. | Press M to turn game music back on. | Mit M schaltest Du die Spielmusik wieder ein. | Клавиша M снова включит музыку игры. | Клавіша M знову ввімкне музику гри.
+Wklej | Paste | Einfügen | Вставить | Вставити
+Anuluj | Cancel | Abbrechen | Отмена | Скасувати
+Utwór | Track | Titel | Трек | Трек
+Dodaj | Add | Neu | Добавить | Додати
+Z internetu | From the web | Internet | Из интернета | З інтернету
+Głośność muzyki | Music volume | Musik | Музыка | Музика
+Dźwięki | Sounds | Geräusche | Звуки | Звуки
+Głosy postaci | Voices | Stimmen | Голоса | Голоси
+Szybkość kamery | Camera speed | Kameratempo | Скорость камеры | Швидкість камери
+Krawędzie ekranu | Screen edges | Bildschirmrand | Края экрана | Краї екрана
+Przesuwają kamerę | Move the camera | Bewegt die Kamera | Двигают камеру | Рухають камеру
+Nie przesuwają kamery | Don't move the camera | Bewegt die Kamera nicht | Не двигают камеру | Не рухають камеру
+Tempo gry | Game speed | Spieltempo | Скорость игры | Швидкість гри
+Wolne | Slow | Langsam | Медленно | Повільно
+Normalne | Normal | Normal | Обычно | Звичайно
+Szybkie | Fast | Schnell | Быстро | Швидко
+Rozdzielczość | Resolution | Auflösung | Разрешение | Роздільність
+Zastosuj | Apply | Anwenden | Применить | Застосувати
+obecna | current | aktuell | текущее | поточна
+Język | Language | Sprache | Язык | Мова
+
+## menu i koniec meczu
+Nowa gra | New game | Neues Spiel | Новая игра | Нова гра
+Edytor map | Map editor | Karteneditor | Редактор карт | Редактор мап
+Opcje | Options | Optionen | Настройки | Налаштування
+Wyjdź z gry | Quit game | Spiel beenden | Выйти из игры | Вийти з гри
+Wróć | Back | Zurück | Назад | Назад
+Mapa | Map | Karte | Карта | Мапа
+%d graczy | %d players | %d Spieler | Игроков: %d | Гравців: %d
+Twoja frakcja | Your faction | Deine Fraktion | Ваша фракция | Ваша фракція
+Przeciwnicy - kliknij, aby zmienić | Opponents - click to change | Gegner - klicken zum Ändern | Противники - нажмите, чтобы изменить | Супротивники - натисніть, щоб змінити
+Poziom trudności | Difficulty | Schwierigkeit | Сложность | Складність
+Łatwy | Easy | Leicht | Лёгкая | Легка
+Normalny | Normal | Normal | Обычная | Звичайна
+Trudny | Hard | Schwer | Трудная | Важка
+Rozpocznij | Start | Starten | Начать | Почати
+Armia | Army | Armee | Армия | Армія
+Surowce | Resources | Rohstoffe | Ресурсы | Ресурси
+Zabici | Kills | Besiegte | Убитые | Убиті
+Liczba wojowników | Number of warriors | Anzahl der Krieger | Число воинов | Кількість воїнів
+Zebrana ruda i drewno razem | Ore and wood gathered in total | Erz und Holz insgesamt | Всего собрано руды и древесины | Усього зібрано руди й деревини
+Zabici wrogowie i zniszczone budynki | Enemies killed and buildings destroyed | Besiegte Feinde und zerstörte Gebäude | Убитые враги и разрушенные здания | Убиті вороги та зруйновані будівлі
+Liczba budynków | Number of buildings | Anzahl der Gebäude | Число зданий | Кількість будівель
+Mecz był za krótki na wykres | The match was too short for a chart | Das Spiel war zu kurz für ein Diagramm | Матч был слишком коротким для графика | Матч був закороткий для графіка
+Minuta %d:%02d | Minute %d:%02d | Minute %d:%02d | Минута %d:%02d | Хвилина %d:%02d
+Koniec meczu | End of match | Spielende | Конец матча | Кінець матчу
+Ty, %s: %d | You, %s: %d | Du, %s: %d | Вы, %s: %d | Ви, %s: %d
+Pauza | Paused | Pause | Пауза | Пауза
+P wznawia grę | P resumes the game | P setzt das Spiel fort | P - продолжить игру | P - продовжити гру
+Zwycięstwo | Victory | Sieg | Победа | Перемога
+Porażka | Defeat | Niederlage | Поражение | Поразка
+Czas %d:%02d   Zabici %d   Straty %d | Time %d:%02d   Kills %d   Losses %d | Zeit %d:%02d   Besiegte %d   Verluste %d | Время %d:%02d   Убитые %d   Потери %d | Час %d:%02d   Убиті %d   Втрати %d
+Menu główne | Main menu | Hauptmenü | Главное меню | Головне меню
+Graj dalej | Keep playing | Weiterspielen | Играть дальше | Грати далі
+Grasz dalej bez przeciwników | You play on without opponents | Du spielst ohne Gegner weiter | Вы играете дальше без противников | Ви граєте далі без супротивників
+Wróć do gry | Back to game | Zurück zum Spiel | Вернуться в игру | Повернутися до гри
+Dolina Rudy | Ore Valley | Erztal | Долина руды | Долина руди
+Mokradła | Marshes | Sumpfland | Топи | Мочарі
+Trzy Obozy | Three Camps | Drei Lager | Три лагеря | Три табори
+Kocioł | Cauldron | Kessel | Котёл | Казан
+Cztery Krainy | Four Lands | Vier Länder | Четыре края | Чотири краї
+
+## edytor map
+Moja mapa | My map | Meine Karte | Моя карта | Моя мапа
+Nie udało się zapisać mapy. | Could not save the map. | Karte ließ sich nicht speichern. | Не удалось сохранить карту. | Не вдалося зберегти мапу.
+Dodaj co najmniej 2 bazy. | Add at least 2 bases. | Setze mindestens 2 Basen. | Добавьте хотя бы 2 базы. | Додайте щонайменше 2 бази.
+Baza %d jest za blisko krawędzi. | Base %d is too close to the edge. | Basis %d liegt zu nah am Rand. | База %d слишком близко к краю. | База %d надто близько до краю.
+Bazy %d i %d są za blisko siebie. | Bases %d and %d are too close together. | Basen %d und %d liegen zu nah beieinander. | Базы %d и %d слишком близко друг к другу. | Бази %d і %d надто близько одна до одної.
+Do bazy %d nie da się dojść. Zrób przejście albo drogę. | Base %d can't be reached. Make a passage or a road. | Basis %d ist nicht erreichbar. Baue einen Durchgang oder Weg. | До базы %d нельзя дойти. Сделайте проход или дорогу. | До бази %d не можна дійти. Зробіть прохід або дорогу.
+Do którejś bryły rudy nie da się dojść. | One of the ore boulders can't be reached. | Ein Erzbrocken ist nicht erreichbar. | До одной из глыб руды нельзя дойти. | До однієї з брил руди не можна дійти.
+Któryś posterunek nie stoi na lądzie. Gra go pominie. | One of the outposts isn't on land. The game will skip it. | Ein Posten steht nicht an Land. Das Spiel lässt ihn weg. | Один из постов стоит не на суше. Игра его пропустит. | Один із постів стоїть не на суші. Гра його пропустить.
+Nie udało się uruchomić budowania. | Could not start building. | Bauen ließ sich nicht starten. | Не удалось запустить сборку. | Не вдалося запустити збирання.
+Ty | You | Du | Вы | Ви
+Mapa może mieć najwyżej 4 bazy. | A map can have at most 4 bases. | Eine Karte kann höchstens 4 Basen haben. | На карте может быть не больше 4 баз. | На мапі може бути не більше 4 баз.
+Ląd | Land | Land | Суша | Суша
+Płytka woda | Shallow water | Flaches Wasser | Мелководье | Мілководдя
+Głęboka woda | Deep water | Tiefes Wasser | Глубокая вода | Глибока вода
+Góra | Mountain | Berg | Гора | Гора
+Droga | Road | Weg | Дорога | Дорога
+Baza | Base | Basis | База | База
+Bryła rudy | Ore boulder | Erzbrocken | Глыба руды | Брила руди
+Posterunek | Outpost | Posten | Пост | Пост
+Las | Forest | Wald | Лес | Ліс
+Usuń obiekt | Remove object | Objekt löschen | Удалить объект | Видалити об'єкт
+Pędzel: %d | Brush: %d | Pinsel: %d | Кисть: %d | Пензель: %d
+Odbicie: tak | Mirror: on | Spiegeln: ja | Отражение: да | Відбиття: так
+Odbicie: nie | Mirror: off | Spiegeln: nein | Отражение: нет | Відбиття: ні
+Cofnij | Undo | Zurück | Отмена | Скасувати
+Ponów | Redo | Erneut | Повтор | Повторити
+Maluj, trzymając lewy przycisk. Kółko zmienia pędzel. | Hold the left button to paint. The wheel changes the brush. | Male mit gedrückter linker Taste. Das Mausrad ändert den Pinsel. | Рисуйте, удерживая левую кнопку. Колесо меняет кисть. | Малюйте, утримуючи ліву кнопку. Коліщатко змінює пензель.
+Płytką wodę można przejść, ale wolniej. | Shallow water can be crossed, but slowly. | Flaches Wasser ist begehbar, aber langsamer. | Мелководье можно перейти, но медленнее. | Мілководдя можна перейти, але повільніше.
+Głębokiej wody nie da się przejść bez mostu. | Deep water can't be crossed without a bridge. | Tiefes Wasser braucht eine Brücke. | Глубокую воду нельзя перейти без моста. | Глибоку воду не можна перейти без мосту.
+Gór nie da się przejść. | Mountains can't be crossed. | Berge sind unpassierbar. | Через горы пройти нельзя. | Через гори пройти не можна.
+Klikaj kolejne punkty. Prawy przycisk albo Enter kończy drogę. Na głębokiej wodzie powstanie most. | Click point after point. Right click or Enter ends the road. A bridge appears over deep water. | Klicke Punkt für Punkt. Rechtsklick oder Enter beendet den Weg. Über tiefem Wasser entsteht eine Brücke. | Ставьте точку за точкой. Правая кнопка или Enter завершает дорогу. Над глубокой водой появится мост. | Ставте точку за точкою. Права кнопка або Enter завершує дорогу. Над глибокою водою з'явиться міст.
+Od 2 do 4 baz. Ziemia w okręgu zostanie wyrównana. | From 2 to 4 bases. The ground in the circle will be levelled. | 2 bis 4 Basen. Der Boden im Kreis wird eingeebnet. | От 2 до 4 баз. Земля в круге будет выровнена. | Від 2 до 4 баз. Землю в колі буде вирівняно.
+Każda baza ma już jedną bryłę (jasna kropka). Tu dodajesz kolejne. | Each base already has one boulder (light dot). Add more here. | Jede Basis hat schon einen Brocken (heller Punkt). Hier setzt Du weitere. | У каждой базы уже есть одна глыба (светлая точка). Здесь добавляются новые. | Кожна база вже має одну брилу (світла крапка). Тут додаються нові.
+Bez własnych posterunków gra rozstawi je sama. | If you place none, the game places outposts itself. | Ohne eigene Posten verteilt das Spiel sie selbst. | Без ваших постов игра расставит их сама. | Без ваших постів гра розставить їх сама.
+Pędzel ustala wielkość lasu. Bez własnych lasów gra posadzi je sama. | The brush sets the forest size. If you place none, the game plants them itself. | Der Pinsel bestimmt die Waldgröße. Ohne eigene Wälder pflanzt das Spiel sie selbst. | Кисть задаёт размер леса. Без ваших лесов игра посадит их сама. | Пензель задає розмір лісу. Без ваших лісів гра посадить їх сама.
+Kliknij obiekt albo drogę. Prawy przycisk usuwa też przy innych narzędziach. | Click an object or road. Right click also removes with other tools. | Klicke auf ein Objekt oder einen Weg. Rechtsklick löscht auch bei anderen Werkzeugen. | Нажмите на объект или дорогу. Правая кнопка удаляет и с другими инструментами. | Натисніть на об'єкт або дорогу. Права кнопка видаляє і з іншими інструментами.
+Twoje mapy | Your maps | Deine Karten | Ваши карты | Ваші мапи
+(pusta) | (empty) | (leer) | (пусто) | (порожньо)
+Nazwa | Name | Name | Название | Назва
+Mała | Small | Klein | Малая | Мала
+Średnia | Medium | Mittel | Средняя | Середня
+Duża | Large | Groß | Большая | Велика
+Wygląd: zielona dolina | Look: green valley | Stil: grünes Tal | Вид: зелёная долина | Вигляд: зелена долина
+Wygląd: bagno | Look: swamp | Stil: Sumpf | Вид: болото | Вигляд: болото
+Wygląd: leśna kraina | Look: woodland | Stil: Waldland | Вид: лесной край | Вигляд: лісовий край
+Wygląd: sucha równina | Look: dry plain | Stil: trockene Ebene | Вид: сухая равнина | Вигляд: суха рівнина
+Rozmiar | Size | Größe | Размер | Розмір
+Drogi do rudy: tak | Roads to ore: on | Wege zum Erz: ja | Дороги к руде: да | Дороги до руди: так
+Drogi do rudy: nie | Roads to ore: off | Wege zum Erz: nein | Дороги к руде: нет | Дороги до руди: ні
+Na pewno wyczyścić? | Really clear it? | Wirklich leeren? | Точно очистить? | Точно очистити?
+Wyczyść mapę | Clear map | Karte leeren | Очистить карту | Очистити мапу
+Sprawdzenie | Check | Prüfung | Проверка | Перевірка
+Wszystko w porządku. | Everything is fine. | Alles in Ordnung. | Всё в порядке. | Усе гаразд.
+Budowanie na chwilę zamknie grę. Potem gra włączy się sama z Twoją mapą. | Building closes the game for a moment. Then it restarts by itself with your map. | Das Bauen schließt das Spiel kurz. Danach startet es von selbst mit Deiner Karte. | Сборка ненадолго закроет игру. Потом она запустится сама с вашей картой. | Збирання ненадовго закриє гру. Потім вона запуститься сама з вашою мапою.
+Zbuduj mapę | Build map | Karte bauen | Собрать карту | Зібрати мапу
+Najpierw popraw uwagi powyżej. | Fix the issues above first. | Behebe zuerst die Hinweise oben. | Сначала исправьте замечания выше. | Спершу виправте зауваження вище.
+Wróć do menu | Back to menu | Zurück zum Menü | Вернуться в меню | Повернутися в меню
+
+## budynki
+Kwatera główna | Headquarters | Hauptquartier | Штаб | Штаб
+Rafineria, strefa budowy, bohaterowie | Refinery, building zone, heroes | Raffinerie, Bauzone, Helden | Переработка руды, зона строительства, герои | Переробка руди, зона будівництва, герої
+Dom | House | Haus | Дом | Дім
++10 do limitu populacji | +10 population limit | Bevölkerungslimit +10 | +10 к лимиту населения | +10 до ліміту населення
+Kopalnia | Mine | Mine | Шахта | Шахта
+3 kopaczy wydobywa rudę w strefie | 3 diggers mine ore in the zone | 3 Buddler bauen Erz in der Zone ab | 3 рудокопа добывают руду в зоне | 3 рудокопи добувають руду в зоні
+Koszary | Barracks | Kaserne | Казармы | Казарми
+Piechota, łucznicy, bestie, straż | Infantry, archers, beasts, guards | Infanterie, Schützen, Bestien, Garde | Пехота, лучники, звери, стража | Піхота, лучники, звірі, варта
+Wieża magów | Mage tower | Magierturm | Башня магов | Вежа магів
+Magowie, golemy i moce | Mages, golems and powers | Magier, Golems und Kräfte | Маги, големы и силы | Маги, големи та сили
+Chata leśniczego | Forester's hut | Försterhütte | Хижина лесника | Хатина лісника
+Jedyne źródło drewna: 3 leśników | The only source of wood: 3 foresters | Einzige Holzquelle: 3 Förster | Единственный источник древесины: 3 лесника | Єдине джерело деревини: 3 лісники
+Wieża strażnicza | Watchtower | Wachturm | Сторожевая башня | Сторожова вежа
+Strzela do 3 wrogów naraz | Shoots 3 enemies at once | Schießt auf 3 Feinde zugleich | Стреляет в 3 врагов сразу | Стріляє в 3 ворогів одразу
+Strefa budowy wokół flagi | Building zone around the flag | Bauzone um die Flagge | Зона строительства вокруг флага | Зона будівництва навколо прапора
+Stary Obóz | Old Camp | Altes Lager | Старый лагерь | Старий табір
+Nowy Obóz | New Camp | Neues Lager | Новый лагерь | Новий табір
+Obóz na Bagnie | Swamp Camp | Sumpflager | Болотный лагерь | Болотяний табір
+Orkowie | Orcs | Orks | Орки | Орки
+Zamek | Castle | Burg | Замок | Замок
+Wieża Magów Ognia | Tower of the Fire Mages | Turm der Feuermagier | Башня магов Огня | Вежа магів Вогню
+Twierdza | Fortress | Festung | Крепость | Фортеця
+Chata | Hut | Hütte | Хижина | Хатина
+Komnata Magów | Mages' Chamber | Kammer der Magier | Палата магов | Палата магів
+Świątynia | Temple | Tempel | Храм | Храм
+Chata Guru | Guru Hut | Guru-Hütte | Хижина гуру | Хатина гуру
+Kwatera wodza | Chieftain's quarters | Häuptlingssitz | Ставка вождя | Ставка вождя
+Jurta | Yurt | Jurte | Юрта | Юрта
+Chata Szamanów | Shamans' Hut | Schamanenhütte | Хижина шаманов | Хатина шаманів
+
+## jednostki
+Kopacz | Digger | Buddler | Рудокоп | Рудокоп
+Cień | Shadow | Schatten | Призрак | Тінь
+Łucznik | Archer | Bogenschütze | Лучник | Лучник
+Wilk | Wolf | Wolf | Волк | Вовк
+Strażnik | Guard | Gardist | Стражник | Стражник
+Magnat | Ore Baron | Erzbaron | Рудный барон | Рудний барон
+Mag Ognia | Fire Mage | Feuermagier | Маг Огня | Маг Вогню
+Ognisty golem | Fire golem | Feuergolem | Огненный голем | Вогняний голем
+Demon | Demon | Dämon | Демон | Демон
+Kret | Scraper | Schürfer | Старатель | Копач
+Szkodnik | Rogue | Bandit | Вор | Злодій
+Najemnik | Mercenary | Söldner | Наёмник | Найманець
+Dowódca najemników | Mercenary leader | Söldnerführer | Командир наёмников | Командир найманців
+Mag Wody | Water Mage | Wassermagier | Маг Воды | Маг Води
+Lodowy golem | Ice golem | Eisgolem | Ледяной голем | Крижаний голем
+Zbieracz | Gatherer | Sammler | Сборщик | Збирач
+Nowicjusz | Novice | Novize | Послушник | Послушник
+Strażnik Świątynny | Templar | Templer | Страж Храма | Страж Храму
+Mistrz straży | Templar master | Templermeister | Мастер стражи | Майстер варти
+Guru | Guru | Guru | Гуру | Гуру
+Kamienny golem | Stone golem | Steingolem | Каменный голем | Кам'яний голем
+Ork robotnik | Orc worker | Ork-Arbeiter | Орк-рабочий | Орк-робітник
+Ork zwiadowca | Orc scout | Ork-Späher | Орк-разведчик | Орк-розвідник
+Ork kusznik | Orc crossbowman | Ork-Armbrustschütze | Орк-арбалетчик | Орк-арбалетник
+Orczy pies | Orc hound | Orkhund | Пёс орков | Пес орків
+Orkowy wojownik | Orc warrior | Ork-Krieger | Орк-воин | Орк-воїн
+Ork elitarny | Elite orc | Ork-Elite | Элитный орк | Елітний орк
+Szaman | Shaman | Schamane | Шаман | Шаман
+Bezimienny | Nameless Hero | Namenloser Held | Безымянный | Безіменний
+Milten | Milten | Milten | Милтен | Мільтен
+Gorn | Gorn | Gorn | Горн | Горн
+Ur-Shak | Ur-Shak | Ur-Shak | Ур-Шак | Ур-Шак
+Lester | Lester | Lester | Лестер | Лестер
+Gomez | Gomez | Gomez | Гомез | Гомез
+Blizna | Scar | Scar | Шрам | Шрам
+Kruk | Raven | Raven | Ворон | Ворон
+Ścierwojad | Scavenger | Scavenger | Падальщик | Падальник
+Kretoszczur | Molerat | Molerat | Кротокрыс | Кротощур
+Jaszczur | Lizard | Waran | Ящер | Ящір
+Zębacz | Snapper | Snapper | Глорх | Зубар
+Topielec | Lurker | Lurker | Шныг | Топляк
+Cieniostwór | Shadowbeast | Schattenläufer | Мракорис | Тіньозвір
+Wąż błotny | Swampshark | Sumpfhai | Болотожор | Болотяний змій
+Krwiopijca | Bloodfly | Blutfliege | Кровяной шершень | Кровопивця
+Szkielet | Skeleton | Skelett | Скелет | Скелет
+Zombie | Zombie | Zombie | Зомби | Зомбі
+
+## moce
+Deszcz ognia | Rain of Fire | Feuerregen | Огненный дождь | Вогняний дощ
+Przez 6 sekund pali wrogów i budynki | Burns enemies and buildings for 6 seconds | Verbrennt 6 Sekunden lang Feinde und Gebäude | 6 секунд жжёт врагов и здания | 6 секунд палить ворогів і будівлі
+Przyzwanie demona | Summon Demon | Dämon beschwören | Призыв демона | Виклик демона
+Demon walczy dla Ciebie przez 60 sekund | A demon fights for you for 60 seconds | Ein Dämon kämpft 60 Sekunden für Dich | Демон сражается за вас 60 секунд | Демон б'ється за вас 60 секунд
+Armia nieumarłych | Army of the Dead | Armee der Toten | Армия нежити | Армія нежиті
+12 szkieletów i 6 zombie na 60 sekund | 12 skeletons and 6 zombies for 60 seconds | 12 Skelette und 6 Zombies für 60 Sekunden | 12 скелетов и 6 зомби на 60 секунд | 12 скелетів і 6 зомбі на 60 секунд
+Straż zamkowa | Castle Guard | Burgwache | Замковая стража | Замкова варта
+Od razu przybywa oddział strażników | A squad of guards arrives at once | Sofort trifft ein Trupp Gardisten ein | Сразу прибывает отряд стражников | Одразу прибуває загін стражників
+Dostawa zza Bariery | Outside Delivery | Lieferung von draußen | Поставка из-за Барьера | Постачання з-за Бар'єра
++400 rudy i +300 drewna | +400 ore and +300 wood | +400 Erz und +300 Holz | +400 руды и +300 древесины | +400 руди і +300 деревини
+Lodowa fala | Ice Wave | Eiswelle | Ледяная волна | Крижана хвиля
+Rani wrogów i zamraża ich na 6 sekund | Wounds enemies and freezes them for 6 seconds | Verletzt Feinde und friert sie 6 Sekunden ein | Ранит врагов и замораживает на 6 секунд | Ранить ворогів і заморожує на 6 секунд
+Uzdrowienie | Healing | Heilung | Исцеление | Зцілення
+Leczy Twoje jednostki o 60% zdrowia | Heals your units by 60% of their health | Heilt Deine Einheiten um 60% ihrer Gesundheit | Лечит ваши отряды на 60% здоровья | Лікує ваші загони на 60% здоров'я
+Sen | Sleep | Schlaf | Сон | Сон
+Usypia wrogów na 10 sekund, cios ich budzi | Puts enemies to sleep for 10 seconds, a hit wakes them | Lässt Feinde 10 Sekunden schlafen, ein Treffer weckt sie | Усыпляет врагов на 10 секунд, удар их будит | Присипляє ворогів на 10 секунд, удар їх будить
+Kontrola umysłu | Mind Control | Gedankenkontrolle | Контроль разума | Контроль розуму
+Na stałe przejmuje oddział wroga, bez bohaterów | Takes over an enemy squad for good, except heroes | Übernimmt dauerhaft einen Feindtrupp, keine Helden | Навсегда подчиняет отряд врага, кроме героев | Назавжди підкоряє загін ворога, крім героїв
+Szał bojowy | Battle Rage | Kampfrausch | Боевая ярость | Бойова лють
+Twoje jednostki: +60% siły, +35% prędkości, 15 s | Your units: +60% strength, +35% speed, 15 s | Deine Einheiten: +60% Stärke, +35% Tempo, 15 s | Ваши отряды: +60% силы, +35% скорости, 15 с | Ваші загони: +60% сили, +35% швидкості, 15 с
+Trzęsienie ziemi | Earthquake | Erdbeben | Землетрясение | Землетрус
+Przez 5 sekund niszczy budynki wroga | Destroys enemy buildings for 5 seconds | Zerstört 5 Sekunden lang feindliche Gebäude | 5 секунд разрушает здания врага | 5 секунд руйнує будівлі ворога
+Wielkie Przyzwanie | Great Invocation | Große Anrufung | Великий Призыв | Великий Заклик
+Wszyscy Twoi wojownicy: +35% siły i mniejsze rany, 25 s | All your warriors: +35% strength and lighter wounds, 25 s | Alle Deine Krieger: +35% Stärke und weniger Schaden, 25 s | Все ваши воины: +35% силы и меньше ран, 25 с | Усі ваші воїни: +35% сили і менше ран, 25 с

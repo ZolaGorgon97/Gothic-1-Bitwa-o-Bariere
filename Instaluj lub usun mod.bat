@@ -27,7 +27,7 @@ function Find-Gra{
 function Get-Skrot{ Join-Path ([Environment]::GetFolderPath('Desktop')) "$nazwa.lnk" }
 function Install-Mod($g){
   if(-not(Test-Path -LiteralPath (Join-Path $pliki 'Data\GothicRTS.mod'))){ throw 'Brakuje folderu "pliki". Najpierw rozpakuj całe archiwum, dopiero potem uruchom ten plik.' }
-  if((Get-Item -LiteralPath "$g\system\GothicMod.exe").Length -ne 8518352){ Write-Host 'Uwaga: to inna wersja Gothica niż ta ze Steama (1.08k_mod). Mod może w niej nie działać.' -ForegroundColor Yellow }
+  if((Get-Item -LiteralPath "$g\system\GothicMod.exe").Length -ne 8518352){ Write-Host 'Uwaga: to inna wersja Gothica niż ta ze Steama (1.08k_mod). Mod się w niej nie uruchomi, ale sama gra dalej będzie działać.' -ForegroundColor Yellow }
   Write-Host 'Kopiuję pliki...'; New-Item -ItemType Directory -Force "$g\Muzyka RTS"|Out-Null
   Get-ChildItem -LiteralPath $pliki -Recurse -File|ForEach-Object{ Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $g $_.FullName.Substring($pliki.Length+1)) -Force }
   $e=Get-CimInstance Win32_VideoController|Where-Object{$_.CurrentHorizontalResolution -ge 1024 -and $_.CurrentVerticalResolution -ge 720}|Select-Object -First 1

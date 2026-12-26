@@ -13,9 +13,10 @@ Grasz Ty przeciwko komputerowi, na jednej z pięciu map otoczonych Barierą.
 
 ## Instalacja
 
-**Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod).
+**Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
+i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-**Masz paczkę z modem** (`Bitwa o Bariere 3.5.zip`)?
+**Masz paczkę z modem** (`Bitwa o Bariere 3.6.zip`)?
 
 1. Wypakuj cały zip do dowolnego folderu.
 2. Kliknij dwa razy **`Instaluj lub usun mod.bat`**.
@@ -39,6 +40,8 @@ gry, ale wymaga to znajomości Pythona: [instrukcja dla zaawansowanych](BUDOWANI
 
 ## Co jest w modzie
 
+- **Pięć języków napisów:** polski, angielski, niemiecki, rosyjski i ukraiński. Tłumaczenia można poprawić w pliku
+  [jezyki.txt](jezyki.txt)
 - **Dwa rodzaje robotników:** kopacze wydobywają rudę, a leśnicy sadzą i ścinają drzewa
 - **Budowa bazy:** domy, kopalnie, koszary, wieże magów, chaty leśniczego i wieże strażnicze
 - **Oddziały w szyku:** każdy prowadzi dowódca z banerem frakcji

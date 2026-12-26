@@ -33,6 +33,8 @@ zobacz [Instalacja](README.md#instalacja).
    python ikonbud.py
    python ikonpost.py
    python czcionka.py
+   python tytul.py
+   python jezyki.py
    ```
 5. Zbuduj wtyczkę: `bash build.sh`
 6. Złóż archiwum i zainstaluj moda: `python pack.py`, a potem `python install.py`
