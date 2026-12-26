@@ -1,6 +1,6 @@
 # Instrukcja gry
 
-Instrukcja do wersji 3.4. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
+Instrukcja do wersji 3.5. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
 
 ## Cel
 
@@ -113,6 +113,8 @@ Mapa pojawi się w menu „Nowa gra”. W grze mieszczą się najwyżej 3 własn
 
 - Głośność, tempo, kamerę i rozdzielczość zmienisz w Opcjach, z menu głównego albo po naciśnięciu `Esc`.
 - Własną muzykę (mp3, wav, wma) dodasz tam przyciskiem „Dodaj”.
+- „Otwórz link” otwiera wklejony adres, np. film z muzyką, w przeglądarce i wycisza muzykę gry. Gra niczego nie pobiera.
+  Na pełnym ekranie gra się zminimalizuje. Muzykę gry włączysz z powrotem klawiszem `M`.
 
 ## Konsola
 

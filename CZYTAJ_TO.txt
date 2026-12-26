@@ -172,6 +172,8 @@ Esc, Opcje, potem przycisk przy napisie "Utwór": lista muzyki. Są na niej konc
 i 8 motywów z Twojego Gothica, domyślnie na 20% głośności.
 Własną muzykę (mp3, wav, wma) dodasz przyciskiem "Dodaj" w opcjach pod Esc. Gra skopiuje pliki
 do folderu "Muzyka RTS" w folderze gry. Usunięcie pliku z tego folderu usuwa utwór z listy.
+"Otwórz link" w Opcjach otwiera wklejony adres (np. film z muzyką) w przeglądarce i wycisza muzykę
+gry. Gra niczego nie pobiera. Na pełnym ekranie zminimalizuje się. Muzykę gry włączysz klawiszem M.
 
 GŁOSY
 Jednostki odzywają się przy zaznaczeniu, rozkazie i ataku nagraniami z Twojej gry.
