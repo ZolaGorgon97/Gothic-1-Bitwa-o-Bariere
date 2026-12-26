@@ -49,7 +49,7 @@ Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią 
 - Zaznacz swoją flagę i naciśnij `U`, żeby za 900 rudy i 700 drewna zbudować z niej kolejną twierdzę.
 - Po zniszczonej twierdzy zostaje niczyja flaga.
 
-![Przejmowanie posterunku](zrzuty/posterunek.jpg)
+![Przejmowanie posterunku](zrzuty/pl/posterunek.jpg)
 
 ## Ulepszenia twierdzy
 
@@ -104,7 +104,7 @@ Kreska pod paskiem ma kolor gracza.
 Zobaczysz wykresy armii, surowców, zabitych i budynków. Najedź na nie myszką, żeby odczytać wartości z danej
 minuty. Po wygranej możesz kliknąć „Graj dalej” i zostać na mapie.
 
-![Wykres po meczu](zrzuty/wykres.jpg)
+![Wykres po meczu](zrzuty/pl/wykres.jpg)
 
 ## Edytor map
 
@@ -120,7 +120,7 @@ Mapa może być mała, średnia albo duża. Prawy przycisk usuwa obiekty, a `Ctr
 
 Mapa pojawi się w menu „Nowa gra”. W grze mieszczą się najwyżej 3 własne mapy.
 
-![Edytor map](zrzuty/edytor.jpg)
+![Edytor map](zrzuty/pl/edytor.jpg)
 
 ## Opcje i własna muzyka
 

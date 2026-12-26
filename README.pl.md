@@ -6,7 +6,7 @@ Nieoficjalny, fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczyw
 rudę, budujesz bazę, prowadzisz oddziały z dowódcami i bohaterami, a na końcu burzysz twierdze wrogów.
 Grasz Ty przeciwko komputerowi, na jednej z pięciu map otoczonych Barierą.
 
-![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/bitwa.jpg)
+![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
 **[Instalacja](#instalacja)** · **[Instrukcja gry](INSTRUKCJA.md)** · **[Lista zmian](../../releases)**
 
@@ -63,13 +63,13 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 
 | | |
 |---|---|
-| ![Baza Starego Obozu](zrzuty/stary-oboz.jpg) | ![Kwatera orków z wieżami](zrzuty/orkowie.jpg) |
+| ![Baza Starego Obozu](zrzuty/pl/stary-oboz.jpg) | ![Kwatera orków z wieżami](zrzuty/pl/orkowie.jpg) |
 | Baza i wojsko Starego Obozu przy Barierze | Kwatera orków z wieżami strażniczymi |
-| ![Świątynia Obozu na Bagnie](zrzuty/bagno.jpg) | ![Przejmowanie posterunku](zrzuty/posterunek.jpg) |
+| ![Świątynia Obozu na Bagnie](zrzuty/pl/bagno.jpg) | ![Przejmowanie posterunku](zrzuty/pl/posterunek.jpg) |
 | Obóz na Bagnie i jego duże oddziały | Przejmowanie posterunku |
 | ![Kopiec rudy i aura bohatera](zrzuty/kopiec.jpg) | ![Superbroń tuż przed wybuchem](zrzuty/wybuch.jpg) |
 | Kopiec rudy i aura bohatera | Superbroń tuż przed wybuchem |
-| ![Wykres po meczu](zrzuty/wykres.jpg) | ![Edytor map](zrzuty/edytor.jpg) |
+| ![Wykres po meczu](zrzuty/pl/wykres.jpg) | ![Edytor map](zrzuty/pl/edytor.jpg) |
 | Wykresy po meczu | Edytor map |
 
 Napisy na zrzutach z superbronią są po angielsku.

@@ -75,8 +75,6 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 | ![Chart after a match](zrzuty/wykres.jpg) | ![Map editor](zrzuty/edytor.jpg) |
 | Charts after a match | Map editor |
 
-Some screenshots show the Polish version of the game.
-
 ## License and rights
 
 The mod's code and scripts are available under the [MIT](LICENSE) license. The license does not cover Gothic: its name,
