@@ -1,5 +1,7 @@
 # Gothic 1: Bitwa o Barierę
 
+**Installation / Установка / Встановлення:** [English](INSTALL.en.md) · [Deutsch](INSTALL.de.md) · [Русский](INSTALL.ru.md) · [Українська](INSTALL.uk.md)
+
 Nieoficjalny, fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczywistego. Zbierasz magiczną
 rudę, budujesz bazę, prowadzisz oddziały z dowódcami i bohaterami, a na końcu burzysz twierdze wrogów.
 Grasz Ty przeciwko komputerowi, na jednej z pięciu map otoczonych Barierą.
