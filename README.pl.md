@@ -8,9 +8,9 @@ Grasz Ty przeciwko komputerowi, na jednej z pięciu map otoczonych Barierą.
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
-**Trailer (67 sekund, 61 MB):** kliknij obrazek, żeby pobrać film.
+**[Obejrzyj trailer na YouTube](https://youtu.be/kdgVMp-IOrI)** (67 sekund, po angielsku). Polską wersję możesz [pobrać](../../releases/download/v3.7.1/Bitwa-o-Bariere-trailer-PL.mp4) (61 MB).
 
-[![Trailer: bitwa, menu i edytor map](zrzuty/pl/trailer.jpg)](../../releases/download/v3.7.1/Bitwa-o-Bariere-trailer-PL.mp4)
+[![Trailer: bitwa, menu i edytor map](zrzuty/pl/trailer.jpg)](https://youtu.be/kdgVMp-IOrI)
 
 Pokazany w nim edytor map działa tylko wtedy, gdy [budujesz moda z kodu](BUDOWANIE.md). W instalatorze go nie ma.
 

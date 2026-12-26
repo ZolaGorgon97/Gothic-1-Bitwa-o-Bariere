@@ -8,9 +8,9 @@ the computer on one of five maps enclosed by the Barrier.
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
-**Trailer (67 seconds, 61 MB):** click the picture to download the video.
+**[Watch the trailer on YouTube](https://youtu.be/kdgVMp-IOrI)** (67 seconds)
 
-[![Trailer: battle, menu and map editor](zrzuty/trailer.jpg)](../../releases/download/v3.7.1/Bitwa-o-Bariere-trailer-EN.mp4)
+[![Trailer: battle, menu and map editor](zrzuty/trailer.jpg)](https://youtu.be/kdgVMp-IOrI)
 
 The map editor shown in it works only when you [build the mod from source](BUILDING.md). The installer does not include it.
 
