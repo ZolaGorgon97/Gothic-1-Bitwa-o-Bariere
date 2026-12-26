@@ -2,7 +2,8 @@
 import math,io,struct,sys,os,glob,numpy as np,gen
 from PIL import Image,ImageFilter
 from multiprocessing import Pool
-from mapa import wezly,D,Q,CELL,st,szum,zbuduj
+import json
+from mapa import wezly,D,Q,CELL,st,szum,uklad,klucz
 from czesci import tex
 from teren import dxt3
 PX,GT=1024,8
@@ -72,9 +73,18 @@ def dod(b,n,P,U,obie=1):
     b.tri(n,(P[0],P[1],P[2]),(U[0],U[1],U[2])); b.tri(n,(P[0],P[2],P[3]),(U[0],U[2],U[3]))
     if obie: b.tri(n,(P[2],P[1],P[0]),(U[2],U[1],U[0])); b.tri(n,(P[3],P[2],P[0]),(U[3],U[2],U[0]))
 LW=[]
+SF='build/swiat_%s.json'; ST={}
+def stan(co):
+    if co not in ST:
+        try: ST[co]=json.load(open(SF%co))
+        except Exception: ST[co]={}
+    return ST[co]
+def aktualne(co,m): return stan(co).get(str(m),[0])[0]==klucz(m,'swiat.py') # czy pliki tej mapy sa z tej samej mapy i skryptu
+def zapamietaj(co,m,v=0): stan(co)[str(m)]=[klucz(m,'swiat.py'),v]; json.dump(ST[co],open(SF%co,'w'))
 def pary(n,W): return 'static const std::vector<V> %s[%d]={%s};\n'%(n,len(W),','.join('{'+','.join('{%d,%d}'%tuple(p) for p in w)+'}' for w in W))
-def woda(): # tafla z miekka linia brzegu: przezroczystosc wprost z glebokosci
-    for m,c in enumerate(D):
+def woda1(m): # tafla z miekka linia brzegu: przezroczystosc wprost z glebokosci
+        c=D[m]
+        for f in glob.glob(gen.O+'RTS_WODA%d-*'%m)+glob.glob(gen.O+'RTS_WOD%d_*'%m): os.remove(f)
         w=pola(m); S=c['S']; G=S//400; dep=w['dep']; v=(np.arange(1024)+.5)*S/1024; X,Z=np.meshgrid(v,v); d=pob(dep,X,Z); n=pob(w['n3'],X,Z)-.5
         a=kaf(('OWODSEA_A0','SWAMP_A0')[c['w']==1],X,Z,1500)*(1.35,1.3)[c['w']==1]+np.float32(((4,16,20),(8,18,10))[c['w']==1]); a=a*(1.12-.42*st(d,60,220))[...,None]; e=np.exp(-((d-42+20*n)/9)**2)[...,None]; a=a+(np.float32((205,220,215))-a)*e*.35
         al=st(d+18*n,28,58)*(120+75*st(d,60,200)); zapisz1(Image.fromarray(np.dstack([np.clip(a,0,255),al]).astype(np.uint8),'RGBA'),'RTS_WODA%d'%m,'DXT3')
@@ -84,7 +94,13 @@ def woda(): # tafla z miekka linia brzegu: przezroczystosc wprost z glebokosci
                 if dep[z*8:z*8+9,x*8:x*8+9].max()<20: continue
                 b=B.setdefault((x//12,z//12),gen.M()); k+=1; q=[(x,z),(x+1,z),(x+1,z+1),(x,z+1)]; dod(b,'RTS_WODA%d'%m,[(p*400.-(x//12*12+6)*400,-24.,r*400.-(z//12*12+6)*400) for p,r in q],[(p/G,1-r/G) for p,r in q],0)
         for n,b in enumerate(B.values()): b.write('RTS_WOD%d_%d'%(m,n))
-        LW.append([((x*12+6)*400,(z*12+6)*400) for x,z in B]); print('woda',m,k,len(B))
+        print('woda',m,k,len(B),flush=True); return [((x*12+6)*400,(z*12+6)*400) for x,z in B]
+def woda():
+    M=range(len(D)); zm=[m for m in M if not aktualne('woda',m)]
+    if zm:
+        with Pool(min(4,len(zm))) as p:
+            for m,l in zip(zm,p.map(woda1,zm)): zapamietaj('woda',m,l)
+    for m in M: LW.append(ST['woda'][str(m)][1])
     open('src/woda.h','w').write('// srodki kawalkow wody (swiat.py)\n'+pary('LW',LW))
 MO=[]
 def mosty(W):
@@ -125,15 +141,21 @@ if __name__=='__main__':
     co=sys.argv[1:] or ['tex','swiat','woda','most','bar','kop']
     if 'tex' in co:
         wl='wlasne' in co
-        for f in glob.glob(gen.O+('RTS_M[5-9]_*' if wl else 'RTS_M[0-9]_*')): os.remove(f)
-        Z=[(m,i,j) for m,c in enumerate(D) if m>4 or not wl for i in range(c['k']) for j in range(c['k'])]; A=Image.new('RGB',(1860,1860))
-        with Pool(8) as p:
+        zm=[m for m in range(len(D)) if not wl or m>4 and not aktualne('tex',m)]
+        for m in range(10):
+            if m in zm or m>=len(D):
+                for f in glob.glob(gen.O+'RTS_M%d_*'%m): os.remove(f)
+        Z=[(m,i,j) for m,c in enumerate(D) if m in zm for i in range(c['k']) for j in range(c['k'])]; A=Image.new('RGB',(1860,1860))
+        if Z:
+          with Pool(7) as p:
             for m,i,j,im in p.imap_unordered(kafel,Z): k=D[m]['k']; q=600//k; A.paste(im.resize((q,q)),(m%3*620+i*q,m//3*620+(k-1-j)*q))
-        A.save('out/a.png')
+        if not wl: A.save('out/a.png')
+        for m in zm: zapamietaj('tex',m)
     for t in('RTS_WODA','RTS_WOD','RTS_MOST','RTS_BAR'): # pozostalosci po usunietych mapach
-        for f in glob.glob(gen.O+t+'[5-9]*'): os.remove(f)
+        for m in range(len(D),10):
+            for f in glob.glob(gen.O+t+'%d*'%m): os.remove(f)
     if 'woda' in co: woda()
     if 'bar' in co: bariera()
     if 'kop' in co: kopce()
-    if 'most' in co: mosty([zbuduj(m) for m in range(len(D))])
+    if 'most' in co: mosty([uklad(m) for m in range(len(D))])
     if 'swiat' in co: print('swiat',swiat())

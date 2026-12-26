@@ -1,4 +1,5 @@
 # Mapy: wysokosci, gory, woda, drogi, mosty (src/teren.h) + ziemia wypieczona w teksturach, swiat, woda i Bariera. Uklady wlasne.
+import hashlib,pickle,json,os
 import math,heapq,sys,io,struct,glob,json,numpy as np,gen
 from PIL import Image,ImageDraw
 from multiprocessing import Pool
@@ -26,7 +27,9 @@ D=[dict(n='Dolina Rudy',S=20000,k=5,op=R2,st=[(.16,.16),(.84,.84)],ore=[(.28,.72
 # wlasne mapy z edytora: mapy/*.json, najwyzej 3; 'w' wskazuje mape, z ktorej pochodzi styl ziemi i wody
 for _i,_c in enumerate(D): _c['w']=_i
 for _p in sorted(glob.glob('E:/Claude/gothic-rts/mapy/*.json'))[:3]:
-    _j=json.load(open(_p,encoding='utf-8')); _w=_j['styl']; _f=lambda L:[(x/_j['S'],z/_j['S']) for x,z in L]
+    _j=json.load(open(_p,encoding='utf-8'))
+    if not _j.get('gotowa',1): continue # niedokonczona
+    _w=_j['styl']; _f=lambda L:[(x/_j['S'],z/_j['S']) for x,z in L]
     D.append(dict(n=_j['nazwa'],S=_j['S'],k=5,op=lambda x,z:[(x,z)],st=_f(_j['bazy']),ore=_f(_j['ruda']),cel=0,jez=[],rz=[],gor=[],brod=[],tr=D[_w]['tr'],wo=D[_w]['wo'],w=_w,wl=_j,plik=_p))
 def edt(M): # odleglosc (w komorkach) od najblizszej komorki spoza maski
     n=M.shape[0]; i=np.arange(n); f=np.where(M,1e6,0.); q=(i[:,None]-i[None])**2; a=np.min(f[:,None,:]+q[None],2); return np.sqrt(np.min(a.T[:,None,:]+q[None],2).T)
@@ -178,8 +181,20 @@ def naglowek(W):
     o+=[f('HT','short'),f('TK','char'),f('KS','float'),f('KO','float'),f('KL','float'),f('KR','float'),f('KG','float'),f('KF','float')]
     N=len(W); o.append('static const int NMAP=%d;static const int MS[]={%s},MP[]={%s},NO[]={%s},NL_[]={%s},NG_[]={%s},NF_[]={%s},MW[]={%s};'%(N,j(w['S'] for w in W),j(len(w['ST']) for w in W),j(len(w['O']) for w in W),j(len(w['leg']) for w in W),j(len(wl(w,'drzewa')) for w in W),j(len(wl(w,'flagi')) for w in W),j(w['c']['w'] for w in W)))
     o.append('static const char*MN[]={%s};'%','.join('"%s"'%w['c']['n'] for w in W)); open('src/teren.h','w',encoding='utf-8').write('\n'.join(o)+'\n')
+def klucz(m,*pliki): # zmienia sie, gdy zmieni sie mapa albo skrypt, ktory ja liczy
+    h=hashlib.md5(repr((m,json.dumps(D[m].get('wl'),sort_keys=True))).encode())
+    for p in('mapa.py',)+pliki: h.update(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),p),'rb').read())
+    return h.hexdigest()
+def gotowa(m): # uklad mapy z poprzedniego budowania, jesli nic sie nie zmienilo
+    try:
+        k,w=pickle.load(open('build/mapa%d.pkl'%m,'rb'))
+        if k==klucz(m) and os.path.exists('build/mapa%d.npz'%m): w['c']=D[m]; return w
+    except Exception: pass
+def uklad(m): return gotowa(m) or zbuduj(m)
 def rob(m):
-    w=zbuduj(m); w['c']=None; np.savez('build/mapa%d.npz'%m,**{k:w[k] for k in('Y','dep','mt','rd','d','bu')}); return w
+    w=gotowa(m)
+    if w: w['c']=None; return w
+    w=zbuduj(m); w['c']=None; np.savez('build/mapa%d.npz'%m,**{k:w[k] for k in('Y','dep','mt','rd','d','bu')}); pickle.dump((klucz(m),w),open('build/mapa%d.pkl'%m,'wb')); return w
 if __name__=='__main__':
     with Pool(5) as p: W=p.map(rob,range(len(D))); [w.update(c=D[w['m']]) for w in W]
     naglowek(W); im=Image.new('RGB',(1800,1800)); d=ImageDraw.Draw(im)

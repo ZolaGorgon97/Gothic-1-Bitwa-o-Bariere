@@ -42,5 +42,5 @@ Instalację cofa `python install.py usun`. Zbudowanej paczki nie rozpowszechniaj
 
 `bash simtest.sh` rozgrywa 30 meczów kontrolnych bez uruchamiania gry.
 
-Edytor map uruchamia `Edytor map.bat` albo `python edytor.py`. Własne mapy zapisuje w folderze `mapy`.
-Pozycja „Edytor map” w menu gry pojawia się tylko wtedy, gdy ścieżka `EDYT` w `src/plugin.cpp` wskazuje istniejący plik.
+Edytor map jest w samej grze (`src/edytor.h`) i zapisuje mapy w folderze `mapy`. Przycisk „Zbuduj mapę” uruchamia `Zbuduj mapy.bat`, czyli `edytor.py`.
+Pozycja „Edytor map” w menu gry pojawia się tylko wtedy, gdy w folderze `EDK` z `src/edytor.h` jest `Zbuduj mapy.bat`. Dopisek `-edytor` przy starcie gry otwiera go od razu.

@@ -1,6 +1,6 @@
 # Instrukcja gry
 
-Instrukcja do wersji 3.3. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
+Instrukcja do wersji 3.4. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
 
 ## Cel
 
@@ -97,12 +97,13 @@ minuty. Po wygranej możesz kliknąć „Graj dalej” i zostać na mapie.
 
 Edytor działa na komputerze, na którym [mod jest budowany z kodu](BUDOWANIE.md). Nie ma go w paczce z modem.
 
-1. W menu głównym gry wybierz „Edytor map” (gra się wtedy zamknie) albo kliknij dwa razy `Edytor map.bat`.
-   Edytor otworzy się w przeglądarce.
+1. W menu głównym gry wybierz „Edytor map”.
 2. Namaluj ląd, wodę i góry, a potem ustaw bazy (od 2 do 4), rudę, posterunki, lasy i drogi.
    Droga przez głęboką wodę dostanie most.
 3. Zajrzyj na listę „Sprawdzenie” i popraw uwagi.
-4. Zamknij grę i kliknij „Zbuduj i zainstaluj”. Trwa to około półtorej minuty.
+4. Kliknij „Zbuduj mapę”. Gra zamknie się na około pół minuty i włączy się sama.
+
+Mapa może być mała, średnia albo duża. Prawy przycisk usuwa obiekty, a `Ctrl+Z` cofa zmianę.
 
 Mapa pojawi się w menu „Nowa gra”. W grze mieszczą się najwyżej 3 własne mapy.
 
