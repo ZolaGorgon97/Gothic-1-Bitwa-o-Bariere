@@ -133,7 +133,7 @@ if __name__=='__main__':
     Z+=[('ork',0),('log',0),('post',(W['VLK_501_BUDDLER'],None,'glowa'))]
     for q,f in((35,0),(43,1),(51,2),(18,3)): Z[q]=('bud','RTS_LES%d'%f) # chaty lesniczego w miejscu powtorzonych demonow
     Z2=[('bud','RTS_WIE%d'%f) for f in range(4)]+[('bud','RTS_DOM%s%d'%(o,f)) for f in range(4) for o in('','B','C')]+[('post',(W[n],None,3)) for n in wyglad.DZIKIE]+[('post',(W['SKELETON'],'ITMW_1H_SWORD_OLD_01',1)),('post',(W['ZOMBIE'],None,3))]
-    R_=lambda n:('runa',('ITAR_RUNE_%s'%n,)); Z2+=[R_('25'),('post',(W['DEMON'],None,3)),('post',(W['SKELETON'],None,'glowa')),('post',(W['GRD_245_GARDIST'],None,1)),('runa',('OC_SAECKE_01',.6)),R_('22'),R_('27'),R_('09'),R_('02'),R_('07'),R_('04')]
+    R_=lambda n:('runa',('ITAR_RUNE_%s'%n,)); Z2+=[R_('25'),('post',(W['DEMON'],None,3)),('post',(W['SKELETON'],None,'glowa')),('post',(W['GRD_245_GARDIST'],None,1)),('runa',('OC_SAECKE_01',.6)),R_('22'),R_('27'),R_('09'),R_('02'),R_('07'),R_('04'),R_('20')]
     with ProcessPoolExecutor(6) as ex: R=list(ex.map(zadanie,Z+Z2))
     R,R2=R[:len(Z)],R[len(Z):]; a2=Image.new('RGBA',(1024,1024),(14,14,14,0))
     for i,r in enumerate(R2):

@@ -35,13 +35,15 @@ P                        pauza; kamera i wydawanie rozkazów działają dalej
 Esc                      pauza i opcje: głośność, kamera, tempo
 Prawy na ikonie          anulowanie budowy lub szkolenia
 ~ (klawisz pod Esc)      konsola
-F1 - F5                  moce (pasek po lewej), potem lewy przycisk wskazuje miejsce
+F1 - F6                  moce (pasek po lewej), potem lewy przycisk wskazuje miejsce
 
 ODDZIAŁY
 Koszary i wieża magów szkolą całe oddziały. Liczba przy nazwie mówi, ilu ich jest:
 piechota 15, łucznicy 12, straż 10, bestie 9, magnaci i magowie 6. Golem i bohater są sami.
 Orków jest mniej: 9 zwiadowców, 7 kuszników, 6 wojowników, 5 psów, 4 elitarnych i 4 szamanów.
 Za to każdy z nich ma prawie 2 razy więcej zdrowia i siły.
+Obóz na Bagnie ma największe oddziały: 22 nowicjuszy, 17 łuczników, 15 strażników, 13 wilków,
+9 mistrzów straży i 9 guru. Pojedynczy wojownik jest za to o 15% słabszy.
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
@@ -82,7 +84,8 @@ stracisz, moce znów są zablokowane. Orkowie mają je od początku. Komputer te
 Wszyscy                  Deszcz ognia, Przyzwanie demona (60 s), Armia nieumarłych (60 s)
 Stary Obóz               Straż zamkowa, Dostawa zza Bariery
 Nowy Obóz                Lodowa fala, Uzdrowienie
-Obóz na Bagnie           Sen, Kontrola umysłu (na stałe przejmuje oddział wroga)
+Obóz na Bagnie           Sen, Kontrola umysłu (na stałe przejmuje oddział wroga), Wielkie Przyzwanie
+                         (całe wojsko: +35% siły i mniejsze rany przez 25 s)
 Orkowie                  Szał bojowy, Trzęsienie ziemi
 Demona nie da się już wyszkolić, jest tylko mocą. Przywołani nie zajmują populacji.
 
