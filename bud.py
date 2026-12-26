@@ -81,6 +81,7 @@ def zapisz(tr,name,czesc=0):
     for p,u,t in tr: m.tri(t.rsplit('.',1)[0].upper(),tuple(map(tuple,p.tolist())),tuple(map(tuple,np.asarray(u).tolist())))
     return m.write(name)
 if __name__=='__main__':
+    gen.bld(3,'MAG').write('RTS_MAG3') # tylko do arkusza ikon
     # orientacja scian: dach (normalna w gore) musi miec ten sam zwrot co w generatorze (cross.y<0)
     for n,tr in(('swiat',C('b_dom')),('mrm',G('OW_LONEHUT')),('ork',ork(*O1))):
         hi=np.concatenate([t[0] for t in tr])[:,1]; y=np.percentile(hi,80); print(n,'zwrot',round(sum(np.cross(p[1]-p[0],p[2]-p[0])[1] for p,u,t in tr if p[:,1].mean()>y)))

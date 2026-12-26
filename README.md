@@ -8,26 +8,28 @@ Grasz Ty przeciwko komputerowi, na jednej z pięciu map otoczonych Barierą.
 
 **[Instalacja](#instalacja)** · **[Instrukcja gry](INSTRUKCJA.md)** · **[Lista zmian](../../releases)**
 
-> To repozytorium zawiera kod, skrypty budujące i zrzuty ekranu. **Nie ma tu gotowego moda do pobrania ani
-> plików gry.** Modele, tekstury, nagrania i muzykę skrypty biorą z Twojej własnej kopii Gothica.
+> W repozytorium i w instalatorze **nie ma plików gry**. Modele, tekstury, nagrania i muzykę mod bierze z Twojej
+> własnej kopii Gothica.
 
 ## Instalacja
 
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
 i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-**Masz paczkę z modem** (`Bitwa o Bariere 3.6.zip`)?
-
-1. Wypakuj cały zip do dowolnego folderu.
-2. Kliknij dwa razy **`Instaluj lub usun mod.bat`**.
-3. Wpisz **1** i naciśnij Enter. Instalator sam znajdzie Gothica i zrobi skrót na pulpicie.
-4. Uruchom grę skrótem **Bitwa o Bariere**.
+1. Pobierz **[Bitwa-o-Bariere-3.6-instalator.zip](../../releases/download/v3.6.1/Bitwa-o-Bariere-3.6-instalator.zip)** (32 MB).
+2. Wypakuj cały zip: prawy przycisk na pliku, „Wyodrębnij wszystkie...”.
+3. Kliknij dwa razy **`Instaluj lub usun mod.bat`**, wpisz **1** i naciśnij Enter.
+4. Poczekaj kilka minut. Instalator sam znajdzie Gothica, złoży moda i zrobi skrót na pulpicie.
+5. Uruchom grę skrótem **Bitwa o Bariere**.
 
 Żeby usunąć moda, uruchom ten sam plik i wpisz **2**. Zwykły Gothic i jego zapisy zostają bez zmian.
 
-**Nie masz paczki?** Na tej stronie jej nie ma, bo zawiera pliki z Gothica, których nie wolno rozpowszechniać.
-„Code → Download ZIP” i „Source code (zip)” przy wydaniach to **sam kod: nie da się z niego zainstalować moda**. Paczkę można zbudować samemu z własnej kopii
-gry, ale wymaga to znajomości Pythona: [instrukcja dla zaawansowanych](BUDOWANIE.md).
+**Dlaczego to trwa?** W instalatorze nie ma plików Gothica, bo nie wolno ich rozpowszechniać. Modele, tekstury
+i czcionkę bierze on z Twojej własnej gry i składa z nich moda na Twoim komputerze. Potrzebuje do tego 1,5 GB
+wolnego miejsca na dysku systemowym, tylko na czas instalacji. Zwykłego Gothica uruchom wcześniej choć raz.
+
+„Code → Download ZIP” i „Source code (zip)” przy wydaniach to **sam kod: nie da się z niego zainstalować moda**.
+Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 
 ## Frakcje
 

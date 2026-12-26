@@ -1,6 +1,6 @@
 # Budowanie moda z kodu
 
-Ta strona jest dla osób, które znają Pythona i wiersz poleceń. Do samego grania potrzebna jest tylko gotowa paczka:
+Ta strona jest dla osób, które znają Pythona i wiersz poleceń. Do samego grania wystarczy instalator:
 zobacz [Instalacja](README.md#instalacja).
 
 ## Czego potrzebujesz
@@ -17,6 +17,10 @@ zobacz [Instalacja](README.md#instalacja).
 2. Przygotuj świat i mapy:
    ```
    python wyt.py
+   python orkobj.py
+   python instalator/voby.py
+   python beben.py
+   python art.py
    python mapa.py
    python swiat.py
    ```
@@ -31,6 +35,7 @@ zobacz [Instalacja](README.md#instalacja).
    ```
    python ikony.py
    python ikonbud.py
+   python instalator/ikona.py out/GothicRTS.ico
    python ikonpost.py
    python czcionka.py
    python tytul.py
@@ -38,9 +43,11 @@ zobacz [Instalacja](README.md#instalacja).
    ```
 5. Zbuduj wtyczkę: `bash build.sh`
 6. Złóż archiwum i zainstaluj moda: `python pack.py`, a potem `python install.py`
-7. Jeśli chcesz mieć zip z instalatorem, uruchom `python paczka.py`.
+7. Instalator bez plików gry, który składa moda u gracza: `python instalator/zrob_instalator.py FOLDER`, gdzie `FOLDER` to
+   folder budowy z `build/GothicRTS.dll`, `src` i `out/GothicRTS.mod`. Kolejność kroków jest też w `instalator/skladaj.py`.
+8. Zip z gotowymi plikami, tylko dla siebie: `python paczka.py`.
 
-Instalację cofa `python install.py usun`. Zbudowanej paczki nie rozpowszechniaj, bo zawiera elementy gry.
+Instalację cofa `python install.py usun`. Paczki z `paczka.py` nie rozpowszechniaj, bo zawiera elementy gry.
 
 `bash simtest.sh` rozgrywa 30 meczów kontrolnych bez uruchamiania gry.
 

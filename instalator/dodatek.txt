@@ -1,0 +1,10 @@
+JAK TO DZIAŁA
+W tej paczce nie ma plików Gothica. Instalator składa moda na Twoim komputerze z Twojej własnej gry, dlatego
+instalacja trwa kilka minut. Potrzeba 1,5 GB wolnego miejsca na dysku systemowym (tylko na czas instalacji).
+Gdy coś się nie uda, gra zostaje nietknięta, a szczegóły są w pliku BitwaOBariere_log.txt w folderze %TEMP%.
+Pierwsze uruchomienie gry może trwać dłużej.
+
+W folderze program są: Python (licencja w program\python\LICENSE.txt) oraz biblioteki numpy, Pillow i ZenKit
+(licencje w folderach .dist-info w program\python\Lib\site-packages). Wtyczka korzysta z gothic-api i union-api:
+licencja w pliku program\gotowe\LICENCJA_union.txt. Kod moda jest na licencji MIT.
+

@@ -67,3 +67,4 @@ for i in range(1500):
     for ox in(-128,0,128):
         for oy in(-128,0): d.line((x+ox,y+oy,x+ox+e,y+oy+l),fill=c,width=1)
 ztex(im,'RTS_LEAF')
+ztex(Image.new('RGBA',(64,64),(8,8,0,255)),'RTS_CIEN') # ciemny wylot jaskini

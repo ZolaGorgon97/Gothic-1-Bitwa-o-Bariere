@@ -83,7 +83,7 @@ def mapka(m): # miniatura mapy ze sklejonych tekstur ziemi, obrocona jak na mini
     import zenkit; q=Image.new('RGB',(320,320))
     for a in range(5):
         for b in range(5):
-            t=zenkit.Texture.load(O+f'RTS_M{m}_{a}{b}-C.TEX'); l=max(0,int(math.log2(t.width))-6); w=max(1,t.width>>l); q.paste(Image.frombytes('RGBA',(w,w),bytes(t.mipmap_rgba(l))).convert('RGB').resize((64,64)),(a*64,(4-b)*64))
+            t=zenkit.Texture.load(open(O+f'RTS_M{m}_{a}{b}-C.TEX','rb').read()); l=max(0,int(math.log2(t.width))-6); w=max(1,t.width>>l); q.paste(Image.frombytes('RGBA',(w,w),bytes(t.mipmap_rgba(l))).convert('RGB').resize((64,64)),(a*64,(4-b)*64))
     r=q.convert('RGBA').rotate(45,Image.BICUBIC,expand=True).resize((250,250),Image.LANCZOS); a=np.asarray(r).astype(float); a[...,:3]=np.clip(a[...,:3]*1.45,0,255); o=Image.new('RGBA',(256,256)); o.paste(Image.fromarray(a.astype(np.uint8)),(3,3)); return o
 def main():
     from swiat import zapisz1
