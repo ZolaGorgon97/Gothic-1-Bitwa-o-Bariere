@@ -363,10 +363,13 @@ static void tloMenu(unsigned cien){float w=std::max((float)VW,VH*4/3.f),h=w*.75f
 // karta z obrazkiem i podpisem (mapa, frakcja)
 static bool karta(float x,float y,float w,float h,int ic,const char*t,bool on,int ban=-1){bool o=over(x,y,w,h);rect(x+2*K,y+2*K,w-4*K,h-4*K,on?0xFF34140C:o?0xFF241C14:0xE00A0807);nine(tSlot,x,y,w,h,.3f,30*K,on?0xFFFFFFFF:0xFFB0ACA4);float z=std::min(w-12*K,h-32*K);icon(ic,x+(w-z)/2,y+6*K,z,on||o?0xFFFFFFFF:0xFFC4C0B8);if(ban>=0)icon(ban,x+w-50*K,y+5*K,44*K);
  if(on)frame(x+2*K,y+2*K,w-4*K,h-4*K,0xFFC08838,2*K);float s=20*K;while(tw(t,s)>w-16*K&&s>11*K)s*=.96f;text(x+w/2,y+h-28*K+(20*K-s)*.5f,t,s,on?0xFFFFE8A8:o?0xFFFFF4D8:0xFFC8B48C,1);return click(x,y,w,h);}
-static void menu(){float cx=VW*.5f;auto KON=[&]{F(G(void*,0x85E9E4),0x14,int)=1;};
+// edytor map jest tylko tam, gdzie lezy kod moda; bez niego pozycji w menu nie ma
+static const char*EDYT="E:\\Claude\\gothic-rts\\Edytor map.bat";
+static bool edytor(){std::string c=std::string("cmd.exe /c \"")+EDYT+"\"";STARTUPINFOA a{};a.cb=sizeof a;a.dwFlags=STARTF_USESHOWWINDOW;a.wShowWindow=SW_SHOWMINNOACTIVE;PROCESS_INFORMATION q{};bool ok=CreateProcessA(0,&c[0],0,0,0,CREATE_NEW_CONSOLE,0,0,&a,&q);lg("edytor map: %d",ok);if(ok){CloseHandle(q.hThread);CloseHandle(q.hProcess);}return ok;}
+static void menu(){static const bool ED=GetFileAttributesA(EDYT)!=INVALID_FILE_ATTRIBUTES;float cx=VW*.5f;auto KON=[&]{F(G(void*,0x85E9E4),0x14,int)=1;};
  if(wybL){tloMenu(0xA0000000);if(hit(VK_ESCAPE))wybL=0;wybor(cx,VH*.5f);return;}
  if(!menuT){tloMenu(0);float y=VH*.5f-52*K;text(cx,y,"Bitwa o Barierę",46*K,0xFFE8C890,1);y=VH*.5f+96*K;
-  if(pozycja(cx,y,"Nowa gra",38*K,1))menuT=2;y+=70*K;if(pozycja(cx,y,"Opcje",38*K,2)){menuT=1;suwA=-1;}y+=70*K;if(pozycja(cx,y,"Wyjdź z gry",38*K,3))KON();if(hit(VK_RETURN))menuT=2;return;}
+  if(pozycja(cx,y,"Nowa gra",38*K,1))menuT=2;float od=(ED?62:70)*K;y+=od;if(ED){if(pozycja(cx,y,"Edytor map",38*K,9)&&edytor())KON();y+=od;}if(pozycja(cx,y,"Opcje",38*K,2)){menuT=1;suwA=-1;}y+=od;if(pozycja(cx,y,"Wyjdź z gry",38*K,3))KON();if(hit(VK_RETURN))menuT=2;return;}
  tloMenu(0xA8000000);
  if(menuT==1){if(hit(VK_ESCAPE)&&resT<=0)menuT=0;float w=640*K,x=cx-w/2,y=VH*.5f-300*K;board(x-50*K,y-20*K,w+100*K,620*K);maska(cx,y-78*K,150*K);naglowek(cx,y+18*K,w,"Opcje",38*K);y+=94*K;opcjeBlok(x,y,w);if(pozycja(cx,VH*.5f+236*K,"Wróć",30*K,4)){menuT=0;suwA=-1;}return;}
  if(hit(VK_ESCAPE)){menuT=0;return;}

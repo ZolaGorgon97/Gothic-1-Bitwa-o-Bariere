@@ -15,7 +15,7 @@ Grasz Ty przeciwko komputerowi, na jednej z pięciu map otoczonych Barierą.
 
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod).
 
-**Masz paczkę z modem** (`Bitwa o Bariere 3.2.zip`)?
+**Masz paczkę z modem** (`Bitwa o Bariere 3.3.zip`)?
 
 1. Wypakuj cały zip do dowolnego folderu.
 2. Kliknij dwa razy **`Instaluj lub usun mod.bat`**.
