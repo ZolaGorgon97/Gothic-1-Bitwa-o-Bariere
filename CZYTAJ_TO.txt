@@ -47,7 +47,7 @@ Obóz na Bagnie ma największe oddziały: 22 nowicjuszy, 17 łuczników, 15 stra
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
-Oddziały Nowego Obozu mają o 5% więcej zdrowia i siły.
+Oddziały Nowego Obozu biją o 45% mocniej, ale mają o 35% mniej zdrowia.
 Kliknięcie jednego żołnierza zaznacza cały oddział. Kilka oddziałów ustawia się w linii,
 łucznicy i magowie za piechotą. Pasek nad banerem pokazuje zdrowie całego oddziału.
 
@@ -75,7 +75,10 @@ Kliknięcie budynku otwiera jego zakładkę: koszary - Wojsko, wieża magów - M
 kwatera - Bohaterowie (u orków Wojsko), pozostałe - Budynki.
 Chatę można ulepszyć (przycisk pod nią albo klawisz U) za 100 rudy i 200 drewna.
 Ulepszona daje 30 do limitu populacji zamiast 10.
-Orkowie mogą też ulepszyć twierdzę za 900 rudy i 700 drewna: 9 kopaczy zamiast 3.
+Twierdzę też można ulepszyć: zaznacz ją i kliknij przycisk albo naciśnij U.
+- Nowy Obóz (3 poziomy): każdy daje całemu wojsku +15% obrażeń.
+- Stary Obóz (3 poziomy): król przysyła co minutę 180 rudy i 120 drewna za każdy poziom.
+- Orkowie: raz, za 900 rudy i 700 drewna: 9 kopaczy zamiast 3.
 Ty nie masz ogólnego limitu populacji, komputer zatrzymuje się na 100.
 
 MOCE
