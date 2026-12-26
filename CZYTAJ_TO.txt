@@ -12,11 +12,16 @@ URUCHOMIENIE
 Skrót "Bitwa o Barierę" na pulpicie albo "Bitwa o Bariere.bat" w folderze gry.
 
 ROZDZIELCZOŚĆ
-Menu, zakładka Opcje (albo Esc w grze): wybierz strzałkami i kliknij "Zastosuj". Zmiana działa
+Menu główne, Opcje (albo Esc i Opcje w grze): wybierz strzałkami i kliknij "Zastosuj". Zmiana działa
 od razu. Bez potwierdzenia po 15 sekundach wraca poprzednia.
 
 CEL
 Zniszcz twierdze wszystkich wrogów. Tracisz ostatnią twierdzę - przegrywasz.
+
+KONIEC MECZU
+Po meczu zobaczysz wykresy: armia, surowce, zabici i budynki, każdy gracz swoim kolorem.
+Najedź myszką na wykres, żeby odczytać wartości z danej minuty. Po wygranej możesz kliknąć
+"Graj dalej" i zostać na mapie.
 
 POSTERUNKI
 Na każdej mapie stoją flagi. Postaw przy niej wojsko na 10 sekund, a będzie Twoja (kopacze i
@@ -48,7 +53,7 @@ WASD, strzałki, krawędzie  przesuwanie kamery (także klik na minimapie)
 Kamera patrzy pod kątem (izometrycznie), a minimapa jest obrócona tak samo jak ekran.
 Kółko, PageUp/PageDown   przybliżanie
 P                        pauza; kamera i wydawanie rozkazów działają dalej
-Esc                      pauza i opcje: głośność, kamera, tempo, rozdzielczość
+Esc                      menu pauzy, a w nim opcje: głośność, kamera, tempo, rozdzielczość
 Prawy na ikonie          anulowanie budowy lub szkolenia
 ~ (klawisz pod Esc)      konsola
 F1 - F6                  moce (pasek po lewej), potem lewy przycisk wskazuje miejsce
@@ -147,10 +152,10 @@ ZASADY
 - Drogi łączą kwatery ze środkiem mapy i ze złożami. Są ozdobą, nie przyspieszają marszu.
 - Drzewo ma 150 drewna. Wyczerpane przewraca się i zwalnia miejsce pod budowę.
   Drzewa niszczy też magia.
-- W menu wybierasz mapę (2, 2, 3 lub 4 graczy), frakcję, wrogów, trudność i tempo gry.
+- W menu "Nowa gra" wybierasz mapę (2, 2, 3 lub 4 graczy), frakcję, wrogów, trudność i tempo gry.
 
 MUZYKA
-Esc, potem przycisk przy napisie "Utwór": lista muzyki. Są na niej koncert In Extremo
+Esc, Opcje, potem przycisk przy napisie "Utwór": lista muzyki. Są na niej koncert In Extremo
 i 8 motywów z Twojego Gothica, domyślnie na 20% głośności.
 Własną muzykę (mp3, wav, wma) dodasz przyciskiem "Dodaj" w opcjach pod Esc. Gra skopiuje pliki
 do folderu "Muzyka RTS" w folderze gry. Usunięcie pliku z tego folderu usuwa utwór z listy.

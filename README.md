@@ -17,7 +17,7 @@ Zbudowanej paczki nie rozpowszechniaj, bo zawiera elementy gry.
 Najpierw zmień je na swoje.
 
 1. `python wyt.py`, `python mapa.py`, `python swiat.py`: dane świata, układy map i ich wygląd
-2. `python bud.py`, `python teren.py`, `python zbiorka.py`, `python baner.py`, `python ikony.py`: budynki, ziemia, banery i ikony
+2. `python bud.py`, `python teren.py`, `python zbiorka.py`, `python baner.py`, `python ikony.py`, `python ikonbud.py`, `python ikonpost.py`, `python czcionka.py`: budynki, ziemia, banery, ikony i czcionka
 3. `bash build.sh`: wtyczka
 4. `python pack.py`, `python install.py`: archiwum i instalacja (`python install.py usun` cofa instalację)
 

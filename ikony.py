@@ -141,11 +141,11 @@ if __name__=='__main__':
     for i,r in enumerate(R2):
         if isinstance(r,str): print('2:',i,r); continue
         a2.paste(r,(i%8*128,i//8*128))
-    ztex(a2,'RTS_ICO2'); b2=Image.new('RGBA',a2.size,(38,30,24,255)); b2.alpha_composite(a2); b2.convert('RGB').save(O+'atlas2.png')
+    ztex(a2,'RTS_ICO2'); a2.save(O+'atlas_b.png'); b2=Image.new('RGBA',a2.size,(38,30,24,255)); b2.alpha_composite(a2); b2.convert('RGB').save(O+'atlas2.png')
     at=Image.new('RGBA',(1024,1024),(14,14,14,0))
     for i,r in enumerate(R):
         if isinstance(r,str): print(i,r); continue
         at.paste(r,(i%8*128,i//8*128))
     old=Image.open(O+'ikony.png').convert('RGBA') if not __import__('os').path.exists('build/kursor.png') else None
     if old is not None: old.crop((192,128,256,192)).resize((128,128),Image.LANCZOS).save('build/kursor.png')
-    at.paste(Image.open('build/kursor.png'),(7*128,7*128)); print(len(R),'ikon'); ztex(at,'RTS_ICON'); bg=Image.new('RGBA',at.size,(38,30,24,255)); bg.alpha_composite(at); bg.convert('RGB').save(O+'atlas.png')
+    at.paste(Image.open('build/kursor.png'),(7*128,7*128)); print(len(R),'ikon'); ztex(at,'RTS_ICON'); at.save(O+'atlas_a.png'); bg=Image.new('RGBA',at.size,(38,30,24,255)); bg.alpha_composite(at); bg.convert('RGB').save(O+'atlas.png')
