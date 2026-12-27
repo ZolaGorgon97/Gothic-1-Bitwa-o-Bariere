@@ -1,15 +1,17 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
+Version 4.0 "Xardas' Turm"
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
 
 INSTALLIEREN UND ENTFERNEN
-1. Entpacke das ganze Archiv: Rechtsklick auf die Zip-Datei, dann "Alle extrahieren...".
-2. Doppelklicke auf "Instaluj lub usun mod.bat" und gib 1 (installieren) oder 2 (entfernen) ein.
-Die Datei findet Gothic von Steam selbst und legt eine Verknüpfung auf den Desktop.
-Das Fenster verwendet die Sprache deines Windows. Beim Entfernen bleiben das Spiel, deine Spielstände
-und deine Musik unberührt. Du kannst die Mod auch mit "Usun Bitwa o Bariere.bat" im Spielordner entfernen.
+Starte das Installationsprogramm (die exe-Datei), prüfe den Gothic-Ordner und klicke auf "Installieren".
+Es findet Gothic von Steam selbst und legt Verknüpfungen auf dem Desktop und im Startmenü an. Die Sprache
+wählst du im Fenster. Das Programm hat keine bezahlte digitale Signatur, daher kann Windows vor einem
+unbekannten Herausgeber warnen. Entfernen kannst du die Mod mit demselben Programm ("Mod entfernen"),
+über die App-Liste in den Windows-Einstellungen oder mit "Usun Bitwa o Bariere.exe" im Spielordner.
+Das Spiel, deine Spielstände und deine Musik bleiben erhalten.
 
 SPIEL STARTEN
 Verknüpfung "Bitwa o Bariere" auf dem Desktop. Falls sie fehlt, starte "Bitwa o Bariere.bat"
@@ -25,6 +27,68 @@ Die Änderung wirkt sofort. Ohne Bestätigung kehrt nach 15 Sekunden die vorheri
 
 ZIEL
 Zerstöre die Festungen aller Gegner. Verlierst du deine letzte Festung, hast du verloren.
+
+SPIELMODI
+Vernichtung              normale Partie: zerstöre die Festungen aller Gegner
+Herr des Turms           In der Kartenmitte steht der Turm des Xardas, bewacht von Golems und Dämonen. Besiege
+                         die Wachen, besetze den Turm mit Truppen und halte ihn 8 Minuten. Auch die
+                         Vernichtung aller Gegner bringt den Sieg.
+Verteidigung             Du spielst allein gegen 16 Wellen von Kreaturen, je zwei Wellen pro Art: Molerats,
+                         Scavenger, Goblins, Snapper, Minecrawler, Minecrawler-Krieger, Razor und untote
+                         Orks. Der Schläfer führt die letzte Welle. Die erste kommt nach 150 Sekunden.
+
+BÜNDNISSE
+Auf Karten ab 3 Spielern kannst du vor der Partie Teams festlegen. Klicke im Menü "Singleplayer" auf das
+Nummernfeld bei dir und den Computergegnern: gleiche Nummer heißt Bündnis, ein Strich heißt allein.
+Verbündete bekämpfen sich nicht, teilen die Sicht auf der Karte, heilen und verteidigen einander und gewinnen
+gemeinsam. Rohstoffe und Bau bleiben getrennt. Verlierst du deine letzte Festung, hast du verloren, auch wenn
+ein Verbündeter noch kämpft.
+
+SPIELERFARBEN
+Klicke auf das farbige Feld neben einem Spieler und wähle eine von 14 Farben. Keine Farbe gibt es doppelt.
+Im Netzwerkspiel wählt jeder seine eigene, die Farben der Computer bestimmt der Gastgeber. Die Farbe siehst du
+auf der Minikarte, an den Lebensbalken und auf den Bannern der Anführer. Das Zeichen darauf zeigt die Fraktion.
+
+MIT FREUNDEN SPIELEN (MULTIPLAYER)
+Wähle im Menü "Multiplayer". Eine Person klickt auf "Spiel erstellen" und gibt den Freunden die IP-Adresse,
+die unten auf dem Bildschirm steht. Die anderen tragen sie unter "Spiel beitreten" ein. Der Gastgeber wählt
+Karte, Modus und Teams und startet die Partie. 2 bis 8 Personen können spielen, freie Plätze übernimmt der
+Computer. Die Verteidigung gibt es online nicht.
+- Alle brauchen dieselbe Mod-Version und die gewählte Karte. Eigene Karten müsst ihr euch vorher schicken.
+- Über das Internet geht es am einfachsten mit einem Programm für ein gemeinsames Netzwerk, z. B. Radmin VPN:
+  tretet einem Netzwerk bei und nehmt die Adresse daraus. Im Heimnetz genügt die normale Adresse des Computers.
+- Fragt Windows wegen der Firewall für GothicMod.exe, erlaube den Zugriff. Das Spiel nutzt TCP-Port 27610.
+- Spiele nur mit Leuten, denen du vertraust: Die Verbindung ist unverschlüsselt und hat kein Passwort.
+- Es gibt keine Pause. Geht jemand, übernimmt der Computer das Lager. Geht der Gastgeber, spielt jeder die
+  Partie allein mit dem Computer zu Ende.
+
+WER IST GUT GEGEN WEN
+Späher                   Wölfe, Hunde und wilde Kreaturen
+Wölfe und Orkhunde       Bogenschützen
+Bogenschützen            Krieger (Gardisten)
+Krieger (Gardisten)      Späher
+Erzbarone und Eliten     Magier und Golems
+Golems, Katapulte, Trolle  Gebäude
+Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
+
+KATAPULT UND TROLL
+Das Katapult (Kaserne, 280 Erz und 260 Holz) schießt sehr weit und zerstört Gebäude, ist gegen Truppen aber
+schwach. Mit "Geschosse aus magischem Erz" (600 Erz, 250 Holz) trifft es auch Truppen und weckt manchmal
+einen Golem. Orks haben stattdessen den versklavten Troll (Hauptquartier, 520 Erz und 220 Holz): zäh, gut
+gegen Gebäude und Truppen. Trollhiebe und Katapultgeschosse stoßen Gegner zurück.
+
+ANFÜHRER DER FRAKTIONEN
+Baue einen Erzhaufen und verbessere ihn (800 Erz, 500 Holz). Dann kommt die mächtigste Figur deiner Fraktion:
+Gomez                    Heldentöter. Seine Verbesserung "Hieb der Erzbarone": Erzbarone treffen alle um das Ziel.
+Saturas und Lee          kommen zusammen für einen Preis
+Y'Berion                 ruft 4 Elitewachen, die dauerhaft bleiben (höchstens 12)
+Der Schläfer             übernimmt dauerhaft feindliche Truppen, aber keine Helden. Er schlägt selten zu.
+Der Namenlose ist ein Heldentöter mit zwei Verbesserungen: Runenrüstung (halber Schaden)
+und Uriziel (+60 % Stärke, noch mehr gegen Helden).
+
+WARTESCHLANGEN
+Jedes Gebäude hat eine eigene Warteschlange: Zwei Kasernen bilden zwei Trupps zugleich aus, zwei Festungen
+bauen zwei Gebäude zugleich. Ein gewähltes Gebäude bildet selbst aus, sonst nimmt das Spiel die kürzeste.
 
 ENDE DER PARTIE
 Nach der Partie siehst du Diagramme: Armee, Rohstoffe, Getötete und Gebäude, jeder Spieler in seiner
@@ -47,6 +111,7 @@ Der Strich unter dem Balken hat die Farbe des Spielers.
 STEUERUNG
 Linke Maustaste          auswählen, Rahmen ziehen, Doppelklick = alle Einheiten dieses Typs
 Rechte Maustaste         bewegen, angreifen, Sammelpunkt eines Gebäudes
+Rechte Taste gehalten    Linie ziehen: die Truppen stellen sich daran auf (mit Strg: Angriffsmarsch)
 F + linke Maustaste      Angriffsmarsch (auf einen Baum: Truppen fällen ihn, ohne Holz zu bekommen)
 M                        Musik an/aus
 G                        Halt
@@ -98,7 +163,8 @@ Die Soldaten eines Trupps haben verschiedene Gesichter.
 
 KARTEN UND GELÄNDE
 Erztal und Sumpfland sind für 2 Spieler, Drei Lager für 3, Kessel und Vier Länder für 4.
-Vier Länder ist die größte Karte: ein See in der Mitte, vier Flüsse und ein eigenes Land für jede
+Größere Karten: Fünf Pfade für 5 Spieler, Sechs Hügel für 6, Sieben Quellen für 7 und Minental für 8.
+Vier Länder ist in vier Gebiete geteilt: ein See in der Mitte, vier Flüsse und ein eigenes Land für jede
 Fraktion. Höhlen gibt es dort nicht. Die Grenze jeder Karte ist die magische Barriere.
 Tümpel und seichtes Wasser kann man durchqueren, aber langsamer. Tiefes Wasser und Berge sind nicht
 passierbar: Suche Brücken oder einen Umweg. Auf Wasser und Bergen kann man nicht bauen.
@@ -108,12 +174,12 @@ KARTENEDITOR
 Der Editor funktioniert auf einem Computer, auf dem die Mod aus dem Quellcode gebaut wird. In diesem
 Paket ist er nicht enthalten.
 1. Wähle im Hauptmenü "Karteneditor".
-2. Male Land, Wasser und Berge, setze dann Lager (2-4), Erz, Posten, Wälder und Straßen.
+2. Male Land, Wasser und Berge, setze dann Lager (2-8), Erz, Posten, Wälder und Straßen.
    Eine Straße durch tiefes Wasser wird zur Brücke.
 3. Sieh dir die Liste "Prüfung" an und behebe die Hinweise.
 4. Klicke auf "Karte bauen". Das Spiel schließt sich etwa eine halbe Minute und startet dann von selbst.
-Eine Karte kann klein, mittel oder groß sein. Die rechte Maustaste entfernt Objekte, Strg+Z macht eine
-Änderung rückgängig. Die Karte erscheint im Menü "Neues Spiel". Es passen höchstens 3 eigene Karten.
+Eine Karte kann klein, mittel, groß oder riesig sein. Die rechte Maustaste entfernt Objekte, Strg+Z macht eine
+Änderung rückgängig. Die Karte erscheint im Menü "Singleplayer". Es passen höchstens 3 eigene Karten.
 
 GEBÄUDE
 Ein Klick auf ein Gebäude öffnet seinen Reiter: Kaserne - Truppen, Magierturm - Magie,
@@ -186,10 +252,11 @@ REGELN
   beschleunigen den Marsch nicht.
 - Ein Baum enthält 150 Holz. Ist er aufgebraucht, fällt er um und macht Platz zum Bauen.
   Auch Magie zerstört Bäume.
-- Im Menü "Neues Spiel" wählst du Karte (2, 2, 3 oder 4 Spieler), Fraktion, Gegner, Schwierigkeit und
+- Im Menü "Singleplayer" wählst du Karte (für 2 bis 8 Spieler), Fraktion, Gegner, Schwierigkeit und
   Spieltempo.
 
 ANZEIGE
+"Panelgröße" in den Optionen ändert die Größe der Gebäudeleiste und ihrer Symbole.
 Optionen, Zeile "Anzeige": Vollbild oder ein Fenster, das du verschieben, ziehen und minimieren kannst.
 Das Spiel merkt sich deine Wahl. Daneben änderst du die Auflösung; im Fenster ist das Bild am schärfsten,
 wenn sie niedriger ist als die des Monitors.

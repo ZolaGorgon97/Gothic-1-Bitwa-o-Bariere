@@ -14,12 +14,11 @@
 
 ## Installation
 
-1. Lade **[Bitwa-o-Bariere-3.7.1-instalator.zip](../../releases/download/v3.7.1/Bitwa-o-Bariere-3.7.1-instalator.zip)** herunter (32 MB).
-2. Entpacke die ganze Zip-Datei: Rechtsklick auf die Datei, dann „Alle extrahieren...“.
-3. Doppelklicke auf **`Instaluj lub usun mod.bat`**. Das Fenster verwendet die Sprache deines Windows.
-4. Gib **1** ein und drücke die Eingabetaste.
-5. Warte einige Minuten und schließe das Fenster nicht. Das Programm findet Gothic, baut die Mod zusammen und legt eine Verknüpfung auf den Desktop.
-6. Starte das Spiel über die Verknüpfung **Bitwa o Bariere**.
+1. Lade **[Bitwa-o-Bariere-4.0-instalator.exe](../../releases/download/v4.0/Bitwa-o-Bariere-4.0-instalator.exe)** herunter (33 MB).
+2. Starte die Datei. Sie hat keine kostenpflichtige digitale Signatur, deshalb kann Windows vor einem unbekannten Herausgeber warnen. Wähle dann „Weitere Informationen“ und „Trotzdem ausführen“.
+3. Prüfe den Ordner von Gothic 1. Das Programm findet die Steam-Version selbst, und im Fenster kannst du die Sprache wählen.
+4. Klicke auf **Installieren** und warte. Die Mod wird aus deinem eigenen Spiel gebaut, das dauert einige Minuten.
+5. Starte das Spiel über die Verknüpfung **Bitwa o Bariere** auf dem Desktop.
 
 Das Installationsprogramm enthält keine Dateien aus Gothic. Es baut die Mod auf deinem Computer aus deinem eigenen Spiel zusammen, deshalb dauert es etwas. „Code → Download ZIP“ und „Source code (zip)“ sind nur der Quellcode: Damit lässt sich die Mod nicht installieren.
 
@@ -31,7 +30,7 @@ Beim ersten Start richtet sich die Mod nach der Sprache von Windows. Ändern kan
 
 ## Aktualisieren und entfernen
 
-Eine neue Version installierst du genauso, ohne die alte zu entfernen. Zum Entfernen startest du dieselbe Datei und gibst **2** ein. Gothic selbst und deine Spielstände bleiben unverändert.
+Eine neue Version installierst du genauso, ohne die alte zu entfernen. Das klappt auch über Version 3.7.1. Zum Entfernen startest du dieselbe Datei und klickst auf **Mod entfernen**, oder du nimmst die App-Liste in den Windows-Einstellungen. Gothic selbst und deine Spielstände bleiben unverändert.
 
 ## Wenn etwas nicht klappt
 

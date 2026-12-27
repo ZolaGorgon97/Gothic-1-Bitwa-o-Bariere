@@ -30,8 +30,30 @@ def frakcja(f):
     a=st(-(R+(szum(420,30+f)-.5)*760+(szum(90,50+f,2)-.5)*160),-1720,-1430)[...,0]; a*=np.clip((CM/2-40-R)/120,0,1)
     a=np.where((a>.02)&(a<.98),np.clip(a+(np.random.default_rng(f).random((N,N))-.5)*.14,0,1),a) # ziarno, bo DXT3 ma tylko 16 stopni alfy
     return Image.fromarray(np.dstack([np.clip(c,0,255),a*255]).astype(np.uint8),'RGBA')
-def siatka(f):
-    m=gen.M(); K=10; n='RTS_GND%d'%f; h=CM/2*1.3; p=lambda i,j:((i/K*2-1)*h,5.,(j/K*2-1)*h); u=lambda i,j:(i/K,j/K)
+def skala(n,cm): # przelacza plotno na inny rozmiar tekstury
+    global N,CM,yy,xx,X,Z,R
+    N,CM=n,cm; yy,xx=np.mgrid[0:N,0:N]; X=(xx+.5)/N*CM-CM/2; Z=(yy+.5)/N*CM-CM/2; R=np.hypot(X,Z)
+def maly(f): # ziemia frakcji pod zwyklym budynkiem, ten sam material co przy twierdzy
+    s1,s2=szum(420,110+f),szum(170,120+f)
+    if f==0: c=mix(kaf('OCODFLLIGHTGROUNDLI'),kaf('OCODFLSAND',900,1.05),st(s1,.42,.6)); c=mix(c,kaf('OCODFLSTONEFLOORMI',620,1.05),st(s2*420-(R-330),60,240))
+    if f==1: c=mix(kaf('NCODFLGREY01LI'),kaf('NCODFLGREY04',1000),st(s1,.42,.58)); c=mix(c,kaf('NCODFLDIRT',800),st(s2,.58,.7)); c=mix(c,kaf('NCODWASTONEMUD',800),st(s2*300+R,560,700))
+    if f==2: c=mix(kaf('PCODFLSWAMP01',900,1.05),kaf('PCODFLSWAMP02',1000,1.1),st(s1,.4,.6)); c=mix(c,kaf('PCODFLTREE01',700),st(s2*300-(R-330),0,180)); w=np.where(R>380,s2,0); c=mix(c,c*.5,st(w,.6,.72))
+    if f==3: c=mix(kaf('ORKODFLFLOOR01',900,1.25),kaf('ORKODFLFLOORWAY06',900,.85),st(s1,.5,.68)); c=mix(c,kaf('ORKODFLTRFLOOR07',800),st(s2*400-(R-330),40,200)); c=mix(c,kaf('ORKODFLFLOOR03',700,.6),st(np.where(R>380,s2,0),.6,.7))
+    if f==4: # Wieza Xardasa: spalona ziemia, ciemna posadzka, pentagram z Wiezy Demonow
+        c=mix(kaf('ORKODFLFLOOR03',800,.62),kaf('ORKODFLFLOORWAY06',800,.5),st(s1,.45,.65)); c=mix(c,kaf('OCODFLSTONEFLOORMI',560,.55),st(s2*160-(R-520),0,90)); c=c*np.array([.95,.86,1.1])
+        z=np.asarray(Image.fromarray(tex('TPL_LAVA_A0.TGA')).convert('RGB').resize((110,110)),float)[yy%110,xx%110]; c=mix(c,c*.35,st(np.where(R>300,s2,0),.62,.7))
+        import modele; q=np.zeros((N,N,4)); T=modele.mrm('DT_2ND_FLOOR_BANNKREIS'); r0=max(np.hypot(t[0][:,0],t[0][:,2]).max() for t in T); t0=tex('MODICARPET02.TGA').astype(float) # pentagram z podlogi Wiezy Demonow w Gothicu
+        for p,u,_ in T:
+            x,zz=p[:,0]*610/r0,p[:,2]*610/r0; D=(zz[1]-zz[2])*(x[0]-x[2])+(x[2]-x[1])*(zz[0]-zz[2])
+            if abs(D)<1e-6: continue
+            l0=((zz[1]-zz[2])*(X-x[2])+(x[2]-x[1])*(Z-zz[2]))/D; l1=((zz[2]-zz[0])*(X-x[2])+(x[0]-x[2])*(Z-zz[2]))/D; l2=1-l0-l1; m=(l0>=-1e-3)&(l1>=-1e-3)&(l2>=-1e-3); uv=(l0[m,None]*u[0]+l1[m,None]*u[1]+l2[m,None]*u[2])%1
+            q[m,:3]=t0[np.minimum((uv[:,1]*t0.shape[0]).astype(int),t0.shape[0]-1),np.minimum((uv[:,0]*t0.shape[1]).astype(int),t0.shape[1]-1),:3]; q[m,3]=255
+        v=Image.fromarray(q[...,3].astype(np.uint8)); c=mix(c,c*.35,np.asarray(v.filter(ImageFilter.GaussianBlur(7)),float)[...,None]/255*.8); c=mix(c,q[...,:3]*(.8+.35*s2[...,None]),np.asarray(v.filter(ImageFilter.GaussianBlur(.8)),float)[...,None]/255*(.8+.2*s1[...,None]))
+    a=st(-(R+(szum(260,130+f)-.5)*(90 if f==4 else 300)+(szum(60,150+f,2)-.5)*(50 if f==4 else 90)),-690 if f==4 else -640,-610 if f==4 else -430)[...,0]; a*=np.clip((CM/2-12-R)/50,0,1)
+    a=np.where((a>.02)&(a<.98),np.clip(a+(np.random.default_rng(f).random((N,N))-.5)*.14,0,1),a)
+    return Image.fromarray(np.dstack([np.clip(c,0,255),a*255]).astype(np.uint8),'RGBA')
+def siatka(f,n='RTS_GND',K=10):
+    m=gen.M(); n='%s%d'%(n,f); h=CM/2*1.3*(1.6 if n=='RTS_GNM4' else 1); p=lambda i,j:((i/K*2-1)*h,5.,(j/K*2-1)*h); u=lambda i,j:(i/K,j/K)
     for i in range(K):
         for j in range(K):
             q=((i,j),(i+1,j),(i+1,j+1),(i,j+1)); m.tri(n,[p(*q[k]) for k in(0,1,2)],[u(*q[k]) for k in(0,1,2)]); m.tri(n,[p(*q[k]) for k in(0,2,3)],[u(*q[k]) for k in(0,2,3)])
@@ -50,4 +72,6 @@ if __name__=='__main__':
     A=Image.new('RGB',(1600,800)); tla=['OCODFLGRAS']*4
     for f in range(4):
         im=frakcja(f); zapisz(im,'RTS_GND%d'%f); siatka(f); t=Image.fromarray(kaf('OCODFLGRAS').astype(np.uint8)); t.paste(im,(0,0),im); A.paste(t.resize((400,400)),(f*400,0)); A.paste(t.crop((300,600,700,1000)),(f*400,400))
+    skala(512,1385)
+    for f in range(5): im=maly(f); zapisz(im,'RTS_GNM%d'%f); siatka(f,'RTS_GNM',9 if f==4 else 6); t=Image.fromarray(kaf('OCODFLGRAS').astype(np.uint8)); t.paste(im,(0,0),im); A.paste(t.resize((400,400)),(f%4*400,400 if f<4 else 0))
     A.save('out/a.png')

@@ -5,7 +5,7 @@ Systemlaufwerk (nur während der Installation). Starte das normale Gothic vorher
 Klappt etwas nicht, bleibt das Spiel unverändert, und Einzelheiten stehen in BitwaOBariere_log.txt im Ordner
 %TEMP%. Der erste Start des Spiels kann länger dauern.
 
-Der Ordner "program" enthält Python (Lizenz in program\python\LICENSE.txt) und die Bibliotheken numpy, Pillow und
-ZenKit (Lizenzen in den .dist-info-Ordnern in program\python\Lib\site-packages). Das Plugin nutzt gothic-api und
-union-api: Lizenz in program\gotowe\LICENCJA_union.txt. Der Code der Mod steht unter der MIT-Lizenz.
+Das Installationsprogramm enthält Python und die Bibliotheken numpy, Pillow und ZenKit. Das Plugin nutzt
+gothic-api und union-api. Der Code der Mod steht unter der MIT-Lizenz. Alle Lizenzen: Datei
+"Bitwa o Bariere - licencje.txt" im Spielordner.
 

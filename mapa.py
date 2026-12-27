@@ -24,8 +24,20 @@ D=[dict(n='Dolina Rudy',S=20000,k=5,op=R2,st=[(.16,.16),(.84,.84)],ore=[(.28,.72
  dict(n='Cztery Krainy',S=36000,k=5,op=R4,st=[(.5,.14),(.86,.5),(.5,.86),(.14,.5)],ore=[(.36,.17),(.83,.36),(.64,.83),(.17,.64),(.5,.35),(.65,.5),(.5,.65),(.35,.5)],cel=-1,
   jez=[(.5,.5,2700,1),(.21,.10,1300,1),(.67,.15,650,0),(.41,.27,600,0),(.60,.38,520,0),(.93,.06,900,1)],rz=[([(.5,.5),(.43,.43),(.37,.36),(.29,.30),(.25,.21),(.14,.16),(.06,.05),(-.03,-.03)],370)],
   gor=[([(.60,.25),(.66,.31)],1500,1400),([(.05,.27),(.10,.34)],1700,1400),([(.33,.02),(.37,.05)],1400,1100),([(.42,.38),(.45,.36)],620,560),([(.74,.21),(.77,.26)],1100,1000)],brod=[(.19,.185),(.40,.395)],tr=('OCODFLGRAS','OWODFLGRASSMI','OCODFLSAND','OWODWAMOUNTAINCLOSE'),wo='OWODSEA_A0')]
+# mapy dla 5-8 graczy: uklad obrotowy, wszystko podane jako (promien, kat w obrotach) wzgledem pierwszej bazy
+def RN(n): return lambda x,z:[(.5+(x-.5)*math.cos(a)-(z-.5)*math.sin(a),.5+(x-.5)*math.sin(a)+(z-.5)*math.cos(a)) for a in(2*math.pi*k/n for k in range(n))]
+def B_(r,u): return .5+r*math.sin(2*math.pi*u),.5-r*math.cos(2*math.pi*u)
+def krag(n,naz,S,rb,ore,tr,w,jez=(),gor=(),rog=(),**k):
+    op=RN(n); f=lambda L:[B_(r,u/n) for r,u in L]
+    return dict(n=naz,S=S,k=5,op=op,st=op(*B_(rb,0)),ore=[(.5,.5)]+[p for r,u in ore for p in op(*B_(r,u/n))],cel=0,jez=[(*B_(r,u/n),q,g) for r,u,q,g in jez],rz=[],gor=[(f(L),q,h) for L,q,h in gor],rog=list(rog),brod=[],tr=tr,wo=D[w]['wo'],w=w,**k)
+ROG=[([(.02,.02),(.075,.05)],2300,1500),([(.02,.14),(.03,.18)],1100,900),([(.14,.02),(.18,.03)],1100,900)]
+D+=[krag(5,'Pięć Szlaków',34000,.36,[(.335,.5)],('OCODFLGRAS','NCODFLGRASDA','OCODFLSAND','OWODWAMOUNTAINCLOSE'),0,jez=[(.205,.5,1150,1),(.425,.70,560,0),(.20,.12,480,0)],gor=[([(.455,.5),(.50,.5)],1500,1300),([(.245,.24),(.275,.29)],850,850),([(.125,.80),(.14,.72)],560,520)],rog=ROG),
+ krag(6,'Sześć Wzgórz',36000,.365,[(.325,.5)],('NCODFLGRAS','OWODFLGRASSMI','OCODFLSAND','OWODWADARKSTONE'),2,jez=[(.44,.5,1000,1),(.255,.24,520,0)],gor=[([(.215,.5),(.245,.5)],1300,1300),([(.14,.0),(.155,.0)],700,650),([(.47,.27),(.50,.27)],900,900)],rog=ROG),
+ krag(7,'Siedem Źródeł',40000,.375,[(.35,.5)],('NCODFLGRASDA','OCODFLGRAS','NCODPASTONEMUD','OWODWAMOUNTAINCLOSE'),1,jez=[(.225,.5,1250,1),(.45,.5,700,0),(.135,.0,560,0),(.285,.22,480,0)],gor=[([(.18,.14),(.20,.10)],720,700),([(.475,.70),(.50,.72)],900,900)],rog=ROG),
+ krag(8,'Górnicza Dolina',44000,.385,[(.36,.5),(.19,.5)],('OWODFLGRASSMI','NCODFLGRAS','ORKODFLFLOORWAY06','NCODPAGREYROCKI01'),3,jez=[(.45,.5,900,1),(.25,.12,620,0)],gor=[([(.255,.5),(.29,.5)],1050,1200),([(.13,.0),(.145,.0)],720,700),([(.48,.27),(.50,.27)],900,900)],rog=ROG)]
+GOT=len(D) # tyle map jest w modzie, dalsze to mapy gracza
 # wlasne mapy z edytora: mapy/*.json, najwyzej 3; 'w' wskazuje mape, z ktorej pochodzi styl ziemi i wody
-for _i,_c in enumerate(D): _c['w']=_i
+for _i,_c in enumerate(D): _c.setdefault('w',_i)
 for _p in sorted(glob.glob('E:/Claude/gothic-rts/mapy/*.json'))[:3]:
     _j=json.load(open(_p,encoding='utf-8'))
     if not _j.get('gotowa',1): continue # niedokonczona
@@ -75,6 +87,8 @@ def zbuduj(m):
     mt=np.zeros((n,n)); gr=1-np.abs(szum(n,S,1500,m*50+5,5)*2-1); mx_=X+(szum(n,S,1300,m*50+6)-.5)*900; mz=Z+(szum(n,S,1300,m*50+7)-.5)*900
     for L,r,h in c['gor']:
         for k in range(len(c['op'](0,0))): q=1-odl(mx_,mz,[sn(c['op'](*p)[k]) for p in L])/r; mt=np.maximum(mt,h*st(q,0,.95)*(.55+.6*gr))
+    for L,r,h in c.get('rog',()): # naroza poza kregiem baz
+        for k in range(4): q=1-odl(mx_,mz,[sn(M4(*p)[k]) for p in L])/r; mt=np.maximum(mt,h*st(q,0,.95)*(.55+.6*gr))
     if gora is not None: mt=np.clip((gora+60)*1.15,0,1500)*(.6+.55*gr)*st(-d,40,300)*st(wolne,0,400)
     else: mt*=st(wolne,0,700)*st(-d,60,700)
     # drogi: najtansza trasa po komorkach; istniejaca droga jest tansza, wiec trasy sie lacza
@@ -197,7 +211,7 @@ def rob(m):
     w=zbuduj(m); w['c']=None; np.savez('build/mapa%d.npz'%m,**{k:w[k] for k in('Y','dep','mt','rd','d','bu')}); pickle.dump((klucz(m),w),open('build/mapa%d.pkl'%m,'wb')); return w
 if __name__=='__main__':
     with Pool(5) as p: W=p.map(rob,range(len(D))); [w.update(c=D[w['m']]) for w in W]
-    naglowek(W); im=Image.new('RGB',(1800,1800)); d=ImageDraw.Draw(im)
+    naglowek(W); im=Image.new('RGB',(2400,1800)); d=ImageDraw.Draw(im)
     for w in W:
         Y=w['Y']; gz,gx=np.gradient(Y,Q); sh=np.clip(135+(gx+gz)*150,30,255); r=np.dstack([sh*.75,sh*.85,sh*.5]); s=np.clip(w['mt']/150,0,1)[...,None]; r=r*(1-s)+np.dstack([sh]*3)*s
         r[w['dep']>24]=(90,140,170); r[w['dep']>62]=(30,70,130); r[w['rd']<170]=(200,170,110); q=Image.fromarray(r.astype(np.uint8)[::-1]).resize((590,590)); e=ImageDraw.Draw(q); k=590/w['S']; f=lambda p:(p[0]*k,590-p[1]*k)
@@ -205,5 +219,5 @@ if __name__=='__main__':
         for p in w['ST']: x,y=f(p); e.ellipse((x-9,y-9,x+9,y+9),fill=(255,0,0))
         for p in w['O']: x,y=f(p); e.ellipse((x-5,y-5,x+5,y+5),fill=(70,70,255))
         for x,z,t in w['leg']: x,y=f((x,z)); e.text((x-3,y-5),'TWK'[t],fill=(255,255,0))
-        im.paste(q,(w['m']%3*600,w['m']//3*600)); print(w['m'],'mosty',len(w['mo']),[int(math.dist(a,b)) for a,b in w['mo']],'drogi',len(w['T']),'legowiska',len(w['leg']),'klasy',np.bincount(w['K'].ravel()),'Y',int(Y.min()),int(Y.max()))
+        im.paste(q,(w['m']%4*600,w['m']//4*600)); print(w['m'],'mosty',len(w['mo']),[int(math.dist(a,b)) for a,b in w['mo']],'drogi',len(w['T']),'legowiska',len(w['leg']),'klasy',np.bincount(w['K'].ravel()),'Y',int(Y.min()),int(Y.max()))
     im.save('out/a.png')

@@ -4,7 +4,6 @@ instalacja trwa kilka minut. Potrzeba 1,5 GB wolnego miejsca na dysku systemowym
 Gdy coś się nie uda, gra zostaje nietknięta, a szczegóły są w pliku BitwaOBariere_log.txt w folderze %TEMP%.
 Pierwsze uruchomienie gry może trwać dłużej.
 
-W folderze program są: Python (licencja w program\python\LICENSE.txt) oraz biblioteki numpy, Pillow i ZenKit
-(licencje w folderach .dist-info w program\python\Lib\site-packages). Wtyczka korzysta z gothic-api i union-api:
-licencja w pliku program\gotowe\LICENCJA_union.txt. Kod moda jest na licencji MIT.
+W instalatorze są: Python oraz biblioteki numpy, Pillow i ZenKit. Wtyczka korzysta z gothic-api i union-api.
+Kod moda jest na licencji MIT. Wszystkie licencje: plik "Bitwa o Bariere - licencje.txt" w folderze gry.
 

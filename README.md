@@ -3,12 +3,14 @@
 **English** · [Polski](README.pl.md) · Installation guide: [Deutsch](INSTALL.de.md) · [Русский](INSTALL.ru.md) · [Українська](INSTALL.uk.md)
 
 An unofficial fan mod that turns Gothic 1 into a real-time strategy game. You gather magic ore, build a base,
-lead squads with their leaders and heroes, and finally tear down the enemy fortresses. You play alone against
-the computer on one of five maps enclosed by the Barrier.
+lead squads with their leaders and heroes, and finally tear down the enemy fortresses. You play alone
+or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
+
+**Current version: 4.0 "Xardas' Tower"** · [what is new](../../releases/tag/v4.0)
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
-**[Watch the trailer on YouTube](https://youtu.be/kdgVMp-IOrI)** (67 seconds)
+**[Watch the trailer on YouTube](https://youtu.be/kdgVMp-IOrI)** (67 seconds, shows version 3.7)
 
 [![Trailer: battle, menu and map editor](zrzuty/trailer.jpg)](https://youtu.be/kdgVMp-IOrI)
 
@@ -25,13 +27,13 @@ The map editor shown in it works only when you [build the mod from source](BUILD
 message and does not run, and the game itself stays unchanged. Other releases and language versions have not been
 tested yet.
 
-1. Download **[Bitwa-o-Bariere-3.7.1-instalator.zip](../../releases/download/v3.7.1/Bitwa-o-Bariere-3.7.1-instalator.zip)** (32 MB).
-2. Extract the whole zip: right-click the file and choose "Extract All...".
-3. Double-click **`Instaluj lub usun mod.bat`**, type **1** and press Enter.
-4. Wait a few minutes. The installer finds Gothic, builds the mod and puts a shortcut on your desktop.
-5. Start the game with the **Bitwa o Bariere** shortcut.
+1. Download **[Bitwa-o-Bariere-4.0-instalator.exe](../../releases/download/v4.0/Bitwa-o-Bariere-4.0-instalator.exe)** (33 MB).
+2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
+3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
+4. Click **Install** and wait. Setup builds the mod from your own game, which takes a few minutes.
+5. Start the game with the **Bitwa o Bariere** shortcut on your desktop.
 
-To remove the mod, run the same file and type **2**. Regular Gothic and its saves stay unchanged.
+To remove the mod, run the same file and click **Remove mod**. Regular Gothic and its saves stay unchanged.
 The installer and the game use the language of your Windows. More details: [installation guide](INSTALL.en.md).
 
 **Why does it take a while?** The installer has no Gothic files in it, because they may not be redistributed. It takes
@@ -56,12 +58,16 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
   [jezyki.txt](jezyki.txt)
 - **Two kinds of workers:** diggers mine ore, foresters plant and cut trees
 - **Base building:** houses, mines, barracks, mage towers, forester's huts and watchtowers
-- **Squads in formation:** each led by a leader carrying the faction banner
+- **Multiplayer:** 2 to 8 people over an IP address, with the computer in the empty slots ([how to play together](MANUAL.md#playing-with-friends-multiplayer))
+- **Three game modes:** destroy the enemy, hold Xardas' Tower for 8 minutes, or survive 16 waves of creatures
+- **Alliances and 14 player colours:** set them before the match
+- **Squads in formation:** drawn with the mouse, each led by a leader with a banner in the player's colour
 - **Heroes:** their auras strengthen nearby troops and add up
+- **Faction leaders and war machines:** Gomez, Saturas and Lee, Y'Berion, the Sleeper, catapults and trolls
 - **Powers:** Rain of Fire, Summon Demon, Army of the Dead and powers unique to each faction
 - **Superweapon:** every 4 minutes the Ore Mound gives you a huge magic ore blast. The computer uses it too
 - **Outposts:** capture flags, build around them and turn them into more fortresses
-- **A living world:** fog of war, rivers with bridges, caves with wolves and wild creatures
+- **A living world:** fog of war, rivers with bridges, caves with wolves, wild creatures and harpies in the sky
 - **Map editor:** draw your own map and play on it ([how it works](MANUAL.md#map-editor))
 - **Music from the web:** a YouTube video plays in a small player next to the minimap, an mp3 file or web radio plays
   in the background
@@ -72,14 +78,20 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 
 | | |
 |---|---|
+| ![Xardas' Tower](zrzuty/wieza.jpg) | ![Multiplayer lobby](zrzuty/lobby.jpg) |
+| Lord of the Tower: the fight for Xardas' Tower | Lobby for 8 players |
+| ![Eight players](zrzuty/osmiu.jpg) | ![Ore Mound and a hero's aura](zrzuty/kopiec.jpg) |
+| Eight leaders, each with a banner in their own colour | Ore Mound and a hero's aura |
 | ![Old Camp base](zrzuty/stary-oboz.jpg) | ![Orc quarters with watchtowers](zrzuty/orkowie.jpg) |
 | Old Camp base and army by the Barrier | Orc quarters with watchtowers |
 | ![Swamp Camp temple](zrzuty/bagno.jpg) | ![Capturing an outpost](zrzuty/posterunek.jpg) |
 | Swamp Camp and its large squads | Capturing an outpost |
-| ![Ore Mound and a hero's aura](zrzuty/kopiec.jpg) | ![Superweapon just before the blast](zrzuty/wybuch.jpg) |
-| Ore Mound and a hero's aura | Superweapon just before the blast |
-| ![Chart after a match](zrzuty/wykres.jpg) | ![Map editor](zrzuty/edytor.jpg) |
-| Charts after a match | Map editor |
+| ![Superweapon just before the blast](zrzuty/wybuch.jpg) | ![Chart after a match](zrzuty/wykres.jpg) |
+| Superweapon just before the blast | Charts after a match |
+
+![Map editor](zrzuty/edytor.jpg)
+
+Map editor
 
 ## License and rights
 

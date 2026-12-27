@@ -1,14 +1,16 @@
 BITWA O BARIERĘ
 ===============
+Wersja 4.0 "Wieża Xardasa"
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
 
 INSTALACJA I USUWANIE
-1. Rozpakuj całe archiwum: prawy przycisk na pliku zip, "Wyodrębnij wszystkie...".
-2. Kliknij dwa razy "Instaluj lub usun mod.bat" i wpisz 1 (zainstaluj) albo 2 (usuń).
-Plik sam znajdzie Gothica ze Steama i zrobi skrót na pulpicie. Usuwanie nie rusza gry,
-zapisów ani Twojej muzyki. Mod usuniesz też plikiem "Usun Bitwa o Bariere.bat" w folderze gry.
+Uruchom instalator (plik exe), sprawdź folder Gothica i kliknij "Zainstaluj". Instalator sam znajdzie
+grę ze Steama i zrobi skróty na pulpicie i w menu Start. Język wybierzesz w jego oknie.
+Program nie ma płatnego podpisu cyfrowego, więc Windows może pokazać ostrzeżenie o nieznanym wydawcy.
+Mod usuniesz tym samym instalatorem (przycisk "Usuń mod"), z listy aplikacji w Ustawieniach Windows
+albo plikiem "Usun Bitwa o Bariere.exe" w folderze gry. Gra, zapisy i Twoja muzyka zostają.
 
 URUCHOMIENIE
 Skrót "Bitwa o Bariere" na pulpicie. Jeśli go nie ma, uruchom "Bitwa o Bariere.bat" w folderze gry.
@@ -19,6 +21,65 @@ od razu. Bez potwierdzenia po 15 sekundach wraca poprzednia.
 
 CEL
 Zniszcz twierdze wszystkich wrogów. Tracisz ostatnią twierdzę - przegrywasz.
+
+TRYBY GRY
+Zniszcz wroga            zwykły mecz: zniszcz twierdze wszystkich wrogów
+Władca Wieży             na środku mapy stoi Wieża Xardasa, strzeżona przez golemy i demony. Pokonaj straż,
+                         zajmij wieżę wojskiem i utrzymaj ją przez 8 minut. Zniszczenie wrogów też wygrywa.
+Obrona                   grasz sam przeciw 16 falom stworów, po dwie fale każdego rodzaju: kretoszczury,
+                         ścierwojady, gobliny, zębacze, pełzacze, pełzacze wojownicy, brzytwy i nieumarli
+                         orkowie. Ostatnią falę prowadzi Śniący. Pierwsza przychodzi po 150 sekundach.
+
+SOJUSZE
+Na mapach dla co najmniej 3 graczy możesz przed meczem ustalić drużyny. W menu "Singleplayer" kliknij pole z numerem
+przy sobie i przy komputerach: ten sam numer oznacza sojusz, a kreska samodzielną grę. Sojusznicy nie walczą
+ze sobą, widzą to samo na mapie, leczą się i bronią nawzajem, a wygrywają razem. Surowce i budowanie mają osobno.
+Gdy stracisz ostatnią twierdzę, przegrywasz, nawet jeśli sojusznik jeszcze walczy.
+
+KOLORY GRACZY
+Kliknij kolorowe pole przy graczu i wybierz jedną z 14 barw. Dwóch graczy nie może mieć tej samej. W grze
+sieciowej każdy wybiera swoją, a kolory komputerów ustawia zakładający. Barwa jest na minimapie, na paskach
+życia i na sztandarach dowódców. Znak na sztandarze pokazuje frakcję.
+
+GRA ZE ZNAJOMYMI (MULTIPLAYER)
+W menu wybierz "Multiplayer". Jedna osoba klika "Załóż grę" i podaje znajomym adres IP, który widzi na dole
+ekranu. Pozostali wpisują go w polu "Dołącz do gry". Zakładający wybiera mapę, tryb i drużyny i klika
+"Rozpocznij". Gra od 2 do 8 osób, a wolne miejsca zajmuje komputer. Trybu Obrona nie ma w grze sieciowej.
+- Wszyscy muszą mieć tę samą wersję moda i wybraną mapę. Własne mapy trzeba sobie wcześniej przesłać.
+- Przez internet najprościej użyć programu tworzącego wspólną sieć, np. Radmin VPN: wejdźcie do jednej sieci
+  i podajcie adres z tego programu. W jednej sieci domowej wystarczy zwykły adres komputera.
+- Gdy Windows zapyta o zaporę dla GothicMod.exe, zezwól na dostęp. Gra używa portu TCP 27610.
+- Zakładaj grę i dołączaj tylko z osobami, którym ufasz: połączenie nie jest szyfrowane i nie ma hasła.
+- W meczu nie ma pauzy. Gdy ktoś wyjdzie, jego obóz przejmuje komputer. Gdy wyjdzie zakładający, każdy
+  dokańcza mecz sam z komputerem.
+
+KTO JEST DOBRY NA KOGO
+Zwiadowcy                wilki, psy i dzikie stwory
+Wilki i orcze psy        łucznicy
+Łucznicy                 wojownicy (strażnicy)
+Wojownicy (strażnicy)    zwiadowcy
+Magnaci i elity          magowie i golemy
+Golemy, katapulty, trolle  budynki
+Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
+
+KATAPULTA I TROLL
+Katapulta (koszary, 280 rudy i 260 drewna) strzela bardzo daleko i burzy budynki, a na wojsko jest słaba.
+Ulepszenie "Kule z magicznej rudy" (600 rudy, 250 drewna) sprawia, że rani też wojsko i czasem budzi golema.
+Orkowie zamiast niej mają zniewolonego trolla (kwatera, 520 rudy i 220 drewna): wytrzymały, dobry na
+budynki i na wojsko. Ciosy trolla i kule katapulty odrzucają wrogów.
+
+PRZYWÓDCY
+Postaw Kopiec rudy i ulepsz go (800 rudy, 500 drewna). Wtedy przyjdzie najpotężniejsza postać frakcji:
+Gomez                    zabójca bohaterów. Jego ulepszenie "Cios magnatów": magnaci ranią wszystkich wokół celu.
+Saturas i Lee            przychodzą razem, za jedną cenę
+Y'Berion                 wzywa 4 elitarnych strażników, którzy zostają na stałe (najwyżej 12)
+Śniący                   przejmuje na stałe wrogie wojsko, ale nie bohaterów. Uderza rzadko.
+Bezimienny jest zabójcą bohaterów i ma dwa ulepszenia: Pancerz runiczny (połowa obrażeń)
+i Uriziel (+60% siły, jeszcze mocniej przeciw bohaterom).
+
+KOLEJKI
+Każdy budynek ma własną kolejkę: dwie koszary szkolą dwa oddziały naraz, a dwie twierdze stawiają dwa
+budynki naraz. Zaznaczony budynek szkoli sam, bez zaznaczenia gra wybiera ten z najkrótszą kolejką.
 
 KONIEC MECZU
 Po meczu zobaczysz wykresy: armia, surowce, zabici i budynki, każdy gracz swoim kolorem.
@@ -40,6 +101,7 @@ Kreska pod paskiem ma kolor gracza.
 STEROWANIE
 Lewy przycisk            zaznaczanie, ramka, dwuklik = wszystkie jednostki tego typu
 Prawy przycisk           ruch, atak, punkt zbiórki dla budynku
+Prawy przytrzymany       przeciągnij linię: wojsko ustawi się wzdłuż niej w szyku (z Ctrl: marsz z atakiem)
 F + lewy przycisk        marsz z atakiem (na drzewie: wojsko je ścina, bez zysku drewna)
 M                        muzyka włącz/wyłącz
 G                        stój
@@ -89,7 +151,8 @@ danego typu już walczą, kolejny oddział dostaje dowódcę bez imienia.
 
 MAPY I TEREN
 Dolina Rudy i Mokradła są dla 2 graczy, Trzy Obozy dla 3, Kocioł i Cztery Krainy dla 4.
-Cztery Krainy to największa mapa: jezioro na środku, cztery rzeki i osobna kraina dla każdej
+Większe mapy: Pięć Szlaków dla 5 graczy, Sześć Wzgórz dla 6, Siedem Źródeł dla 7 i Górnicza Dolina dla 8.
+Cztery Krainy to mapa z czterema odrębnymi krainami: jezioro na środku, cztery rzeki i osobna kraina dla każdej
 frakcji. Nie ma na niej jaskiń. Granicą każdej mapy jest magiczna Bariera.
 Bajorka i płycizny można przejść, ale wojsko idzie tam wolniej. Głębokiej wody i gór nie da się
 przejść: szukaj mostów albo obejścia. Na wodzie i na górach nie można budować.
@@ -98,12 +161,12 @@ Przy wodzie żyją topielce, węże błotne i krwiopijcy.
 EDYTOR MAP
 Edytor działa na komputerze, na którym mod jest budowany z kodu. Samej paczce z modem nie towarzyszy.
 1. W menu głównym gry wybierz "Edytor map".
-2. Namaluj ląd, wodę i góry, a potem ustaw bazy (2-4), rudę, posterunki, lasy i drogi.
+2. Namaluj ląd, wodę i góry, a potem ustaw bazy (2-8), rudę, posterunki, lasy i drogi.
    Droga przez głęboką wodę dostanie most.
 3. Zajrzyj na listę "Sprawdzenie" i popraw uwagi.
 4. Kliknij "Zbuduj mapę". Gra zamknie się na około pół minuty i włączy się sama.
-Mapa może być mała, średnia albo duża. Prawy przycisk usuwa obiekty, a Ctrl+Z cofa zmianę.
-Mapa pojawi się w menu "Nowa gra". W grze mieszczą się najwyżej 3 własne mapy.
+Mapa może być mała, średnia, duża albo ogromna i mieć od 2 do 8 baz. Prawy przycisk usuwa obiekty, a Ctrl+Z cofa zmianę.
+Mapa pojawi się w menu "Singleplayer". W grze mieszczą się najwyżej 3 własne mapy.
 
 BUDYNKI
 Kliknięcie budynku otwiera jego zakładkę: koszary - Wojsko, wieża magów - Magia,
@@ -173,9 +236,10 @@ ZASADY
 - Drogi łączą kwatery ze środkiem mapy i ze złożami. Są ozdobą, nie przyspieszają marszu.
 - Drzewo ma 150 drewna. Wyczerpane przewraca się i zwalnia miejsce pod budowę.
   Drzewa niszczy też magia.
-- W menu "Nowa gra" wybierasz mapę (2, 2, 3 lub 4 graczy), frakcję, wrogów, trudność i tempo gry.
+- W menu "Singleplayer" wybierasz mapę (dla 2 do 8 graczy), frakcję, wrogów, trudność i tempo gry.
 
 OBRAZ
+"Wielkość panelu" w Opcjach zmienia rozmiar panelu z budynkami i ikon.
 Opcje, wiersz "Obraz": pełny ekran albo okno, które można przesuwać, rozciągać i zwijać.
 Gra zapamiętuje wybór. Obok zmienisz rozdzielczość; w oknie najostrzejszy obraz daje niższa niż monitora.
 

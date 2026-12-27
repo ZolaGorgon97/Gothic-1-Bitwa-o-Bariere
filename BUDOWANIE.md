@@ -31,6 +31,7 @@ zobacz [Instalacja](README.pl.md#instalacja).
    python bud.py
    python teren.py
    python zbiorka.py
+   python modele38.py
    python baner.py
    ```
 4. Przygotuj ikony i czcionkę:
@@ -41,7 +42,9 @@ zobacz [Instalacja](README.pl.md#instalacja).
    python ikonpost.py
    python czcionka.py
    python tytul.py
+   python ikony38.py
    python jezyki.py
+   python simhash.py
    ```
 5. Zbuduj wtyczkę: `bash build.sh`
 6. Złóż archiwum i zainstaluj moda: `python pack.py`, a potem `python install.py`

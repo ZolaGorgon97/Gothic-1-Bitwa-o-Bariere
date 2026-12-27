@@ -5,7 +5,6 @@
 Если что-то не получится, игра останется нетронутой, а подробности будут в файле BitwaOBariere_log.txt в папке
 %TEMP%. Первый запуск игры может длиться дольше.
 
-В папке "program" находятся Python (лицензия в program\python\LICENSE.txt) и библиотеки numpy, Pillow и ZenKit
-(лицензии в папках .dist-info в program\python\Lib\site-packages). Плагин использует gothic-api и union-api:
-лицензия в program\gotowe\LICENCJA_union.txt. Код мода распространяется по лицензии MIT.
+В программе установки есть Python и библиотеки numpy, Pillow и ZenKit. Плагин использует gothic-api и union-api.
+Код мода распространяется по лицензии MIT. Все лицензии: файл "Bitwa o Bariere - licencje.txt" в папке игры.
 

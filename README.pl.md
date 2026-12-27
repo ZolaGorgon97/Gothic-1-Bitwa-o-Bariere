@@ -4,11 +4,13 @@
 
 Nieoficjalny, fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczywistego. Zbierasz magiczną
 rudę, budujesz bazę, prowadzisz oddziały z dowódcami i bohaterami, a na końcu burzysz twierdze wrogów.
-Grasz Ty przeciwko komputerowi, na jednej z pięciu map otoczonych Barierą.
+Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych Barierą.
+
+**Aktualna wersja: 4.0 „Wieża Xardasa”** · [co nowego](../../releases/tag/v4.0)
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
-**[Obejrzyj trailer na YouTube](https://youtu.be/kdgVMp-IOrI)** (67 sekund, po angielsku). Polską wersję możesz [pobrać](../../releases/download/v3.7.1/Bitwa-o-Bariere-trailer-PL.mp4) (61 MB).
+**[Obejrzyj trailer na YouTube](https://youtu.be/kdgVMp-IOrI)** (67 sekund, po angielsku, pokazuje wersję 3.7). Polską wersję możesz [pobrać](../../releases/download/v3.7.1/Bitwa-o-Bariere-trailer-PL.mp4) (61 MB).
 
 [![Trailer: bitwa, menu i edytor map](zrzuty/pl/trailer.jpg)](https://youtu.be/kdgVMp-IOrI)
 
@@ -24,13 +26,13 @@ Pokazany w nim edytor map działa tylko wtedy, gdy [budujesz moda z kodu](BUDOWA
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
 i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-1. Pobierz **[Bitwa-o-Bariere-3.7.1-instalator.zip](../../releases/download/v3.7.1/Bitwa-o-Bariere-3.7.1-instalator.zip)** (32 MB).
-2. Wypakuj cały zip: prawy przycisk na pliku, „Wyodrębnij wszystkie...”.
-3. Kliknij dwa razy **`Instaluj lub usun mod.bat`**, wpisz **1** i naciśnij Enter.
-4. Poczekaj kilka minut. Instalator sam znajdzie Gothica, złoży moda i zrobi skrót na pulpicie.
-5. Uruchom grę skrótem **Bitwa o Bariere**.
+1. Pobierz **[Bitwa-o-Bariere-4.0-instalator.exe](../../releases/download/v4.0/Bitwa-o-Bariere-4.0-instalator.exe)** (33 MB).
+2. Uruchom go. Plik nie ma płatnego podpisu cyfrowego, więc Windows może ostrzec przed nieznanym wydawcą. Wybierz wtedy „Więcej informacji” i „Uruchom mimo to”.
+3. Sprawdź folder Gothica 1. Instalator sam znajduje wersję ze Steama, a w oknie możesz wybrać język.
+4. Kliknij **Zainstaluj** i poczekaj. Mod powstaje z plików Twojej własnej gry, co trwa kilka minut.
+5. Uruchom grę skrótem **Bitwa o Bariere** na pulpicie.
 
-Okno instalatora i gra same wybierają język Windows. Żeby usunąć moda, uruchom ten sam plik i wpisz **2**. Zwykły Gothic i jego zapisy zostają bez zmian.
+Okno instalatora i gra same wybierają język Windows. Żeby usunąć moda, uruchom ten sam plik i kliknij **Usuń mod**. Zwykły Gothic i jego zapisy zostają bez zmian.
 
 **Dlaczego to trwa?** W instalatorze nie ma plików Gothica, bo nie wolno ich rozpowszechniać. Modele, tekstury
 i czcionkę bierze on z Twojej własnej gry i składa z nich moda na Twoim komputerze. Potrzebuje do tego 1,5 GB
@@ -54,12 +56,16 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
   [jezyki.txt](jezyki.txt)
 - **Dwa rodzaje robotników:** kopacze wydobywają rudę, a leśnicy sadzą i ścinają drzewa
 - **Budowa bazy:** domy, kopalnie, koszary, wieże magów, chaty leśniczego i wieże strażnicze
-- **Oddziały w szyku:** każdy prowadzi dowódca z banerem frakcji
+- **Multiplayer:** od 2 do 8 osób po adresie IP, a wolne miejsca zajmuje komputer ([jak grać razem](INSTRUKCJA.md#gra-ze-znajomymi-multiplayer))
+- **Trzy tryby gry:** zniszcz wroga, utrzymaj Wieżę Xardasa przez 8 minut albo przetrwaj 16 fal stworów
+- **Sojusze i 14 kolorów graczy:** ustawiasz je przed meczem
+- **Oddziały w szyku:** ustawiasz je myszą, a każdy prowadzi dowódca ze sztandarem w kolorze gracza
 - **Bohaterowie:** ich aury wzmacniają wojsko w pobliżu i się sumują
+- **Przywódcy frakcji i machiny wojenne:** Gomez, Saturas i Lee, Y'Berion, Śniący, katapulty i trolle
 - **Moce:** deszcz ognia, przyzwanie demona, armia nieumarłych i moce własne każdej frakcji
 - **Superbroń:** Kopiec rudy co 4 minuty daje wielki wybuch magicznej rudy. Komputer też jej używa
 - **Posterunki:** przejmujesz flagi, budujesz wokół nich i zamieniasz je w kolejne twierdze
-- **Żywy świat:** mgła wojny, rzeki z mostami, jaskinie z wilkami i dzikie stwory
+- **Żywy świat:** mgła wojny, rzeki z mostami, jaskinie z wilkami, dzikie stwory i harpie na niebie
 - **Edytor map:** rysujesz własną mapę i grasz na niej ([jak to działa](INSTRUKCJA.md#edytor-map))
 - **Muzyka z internetu:** film z YouTube gra w małym odtwarzaczu obok minimapy, a plik mp3 albo radio w tle
 - **Okno albo pełny ekran:** do wyboru w Opcjach, razem z rozdzielczością
@@ -69,14 +75,20 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 
 | | |
 |---|---|
+| ![Wieża Xardasa](zrzuty/pl/wieza.jpg) | ![Lobby multiplayera](zrzuty/pl/lobby.jpg) |
+| Władca Wieży: walka o Wieżę Xardasa | Lobby dla 8 graczy |
+| ![Ośmiu graczy](zrzuty/pl/osmiu.jpg) | ![Kopiec rudy i aura bohatera](zrzuty/kopiec.jpg) |
+| Ośmiu dowódców, każdy ze sztandarem w swoim kolorze | Kopiec rudy i aura bohatera |
 | ![Baza Starego Obozu](zrzuty/pl/stary-oboz.jpg) | ![Kwatera orków z wieżami](zrzuty/pl/orkowie.jpg) |
 | Baza i wojsko Starego Obozu przy Barierze | Kwatera orków z wieżami strażniczymi |
 | ![Świątynia Obozu na Bagnie](zrzuty/pl/bagno.jpg) | ![Przejmowanie posterunku](zrzuty/pl/posterunek.jpg) |
 | Obóz na Bagnie i jego duże oddziały | Przejmowanie posterunku |
-| ![Kopiec rudy i aura bohatera](zrzuty/kopiec.jpg) | ![Superbroń tuż przed wybuchem](zrzuty/wybuch.jpg) |
-| Kopiec rudy i aura bohatera | Superbroń tuż przed wybuchem |
-| ![Wykres po meczu](zrzuty/pl/wykres.jpg) | ![Edytor map](zrzuty/pl/edytor.jpg) |
-| Wykresy po meczu | Edytor map |
+| ![Superbroń tuż przed wybuchem](zrzuty/wybuch.jpg) | ![Wykres po meczu](zrzuty/pl/wykres.jpg) |
+| Superbroń tuż przed wybuchem | Wykresy po meczu |
+
+![Edytor map](zrzuty/pl/edytor.jpg)
+
+Edytor map
 
 Napisy na zrzutach z superbronią są po angielsku.
 

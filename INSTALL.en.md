@@ -14,12 +14,11 @@
 
 ## Installation
 
-1. Download **[Bitwa-o-Bariere-3.7.1-instalator.zip](../../releases/download/v3.7.1/Bitwa-o-Bariere-3.7.1-instalator.zip)** (32 MB).
-2. Extract the whole zip: right-click the file and choose "Extract All...".
-3. Double-click **`Instaluj lub usun mod.bat`**. The window uses the language of your Windows.
-4. Type **1** and press Enter.
-5. Wait a few minutes and do not close the window. The installer finds Gothic, builds the mod and puts a shortcut on your desktop.
-6. Start the game with the **Bitwa o Bariere** shortcut.
+1. Download **[Bitwa-o-Bariere-4.0-instalator.exe](../../releases/download/v4.0/Bitwa-o-Bariere-4.0-instalator.exe)** (33 MB).
+2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
+3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
+4. Click **Install** and wait. Setup builds the mod from your own game, which takes a few minutes.
+5. Start the game with the **Bitwa o Bariere** shortcut on your desktop.
 
 The installer contains no Gothic files. It builds the mod on your computer from your own copy of the game, which is why it takes a while. "Code → Download ZIP" and "Source code (zip)" are the source code only: you cannot install the mod from them.
 
@@ -31,7 +30,7 @@ On first launch the mod follows the language of Windows. To change it, choose "O
 
 ## Updating and removing
 
-To update, install the new version the same way, without removing the old one. To remove the mod, run the same file and type **2**. Gothic itself and your saves stay unchanged.
+To update, install the new version the same way, without removing the old one. This also works over version 3.7.1. To remove the mod, run the same file and click **Remove mod**, or use the app list in Windows Settings. Gothic itself and your saves stay unchanged.
 
 ## If something goes wrong
 

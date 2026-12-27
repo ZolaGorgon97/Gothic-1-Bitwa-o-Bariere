@@ -1,10 +1,10 @@
-# zrob_instalator.py: robi zip z instalatorem, ktory sklada moda u gracza. W zipie nie ma plikow gry. Kod bierze z kopii na GitHub (bez wlasnych map).
-import os,re,shutil,sys,zipfile,zenkit
-R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='3.7.1'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
+# zrob_instalator.py: robi plik exe z instalatorem, ktory sklada moda u gracza. W srodku nie ma plikow gry. Kod bierze z kopii na GitHub (bez wlasnych map).
+import os,re,shutil,subprocess,sys,tempfile,zipfile,zenkit
+R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='4.0'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
 B=T+'paczka/'; P=B+'program/'
 if os.path.isdir(B): shutil.rmtree(B)
 os.makedirs(P+'skrypty'); os.makedirs(P+'gotowe')
-for m in'wyt orkobj beben art mapa swiat bud teren zbiorka baner ikony ikonbud ikonpost czcionka tytul pack czesci gen kaw komnata modele obozy wyglad zamek'.split():
+for m in'wyt orkobj beben art mapa swiat bud teren zbiorka baner ikony ikonbud ikonpost czcionka tytul pack czesci gen kaw komnata modele obozy wyglad zamek modele38 ikony38'.split():
     s=open(H+m+'.py',encoding='utf-8').read()
     open(P+'skrypty/'+m+'.py','w',encoding='utf-8').write(s)
 shutil.copy(T+'voby.py',P+'skrypty/'); shutil.copy(H+'src/plugin.cpp',P+'skrypty/')
@@ -27,16 +27,21 @@ nie=shutil.ignore_patterns('__pycache__','test','tests','idlelib','tkinter','tur
 V=os.path.dirname(os.path.dirname(zenkit.__file__)).replace('\\','/')+'/'
 for f in os.listdir(V):
     if re.match(r'(numpy|pillow|PIL|zenkit)',f): shutil.copytree(V+f,D+'Lib/site-packages/'+f,ignore=shutil.ignore_patterns('__pycache__','tests','*.pyi','*.lib','*.pdb'))
-shutil.copy(R+'Instaluj lub usun mod.bat',B)
 shutil.copy('E:/Claude/tools/union/gothic-api/LICENSE',P+'gotowe/LICENCJA_union.txt'); shutil.copy(H+'LICENSE',P+'gotowe/LICENCJA_moda.txt')
-for a,b,n,d,u,w in(('CZYTAJ_TO.txt','CZYTAJ TO.txt','URUCHOMIENIE\n','dodatek.txt','\nUWAGA\n','W tej paczce nie ma plików gry. Są za to w modzie złożonym na Twoim komputerze (Data\\GothicRTS.mod):\njest on do własnego użytku, nie publikuj go w internecie.\n'),
-    ('READ_ME.txt','READ ME.txt','STARTING THE GAME\n','dodatek_en.txt','\nNOTE\n','This package contains no game files. The mod built on your computer (Data\\GothicRTS.mod) does:\nit is for your own use, do not publish it on the internet.\n')):
-    t=open(R+a,encoding='utf-8').read(); assert t.count(n)==1 and t.count(u)==1; t=t[:t.index(u)]+u+w; open(B+b,'w',encoding='utf-8-sig',newline='\r\n').write(t.replace(n,open(T+d,encoding='utf-8').read()+n))
-for k,b,n in(('de','READ ME - Deutsch.txt','SPIEL STARTEN\n'),('ru','READ ME - Russian.txt','ЗАПУСК ИГРЫ\n'),('uk','READ ME - Ukrainian.txt','ЗАПУСК ГРИ\n')):
-    t=open(R+'READ_ME.%s.txt'%k,encoding='utf-8').read(); assert t.count(n)==1; open(B+b,'w',encoding='utf-8-sig',newline='\r\n').write(t.replace(n,open(T+'dodatek_%s.txt'%k,encoding='utf-8').read()+n))
+# instrukcje do okna instalatora: jak w paczce, ale z opisem skladania i bez uwagi o plikach gry
+RM=tempfile.mkdtemp()+'\\'
+for k,f,n,u,w in(('pl','CZYTAJ_TO.txt','URUCHOMIENIE\n','\nUWAGA\n','Mod złożony na Twoim komputerze (Data\\GothicRTS.mod) zawiera elementy z Twojej gry:\njest do własnego użytku, nie publikuj go w internecie.\n'),
+    ('en','READ_ME.txt','STARTING THE GAME\n','\nNOTE\n','The mod built on your computer (Data\\GothicRTS.mod) contains parts of your game:\nit is for your own use, do not publish it on the internet.\n'),('de','READ_ME.de.txt','SPIEL STARTEN\n',0,0),('ru','READ_ME.ru.txt','ЗАПУСК ИГРЫ\n',0,0),('uk','READ_ME.uk.txt','ЗАПУСК ГРИ\n',0,0)):
+    t=open(R+f,encoding='utf-8').read(); assert t.count(n)==1
+    if u: assert t.count(u)==1; t=t[:t.index(u)]+u+w
+    open(RM+'readme_%s.txt'%k,'w',encoding='utf-8',newline='\r\n').write(t.replace(n,open(T+('dodatek.txt' if k=='pl' else 'dodatek_%s.txt'%k),encoding='utf-8').read()+n))
+# licencje wszystkiego, co jest w srodku
+with open(RM+'licencje.txt','w',encoding='utf-8',newline='\r\n') as o:
+    for n,f in [('Bitwa o Bariere',H+'LICENSE'),('gothic-api, union-api','E:/Claude/tools/union/gothic-api/LICENSE'),('Python',D+'LICENSE.txt')]+[(os.path.relpath(os.path.join(a,f),D+'Lib/site-packages').replace('\\','/'),os.path.join(a,f)) for a,_,c in os.walk(D+'Lib/site-packages') for f in c if re.match(r'(?i)(licen[sc]e|copying|notice)',f)]: o.write('='*20+' '+n+'\n\n'+open(f,encoding='utf-8',errors='replace').read()+'\n\n')
 print('folder gotowy',round(sum(os.path.getsize(os.path.join(a,f)) for a,_,c in os.walk(B) for f in c)/1e6),'MB')
-ZF='E:/Claude/gothic-rts/out/Bitwa o Bariere %s - instalator.zip'%WER
-with zipfile.ZipFile(ZF,'w',zipfile.ZIP_DEFLATED) as z:
+ZF=RM+'paczka.zip'
+with zipfile.ZipFile(ZF,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
     for a,_,c in os.walk(B):
         for f in c: q=os.path.join(a,f); z.write(q,os.path.relpath(q,B))
-z=zipfile.ZipFile(ZF); print(ZF,round(os.path.getsize(ZF)/1e6),'MB, plikow',len(z.namelist()),'gry w srodku:',[n for n in z.namelist() if re.search(r'(?i)\.(vdf|mod|tex|mrm|3ds|zen|dat|wav|mds)$',n)])
+z=zipfile.ZipFile(ZF); print('plikow',len(z.namelist()),'gry w srodku:',[n for n in z.namelist() if re.search(r'(?i)\.(vdf|mod|tex|mrm|3ds|zen|dat|wav|mds)$',n)]); z.close()
+subprocess.run([sys.executable,T+'setup/zrob_setup.py',WER,ZF,R+'out/Bitwa-o-Bariere-%s-instalator.exe'%WER,RM],check=True); shutil.rmtree(RM)

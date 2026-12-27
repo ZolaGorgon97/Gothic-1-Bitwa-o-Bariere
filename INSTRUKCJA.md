@@ -2,7 +2,7 @@
 
 [English](MANUAL.md) · **Polski** · [Deutsch](MANUAL.de.md) · [Русский](MANUAL.ru.md) · [Українська](MANUAL.uk.md)
 
-Instrukcja do wersji 3.7.1. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
+Instrukcja do wersji 4.0. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_TO.txt).
 
 ## Cel
 
@@ -26,6 +26,7 @@ Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią 
 |---|---|
 | Lewy przycisk | Zaznaczanie, także ramką. Dwuklik wybiera wszystkie jednostki tego typu |
 | Prawy przycisk | Ruch, atak albo punkt zbiórki budynku. Na ikonie anuluje budowę lub szkolenie |
+| Prawy przytrzymany | Przeciągnij linię: wojsko ustawi się wzdłuż niej w szyku (z Ctrl: marsz z atakiem) |
 | `F` + lewy przycisk | Marsz z atakiem |
 | `G` | Stój |
 | `Q` / `E` / `Tab` | Cała armia / wszyscy bohaterowie / następny oddział |
@@ -40,6 +41,90 @@ Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią 
 | `P` / `Esc` | Pauza z możliwością wydawania rozkazów / menu i opcje |
 | `M` | Muzyka włącz/wyłącz |
 | `~` | Konsola |
+
+## Tryby gry
+
+| | |
+|---|---|
+| **Zniszcz wroga** | zwykły mecz: zniszcz twierdze wszystkich wrogów |
+| **Władca Wieży** | na środku mapy stoi Wieża Xardasa, strzeżona przez golemy i demony. Pokonaj straż, zajmij wieżę wojskiem i utrzymaj ją przez 8 minut. Zniszczenie wrogów też wygrywa. |
+| **Obrona** | grasz sam przeciw 16 falom stworów, po dwie fale każdego rodzaju: kretoszczury, ścierwojady, gobliny, zębacze, pełzacze, pełzacze wojownicy, brzytwy i nieumarli orkowie. Ostatnią falę prowadzi Śniący. Pierwsza przychodzi po 150 sekundach. |
+
+## Sojusze
+
+Na mapach dla co najmniej 3 graczy możesz przed meczem ustalić drużyny. W menu "Singleplayer" kliknij pole z numerem
+przy sobie i przy komputerach: ten sam numer oznacza sojusz, a kreska samodzielną grę. Sojusznicy nie walczą
+ze sobą, widzą to samo na mapie, leczą się i bronią nawzajem, a wygrywają razem. Surowce i budowanie mają osobno.
+Gdy stracisz ostatnią twierdzę, przegrywasz, nawet jeśli sojusznik jeszcze walczy.
+
+## Kolory graczy
+
+Kliknij kolorowe pole przy graczu i wybierz jedną z 14 barw. Dwóch graczy nie może mieć tej samej. W grze
+sieciowej każdy wybiera swoją, a kolory komputerów ustawia zakładający. Barwa jest na minimapie, na paskach
+życia i na sztandarach dowódców. Znak na sztandarze pokazuje frakcję.
+
+## Gra ze znajomymi (multiplayer)
+
+W menu wybierz "Multiplayer". Jedna osoba klika "Załóż grę" i podaje znajomym adres IP, który widzi na dole
+ekranu. Pozostali wpisują go w polu "Dołącz do gry". Zakładający wybiera mapę, tryb i drużyny i klika
+"Rozpocznij". Gra od 2 do 8 osób, a wolne miejsca zajmuje komputer. Trybu Obrona nie ma w grze sieciowej.
+
+- Wszyscy muszą mieć tę samą wersję moda i wybraną mapę. Własne mapy trzeba sobie wcześniej przesłać.
+- Przez internet najprościej użyć programu tworzącego wspólną sieć, np. Radmin VPN: wejdźcie do jednej sieci
+  i podajcie adres z tego programu. W jednej sieci domowej wystarczy zwykły adres komputera.
+- Gdy Windows zapyta o zaporę dla GothicMod.exe, zezwól na dostęp. Gra używa portu TCP 27610.
+- Zakładaj grę i dołączaj tylko z osobami, którym ufasz: połączenie nie jest szyfrowane i nie ma hasła.
+- W meczu nie ma pauzy. Gdy ktoś wyjdzie, jego obóz przejmuje komputer. Gdy wyjdzie zakładający, każdy
+  dokańcza mecz sam z komputerem.
+
+## Kto jest dobry na kogo
+
+| | |
+|---|---|
+| **Zwiadowcy** | wilki, psy i dzikie stwory |
+| **Wilki i orcze psy** | łucznicy |
+| **Łucznicy** | wojownicy (strażnicy) |
+| **Wojownicy (strażnicy)** | zwiadowcy |
+| **Magnaci i elity** | magowie i golemy |
+| **Golemy, katapulty, trolle** | budynki |
+
+Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
+
+## Katapulta i troll
+
+Katapulta (koszary, 280 rudy i 260 drewna) strzela bardzo daleko i burzy budynki, a na wojsko jest słaba.
+Ulepszenie "Kule z magicznej rudy" (600 rudy, 250 drewna) sprawia, że rani też wojsko i czasem budzi golema.
+Orkowie zamiast niej mają zniewolonego trolla (kwatera, 520 rudy i 220 drewna): wytrzymały, dobry na
+budynki i na wojsko. Ciosy trolla i kule katapulty odrzucają wrogów.
+
+## Przywódcy frakcji
+
+Postaw Kopiec rudy i ulepsz go (800 rudy, 500 drewna). Wtedy przyjdzie najpotężniejsza postać frakcji:
+
+| | |
+|---|---|
+| **Gomez** | zabójca bohaterów. Jego ulepszenie "Cios magnatów": magnaci ranią wszystkich wokół celu. |
+| **Saturas i Lee** | przychodzą razem, za jedną cenę |
+| **Y'Berion** | wzywa 4 elitarnych strażników, którzy zostają na stałe (najwyżej 12) |
+| **Śniący** | przejmuje na stałe wrogie wojsko, ale nie bohaterów. Uderza rzadko. |
+
+Bezimienny jest zabójcą bohaterów i ma dwa ulepszenia: Pancerz runiczny (połowa obrażeń)
+i Uriziel (+60% siły, jeszcze mocniej przeciw bohaterom).
+
+## Kolejki
+
+Każdy budynek ma własną kolejkę: dwie koszary szkolą dwa oddziały naraz, a dwie twierdze stawiają dwa
+budynki naraz. Zaznaczony budynek szkoli sam, bez zaznaczenia gra wybiera ten z najkrótszą kolejką.
+
+## Mapy
+
+Dolina Rudy i Mokradła są dla 2 graczy, Trzy Obozy dla 3, Kocioł i Cztery Krainy dla 4.
+Większe mapy: Pięć Szlaków dla 5 graczy, Sześć Wzgórz dla 6, Siedem Źródeł dla 7 i Górnicza Dolina dla 8.
+Cztery Krainy to mapa z czterema odrębnymi krainami: jezioro na środku, cztery rzeki i osobna kraina dla każdej
+frakcji. Nie ma na niej jaskiń. Granicą każdej mapy jest magiczna Bariera.
+Bajorka i płycizny można przejść, ale wojsko idzie tam wolniej. Głębokiej wody i gór nie da się
+przejść: szukaj mostów albo obejścia. Na wodzie i na górach nie można budować.
+Przy wodzie żyją topielce, węże błotne i krwiopijcy.
 
 ## Posterunki
 
@@ -111,14 +196,14 @@ minuty. Po wygranej możesz kliknąć „Graj dalej” i zostać na mapie.
 Edytor działa na komputerze, na którym [mod jest budowany z kodu](BUDOWANIE.md). Nie ma go w paczce z modem.
 
 1. W menu głównym gry wybierz „Edytor map”.
-2. Namaluj ląd, wodę i góry, a potem ustaw bazy (od 2 do 4), rudę, posterunki, lasy i drogi.
+2. Namaluj ląd, wodę i góry, a potem ustaw bazy (od 2 do 8), rudę, posterunki, lasy i drogi.
    Droga przez głęboką wodę dostanie most.
 3. Zajrzyj na listę „Sprawdzenie” i popraw uwagi.
 4. Kliknij „Zbuduj mapę”. Gra zamknie się na około pół minuty i włączy się sama.
 
-Mapa może być mała, średnia albo duża. Prawy przycisk usuwa obiekty, a `Ctrl+Z` cofa zmianę.
+Mapa może być mała, średnia, duża albo ogromna. Prawy przycisk usuwa obiekty, a `Ctrl+Z` cofa zmianę.
 
-Mapa pojawi się w menu „Nowa gra”. W grze mieszczą się najwyżej 3 własne mapy.
+Mapa pojawi się w menu „Singleplayer”. W grze mieszczą się najwyżej 3 własne mapy.
 
 ![Edytor map](zrzuty/pl/edytor.jpg)
 

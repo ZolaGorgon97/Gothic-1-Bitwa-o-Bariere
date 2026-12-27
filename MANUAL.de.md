@@ -2,7 +2,7 @@
 
 [English](MANUAL.md) · [Polski](INSTRUKCJA.md) · **Deutsch** · [Русский](MANUAL.ru.md) · [Українська](MANUAL.uk.md)
 
-Anleitung für Version 3.7.1. So installierst du die Mod: [Installation](INSTALL.de.md).
+Anleitung für Version 4.0. So installierst du die Mod: [Installation](INSTALL.de.md).
 
 ## Ziel
 
@@ -26,6 +26,7 @@ Zerstöre die Festungen aller Gegner. Du verlierst, wenn deine letzte Festung f�
 |---|---|
 | Linke Maustaste | Auswählen, auch mit einem Rahmen. Doppelklick wählt alle Einheiten dieses Typs |
 | Rechte Maustaste | Bewegen, angreifen oder Sammelpunkt eines Gebäudes setzen. Auf einem Symbol bricht sie Bau oder Ausbildung ab |
+| Rechte Taste gehalten | Linie ziehen: die Truppen stellen sich daran auf (mit Strg: Angriffsmarsch) |
 | `F` + linke Maustaste | Angriffsmarsch |
 | `G` | Halt |
 | `Q` / `E` / `Tab` | Ganze Armee / alle Helden / nächster Trupp |
@@ -40,6 +41,92 @@ Zerstöre die Festungen aller Gegner. Du verlierst, wenn deine letzte Festung f�
 | `P` / `Esc` | Pause, in der du weiter Befehle geben kannst / Menü und Optionen |
 | `M` | Musik an/aus |
 | `~` | Konsole |
+
+## Spielmodi
+
+| | |
+|---|---|
+| **Vernichtung** | normale Partie: zerstöre die Festungen aller Gegner |
+| **Herr des Turms** | In der Kartenmitte steht der Turm des Xardas, bewacht von Golems und Dämonen. Besiege die Wachen, besetze den Turm mit Truppen und halte ihn 8 Minuten. Auch die Vernichtung aller Gegner bringt den Sieg. |
+| **Verteidigung** | Du spielst allein gegen 16 Wellen von Kreaturen, je zwei Wellen pro Art: Molerats, Scavenger, Goblins, Snapper, Minecrawler, Minecrawler-Krieger, Razor und untote Orks. Der Schläfer führt die letzte Welle. Die erste kommt nach 150 Sekunden. |
+
+## Bündnisse
+
+Auf Karten ab 3 Spielern kannst du vor der Partie Teams festlegen. Klicke im Menü "Singleplayer" auf das
+Nummernfeld bei dir und den Computergegnern: gleiche Nummer heißt Bündnis, ein Strich heißt allein.
+Verbündete bekämpfen sich nicht, teilen die Sicht auf der Karte, heilen und verteidigen einander und gewinnen
+gemeinsam. Rohstoffe und Bau bleiben getrennt. Verlierst du deine letzte Festung, hast du verloren, auch wenn
+ein Verbündeter noch kämpft.
+
+## Spielerfarben
+
+Klicke auf das farbige Feld neben einem Spieler und wähle eine von 14 Farben. Keine Farbe gibt es doppelt.
+Im Netzwerkspiel wählt jeder seine eigene, die Farben der Computer bestimmt der Gastgeber. Die Farbe siehst du
+auf der Minikarte, an den Lebensbalken und auf den Bannern der Anführer. Das Zeichen darauf zeigt die Fraktion.
+
+## Mit Freunden spielen (Multiplayer)
+
+Wähle im Menü "Multiplayer". Eine Person klickt auf "Spiel erstellen" und gibt den Freunden die IP-Adresse,
+die unten auf dem Bildschirm steht. Die anderen tragen sie unter "Spiel beitreten" ein. Der Gastgeber wählt
+Karte, Modus und Teams und startet die Partie. 2 bis 8 Personen können spielen, freie Plätze übernimmt der
+Computer. Die Verteidigung gibt es online nicht.
+
+- Alle brauchen dieselbe Mod-Version und die gewählte Karte. Eigene Karten müsst ihr euch vorher schicken.
+- Über das Internet geht es am einfachsten mit einem Programm für ein gemeinsames Netzwerk, z. B. Radmin VPN:
+  tretet einem Netzwerk bei und nehmt die Adresse daraus. Im Heimnetz genügt die normale Adresse des Computers.
+- Fragt Windows wegen der Firewall für GothicMod.exe, erlaube den Zugriff. Das Spiel nutzt TCP-Port 27610.
+- Spiele nur mit Leuten, denen du vertraust: Die Verbindung ist unverschlüsselt und hat kein Passwort.
+- Es gibt keine Pause. Geht jemand, übernimmt der Computer das Lager. Geht der Gastgeber, spielt jeder die
+  Partie allein mit dem Computer zu Ende.
+
+## Wer ist gut gegen wen
+
+| | |
+|---|---|
+| **Späher** | Wölfe, Hunde und wilde Kreaturen |
+| **Wölfe und Orkhunde** | Bogenschützen |
+| **Bogenschützen** | Krieger (Gardisten) |
+| **Krieger (Gardisten)** | Späher |
+| **Erzbarone und Eliten** | Magier und Golems |
+| **Golems, Katapulte, Trolle** | Gebäude |
+
+Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
+
+## Katapult und Troll
+
+Das Katapult (Kaserne, 280 Erz und 260 Holz) schießt sehr weit und zerstört Gebäude, ist gegen Truppen aber
+schwach. Mit "Geschosse aus magischem Erz" (600 Erz, 250 Holz) trifft es auch Truppen und weckt manchmal
+einen Golem. Orks haben stattdessen den versklavten Troll (Hauptquartier, 520 Erz und 220 Holz): zäh, gut
+gegen Gebäude und Truppen. Trollhiebe und Katapultgeschosse stoßen Gegner zurück.
+
+## Anführer der Fraktionen
+
+Baue einen Erzhaufen und verbessere ihn (800 Erz, 500 Holz). Dann kommt die mächtigste Figur deiner Fraktion:
+
+| | |
+|---|---|
+| **Gomez** | Heldentöter. Seine Verbesserung "Hieb der Erzbarone": Erzbarone treffen alle um das Ziel. |
+| **Saturas und Lee** | kommen zusammen für einen Preis |
+| **Y'Berion** | ruft 4 Elitewachen, die dauerhaft bleiben (höchstens 12) |
+| **Der Schläfer** | übernimmt dauerhaft feindliche Truppen, aber keine Helden. Er schlägt selten zu. |
+
+Der Namenlose ist ein Heldentöter mit zwei Verbesserungen: Runenrüstung (halber Schaden)
+und Uriziel (+60 % Stärke, noch mehr gegen Helden).
+
+## Warteschlangen
+
+Jedes Gebäude hat eine eigene Warteschlange: Zwei Kasernen bilden zwei Trupps zugleich aus, zwei Festungen
+bauen zwei Gebäude zugleich. Ein gewähltes Gebäude bildet selbst aus, sonst nimmt das Spiel die kürzeste.
+
+## Karten
+
+Erztal und Sumpfland sind für 2 Spieler, Drei Lager für 3, Kessel und Vier Länder für 4.
+Größere Karten: Fünf Pfade für 5 Spieler, Sechs Hügel für 6, Sieben Quellen für 7 und Minental für 8.
+Vier Länder ist in vier Gebiete geteilt: ein See in der Mitte, vier Flüsse und ein eigenes Land für jede
+Fraktion. Höhlen gibt es dort nicht. Die Grenze jeder Karte ist die magische Barriere.
+Tümpel und seichtes Wasser kann man durchqueren, aber langsamer. Tiefes Wasser und Berge sind nicht
+passierbar: Suche Brücken oder einen Umweg. Auf Wasser und Bergen kann man nicht bauen.
+Am Wasser leben Lurker, Sumpfhaie und Blutfliegen.
 
 ## Posten
 
@@ -115,15 +202,15 @@ Der Editor funktioniert auf einem Computer, auf dem [die Mod aus dem Quellcode g
 Englisch). Im Installationspaket ist er nicht enthalten.
 
 1. Wähle im Hauptmenü „Karteneditor“.
-2. Male Land, Wasser und Berge, setze dann Lager (2 bis 4), Erz, Posten, Wälder und Straßen. Eine Straße durch tiefes
+2. Male Land, Wasser und Berge, setze dann Lager (2 bis 8), Erz, Posten, Wälder und Straßen. Eine Straße durch tiefes
    Wasser wird zur Brücke.
 3. Sieh dir die Liste „Prüfung“ an und behebe die Hinweise.
 4. Klicke auf „Karte bauen“. Das Spiel schließt sich für etwa eine halbe Minute und startet dann von selbst.
 
-Eine Karte kann klein, mittel oder groß sein. Die rechte Maustaste entfernt Objekte, `Strg+Z` macht eine Änderung
+Eine Karte kann klein, mittel, groß oder riesig sein. Die rechte Maustaste entfernt Objekte, `Strg+Z` macht eine Änderung
 rückgängig.
 
-Die Karte erscheint im Menü „Neues Spiel“. Ins Spiel passen höchstens 3 eigene Karten.
+Die Karte erscheint im Menü „Singleplayer“. Ins Spiel passen höchstens 3 eigene Karten.
 
 ![Karteneditor](zrzuty/edytor.jpg)
 

@@ -1,0 +1,40 @@
+Bitwa o Barierę | Battle for the Barrier | Kampf um die Barriere | Битва за Барьер | Битва за Бар’єр
+Instalator | Setup | Installation | Установка | Встановлення
+mod do Gothica 1 | a mod for Gothic 1 | eine Mod für Gothic 1 | мод для Gothic 1 | мод для Gothic 1
+Folder Gothica 1 | Gothic 1 folder | Ordner von Gothic 1 | Папка Gothic 1 | Папка Gothic 1
+Zmień... | Browse... | Ändern... | Обзор... | Змінити...
+Wskaż folder Gothica 1 (ten, w którym są Data i system) | Choose the Gothic 1 folder (the one that contains Data and system) | Wähle den Ordner von Gothic 1 (den mit Data und system) | Укажите папку Gothic 1 (ту, где лежат Data и system) | Вкажіть папку Gothic 1 (ту, де є Data і system)
+Nie znalazłem Gothica 1 w Steamie. Wskaż jego folder przyciskiem obok. | Gothic 1 was not found in Steam. Choose its folder with the button above. | Gothic 1 wurde in Steam nicht gefunden. Wähle den Ordner mit der Schaltfläche oben. | Gothic 1 не найдена в Steam. Укажите папку кнопкой выше. | Gothic 1 не знайдено у Steam. Вкажіть папку кнопкою вище.
+W tym folderze nie ma pliku system\GothicMod.exe. | This folder does not contain system\GothicMod.exe. | In diesem Ordner fehlt die Datei system\GothicMod.exe. | В этой папке нет файла system\GothicMod.exe. | У цій папці немає файлу system\GothicMod.exe.
+To inna wersja Gothica niż ta ze Steama (1.08k_mod). Mod się w niej nie uruchomi. | This is not the Steam version of Gothic (1.08k_mod). The mod does not run on it. | Das ist nicht die Steam-Version von Gothic (1.08k_mod). Die Mod läuft damit nicht. | Это не версия Gothic из Steam (1.08k_mod). Мод на ней не запустится. | Це не версія Gothic зі Steam (1.08k_mod). Мод на ній не запуститься.
+Gothic znaleziony. Mod nie jest zainstalowany. | Gothic found. The mod is not installed. | Gothic gefunden. Die Mod ist nicht installiert. | Gothic найдена. Мод не установлен. | Gothic знайдено. Мод не встановлено.
+Gothic znaleziony. Zainstalowana wersja moda: {0} | Gothic found. Installed mod version: {0} | Gothic gefunden. Installierte Mod-Version: {0} | Gothic найдена. Установленная версия мода: {0} | Gothic знайдено. Встановлена версія мода: {0}
+Skrót na pulpicie | Desktop shortcut | Verknüpfung auf dem Desktop | Ярлык на рабочем столе | Ярлик на робочому столі
+Skrót w menu Start | Start menu shortcut | Verknüpfung im Startmenü | Ярлык в меню «Пуск» | Ярлик у меню «Пуск»
+Zwykły Gothic i jego zapisy zostają bez zmian. | The original Gothic and your saves stay unchanged. | Das normale Gothic und deine Spielstände bleiben unverändert. | Обычная Gothic и сохранения не изменятся. | Звичайна Gothic і збереження не зміняться.
+Mod powstanie z plików Twojego Gothica. Potrwa to kilka minut. | The mod is built from the files of your own Gothic. This takes a few minutes. | Die Mod wird aus den Dateien deines Gothic gebaut. Das dauert einige Minuten. | Мод собирается из файлов вашей Gothic. Это займёт несколько минут. | Мод складається з файлів вашої Gothic. Це триватиме кілька хвилин.
+Zainstaluj | Install | Installieren | Установить | Встановити
+Zaktualizuj | Update | Aktualisieren | Обновить | Оновити
+Usuń mod | Remove mod | Mod entfernen | Удалить мод | Видалити мод
+Zamknij | Close | Schließen | Закрыть | Закрити
+Anuluj | Cancel | Abbrechen | Отмена | Скасувати
+Przygotowuję pliki... | Preparing files... | Dateien werden vorbereitet... | Подготовка файлов... | Підготовка файлів...
+Składam moda: {0} | Building the mod: {0} | Mod wird gebaut: {0} | Сборка мода: {0} | Складання мода: {0}
+Kopiuję pliki... | Copying files... | Dateien werden kopiert... | Копирование файлов... | Копіювання файлів...
+Usuwam mod... | Removing the mod... | Mod wird entfernt... | Удаление мода... | Видалення мода...
+Przerywam... | Cancelling... | Wird abgebrochen... | Отмена... | Скасування...
+Gotowe. Mod jest zainstalowany. | Done. The mod is installed. | Fertig. Die Mod ist installiert. | Готово. Мод установлен. | Готово. Мод встановлено.
+Mod usunięty. Gothic i jego zapisy są bez zmian. | The mod was removed. Gothic and your saves are unchanged. | Die Mod wurde entfernt. Gothic und deine Spielstände sind unverändert. | Мод удалён. Gothic и сохранения не изменены. | Мод видалено. Gothic і збереження не змінено.
+Mod nie był zainstalowany. | The mod was not installed. | Die Mod war nicht installiert. | Мод не был установлен. | Мод не був встановлений.
+Twoja muzyka została w folderze: {0} | Your music was kept in this folder: {0} | Deine Musik bleibt in diesem Ordner: {0} | Ваша музыка осталась в папке: {0} | Ваша музика залишилася в папці: {0}
+Windows nie pozwolił zrobić skrótu. Uruchom grę plikiem: {0} | Windows did not allow a shortcut. Start the game with this file: {0} | Windows hat keine Verknüpfung erlaubt. Starte das Spiel mit dieser Datei: {0} | Windows не разрешила создать ярлык. Запускайте игру файлом: {0} | Windows не дозволила створити ярлик. Запускайте гру файлом: {0}
+Przerwane. Niczego nie zmieniłem. | Cancelled. Nothing was changed. | Abgebrochen. Es wurde nichts geändert. | Отменено. Ничего не изменено. | Скасовано. Нічого не змінено.
+Uruchom grę | Start the game | Spiel starten | Запустить игру | Запустити гру
+Instrukcja | Read me | Anleitung | Инструкция | Інструкція
+Gothic jest włączony. Zamknij grę i spróbuj jeszcze raz. | Gothic is running. Close the game and try again. | Gothic läuft noch. Schließe das Spiel und versuche es noch einmal. | Gothic запущена. Закройте игру и попробуйте ещё раз. | Gothic запущено. Закрийте гру й спробуйте ще раз.
+Usunąć mod z Gothica? Twoja muzyka w folderze „Muzyka RTS” zostanie. | Remove the mod from Gothic? Your music in the “Muzyka RTS” folder will stay. | Mod aus Gothic entfernen? Deine Musik im Ordner „Muzyka RTS“ bleibt erhalten. | Удалить мод из Gothic? Ваша музыка в папке «Muzyka RTS» останется. | Видалити мод із Gothic? Ваша музика в папці «Muzyka RTS» залишиться.
+Windows nie pozwala zapisać w folderze gry. Uruchomić instalator jako administrator? | Windows does not allow writing to the game folder. Restart setup as administrator? | Windows erlaubt kein Schreiben im Spielordner. Installation als Administrator neu starten? | Windows не разрешает запись в папку игры. Запустить установку от имени администратора? | Windows не дозволяє запис у папку гри. Запустити встановлення від імені адміністратора?
+Za mało miejsca na dysku z grą. Potrzeba 400 MB. | Not enough space on the game drive. 400 MB is needed. | Zu wenig Platz auf dem Spiellaufwerk. Es werden 400 MB benötigt. | Недостаточно места на диске с игрой. Нужно 400 МБ. | Замало місця на диску з грою. Потрібно 400 МБ.
+Nie udało się. Mod nie został zainstalowany, a Gothic jest bez zmian. | It did not work. The mod was not installed and Gothic is unchanged. | Es hat nicht geklappt. Die Mod wurde nicht installiert, Gothic ist unverändert. | Не получилось. Мод не установлен, Gothic не изменена. | Не вдалося. Мод не встановлено, Gothic не змінено.
+Nie udało się dokończyć. Spróbuj jeszcze raz. | Could not finish. Please try again. | Konnte nicht abgeschlossen werden. Bitte versuche es noch einmal. | Не удалось завершить. Попробуйте ещё раз. | Не вдалося завершити. Спробуйте ще раз.
+Szczegóły dla autora: {0} | Details for the author: {0} | Einzelheiten für den Autor: {0} | Подробности для автора: {0} | Подробиці для автора: {0}

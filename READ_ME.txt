@@ -1,15 +1,16 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
+Version 4.0 "Xardas' Tower"
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
 
 INSTALLING AND REMOVING
-1. Extract the whole archive: right-click the zip file and choose "Extract All...".
-2. Double-click "Instaluj lub usun mod.bat" and type 1 (install) or 2 (remove).
-The file finds the Steam version of Gothic by itself and puts a shortcut on your desktop.
-Its window uses the language of your Windows. Removing does not touch the game, your saves or
-your music. You can also remove the mod with "Usun Bitwa o Bariere.bat" in the game folder.
+Run the setup program (the exe file), check the Gothic folder and click "Install". Setup finds the Steam
+version by itself and makes shortcuts on the desktop and in the Start menu. You can pick the language there.
+The program has no paid digital signature, so Windows may warn about an unknown publisher.
+To remove the mod use the same setup ("Remove mod"), the app list in Windows Settings, or
+"Usun Bitwa o Bariere.exe" in the game folder. The game, your saves and your music stay.
 
 STARTING THE GAME
 Use the "Bitwa o Bariere" shortcut on your desktop. If it is not there, run "Bitwa o Bariere.bat"
@@ -25,6 +26,66 @@ It changes at once. Unless you confirm it, the previous one returns after 15 sec
 
 GOAL
 Destroy the fortresses of all your enemies. If you lose your last fortress, you lose the match.
+
+GAME MODES
+Destroy enemy            a normal match: destroy the strongholds of all enemies
+Lord of the Tower        Xardas' Tower stands in the middle of the map, guarded by golems and demons. Beat the
+                         guards, take the tower with troops and hold it for 8 minutes. Destroying all enemies
+                         wins too.
+Defence                  you play alone against 16 waves of creatures, two waves of each kind: molerats,
+                         scavengers, goblins, snappers, minecrawlers, minecrawler warriors, razors and undead
+                         orcs. The Sleeper leads the last wave. The first one comes after 150 seconds.
+
+ALLIANCES
+On maps for 3 or more players you can set teams before the match. In the "Singleplayer" menu click the number
+field next to yourself and the computer players: the same number means an alliance, a dash means playing alone.
+Allies do not fight each other, share their view of the map, heal and defend each other, and win together.
+Resources and building stay separate. If you lose your last stronghold you lose, even if an ally fights on.
+
+PLAYER COLOURS
+Click the coloured field next to a player and pick one of 14 colours. Two players cannot have the same one.
+Online everyone picks their own, and the host sets the computers' colours. The colour is used on the minimap,
+on health bars and on the leaders' banners. The sign on the banner shows the faction.
+
+PLAYING WITH FRIENDS (MULTIPLAYER)
+Choose "Multiplayer" in the menu. One person clicks "Host a game" and gives friends the IP address shown at the
+bottom of the screen. The others type it under "Join a game". The host picks the map, mode and teams and
+starts the match. 2 to 8 people can play; the computer takes empty slots. Defence is not available online.
+- Everyone needs the same mod version and the chosen map. Send your own maps to each other first.
+- Over the internet the easiest way is a program that makes a shared network, such as Radmin VPN: join one
+  network and use the address from that program. At home the computer's normal address is enough.
+- If Windows asks about the firewall for GothicMod.exe, allow access. The game uses TCP port 27610.
+- Only play with people you trust: the connection is not encrypted and has no password.
+- There is no pause. If someone leaves, the computer takes over their camp. If the host leaves, everyone
+  finishes the match alone with the computer.
+
+WHO IS GOOD AGAINST WHOM
+Scouts                   wolves, dogs and wild creatures
+Wolves and orc dogs      archers
+Archers                  warriors (guards)
+Warriors (guards)        scouts
+Ore barons and elites    mages and golems
+Golems, catapults, trolls  buildings
+Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
+
+CATAPULT AND TROLL
+The catapult (barracks, 280 ore and 260 wood) shoots very far and breaks buildings, but is weak against troops.
+The "Magic Ore Shot" upgrade (600 ore, 250 wood) lets it hurt troops too and sometimes wakes a golem.
+Orcs have the enslaved troll instead (headquarters, 520 ore and 220 wood): tough, good against buildings
+and troops. Troll blows and catapult shots knock enemies back.
+
+FACTION LEADERS
+Build an Ore Mound and upgrade it (800 ore, 500 wood). Then the mightiest character of your faction can come:
+Gomez                    a hero killer. His "Barons' Strike" upgrade: ore barons hurt everyone around the target.
+Saturas and Lee          come together for one price
+Y'Berion                 calls 4 elite guards who stay for good (12 at most)
+The Sleeper              takes over enemy troops for good, but not heroes. It strikes rarely.
+The Nameless Hero is a hero killer with two upgrades: Rune Armour (half damage)
+and Uriziel (+60% strength, even more against heroes).
+
+QUEUES
+Every building has its own queue: two barracks train two squads at once, and two strongholds put up two
+buildings at once. A selected building trains by itself; otherwise the game picks the shortest queue.
 
 END OF THE MATCH
 After a match you will see charts: army, resources, kills and buildings, each player in their own
@@ -46,6 +107,7 @@ The line under a bar has the player's color.
 CONTROLS
 Left button              select, drag a box, double-click = all units of that type
 Right button             move, attack, rally point of a building
+Right button held        draw a line: the troops form up along it (with Ctrl: attack march)
 F + left button          attack move (on a tree: troops cut it down, you get no wood)
 M                        music on/off
 G                        stop
@@ -97,7 +159,8 @@ The soldiers in a squad have different faces.
 
 MAPS AND TERRAIN
 Ore Valley and Marshes are for 2 players, Three Camps for 3, Cauldron and Four Lands for 4.
-Four Lands is the largest map: a lake in the middle, four rivers and a separate land for each
+Larger maps: Five Trails for 5 players, Six Hills for 6, Seven Springs for 7 and Valley of Mines for 8.
+Four Lands has a land for each faction: a lake in the middle, four rivers and a separate land for each
 faction. It has no caves. The border of every map is the magic Barrier.
 Troops can cross ponds and shallows, but more slowly. Deep water and mountains cannot be crossed:
 look for bridges or a way around. You cannot build on water or on mountains.
@@ -106,12 +169,12 @@ Lurkers, swampsharks and bloodflies live near water.
 MAP EDITOR
 The editor works on a computer where the mod is built from source. The package does not include it.
 1. Choose "Map editor" in the main menu.
-2. Paint land, water and mountains, then place bases (2-4), ore, outposts, forests and roads.
+2. Paint land, water and mountains, then place bases (2-8), ore, outposts, forests and roads.
    A road across deep water becomes a bridge.
 3. Look at the "Check" list and fix what it reports.
 4. Click "Build map". The game closes for about half a minute and starts again by itself.
-A map can be small, medium or large. The right button removes objects, Ctrl+Z undoes a change.
-The map appears in the "New game" menu. The game holds at most 3 maps of your own.
+A map can be small, medium, large or huge. The right button removes objects, Ctrl+Z undoes a change.
+The map appears in the "Singleplayer" menu. The game holds at most 3 maps of your own.
 
 BUILDINGS
 Clicking a building opens its tab: barracks - Army, mage tower - Magic,
@@ -184,10 +247,11 @@ RULES
   and do not speed up marching.
 - A tree holds 150 wood. When used up it falls over and makes room for building.
   Magic destroys trees too.
-- In the "New game" menu you choose the map (2, 2, 3 or 4 players), faction, enemies, difficulty
+- In the "Singleplayer" menu you choose the map (for 2 to 8 players), faction, enemies, difficulty
   and game speed.
 
 DISPLAY
+"Panel size" in Options changes the size of the building panel and its icons.
 Options, the "Display" row: full screen or a window that you can move, resize and minimise.
 The game remembers your choice. You can change the resolution next to it; in a window the picture is
 sharpest when the resolution is lower than your monitor's.

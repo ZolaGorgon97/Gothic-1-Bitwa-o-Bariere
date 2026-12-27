@@ -3,7 +3,7 @@ import math,io,struct,sys,os,glob,numpy as np,gen
 from PIL import Image,ImageFilter
 from multiprocessing import Pool
 import json
-from mapa import wezly,D,Q,CELL,st,szum,uklad,klucz
+from mapa import wezly,D,GOT,Q,CELL,st,szum,uklad,klucz
 from czesci import tex
 from teren import dxt3
 PX,GT=1024,8
@@ -133,32 +133,24 @@ def bariera():
                 p,e=i*S/n,(i+1)*S/n
                 for A,B in(((p,0),(e,0)),((p,S),(e,S)),((0,p),(0,e)),((S,p),(S,e))): dod(b,'RTS_BAR%d'%t,[(A[0],-160.,A[1]),(B[0],-160.,B[1]),(B[0],H,B[1]),(A[0],H,A[1])],[(i,.002),(i+1,.002),(i+1,.998),(i,.998)])
             b.write('RTS_BAR%d%s'%(m,'ABC'[t]))
-def kopce(): # ziemny podest pod budynkiem na pochylosci
-    for s in(3,4,5,6):
-        b=gen.M(); r=s*100.-15; n='OCODFLLIGHTGROUNDLI'; h=-3.; R=r+230; T=(('A',r,h),('B',R,h-210)); c=[(-1,-1),(1,-1),(1,1),(-1,1)]
-        dod(b,n,[(x*r,h,z*r) for x,z in c],[(x*r/600,z*r/600) for x,z in c],0)
-        for i in range(4):
-            p,q=c[i],c[(i+1)%4]; P=[(p[0]*r,h,p[1]*r),(q[0]*r,h,q[1]*r),(q[0]*R,h-210,q[1]*R),(p[0]*R,h-210,p[1]*R)]; dod(b,n,P,[(0,0),(2*r/600,0),(2*r/600,.5),(0,.5)])
-        b.write('RTS_KOPIEC%d'%s)
 if __name__=='__main__':
-    co=sys.argv[1:] or ['tex','swiat','woda','most','bar','kop']
+    co=sys.argv[1:] or ['tex','swiat','woda','most','bar']
     if 'tex' in co:
         wl='wlasne' in co
-        zm=[m for m in range(len(D)) if not wl or m>4 and not aktualne('tex',m)]
-        for m in range(10):
+        zm=[m for m in range(len(D)) if not wl or m>=GOT and not aktualne('tex',m)]
+        for m in range(16):
             if m in zm or m>=len(D):
                 for f in glob.glob(gen.O+'RTS_M%d_*'%m): os.remove(f)
-        Z=[(m,i,j) for m,c in enumerate(D) if m in zm for i in range(c['k']) for j in range(c['k'])]; A=Image.new('RGB',(1860,1860))
+        Z=[(m,i,j) for m,c in enumerate(D) if m in zm for i in range(c['k']) for j in range(c['k'])]; A=Image.new('RGB',(1860,2480))
         if Z:
           with Pool(7) as p:
             for m,i,j,im in p.imap_unordered(kafel,Z): k=D[m]['k']; q=600//k; A.paste(im.resize((q,q)),(m%3*620+i*q,m//3*620+(k-1-j)*q))
         if not wl: A.save('out/a.png')
         for m in zm: zapamietaj('tex',m)
     for t in('RTS_WODA','RTS_WOD','RTS_MOST','RTS_BAR'): # pozostalosci po usunietych mapach
-        for m in range(len(D),10):
+        for m in range(len(D),16):
             for f in glob.glob(gen.O+t+'%d*'%m): os.remove(f)
     if 'woda' in co: woda()
     if 'bar' in co: bariera()
-    if 'kop' in co: kopce()
     if 'most' in co: mosty([uklad(m) for m in range(len(D))])
     if 'swiat' in co: print('swiat',swiat())

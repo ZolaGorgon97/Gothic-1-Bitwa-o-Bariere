@@ -32,6 +32,7 @@ This page is for people who know Python and the command line. To just play, use 
    python bud.py
    python teren.py
    python zbiorka.py
+   python modele38.py
    python baner.py
    ```
 4. Prepare icons and the font:
@@ -42,7 +43,9 @@ This page is for people who know Python and the command line. To just play, use 
    python ikonpost.py
    python czcionka.py
    python tytul.py
+   python ikony38.py
    python jezyki.py
+   python simhash.py
    ```
 5. Build the plugin: `bash build.sh`
 6. Pack the archive and install the mod: `python pack.py`, then `python install.py`

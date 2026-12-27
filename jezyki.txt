@@ -70,7 +70,6 @@ GOTOWE | READY | FERTIG | ГОТОВО | ГОТОВО
 
 ## komunikaty w meczu
 Ustawiono punkt zbiórki | Rally point set | Sammelpunkt gesetzt | Точка сбора задана | Точку збору задано
-Posterunek sporny | Outpost contested | Posten umkämpft | За пост идёт бой | За пост іде бій
 Tracisz posterunek! | You are losing the outpost! | Du verlierst den Posten! | Вы теряете пост! | Ви втрачаєте пост!
 Przejmowanie | Capturing | Eroberung | Захват | Захоплення
 Wróg przejmuje | Enemy capturing | Feind erobert | Враг захватывает | Ворог захоплює
@@ -167,7 +166,6 @@ obecna | current | aktuell | текущее | поточна
 Język | Language | Sprache | Язык | Мова
 
 ## menu i koniec meczu
-Nowa gra | New game | Neues Spiel | Новая игра | Нова гра
 Edytor map | Map editor | Karteneditor | Редактор карт | Редактор мап
 Opcje | Options | Optionen | Настройки | Налаштування
 Wyjdź z gry | Quit game | Spiel beenden | Выйти из игры | Вийти з гри
@@ -218,7 +216,7 @@ Do którejś bryły rudy nie da się dojść. | One of the ore boulders can't be
 Któryś posterunek nie stoi na lądzie. Gra go pominie. | One of the outposts isn't on land. The game will skip it. | Ein Posten steht nicht an Land. Das Spiel lässt ihn weg. | Один из постов стоит не на суше. Игра его пропустит. | Один із постів стоїть не на суші. Гра його пропустить.
 Nie udało się uruchomić budowania. | Could not start building. | Bauen ließ sich nicht starten. | Не удалось запустить сборку. | Не вдалося запустити збирання.
 Ty | You | Du | Вы | Ви
-Mapa może mieć najwyżej 4 bazy. | A map can have at most 4 bases. | Eine Karte kann höchstens 4 Basen haben. | На карте может быть не больше 4 баз. | На мапі може бути не більше 4 баз.
+Mapa może mieć najwyżej 8 baz. | A map can have at most 8 bases. | Eine Karte kann höchstens 8 Basen haben. | На карте может быть не больше 8 баз. | На мапі може бути щонайбільше 8 баз.
 Ląd | Land | Land | Суша | Суша
 Płytka woda | Shallow water | Flaches Wasser | Мелководье | Мілководдя
 Głęboka woda | Deep water | Tiefes Wasser | Глубокая вода | Глибока вода
@@ -239,7 +237,7 @@ Płytką wodę można przejść, ale wolniej. | Shallow water can be crossed, bu
 Głębokiej wody nie da się przejść bez mostu. | Deep water can't be crossed without a bridge. | Tiefes Wasser braucht eine Brücke. | Глубокую воду нельзя перейти без моста. | Глибоку воду не можна перейти без мосту.
 Gór nie da się przejść. | Mountains can't be crossed. | Berge sind unpassierbar. | Через горы пройти нельзя. | Через гори пройти не можна.
 Klikaj kolejne punkty. Prawy przycisk albo Enter kończy drogę. Na głębokiej wodzie powstanie most. | Click point after point. Right click or Enter ends the road. A bridge appears over deep water. | Klicke Punkt für Punkt. Rechtsklick oder Enter beendet den Weg. Über tiefem Wasser entsteht eine Brücke. | Ставьте точку за точкой. Правая кнопка или Enter завершает дорогу. Над глубокой водой появится мост. | Ставте точку за точкою. Права кнопка або Enter завершує дорогу. Над глибокою водою з'явиться міст.
-Od 2 do 4 baz. Ziemia w okręgu zostanie wyrównana. | From 2 to 4 bases. The ground in the circle will be levelled. | 2 bis 4 Basen. Der Boden im Kreis wird eingeebnet. | От 2 до 4 баз. Земля в круге будет выровнена. | Від 2 до 4 баз. Землю в колі буде вирівняно.
+Od 2 do 8 baz. Ziemia w okręgu zostanie wyrównana. | From 2 to 8 bases. The ground in the circle will be levelled. | 2 bis 8 Basen. Der Boden im Kreis wird eingeebnet. | От 2 до 8 баз. Земля в круге будет выровнена. | Від 2 до 8 баз. Землю в колі буде вирівняно.
 Każda baza ma już jedną bryłę (jasna kropka). Tu dodajesz kolejne. | Each base already has one boulder (light dot). Add more here. | Jede Basis hat schon einen Brocken (heller Punkt). Hier setzt Du weitere. | У каждой базы уже есть одна глыба (светлая точка). Здесь добавляются новые. | Кожна база вже має одну брилу (світла крапка). Тут додаються нові.
 Bez własnych posterunków gra rozstawi je sama. | If you place none, the game places outposts itself. | Ohne eigene Posten verteilt das Spiel sie selbst. | Без ваших постов игра расставит их сама. | Без ваших постів гра розставить їх сама.
 Pędzel ustala wielkość lasu. Bez własnych lasów gra posadzi je sama. | The brush sets the forest size. If you place none, the game plants them itself. | Der Pinsel bestimmt die Waldgröße. Ohne eigene Wälder pflanzt das Spiel sie selbst. | Кисть задаёт размер леса. Без ваших лесов игра посадит их сама. | Пензель задає розмір лісу. Без ваших лісів гра посадить їх сама.
@@ -380,3 +378,126 @@ Kopiec rudy stoi i zbiera moc | The Ore Mound stands and is gathering power | De
 : powstał kopiec magicznej rudy! | : a Magic Ore Mound has been built! | : Ein magischer Erzhaufen wurde errichtet! | : построен курган магической руды! | : збудовано курган магічної руди!
 Magiczna ruda zaraz wybuchnie! | The magic ore is about to explode! | Das magische Erz explodiert gleich! | Магическая руда сейчас взорвётся! | Магічна руда зараз вибухне!
 Uwaga! Wróg odpala kopiec magicznej rudy! | Warning! The enemy is firing the Magic Ore Mound! | Achtung! Der Feind zündet den magischen Erzhaufen! | Внимание! Враг взрывает курган магической руды! | Увага! Ворог підриває курган магічної руди!
+
+## wersja 3.8
+Wieża Xardasa | Xardas' Tower | Turm des Xardas | Башня Ксардаса | Вежа Ксардаса
+Utrzymaj ją 8 minut | Hold it for 8 minutes | Halte ihn 8 Minuten | Удерживайте её 8 минут | Утримуйте її 8 хвилин
+Straż Y'Beriona | Y'Berion's Guard | Y'Berions Wache | Стража Ю'Бериона | Варта Ю'Беріона
+4 elitarnych strażników na stałe, najwyżej 12 | 4 elite guards for good, 12 at most | 4 Elitewachen auf Dauer, höchstens 12 | 4 элитных стража навсегда, не больше 12 | 4 елітні вартові назавжди, щонайбільше 12
+Pancerz runiczny | Rune Armour | Runenrüstung | Рунный доспех | Рунічний обладунок
+Bezimienny otrzymuje połowę obrażeń | The Nameless Hero takes half damage | Der Namenlose erleidet halben Schaden | Безымянный получает половину урона | Безіменний отримує половину шкоди
+Uriziel | Uriziel | Uriziel | Уризель | Урізель
+Bezimienny: +60% siły, zabójca bohaterów | Nameless Hero: +60% power, hero slayer | Namenloser: +60% Stärke, Heldentöter | Безымянный: +60% силы, убийца героев | Безіменний: +60% сили, убивця героїв
+Cios magnatów | Barons' Strike | Hieb der Erzbarone | Удар баронов | Удар баронів
+Ataki magnatów ranią wszystkich wokół celu | Baron attacks hurt everyone near the target | Angriffe der Erzbarone treffen alle ums Ziel | Атаки баронов ранят всех вокруг цели | Атаки баронів ранять усіх навколо цілі
+Kule z magicznej rudy | Magic Ore Shot | Geschosse aus magischem Erz | Ядра из магической руды | Ядра з магічної руди
+Katapulty ranią też wojsko, czasem budzą golema | Catapults hurt troops too, may wake a golem | Katapulte treffen auch Truppen, wecken manchmal Golems | Катапульты бьют и войска, иногда будят голема | Катапульти б'ють і військо, інколи будять голема
+Katapulta | Catapult | Katapult | Катапульта | Катапульта
+Zniewolony troll | Enslaved Troll | Versklavter Troll | Порабощённый тролль | Поневолений троль
+Elitarny strażnik | Elite Guard | Elitewache | Элитный страж | Елітний вартовий
+Śniący | The Sleeper | Der Schläfer | Спящий | Сплячий
+Saturas i Lee | Saturas and Lee | Saturas und Lee | Сатурас и Ли | Сатурас і Лі
+Wielkość panelu | Panel size | Panelgröße | Размер панели | Розмір панелі
+Zdobądź Wieżę Xardasa i utrzymaj ją przez 8 minut! | Take Xardas' Tower and hold it for 8 minutes! | Erobere den Turm des Xardas und halte ihn 8 Minuten! | Захватите башню Ксардаса и удерживайте её 8 минут! | Захопіть вежу Ксардаса й утримуйте її 8 хвилин!
+Dobrzy na wilki i bestie | Good against wolves and beasts | Gut gegen Wölfe und Bestien | Хороши против волков и зверей | Добрі проти вовків і звірів
+Dobrzy na wojowników | Good against warriors | Gut gegen Krieger | Хороши против воинов | Добрі проти воїнів
+Dobre na łuczników | Good against archers | Gut gegen Bogenschützen | Хороши против лучников | Добрі проти лучників
+Dobrzy na zwiadowców | Good against scouts | Gut gegen Späher | Хороши против разведчиков | Добрі проти розвідників
+Dobrzy na magów i golemy | Good against mages and golems | Gut gegen Magier und Golems | Хороши против магов и големов | Добрі проти магів і големів
+Ranią obszarowo i leczą oddziały | Area damage, heal squads | Flächenschaden, heilen Trupps | Бьют по площади и лечат отряды | Б'ють по площі й лікують загони
+Rani obszarowo, kruszy budynki | Area damage, breaks buildings | Flächenschaden, bricht Gebäude | Бьёт по площади, крушит здания | Б'є по площі, трощить будівлі
+Wymaga ulepszonego kopca rudy | Needs an upgraded ore mound | Benötigt verbesserten Erzhügel | Нужен улучшенный рудный курган | Потрібен покращений рудний курган
+Zabójca bohaterów | Hero slayer | Heldentöter | Убийца героев | Убивця героїв
+Przyzywa elitarną straż na stałe | Summons elite guards for good | Ruft Elitewachen auf Dauer | Призывает элитную стражу навсегда | Прикликає елітну варту назавжди
+Przejmuje jednostki, nie rusza bohaterów | Takes over units, cannot touch heroes | Übernimmt Einheiten, aber keine Helden | Подчиняет войска, но не героев | Підкоряє військо, але не героїв
+Mag i wojownik, przychodzą razem | Mage and warrior, arrive together | Magier und Krieger, kommen zusammen | Маг и воин, приходят вместе | Маг і воїн, приходять разом
+Bardzo daleki strzał, dobra na budynki | Very long range, good against buildings | Sehr weite Schüsse, gut gegen Gebäude | Бьёт очень далеко, хороша против зданий | Б'є дуже далеко, добра проти будівель
+Rozrzuca wojsko i kruszy budynki | Scatters troops and breaks buildings | Schleudert Truppen, bricht Gebäude | Раскидывает войска и крушит здания | Розкидає військо й трощить будівлі
+Wymaga koszar | Needs barracks | Benötigt eine Kaserne | Нужны казармы | Потрібні казарми
+Wymaga Gomeza w służbie | Needs Gomez in service | Benötigt Gomez im Dienst | Нужен Гомез на службе | Потрібен Гомез на службі
+Wymaga Bezimiennego w służbie | Needs the Nameless Hero in service | Benötigt den Namenlosen im Dienst | Нужен Безымянный на службе | Потрібен Безіменний на службі
+Każda twierdza stawia jeden budynek naraz | Each fortress raises one building at a time | Jede Festung baut ein Gebäude zugleich | Каждая крепость строит одно здание за раз | Кожна фортеця зводить одну будівлю за раз
+Straż: %d | Guards: %d | Wachen: %d | Стража: %d | Варта: %d
+Należy do Ciebie | It is yours | Er gehört dir | Принадлежит вам | Належить вам
+Trzyma ją wróg | The enemy holds it | Der Feind hält ihn | Её держит враг | Її тримає ворог
+Możesz wezwać przywódcę | You can call the leader | Der Anführer ist bereit | Можно призвать вождя | Можна покликати вождя
+Superbroń gotowa do ulepszenia | Superweapon can be upgraded | Superwaffe kann verbessert werden | Супероружие можно улучшить | Суперзброю можна покращити
+Ulepsz [U]: przywódca | Upgrade [U]: leader | Verbessern [U]: Anführer | Улучшить [U]: вождь | Покращити [U]: вождь
+Kliknij, aby anulować | Click to cancel | Klicken zum Abbrechen | Щёлкните, чтобы отменить | Клацніть, щоб скасувати
+Miejsce sporne | Contested | Umkämpft | Место оспаривается | Місце спірне
+Tracisz wieżę! | You are losing the tower! | Du verlierst den Turm! | Вы теряете башню! | Ви втрачаєте вежу!
+Wieża Xardasa jest Twoja: utrzymaj ją przez 8 minut! | Xardas' Tower is yours: hold it for 8 minutes! | Der Turm gehört dir: halte ihn 8 Minuten! | Башня Ксардаса ваша: удерживайте её 8 минут! | Вежа Ксардаса ваша: утримуйте її 8 хвилин!
+Straciłeś Wieżę Xardasa! | You lost Xardas' Tower! | Du hast den Turm des Xardas verloren! | Вы потеряли башню Ксардаса! | Ви втратили вежу Ксардаса!
+Wróg zajął Wieżę Xardasa! | The enemy took Xardas' Tower! | Der Feind hat den Turm des Xardas besetzt! | Враг занял башню Ксардаса! | Ворог захопив вежу Ксардаса!
+Ulepszenie gotowe:~ | Upgrade ready:~ | Verbesserung fertig:~ | Улучшение готово:~ | Покращення готове:~
+Śniący przejmuje kontrolę nad wojskiem! | The Sleeper is taking over troops! | Der Schläfer übernimmt Truppen! | Спящий подчиняет себе войска! | Сплячий підкоряє собі військо!
+Kopiec ulepszony: możesz wezwać przywódcę frakcji | Mound upgraded: you can call the faction leader | Hügel verbessert: Anführer kann gerufen werden | Курган улучшен: можно призвать вождя фракции | Курган покращено: можна покликати вождя фракції
+Elitarna straż świątynna staje u boku Y'Beriona | The elite temple guard joins Y'Berion | Die Elite-Tempelwache tritt an Y'Berions Seite | Элитная стража храма встаёт рядом с Ю'Берионом | Елітна варта храму стає поруч із Ю'Беріоном
+Najpierw wezwij Y'Beriona z ulepszonego kopca | First call Y'Berion from an upgraded mound | Rufe zuerst Y'Berion aus dem verbesserten Hügel | Сначала призовите Ю'Бериона из улучшенного кургана | Спершу покличте Ю'Беріона з покращеного кургану
+Masz już 12 elitarnych strażników | You already have 12 elite guards | Du hast bereits 12 Elitewachen | У вас уже 12 элитных стражей | У вас уже 12 елітних вартових
+Straż wieży: %d | Tower guards: %d | Turmwachen: %d | Стража башни: %d | Варта вежі: %d
+Wieża Xardasa jest niczyja | Xardas' Tower is unclaimed | Der Turm des Xardas ist frei | Башня Ксардаса ничья | Вежа Ксардаса нічия
+Wieżę trzyma: %s | Tower held by: %s | Turm gehalten von: %s | Башню держит: %s | Вежу тримає: %s
+Zniszcz wroga | Destroy enemy | Vernichtung | Уничтожение | Знищення
+Władca Wieży | Lord of the Tower | Herr des Turms | Владыка башни | Володар вежі
+Tryb gry | Game mode | Spielmodus | Режим игры | Режим гри
+Obrona | Defence | Verteidigung | Оборона | Оборона
+Fale stworów | Creature waves | Wellen von Kreaturen | Волны существ | Хвилі істот
+Fala %d z %d: %s | Wave %d of %d: %s | Welle %d von %d: %s | Волна %d из %d: %s | Хвиля %d з %d: %s
+Pozostało stworów: %d | Creatures left: %d | Kreaturen übrig: %d | Осталось существ: %d | Залишилось істот: %d
+Przygotuj obronę | Prepare your defence | Bereite die Verteidigung vor | Готовь оборону | Готуй оборону
+Nadchodzi Śniący! | The Sleeper is coming! | Der Schläfer kommt! | Идёт Спящий! | Іде Сплячий!
+Singleplayer | Singleplayer | Singleplayer | Singleplayer | Singleplayer
+Wszyscy są w jednej drużynie: zmień numer | Everyone is on one team: change a number | Alle sind in einem Team: ändere eine Nummer | Все в одной команде: измените номер | Усі в одній команді: змініть номер
+Multiplayer | Multiplayer | Multiplayer | Multiplayer | Multiplayer
+Gracze | Players | Spieler | Игроки | Гравці
+Gracze i drużyny | Players and teams | Spieler und Teams | Игроки и команды | Гравці й команди
+Komputer | Computer | Computer | Компьютер | Комп'ютер
+Gracz %d | Player %d | Spieler %d | Игрок %d | Гравець %d
+wolne miejsce | free slot | freier Platz | свободное место | вільне місце
+kliknij, aby zmienić | click to change | klicken zum Ändern | нажмите, чтобы изменить | натисніть, щоб змінити
+Mała mapa | Small map | Kleine Karte | Малая карта | Мала мапа
+Średnia mapa | Medium map | Mittlere Karte | Средняя карта | Середня мапа
+Duża mapa | Large map | Große Karte | Большая карта | Велика мапа
+Zniszcz twierdze wszystkich wrogów | Destroy every enemy stronghold | Zerstöre alle feindlichen Festungen | Разрушьте крепости всех врагов | Зруйнуйте фортеці всіх ворогів
+Zajmij Wieżę Xardasa i utrzymaj ją 8 minut | Take Xardas' Tower and hold it for 8 minutes | Erobere Xardas' Turm und halte ihn 8 Minuten | Займите Башню Ксардаса и удержите её 8 минут | Захопіть Вежу Ксардаса й утримайте її 8 хвилин
+Odeprzyj szesnaście fal stworów | Hold off sixteen waves of creatures | Wehre sechzehn Wellen von Kreaturen ab | Отбейте шестнадцать волн существ | Відбийте шістнадцять хвиль істот
+Ten sam numer oznacza sojusz, kreska grę samemu | Same number means an alliance, a dash means playing alone | Gleiche Nummer heißt Bündnis, Strich heißt allein | Одинаковый номер - союз, черта - игра в одиночку | Однаковий номер - союз, риска - гра наодинці
+Pusty fotel zajmie komputer | The computer takes an empty slot | Freie Plätze übernimmt der Computer | Свободное место займёт компьютер | Вільне місце займе комп'ютер
+Frakcję wroga zmienisz kliknięciem | Click the enemy to change its faction | Klicke den Gegner an, um seine Fraktion zu ändern | Нажмите на врага, чтобы сменить его фракцию | Натисніть на ворога, щоб змінити його фракцію
+Twój adres:  | Your address:  | Deine Adresse:  | Ваш адрес:  | Ваша адреса: 
+Połączono. Mecz zacznie zakładający grę. | Connected. The host will start the match. | Verbunden. Der Gastgeber startet die Partie. | Подключено. Матч начнёт создатель игры. | З'єднано. Матч почне той, хто створив гру.
+Gracz %d nie ma tej mapy: wybierz inną | Player %d does not have this map: choose another | Spieler %d hat diese Karte nicht: wähle eine andere | У игрока %d нет этой карты: выберите другую | Гравець %d не має цієї мапи: виберіть іншу
+Czekam, aż ktoś dołączy | Waiting for someone to join | Warte auf Mitspieler | Жду, пока кто-нибудь присоединится | Чекаю, поки хтось приєднається
+Rozłącz | Disconnect | Trennen | Отключиться | Від'єднатися
+Zamknij grę | Close the game | Spiel schließen | Закрыть игру | Закрити гру
+Załóż grę | Host a game | Spiel erstellen | Создать игру | Створити гру
+Dołącz do gry | Join a game | Spiel beitreten | Присоединиться к игре | Приєднатися до гри
+Dołącz | Join | Beitreten | Присоединиться | Приєднатися
+Znajomy dołączy, wpisując Twój adres IP. | A friend joins by typing your IP address. | Ein Freund tritt mit deiner IP-Adresse bei. | Друг присоединится, введя ваш IP-адрес. | Друг приєднається, ввівши вашу IP-адресу.
+Adres IP zakładającego grę: | IP address of the host: | IP-Adresse des Gastgebers: | IP-адрес создателя игры: | IP-адреса того, хто створив гру:
+Inna wersja moda: zainstalujcie tę samą | Different mod version: install the same one | Andere Mod-Version: installiert dieselbe | Другая версия мода: установите одинаковую | Інша версія мода: встановіть однакову
+W tej grze nie ma wolnego miejsca | This game is full | Dieses Spiel ist voll | В этой игре нет свободных мест | У цій грі немає вільних місць
+Ten mecz już trwa | This match has already started | Diese Partie läuft bereits | Этот матч уже идёт | Цей матч уже триває
+Brak połączenia. Sprawdź adres i zaporę Windows. | No connection. Check the address and Windows Firewall. | Keine Verbindung. Prüfe Adresse und Windows-Firewall. | Нет соединения. Проверьте адрес и брандмауэр Windows. | Немає з'єднання. Перевірте адресу й брандмауер Windows.
+Zakładający grę zakończył połączenie | The host closed the connection | Der Gastgeber hat die Verbindung beendet | Создатель игры закрыл соединение | Той, хто створив гру, закрив з'єднання
+Komputery policzyły mecz inaczej | The computers calculated the match differently | Die Computer haben die Partie verschieden berechnet | Компьютеры рассчитали матч по-разному | Комп'ютери порахували матч по-різному
+Wpisz adres IP, na przykład 26.12.34.56 | Type an IP address, for example 26.12.34.56 | Gib eine IP-Adresse ein, z. B. 26.12.34.56 | Введите IP-адрес, например 26.12.34.56 | Введіть IP-адресу, наприклад 26.12.34.56
+Gra jest już założona na tym komputerze | A game is already hosted on this computer | Auf diesem Computer läuft schon ein Spiel | На этом компьютере игра уже создана | На цьому комп'ютері гру вже створено
+Czekam na pozostałych graczy... | Waiting for the other players... | Warte auf die anderen Spieler... | Жду остальных игроков... | Чекаю на інших гравців...
+Mecz się zaczyna | The match begins | Die Partie beginnt | Матч начинается | Матч починається
+%s: gracz wyszedł, dalej gra komputer | %s: the player left, the computer takes over | %s: Spieler ist weg, der Computer übernimmt | %s: игрок вышел, дальше играет компьютер | %s: гравець вийшов, далі грає комп'ютер
+Grasz dalej z komputerem | You play on with the computer | Du spielst mit dem Computer weiter | Вы играете дальше с компьютером | Ви граєте далі з комп'ютером
+Menu gry | Game menu | Spielmenü | Меню игры | Меню гри
+Pięć Szlaków | Five Trails | Fünf Pfade | Пять троп | П'ять шляхів
+Sześć Wzgórz | Six Hills | Sechs Hügel | Шесть холмов | Шість пагорбів
+Siedem Źródeł | Seven Springs | Sieben Quellen | Семь источников | Сім джерел
+Górnicza Dolina | Valley of Mines | Minental | Долина рудников | Долина копалень
+Ogromna mapa | Huge map | Riesige Karte | Огромная карта | Величезна мапа
+Ogromna | Huge | Riesig | Огромная | Величезна
+Obroń się przed szesnastoma falami stworów! | Survive sixteen waves of creatures! | Überstehe sechzehn Wellen von Kreaturen! | Отрази шестнадцать волн существ! | Відбий шістнадцять хвиль істот!
+Pełzacz | Minecrawler | Minecrawler | Ползун | Повзун
+Pełzacz wojownik | Minecrawler Warrior | Minecrawler-Krieger | Ползун-воин | Повзун-воїн
+Brzytwa | Razor | Razor | Бритвозуб | Бритвозуб
+Goblin | Goblin | Goblin | Гоблин | Гоблін
+Nieumarły ork | Undead orc | Untoter Ork | Орк-нежить | Орк-нежить

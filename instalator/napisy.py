@@ -19,6 +19,8 @@ N=[
  ('kursory i znaki', 'cursors and signs', 'Mauszeiger und Zeichen', 'курсоры и знаки', 'курсори та знаки'),
  ('układ map', 'map layout', 'Aufbau der Karten', 'схема карт', 'схема карт'),
  ('budynki', 'buildings', 'Gebäude', 'здания', 'будівлі'),
+ ('katapulty i wieża', 'catapults and tower', 'Katapulte und Turm', 'катапульты и башня', 'катапульти й вежа'),
+ ('nowe ikony', 'new icons', 'neue Symbole', 'новые значки', 'нові значки'),
  ('ziemia obozów', 'camp ground', 'Boden der Lager', 'земля лагерей', 'земля таборів'),
  ('banery', 'banners', 'Banner', 'знамёна', 'прапори'),
  ('posterunki', 'outposts', 'Außenposten', 'заставы', 'застави'),

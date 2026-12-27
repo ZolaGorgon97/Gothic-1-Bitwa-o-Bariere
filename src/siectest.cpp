@@ -1,0 +1,23 @@
+// proba gry sieciowej bez Gothica: siectest h|j|x nazwa mapa tryb gracze ziarno [opoznienia ms]
+#include "sim.h"
+#include "siec.h"
+#include "wygrtest.h"
+#include <cstdio>
+using namespace net;static World W;static Sesja S;static int nieu=0,wyd=0;
+int main(int c,char**v){char ro=v[1][0];int mapa=atoi(v[2]),tryb=atoi(v[3]),gr=atoi(v[4]),z=atoi(v[5]),op=c>6?atoi(v[6]):0,port=getenv("PORT")?atoi(getenv("PORT")):27700+z,odejdz=c>7?atoi(v[7]):0;srand(z*31+(ro=='h'?0:GetCurrentProcessId()));setvbuf(stdout,0,_IONBF,0);
+ if(ro=='x'){Sesja::wsa();for(int k=0;k<6;k++){SOCKET s=socket(AF_INET,SOCK_STREAM,0);sockaddr_in a{};a.sin_family=AF_INET;a.sin_port=htons(port);inet_pton(AF_INET,"127.0.0.1",&a.sin_addr);connect(s,(sockaddr*)&a,sizeof a);char b[5000];for(char&x:b)x=(char)rand();if(k%2){u32 n=30;memcpy(b,&n,4);b[4]=k;}send(s,b,sizeof b,0);Sleep(300);closesocket(s);}puts("intruz koniec");return 0;}
+ S.blad=[](int){nieu++;return 0;};if(ro=='h'){if(!S.zaloz(port)){printf("port zajety\n");return 1;}S.lb.mapa=mapaH(mapa);S.lb.tryb=tryb;S.uloz(1,gr>2?1:0);}else{Sleep(300);S.dolacz("127.0.0.1:"+std::to_string(port));}
+ // inny stan pamieci u kazdego: smieci w swiecie i wczesniejszy mecz
+ memset((void*)&W,ro=='h'?0:0x5A,sizeof W);new((void*)&W)World;{int f[8]={0,1,2,3};W.init(ro=='h'?0:1,f,-1,z*7+(ro=='h'));for(int i=0;i<(ro=='h'?300:900);i++)W.tick(.03f),W.E.clear();}
+ DWORD t0=GetTickCount();bool st=0;int ost=0;while(GetTickCount()-t0<(getenv("CZAS")?atoi(getenv("CZAS")):55000)){
+  if(ro=='h'&&!S.mecz&&S.ludzi()==gr){S.uloz(1,0);S.start(z*7919+1);}
+  if(S.nowyStart){S.nowyStart=0;S.swiat(W);wygrTest(W);st=1;}
+  if(st&&!W.over&&W.pl[S.slot].alive&&!getenv("WYGR")&&rand()%(getenv("PORT")?60:6)==0){Roz r;int o=S.slot;std::vector<int>u,b;for(size_t i=0;i<W.U.size();i++)if(W.U[i].on&&(W.U[i].own==o||rand()%200==0)&&W.U[i].type!=WORK)u.push_back(W.uref((int)i));for(size_t i=0;i<W.B.size();i++)if(W.B[i].on&&W.B[i].own==o)b.push_back((int)i);auto L=[]{return V{(float)(rand()%W.S),(float)(rand()%W.S)};};
+   switch(rand()%12){case 0:r.typ=R_ROZKAZ;r.a=AMOVE;r.p=L();r.u=u;break;case 1:r.typ=R_SZYK;r.a=MOVE;r.p=L();r.q={r.p.x+1500,r.p.z+300};r.u=u;break;case 2:r.typ=R_ROZKAZ;r.a=ATTACK;r.b=W.uref(rand()%W.U.size());r.u=u;break;case 3:case 4:r.typ=R_SZKOL;r.a=rand()%NT;r.b=-1;break;case 5:case 6:r.typ=R_BUDUJ;r.a=rand()%NB;r.b=-1;break;case 7:case 8:{int g=W.gotowa(o);if(g>=0&&!b.empty()){r.typ=R_STAW;r.c=W.B[g].bJob;auto&q=W.B[b[rand()%b.size()]];for(int k=0;k<200;k++){r.a=q.cx-14+rand()%30;r.b=q.cz-14+rand()%30;if(W.canPlace(o,r.c,r.a,r.b))break;}}break;}case 9:r.typ=R_MOC;r.a=rand()%NPW;r.p=L();break;case 10:r.typ=1+rand()%14;r.a=rand()%60-5;r.b=rand()%300-5;r.c=rand()%20-3;r.p=L();r.q=L();r.u=u;break;case 11:if(!b.empty())r.typ=R_ULEPSZ,r.a=b[rand()%b.size()];}
+   if(r.typ){S.rozkaz(r);wyd++;}}
+  if(odejdz&&st&&W.time>odejdz){printf("%c odchodzi w %.0f s\n",ro,W.time);S.koniec();return 0;}
+  if(getenv("PSUJ")&&ro==(char)106&&st&&W.time>40&&W.time<41)W.pl[0].ore++;
+  {static DWORD kl=GetTickCount();DWORD n=GetTickCount();S.krok(W,getenv("PORT")?std::min(.2f,(n-kl)*.001f):.05f+(op?rand()%40*.002f:0),1);kl=n;};W.E.clear();if(S.powod){printf("%c przerwane: powod %d t=%.1f tura %d\n",ro,S.powod,W.time,S.tura);if(ro=='h'||S.rola==NIC)break;S.powod=0;}
+  if(W.over){if(!ost)ost=GetTickCount();if(GetTickCount()-ost>1500)break;}
+  Sleep(op?rand()%8==0?rand()%op:1:1);}
+ printf("%c m%d t%d s%d slot %d: czas %.1f tura %d odcisk %08x koniec %d wygral %d rozkazy %d nieudane %d jednostek %zu odeszli %zu rozjazd %d\n",ro,mapa,tryb,z,S.slot,W.time,S.tura,W.odcisk(),W.over,W.winner,wyd,nieu,W.U.size(),S.odeszli.size(),S.powod==P_ROZJAZD);S.koniec();return 0;}

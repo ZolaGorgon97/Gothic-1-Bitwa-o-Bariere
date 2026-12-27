@@ -2,7 +2,7 @@
 import os,re,subprocess,sys,time
 R=os.path.dirname(os.path.abspath(__file__))
 ZIG=[re.search(r'/e/(\S*zig\.exe)',open(os.path.join(R,'build.sh'),encoding='utf-8').read())[1]]; ZIG='E:/'+ZIG[0]
-KOMP=[ZIG,'c++','-target','x86-windows-gnu','-O2','-fno-sanitize=all','-shared','-s','-Wno-everything','-o','build/GothicRTS.dll','src/plugin.cpp']+['-l'+x for x in('user32','gdi32','winmm','comdlg32','ole32','shell32','advapi32')]
+KOMP=[ZIG,'c++','-target','x86-windows-gnu','-O2','-fno-sanitize=all','-shared','-s','-Wno-everything','-o','build/GothicRTS.dll','src/plugin.cpp']+['-l'+x for x in('user32','gdi32','winmm','comdlg32','ole32','shell32','advapi32','ws2_32')]
 def gra(): return b'gothicmod' in subprocess.run(['tasklist'],capture_output=True).stdout.lower()
 T0=time.time(); LOG=open(os.path.join(R,'build/budowa.log'),'w',encoding='utf-8')
 def lg(t): LOG.write('%5.1f %s\n'%(time.time()-T0,t)); LOG.flush()
@@ -20,7 +20,7 @@ def buduj():
     def krok(i,n,*k): print('  %d z 4  %s'%(i,n),flush=True); [koniec(start([py]+list(x)),x[0]) for x in k]
     krok(1,'Układ mapy',('mapa.py',)); krok(2,'Woda i mosty',('swiat.py','woda','most'))
     if os.path.exists(dll): os.remove(dll)
-    zig=start(KOMP) # kompilacja idzie obok liczenia ziemi
+    koniec(start([py,'simhash.py']),'simhash.py'); zig=start(KOMP) # kompilacja idzie obok liczenia ziemi
     try: krok(3,'Ziemia i miniatura',('swiat.py','tex','wlasne','bar','swiat'),('ikonbud.py','mapy'))
     finally: o=zig.communicate()[0]; lg('kompilacja: kod %d'%zig.returncode)
     if zig.returncode or not os.path.exists(dll): lg(o); raise RuntimeError('Nie udało się skompilować moda.')

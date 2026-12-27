@@ -2,7 +2,7 @@
 
 **English** · [Polski](INSTRUKCJA.md) · [Deutsch](MANUAL.de.md) · [Русский](MANUAL.ru.md) · [Українська](MANUAL.uk.md)
 
-Manual for version 3.7.1.
+Manual for version 4.0.
 
 ## Goal
 
@@ -26,6 +26,7 @@ Destroy the fortresses of all your enemies. You lose when your last fortress fal
 |---|---|
 | Left button | Select, also by dragging a box. Double-click selects all units of that type |
 | Right button | Move, attack or set a building's rally point. On an icon it cancels construction or training |
+| Right button held | Draw a line: the troops form up along it (with Ctrl: attack march) |
 | `F` + left button | Attack move |
 | `G` | Stop |
 | `Q` / `E` / `Tab` | Whole army / all heroes / next squad |
@@ -40,6 +41,90 @@ Destroy the fortresses of all your enemies. You lose when your last fortress fal
 | `P` / `Esc` | Pause, during which you can still give orders / menu and options |
 | `M` | Music on/off |
 | `~` | Console |
+
+## Game modes
+
+| | |
+|---|---|
+| **Destroy enemy** | a normal match: destroy the strongholds of all enemies |
+| **Lord of the Tower** | Xardas' Tower stands in the middle of the map, guarded by golems and demons. Beat the guards, take the tower with troops and hold it for 8 minutes. Destroying all enemies wins too. |
+| **Defence** | you play alone against 16 waves of creatures, two waves of each kind: molerats, scavengers, goblins, snappers, minecrawlers, minecrawler warriors, razors and undead orcs. The Sleeper leads the last wave. The first one comes after 150 seconds. |
+
+## Alliances
+
+On maps for 3 or more players you can set teams before the match. In the "Singleplayer" menu click the number
+field next to yourself and the computer players: the same number means an alliance, a dash means playing alone.
+Allies do not fight each other, share their view of the map, heal and defend each other, and win together.
+Resources and building stay separate. If you lose your last stronghold you lose, even if an ally fights on.
+
+## Player colours
+
+Click the coloured field next to a player and pick one of 14 colours. Two players cannot have the same one.
+Online everyone picks their own, and the host sets the computers' colours. The colour is used on the minimap,
+on health bars and on the leaders' banners. The sign on the banner shows the faction.
+
+## Playing with friends (multiplayer)
+
+Choose "Multiplayer" in the menu. One person clicks "Host a game" and gives friends the IP address shown at the
+bottom of the screen. The others type it under "Join a game". The host picks the map, mode and teams and
+starts the match. 2 to 8 people can play; the computer takes empty slots. Defence is not available online.
+
+- Everyone needs the same mod version and the chosen map. Send your own maps to each other first.
+- Over the internet the easiest way is a program that makes a shared network, such as Radmin VPN: join one
+  network and use the address from that program. At home the computer's normal address is enough.
+- If Windows asks about the firewall for GothicMod.exe, allow access. The game uses TCP port 27610.
+- Only play with people you trust: the connection is not encrypted and has no password.
+- There is no pause. If someone leaves, the computer takes over their camp. If the host leaves, everyone
+  finishes the match alone with the computer.
+
+## Who is good against whom
+
+| | |
+|---|---|
+| **Scouts** | wolves, dogs and wild creatures |
+| **Wolves and orc dogs** | archers |
+| **Archers** | warriors (guards) |
+| **Warriors (guards)** | scouts |
+| **Ore barons and elites** | mages and golems |
+| **Golems, catapults, trolls** | buildings |
+
+Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
+
+## Catapult and troll
+
+The catapult (barracks, 280 ore and 260 wood) shoots very far and breaks buildings, but is weak against troops.
+The "Magic Ore Shot" upgrade (600 ore, 250 wood) lets it hurt troops too and sometimes wakes a golem.
+Orcs have the enslaved troll instead (headquarters, 520 ore and 220 wood): tough, good against buildings
+and troops. Troll blows and catapult shots knock enemies back.
+
+## Faction leaders
+
+Build an Ore Mound and upgrade it (800 ore, 500 wood). Then the mightiest character of your faction can come:
+
+| | |
+|---|---|
+| **Gomez** | a hero killer. His "Barons' Strike" upgrade: ore barons hurt everyone around the target. |
+| **Saturas and Lee** | come together for one price |
+| **Y'Berion** | calls 4 elite guards who stay for good (12 at most) |
+| **The Sleeper** | takes over enemy troops for good, but not heroes. It strikes rarely. |
+
+The Nameless Hero is a hero killer with two upgrades: Rune Armour (half damage)
+and Uriziel (+60% strength, even more against heroes).
+
+## Queues
+
+Every building has its own queue: two barracks train two squads at once, and two strongholds put up two
+buildings at once. A selected building trains by itself; otherwise the game picks the shortest queue.
+
+## Maps
+
+Ore Valley and Marshes are for 2 players, Three Camps for 3, Cauldron and Four Lands for 4.
+Larger maps: Five Trails for 5 players, Six Hills for 6, Seven Springs for 7 and Valley of Mines for 8.
+Four Lands has a land for each faction: a lake in the middle, four rivers and a separate land for each
+faction. It has no caves. The border of every map is the magic Barrier.
+Troops can cross ponds and shallows, but more slowly. Deep water and mountains cannot be crossed:
+look for bridges or a way around. You cannot build on water or on mountains.
+Lurkers, swampsharks and bloodflies live near water.
 
 ## Outposts
 
@@ -111,14 +196,14 @@ minute. After a victory you can click "Keep playing" and stay on the map.
 The editor works on a computer where [the mod is built from source](BUILDING.md). The installer does not include it.
 
 1. Choose "Map editor" in the main menu.
-2. Paint land, water and mountains, then place bases (2 to 4), ore, outposts, forests and roads. A road across deep
+2. Paint land, water and mountains, then place bases (2 to 8), ore, outposts, forests and roads. A road across deep
    water becomes a bridge.
 3. Look at the "Check" list and fix what it reports.
 4. Click "Build map". The game closes for about half a minute and starts again by itself.
 
-A map can be small, medium or large. The right button removes objects, `Ctrl+Z` undoes a change.
+A map can be small, medium, large or huge. The right button removes objects, `Ctrl+Z` undoes a change.
 
-The map appears in the "New game" menu. The game holds at most 3 maps of your own.
+The map appears in the "Singleplayer" menu. The game holds at most 3 maps of your own.
 
 ![Map editor](zrzuty/edytor.jpg)
 
