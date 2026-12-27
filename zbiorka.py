@@ -39,7 +39,7 @@ def zb(f):
     N,X=7,4; H=lambda i:652-i*380/N; Z=lambda i,u:-24-16*np.sin(i/N*3.1+u*1.6)*(.3+i/N)
     for i in range(N):
         for k in range(X):
-            u=[k/X,(k+1)/X]; v=[i/N,(i+1)/N]; p=lambda a,c:(-98+196*u[a],H(i+c),Z(i+c,u[a])); q=lambda a,c:(u[a],v[c])
+            u=[k/X,(k+1)/X]; v=[i/N,(i+1)/N]; p=lambda a,c:(-98+196*u[a],H(i+c),Z(i+c,u[a])); q=lambda a,c:(u[a],1-v[c])
             A,B,C_,D=(0,1),(1,1),(1,0),(0,0)
             for t in((A,B,C_),(A,C_,D)): b.tri('RTS_BAN%d'%f,tuple(p(*z) for z in t),tuple(q(*z) for z in t))
             for t in((B,A,D),(B,D,C_)): b.tri('RTS_BAN%d'%f,tuple(p(*z) for z in t),tuple((1-q(*z)[0],q(*z)[1]) for z in t))

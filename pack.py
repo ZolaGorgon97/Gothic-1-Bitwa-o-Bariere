@@ -4,7 +4,7 @@ O='E:/Claude/gothic-rts/out/'; D,L=0x80000000,0x40000000
 def rd(p): return open(p,'rb').read()
 base=lambda p:os.path.basename(p).upper()
 tex=[(base(p),rd(p)) for p in sorted(glob.glob(O+'*.TEX'))]
-mrm=[(base(p),rd(p)) for p in sorted(glob.glob(O+'*.MRM'))]
+mrm=[(base(p),rd(p)) for p in sorted(glob.glob(O+'*.MRM')) if not os.path.exists(p[:-3]+'3DS') or os.path.getmtime(p)>os.path.getmtime(p[:-3]+'3DS')] # skompilowany model starszy od zrodla jest nieaktualny
 src=[(base(p),rd(p)) for p in sorted(glob.glob(O+'RTS_*.3DS'))]
 ani=[(base(p),rd(p)) for p in sorted(glob.glob(O+'SLEEPER-*.MAN'))]; mds=[('SLEEPER.MDS',rd(O+'SLEEPER.MDS'))] if ani else []
 tree=[('_WORK',[('DATA',([('ANIMS',mds+[('_COMPILED',ani)])] if ani else [])+[('MESHES',([('_COMPILED',mrm)] if mrm else [])+src+[('RTSWORLD.3DS',rd(O+'RTSWORLD.3DS'))]),('TEXTURES',[('_COMPILED',tex)])])])]

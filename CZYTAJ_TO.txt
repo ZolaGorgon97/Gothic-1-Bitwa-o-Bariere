@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 4.1
+Wersja 4.2
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
@@ -76,7 +76,8 @@ WALKA
 - Demon rani wszystkich na dużym obszarze i podpala ich na 4 sekundy.
 - Oddziały w zwarciu napierają na siebie, a silniejszy spycha słabszy do tyłu.
 - Śniący na przemian przejmuje wojsko i ciska głową burzę ognia. Moc Deszcz ognia obejmuje trzy razy większy obszar.
-- Krąg na ziemi pokazuje zasięg ataku obszarowego. Kółko pod jednostką ma kolor jej gracza.
+- Wojownika otoczonego przez trzech wrogów nie da się zepchnąć.
+- Wybuchy z Gothica pokazują zasięg ataku obszarowego. Kółko pod jednostką ma kolor jej gracza.
 
 MIESZKAŃCY I STRAŻNICY
 Wokół każdego domu, chaty i jurty kręci się od 3 do 6 wojowników. Bronią okolicy, ale nie można im wydawać

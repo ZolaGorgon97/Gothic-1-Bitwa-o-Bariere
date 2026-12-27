@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 4.1
+Version 4.2
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -83,7 +83,8 @@ COMBAT
 - Squads in melee push against each other, and the stronger one drives the weaker one back.
 - The Sleeper takes turns taking over troops and hurling a firestorm with his head. The Rain of Fire power covers
   three times the area.
-- A ring on the ground shows the reach of an area attack. The circle under a unit has its player's colour.
+- A fighter surrounded by three enemies cannot be pushed.
+- Gothic's own explosions show the reach of an area attack. The circle under a unit has its player's colour.
 
 RESIDENTS AND GUARDS
 3 to 6 warriors live around every house, hut and yurt. They defend the area, but you cannot give them orders

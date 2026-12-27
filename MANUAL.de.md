@@ -105,7 +105,9 @@ Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind
 - Trupps im Nahkampf drängen gegeneinander, und der stärkere schiebt den schwächeren zurück.
 - Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm. Die Macht Feuerregen
   deckt eine dreimal so große Fläche ab.
-- Ein Ring am Boden zeigt die Reichweite eines Flächenangriffs. Der Kreis unter einer Einheit hat die Farbe
+- Ein von drei Feinden umstellter Kämpfer lässt sich nicht wegschieben.
+- Explosionen aus Gothic zeigen die Reichweite eines Flächenangriffs.
+- Jeder Schütze eines Trupps zielt auf einen anderen Feind; sind es zu wenige, teilen sie sich ein Ziel. Der Kreis unter einer Einheit hat die Farbe
   ihres Spielers.
 
 ## Bewohner und Wachen

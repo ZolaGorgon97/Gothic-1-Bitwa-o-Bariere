@@ -34,7 +34,6 @@ This page is for people who know Python and the command line. To just play, use 
    python zbiorka.py
    python modele38.py
    python baner.py
-   python wiazki.py
    python sniacy.py
    ```
 4. Prepare icons and the font:

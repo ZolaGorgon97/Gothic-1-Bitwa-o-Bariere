@@ -30,7 +30,7 @@ for f in os.listdir(TU+'/skrypty'):
 # krok: (skrypt, od czego zalezy, opis)
 K=[('wyt','','mapa Gothica'),('orkobj','','miasto orków'),('voby','','obiekty świata'),('beben','','bębny'),('art','','kursory i znaki'),('mapa','','układ map'),
    ('bud','wyt orkobj voby beben','budynki'),('teren','wyt','ziemia obozów'),('modele38','bud teren','katapulty i wieża'),('baner','wyt art','banery'),('zbiorka','bud teren baner','posterunki'),('swiat','mapa wyt teren','świat, woda i Bariera (najdłuższy krok)'),
-   ('czcionka','art','czcionka'),('tytul','czcionka wyt','tytuł w menu'),('ikony','bud art zbiorka','ikony'),('ikonbud','ikony swiat','ikony budynków i map'),('ikonpost','ikonbud','portrety'),('ikony38','ikonpost modele38','nowe ikony'),('wiazki','teren','smugi i wybuchy'),('sniacy','','chodzący Śniący'),('pack','ikonpost ikony38 modele38 swiat tytul zbiorka baner wiazki sniacy','archiwum moda')]
+   ('czcionka','art','czcionka'),('tytul','czcionka wyt','tytuł w menu'),('ikony','bud art zbiorka','ikony'),('ikonbud','ikony swiat','ikony budynków i map'),('ikonpost','ikonbud','portrety'),('ikony38','ikonpost modele38','nowe ikony'),('sniacy','','chodzący Śniący'),('pack','ikonpost ikony38 modele38 swiat tytul zbiorka baner sniacy','archiwum moda')]
 env={k:v for k,v in os.environ.items() if not k.startswith('PYTHON')}; env.update(PYTHONIOENCODING='utf-8',OPENBLAS_NUM_THREADS='1'); ZR=set(); IDA={}; LOG=open(CEL+'/skladanie.log','w',encoding='utf-8')
 print(NAP('Składam moda z plików Twojego Gothica. Potrwa to kilka minut, nie zamykaj okna.'),flush=True)
 def stop():
@@ -40,6 +40,7 @@ try:
         for n,d,o in K:
             if n not in ZR and n not in IDA and set(d.split())<=ZR and len(IDA)<max(1,min(3,N)):
                 f=open(CEL+'/%s.log'%n,'w',encoding='utf-8'); IDA[n]=(subprocess.Popen([sys.executable,'-E','-s',n+'.py'],cwd=W,stdout=f,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,env=env),time.time())
+        if not IDA: koniec(NAP('Złożony mod jest niepełny, brakuje: %s')%', '.join(n for n,d,o in K if n not in ZR)) # nic nie pracuje i nic nie moze ruszyc
         time.sleep(.1)
         for n,(p,t) in list(IDA.items()):
             if p.poll() is None: continue

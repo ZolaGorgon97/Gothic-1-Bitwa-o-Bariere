@@ -102,7 +102,9 @@ Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silni
 - Demon rani wszystkich na dużym obszarze i podpala ich na 4 sekundy.
 - Oddziały w zwarciu napierają na siebie, a silniejszy spycha słabszy do tyłu.
 - Śniący na przemian przejmuje wojsko i ciska głową burzę ognia. Moc Deszcz ognia obejmuje trzy razy większy obszar.
-- Krąg na ziemi pokazuje zasięg ataku obszarowego. Kółko pod jednostką ma kolor jej gracza.
+- Wojownika otoczonego przez trzech wrogów nie da się zepchnąć.
+- Wybuchy z Gothica pokazują zasięg ataku obszarowego.
+- Każdy strzelec w oddziale celuje w innego wroga; dzielą się celem, gdy wrogów jest za mało. Kółko pod jednostką ma kolor jej gracza.
 
 ## Mieszkańcy i strażnicy
 

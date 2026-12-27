@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 4.1
+Version 4.2
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -87,7 +87,8 @@ KAMPF
 - Trupps im Nahkampf drängen gegeneinander, und der stärkere schiebt den schwächeren zurück.
 - Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm. Die Macht Feuerregen
   deckt eine dreimal so große Fläche ab.
-- Ein Ring am Boden zeigt die Reichweite eines Flächenangriffs. Der Kreis unter einer Einheit hat die Farbe
+- Ein von drei Feinden umstellter Kämpfer lässt sich nicht wegschieben.
+- Explosionen aus Gothic zeigen die Reichweite eines Flächenangriffs. Der Kreis unter einer Einheit hat die Farbe
   ihres Spielers.
 
 BEWOHNER UND WACHEN

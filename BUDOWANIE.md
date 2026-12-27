@@ -33,7 +33,6 @@ zobacz [Instalacja](README.pl.md#instalacja).
    python zbiorka.py
    python modele38.py
    python baner.py
-   python wiazki.py
    python sniacy.py
    ```
 4. Przygotuj ikony i czcionkę:

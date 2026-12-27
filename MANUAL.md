@@ -103,7 +103,9 @@ Golems, catapults, trolls and mages hurt several targets at once. Mages are stro
 - Squads in melee push against each other, and the stronger one drives the weaker one back.
 - The Sleeper takes turns taking over troops and hurling a firestorm with his head. The Rain of Fire power covers
   three times the area.
-- A ring on the ground shows the reach of an area attack. The circle under a unit has its player's colour.
+- A fighter surrounded by three enemies cannot be pushed.
+- Gothic's own explosions show the reach of an area attack.
+- Every shooter in a squad aims at a different enemy; they share one when there are too few. The circle under a unit has its player's colour.
 
 ## Residents and guards
 
