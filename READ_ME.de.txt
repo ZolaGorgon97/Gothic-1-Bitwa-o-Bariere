@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 4.0 "Xardas' Turm"
+Version 4.1
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -16,6 +16,11 @@ Das Spiel, deine Spielstände und deine Musik bleiben erhalten.
 SPIEL STARTEN
 Verknüpfung "Bitwa o Bariere" auf dem Desktop. Falls sie fehlt, starte "Bitwa o Bariere.bat"
 im Spielordner.
+
+AKTUALISIERUNG
+Die Verknüpfung "Bitwa o Bariere - aktualizacja" auf dem Desktop sucht auf GitHub nach einer neueren Version.
+Mit "Aktualisieren" wird das Installationsprogramm geladen, geprüft und gestartet. Einstellungen, eigene Karten
+und Musik bleiben erhalten.
 
 SPRACHE
 Optionen, Zeile "Sprache": Deutsch, Englisch, Russisch, Ukrainisch und Polnisch. Beim ersten Start
@@ -71,10 +76,31 @@ Erzbarone und Eliten     Magier und Golems
 Golems, Katapulte, Trolle  Gebäude
 Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
 
+KAMPF
+- Höchstens 3 Gegner kämpfen im Nahkampf gegen einen Soldaten. Die anderen warten im Kreis oder suchen ein
+  anderes Ziel. Für Schützen, Magier und schießende Kreaturen gilt das nicht.
+- Krieger schlagen in Serien aus zwei oder drei Hieben und umkreisen dazwischen den Gegner.
+  Ein Treffer von der Seite macht 20% mehr Schaden, ein Treffer in den Rücken 50% mehr.
+- Soldaten parieren Hiebe mit der Waffe. Am besten können das Gomez, Lee, Elitewachen und Erzbarone.
+  Von der Seite gelingt es halb so oft, gegen Treffer in den Rücken nie.
+- Der Dämon verletzt alle in einem großen Umkreis und setzt sie 4 Sekunden lang in Brand.
+- Trupps im Nahkampf drängen gegeneinander, und der stärkere schiebt den schwächeren zurück.
+- Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm. Die Macht Feuerregen
+  deckt eine dreimal so große Fläche ab.
+- Ein Ring am Boden zeigt die Reichweite eines Flächenangriffs. Der Kreis unter einer Einheit hat die Farbe
+  ihres Spielers.
+
+BEWOHNER UND WACHEN
+Rund um jedes Haus, jede Hütte und jede Jurte leben 3 bis 6 Krieger. Sie verteidigen die Umgebung, nehmen aber
+keine Befehle an und belegen keinen Platz im Limit. Gefallene werden nach einiger Zeit ersetzt.
+Auf jedem Wachturm stehen 3 Wachen, die auf Feinde schießen.
+Für 250 Erz und 100 Holz baust du einen Turm aus (Taste U): Ein Magier, Guru oder Schamane stellt sich dazu
+und trifft ganze Gruppen von Feinden.
+Den Schläfer umgeben Minecrawler, die von selbst patrouillieren und ihn verteidigen.
+
 KATAPULT UND TROLL
 Das Katapult (Kaserne, 280 Erz und 260 Holz) schießt sehr weit und zerstört Gebäude, ist gegen Truppen aber
-schwach. Mit "Geschosse aus magischem Erz" (600 Erz, 250 Holz) trifft es auch Truppen und weckt manchmal
-einen Golem. Orks haben stattdessen den versklavten Troll (Hauptquartier, 520 Erz und 220 Holz): zäh, gut
+schwach. Mit "Geschosse aus magischem Erz" (600 Erz, 250 Holz) trifft es auch Truppen. Orks haben stattdessen den versklavten Troll (Hauptquartier, 520 Erz und 220 Holz): zäh, gut
 gegen Gebäude und Truppen. Trollhiebe und Katapultgeschosse stoßen Gegner zurück.
 
 ANFÜHRER DER FRAKTIONEN
@@ -111,6 +137,7 @@ Der Strich unter dem Balken hat die Farbe des Spielers.
 STEUERUNG
 Linke Maustaste          auswählen, Rahmen ziehen, Doppelklick = alle Einheiten dieses Typs
 Rechte Maustaste         bewegen, angreifen, Sammelpunkt eines Gebäudes
+Umschalt + rechte Taste  gemeinsamer Sammelpunkt für alle Gebäude (bei ausgewähltem Gebäude)
 Rechte Taste gehalten    Linie ziehen: die Truppen stellen sich daran auf (mit Strg: Angriffsmarsch)
 F + linke Maustaste      Angriffsmarsch (auf einen Baum: Truppen fällen ihn, ohne Holz zu bekommen)
 M                        Musik an/aus
@@ -135,17 +162,18 @@ F1 - F7                  Kräfte (Leiste links), danach mit der linken Maustaste
 
 TRUPPS
 Kaserne und Magierturm bilden ganze Trupps aus. Die Zahl beim Namen ist ihre Größe:
-Infanterie 15, Bogenschützen 12, Garde 10, Bestien 9, Erzbarone und Magier 6. Golems und Helden sind allein.
+Infanterie 15, Bogenschützen 12, Garde 10, Bestien 9, Erzbarone und Magier 6. Helden sind allein.
+Golems gehen zu dritt: Der steinerne hat 40% mehr Leben, der feurige verbrennt, der eisige verlangsamt Gegner.
 Orks sind weniger: 9 Späher, 7 Armbrustschützen, 6 Krieger, 5 Hunde, 4 Elite-Orks und 4 Schamanen.
-Dafür ist jeder von ihnen fast 2-mal stärker und hat 62% mehr Leben.
+Dafür ist jeder von ihnen 1,7-mal stärker und hat 40% mehr Leben.
 Das Sumpflager hat die größten Trupps: 22 Novizen, 17 Bogenschützen, 15 Templer, 13 Wölfe,
-9 Templermeister und 9 Gurus. Der einzelne Krieger ist dafür 13% schwächer.
+9 Templermeister und 9 Gurus. Der einzelne Krieger ist dafür 14% schwächer.
 Ein Trupp steht und marschiert in geraden Reihen. Vorn geht ein Anführer mit dem Banner der Fraktion:
 Er hat doppelt so viel Leben und schlägt härter zu. Fällt er, hebt ein anderer Soldat das Banner auf.
 Magier, Gurus und Schamanen heilen selbst: jeder etwa alle 8 s den am schwersten verletzten Verbündeten
 in der Nähe.
 An Gebäuden und Bäumen sucht ein Trupp Platz für die ganze Formation und wird bei Enge schmaler.
-Trupps des Neuen Lagers schlagen 46% härter zu, haben aber 35% weniger Leben.
+Trupps des Neuen Lagers schlagen 47% härter zu, haben aber 33% weniger Leben.
 Ein Klick auf einen Soldaten wählt den ganzen Trupp aus. Mehrere Trupps stellen sich in einer Linie auf,
 Bogenschützen und Magier hinter der Infanterie. Der Balken über dem Banner zeigt das Leben des Trupps.
 

@@ -6,7 +6,7 @@ Nieoficjalny, fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczyw
 rudę, budujesz bazę, prowadzisz oddziały z dowódcami i bohaterami, a na końcu burzysz twierdze wrogów.
 Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych Barierą.
 
-**Aktualna wersja: 4.0 „Wieża Xardasa”** · [co nowego](../../releases/tag/v4.0)
+**Aktualna wersja: 4.1** · [co nowego](../../releases/tag/v4.1)
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
@@ -26,13 +26,17 @@ Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych 
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
 i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-1. Pobierz **[Bitwa-o-Bariere-4.0-instalator.exe](../../releases/download/v4.0/Bitwa-o-Bariere-4.0-instalator.exe)** (33 MB).
+1. Pobierz **[Bitwa-o-Bariere-4.1-instalator.exe](../../releases/download/v4.1/Bitwa-o-Bariere-4.1-instalator.exe)** (33 MB).
 2. Uruchom go. Plik nie ma płatnego podpisu cyfrowego, więc Windows może ostrzec przed nieznanym wydawcą. Wybierz wtedy „Więcej informacji” i „Uruchom mimo to”.
 3. Sprawdź folder Gothica 1. Instalator sam znajduje wersję ze Steama, a w oknie możesz wybrać język.
 4. Kliknij **Zainstaluj** i poczekaj. Mod powstaje z plików Twojej własnej gry, co trwa kilka minut.
 5. Uruchom grę skrótem **Bitwa o Bariere** na pulpicie.
 
-Okno instalatora i gra same wybierają język Windows. Żeby usunąć moda, uruchom ten sam plik i kliknij **Usuń mod**. Zwykły Gothic i jego zapisy zostają bez zmian.
+**Aktualizacja:** wersja 4.1 dodaje na pulpicie skrót **Bitwa o Bariere - aktualizacja**. Sprawdza on na GitHubie, czy jest
+nowsza wersja, i instaluje ją, gdy się zgodzisz. Jeśli masz wersję 4.0 lub starszą, pobierz aktualizator:
+**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.1/Aktualizuj-Bitwa-o-Bariere.exe)**.
+
+Okno instalatora i gra same wybierają język Windows. Żeby usunąć moda, uruchom ponownie instalator i kliknij **Usuń mod**. Zwykły Gothic i jego zapisy zostają bez zmian.
 
 **Dlaczego to trwa?** W instalatorze nie ma plików Gothica, bo nie wolno ich rozpowszechniać. Modele, tekstury
 i czcionkę bierze on z Twojej własnej gry i składa z nich moda na Twoim komputerze. Potrzebuje do tego 1,5 GB
@@ -60,6 +64,8 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 - **Trzy tryby gry:** zniszcz wroga, utrzymaj Wieżę Xardasa przez 8 minut albo przetrwaj 16 fal stworów
 - **Sojusze i 14 kolorów graczy:** ustawiasz je przed meczem
 - **Oddziały w szyku:** ustawiasz je myszą, a każdy prowadzi dowódca ze sztandarem w kolorze gracza
+- **Walka wręcz jak w Gothicu:** serie dwóch lub trzech ciosów, bloki, ciosy z boku i w plecy, oddziały spychające się nawzajem
+- **Obrona bazy:** wokół domów mieszkają wojownicy, a na wieżach stoją strażnicy i może stanąć mag
 - **Bohaterowie:** ich aury wzmacniają wojsko w pobliżu i się sumują
 - **Przywódcy frakcji i machiny wojenne:** Gomez, Saturas i Lee, Y'Berion, Śniący, katapulty i trolle
 - **Moce:** deszcz ognia, przyzwanie demona, armia nieumarłych i moce własne każdej frakcji

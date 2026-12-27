@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 4.0 "Wieża Xardasa"
+Wersja 4.1
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
@@ -14,6 +14,10 @@ albo plikiem "Usun Bitwa o Bariere.exe" w folderze gry. Gra, zapisy i Twoja muzy
 
 URUCHOMIENIE
 Skrót "Bitwa o Bariere" na pulpicie. Jeśli go nie ma, uruchom "Bitwa o Bariere.bat" w folderze gry.
+
+AKTUALIZACJA
+Skrót "Bitwa o Bariere - aktualizacja" na pulpicie sprawdza, czy na GitHubie jest nowsza wersja. Po kliknięciu
+"Zaktualizuj" pobiera instalator, sprawdza go i uruchamia. Ustawienia, własne mapy i muzyka zostają.
 
 ROZDZIELCZOŚĆ
 Menu główne, Opcje (albo Esc i Opcje w grze): wybierz strzałkami i kliknij "Zastosuj". Zmiana działa
@@ -62,9 +66,29 @@ Magnaci i elity          magowie i golemy
 Golemy, katapulty, trolle  budynki
 Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
 
+WALKA
+- Jednego żołnierza atakuje wręcz najwyżej 3 wrogów. Pozostali czekają w kręgu albo szukają innego celu.
+  Strzelców, magów i stworów strzelających z daleka to nie ogranicza.
+- Wojownicy biją seriami po dwa lub trzy ciosy, a między nimi krążą wokół przeciwnika.
+  Cios w bok zadaje o 20% więcej obrażeń, a w plecy o 50% więcej.
+- Żołnierze blokują ciosy bronią. Najlepiej robią to Gomez, Lee, elitarni strażnicy i magnaci.
+  Z boku blok udaje się o połowę rzadziej, a ciosu w plecy nie da się zablokować.
+- Demon rani wszystkich na dużym obszarze i podpala ich na 4 sekundy.
+- Oddziały w zwarciu napierają na siebie, a silniejszy spycha słabszy do tyłu.
+- Śniący na przemian przejmuje wojsko i ciska głową burzę ognia. Moc Deszcz ognia obejmuje trzy razy większy obszar.
+- Krąg na ziemi pokazuje zasięg ataku obszarowego. Kółko pod jednostką ma kolor jej gracza.
+
+MIESZKAŃCY I STRAŻNICY
+Wokół każdego domu, chaty i jurty kręci się od 3 do 6 wojowników. Bronią okolicy, ale nie można im wydawać
+rozkazów i nie zajmują miejsc w limicie. Poległych po pewnym czasie zastępują nowi.
+Na każdej wieży strażniczej stoi 3 strażników, którzy strzelają do wrogów.
+Za 250 rudy i 100 drewna ulepszysz wieżę (klawisz U): stanie na niej mag, guru albo szaman,
+który razi całe grupy wrogów.
+Śniącego otaczają pełzacze: same patrolują i go bronią.
+
 KATAPULTA I TROLL
 Katapulta (koszary, 280 rudy i 260 drewna) strzela bardzo daleko i burzy budynki, a na wojsko jest słaba.
-Ulepszenie "Kule z magicznej rudy" (600 rudy, 250 drewna) sprawia, że rani też wojsko i czasem budzi golema.
+Ulepszenie "Kule z magicznej rudy" (600 rudy, 250 drewna) sprawia, że rani też wojsko.
 Orkowie zamiast niej mają zniewolonego trolla (kwatera, 520 rudy i 220 drewna): wytrzymały, dobry na
 budynki i na wojsko. Ciosy trolla i kule katapulty odrzucają wrogów.
 
@@ -101,6 +125,7 @@ Kreska pod paskiem ma kolor gracza.
 STEROWANIE
 Lewy przycisk            zaznaczanie, ramka, dwuklik = wszystkie jednostki tego typu
 Prawy przycisk           ruch, atak, punkt zbiórki dla budynku
+Shift + prawy przycisk   wspólny punkt zbiórki dla wszystkich budynków (gdy zaznaczony jest budynek)
 Prawy przytrzymany       przeciągnij linię: wojsko ustawi się wzdłuż niej w szyku (z Ctrl: marsz z atakiem)
 F + lewy przycisk        marsz z atakiem (na drzewie: wojsko je ścina, bez zysku drewna)
 M                        muzyka włącz/wyłącz
@@ -125,16 +150,17 @@ F1 - F7                  moce (pasek po lewej), potem lewy przycisk wskazuje mie
 
 ODDZIAŁY
 Koszary i wieża magów szkolą całe oddziały. Liczba przy nazwie mówi, ilu ich jest:
-piechota 15, łucznicy 12, straż 10, bestie 9, magnaci i magowie 6. Golem i bohater są sami.
+piechota 15, łucznicy 12, straż 10, bestie 9, magnaci i magowie 6. Bohater jest sam.
+Golemy chodzą po trzy: kamienny ma o 40% więcej zdrowia, ognisty podpala, a lodowy spowalnia wrogów.
 Orków jest mniej: 9 zwiadowców, 7 kuszników, 6 wojowników, 5 psów, 4 elitarnych i 4 szamanów.
-Za to każdy z nich jest prawie 2 razy silniejszy i ma o 62% więcej zdrowia.
+Za to każdy z nich jest 1,7 razy silniejszy i ma o 40% więcej zdrowia.
 Obóz na Bagnie ma największe oddziały: 22 nowicjuszy, 17 łuczników, 15 strażników, 13 wilków,
-9 mistrzów straży i 9 guru. Pojedynczy wojownik jest za to o 13% słabszy.
+9 mistrzów straży i 9 guru. Pojedynczy wojownik jest za to o 14% słabszy.
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
 Magowie, guru i szamani sami leczą: każdy co około 8 s najciężej rannego sojusznika w pobliżu.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
-Oddziały Nowego Obozu biją o 46% mocniej, ale mają o 35% mniej zdrowia.
+Oddziały Nowego Obozu biją o 47% mocniej, ale mają o 33% mniej zdrowia.
 Kliknięcie jednego żołnierza zaznacza cały oddział. Kilka oddziałów ustawia się w linii,
 łucznicy i magowie za piechotą. Pasek nad banerem pokazuje zdrowie całego oddziału.
 

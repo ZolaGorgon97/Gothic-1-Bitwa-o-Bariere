@@ -6,7 +6,7 @@ An unofficial fan mod that turns Gothic 1 into a real-time strategy game. You ga
 lead squads with their leaders and heroes, and finally tear down the enemy fortresses. You play alone
 or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
-**Current version: 4.0 "Xardas' Tower"** · [what is new](../../releases/tag/v4.0)
+**Current version: 4.1** · [what is new](../../releases/tag/v4.1)
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
@@ -27,13 +27,17 @@ or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 message and does not run, and the game itself stays unchanged. Other releases and language versions have not been
 tested yet.
 
-1. Download **[Bitwa-o-Bariere-4.0-instalator.exe](../../releases/download/v4.0/Bitwa-o-Bariere-4.0-instalator.exe)** (33 MB).
+1. Download **[Bitwa-o-Bariere-4.1-instalator.exe](../../releases/download/v4.1/Bitwa-o-Bariere-4.1-instalator.exe)** (33 MB).
 2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
 3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
 4. Click **Install** and wait. Setup builds the mod from your own game, which takes a few minutes.
 5. Start the game with the **Bitwa o Bariere** shortcut on your desktop.
 
-To remove the mod, run the same file and click **Remove mod**. Regular Gothic and its saves stay unchanged.
+**Updating:** version 4.1 puts a **Bitwa o Bariere - aktualizacja** shortcut on your desktop. It checks GitHub for a newer version
+and installs it when you agree. If you have version 4.0 or older, download the updater:
+**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.1/Aktualizuj-Bitwa-o-Bariere.exe)**.
+
+To remove the mod, run the installer again and click **Remove mod**. Regular Gothic and its saves stay unchanged.
 The installer and the game use the language of your Windows. More details: [installation guide](INSTALL.en.md).
 
 **Why does it take a while?** The installer has no Gothic files in it, because they may not be redistributed. It takes
@@ -62,6 +66,8 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 - **Three game modes:** destroy the enemy, hold Xardas' Tower for 8 minutes, or survive 16 waves of creatures
 - **Alliances and 14 player colours:** set them before the match
 - **Squads in formation:** drawn with the mouse, each led by a leader with a banner in the player's colour
+- **Melee as in Gothic:** series of two or three blows, parrying, hits from the side and from behind, squads that push each other back
+- **Defended bases:** warriors live around your houses, and watchtowers have guards and can get a mage
 - **Heroes:** their auras strengthen nearby troops and add up
 - **Faction leaders and war machines:** Gomez, Saturas and Lee, Y'Berion, the Sleeper, catapults and trolls
 - **Powers:** Rain of Fire, Summon Demon, Army of the Dead and powers unique to each faction

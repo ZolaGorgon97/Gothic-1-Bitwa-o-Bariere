@@ -26,6 +26,7 @@ Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią 
 |---|---|
 | Lewy przycisk | Zaznaczanie, także ramką. Dwuklik wybiera wszystkie jednostki tego typu |
 | Prawy przycisk | Ruch, atak albo punkt zbiórki budynku. Na ikonie anuluje budowę lub szkolenie |
+| Shift + prawy przycisk | wspólny punkt zbiórki dla wszystkich budynków (gdy zaznaczony jest budynek) |
 | Prawy przytrzymany | Przeciągnij linię: wojsko ustawi się wzdłuż niej w szyku (z Ctrl: marsz z atakiem) |
 | `F` + lewy przycisk | Marsz z atakiem |
 | `G` | Stój |
@@ -90,10 +91,37 @@ ekranu. Pozostali wpisują go w polu "Dołącz do gry". Zakładający wybiera ma
 
 Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
 
+## Walka
+
+- Jednego żołnierza atakuje wręcz najwyżej 3 wrogów. Pozostali czekają w kręgu albo szukają innego celu.
+  Strzelców, magów i stworów strzelających z daleka to nie ogranicza.
+- Wojownicy biją seriami po dwa lub trzy ciosy, a między nimi krążą wokół przeciwnika.
+  Cios w bok zadaje o 20% więcej obrażeń, a w plecy o 50% więcej.
+- Żołnierze blokują ciosy bronią. Najlepiej robią to Gomez, Lee, elitarni strażnicy i magnaci.
+  Z boku blok udaje się o połowę rzadziej, a ciosu w plecy nie da się zablokować.
+- Demon rani wszystkich na dużym obszarze i podpala ich na 4 sekundy.
+- Oddziały w zwarciu napierają na siebie, a silniejszy spycha słabszy do tyłu.
+- Śniący na przemian przejmuje wojsko i ciska głową burzę ognia. Moc Deszcz ognia obejmuje trzy razy większy obszar.
+- Krąg na ziemi pokazuje zasięg ataku obszarowego. Kółko pod jednostką ma kolor jej gracza.
+
+## Mieszkańcy i strażnicy
+
+Wokół każdego domu, chaty i jurty kręci się od 3 do 6 wojowników. Bronią okolicy, ale nie można im wydawać
+rozkazów i nie zajmują miejsc w limicie. Poległych po pewnym czasie zastępują nowi.
+
+Na każdej wieży strażniczej stoi 3 strażników, którzy strzelają do wrogów.
+
+Za 250 rudy i 100 drewna ulepszysz wieżę (klawisz U): stanie na niej mag, guru albo szaman,
+który razi całe grupy wrogów.
+
+Śniącego otaczają pełzacze: same patrolują i go bronią.
+
+Golemy chodzą po trzy: kamienny ma o 40% więcej zdrowia, ognisty podpala, a lodowy spowalnia wrogów.
+
 ## Katapulta i troll
 
 Katapulta (koszary, 280 rudy i 260 drewna) strzela bardzo daleko i burzy budynki, a na wojsko jest słaba.
-Ulepszenie "Kule z magicznej rudy" (600 rudy, 250 drewna) sprawia, że rani też wojsko i czasem budzi golema.
+Ulepszenie "Kule z magicznej rudy" (600 rudy, 250 drewna) sprawia, że rani też wojsko.
 Orkowie zamiast niej mają zniewolonego trolla (kwatera, 520 rudy i 220 drewna): wytrzymały, dobry na
 budynki i na wojsko. Ciosy trolla i kule katapulty odrzucają wrogów.
 

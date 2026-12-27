@@ -26,6 +26,7 @@ Destroy the fortresses of all your enemies. You lose when your last fortress fal
 |---|---|
 | Left button | Select, also by dragging a box. Double-click selects all units of that type |
 | Right button | Move, attack or set a building's rally point. On an icon it cancels construction or training |
+| Shift + right button | shared rally point for all your buildings (with a building selected) |
 | Right button held | Draw a line: the troops form up along it (with Ctrl: attack march) |
 | `F` + left button | Attack move |
 | `G` | Stop |
@@ -90,10 +91,38 @@ starts the match. 2 to 8 people can play; the computer takes empty slots. Defenc
 
 Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
 
+## Combat
+
+- At most 3 enemies can fight one soldier hand to hand. The others wait around them or look for another target.
+  This does not limit archers, mages and creatures that shoot.
+- Warriors strike in series of two or three blows and circle their opponent in between.
+  A hit from the side deals 20% more damage, a hit from behind 50% more.
+- Soldiers parry blows with their weapons. Gomez, Lee, elite guards and ore barons are the best at it.
+  Parrying works half as often from the side and never against a hit from behind.
+- The demon hurts everyone in a large area and sets them on fire for 4 seconds.
+- Squads in melee push against each other, and the stronger one drives the weaker one back.
+- The Sleeper takes turns taking over troops and hurling a firestorm with his head. The Rain of Fire power covers
+  three times the area.
+- A ring on the ground shows the reach of an area attack. The circle under a unit has its player's colour.
+
+## Residents and guards
+
+3 to 6 warriors live around every house, hut and yurt. They defend the area, but you cannot give them orders
+and they take no room in the population limit. The fallen are replaced after a while.
+
+Every watchtower has 3 guards who shoot at enemies.
+
+For 250 ore and 100 wood you can upgrade a tower (U key): a mage, guru or shaman joins the guards
+and strikes whole groups of enemies.
+
+The Sleeper is surrounded by crawlers that patrol and defend him on their own.
+
+Golems walk in threes: the stone one has 40% more health, the fire one burns enemies, the ice one slows them.
+
 ## Catapult and troll
 
 The catapult (barracks, 280 ore and 260 wood) shoots very far and breaks buildings, but is weak against troops.
-The "Magic Ore Shot" upgrade (600 ore, 250 wood) lets it hurt troops too and sometimes wakes a golem.
+The "Magic Ore Shot" upgrade (600 ore, 250 wood) lets it hurt troops too.
 Orcs have the enslaved troll instead (headquarters, 520 ore and 220 wood): tough, good against buildings
 and troops. Troll blows and catapult shots knock enemies back.
 

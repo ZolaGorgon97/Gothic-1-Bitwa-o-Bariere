@@ -30,6 +30,8 @@ N=[
  ('ikony', 'icons', 'Symbole', 'значки', 'значки'),
  ('ikony budynków i map', 'building and map icons', 'Symbole für Gebäude und Karten', 'значки зданий и карт', 'значки будівель і карт'),
  ('portrety', 'portraits', 'Porträts', 'портреты', 'портрети'),
+ ('smugi i wybuchy', 'trails and blasts', 'Schweife und Explosionen', 'следы и взрывы', 'сліди та вибухи'),
+ ('chodzący Śniący', 'the walking Sleeper', 'der laufende Schläfer', 'идущий Спящий', 'Сплячий, що ходить'),
  ('archiwum moda', 'mod archive', 'Archiv der Mod', 'архив мода', 'архів мода'),
 ]
 try: J=int(os.environ.get('BOB_JEZ','0'))

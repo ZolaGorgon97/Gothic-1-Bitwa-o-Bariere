@@ -46,14 +46,26 @@ def bud(f,k):
         if k=='KOP': return put(ork(*O2),fit=640,x=-220,z=180)+put(G('MIN_LOB_STONE_V2_30'),s=.75,x=300,z=220)+heap(280,-280,420)+put(G('ORC_BROKENCART'),s=.9,x=-270,z=-380)
         if k=='MAG': return put(G('OW_FOCUSPLATTFORM'),fit=780)+put(ork(*O2),fit=430,y=85,z=70)+sk(-250,-160,60)+sk(250,-160,60)+put(G('ORC_FIREPLACE_V1'),s=1.3,y=85,z=-250)
 def g(n,s=1,x=0,z=0,yaw=0,y=0,fit=None): return put(G(n),s=s,x=x,z=z,yaw=deg(yaw),y=y,fit=fit)
+def odkr(t,y): return [x for x in t if x[0][:,1].mean()<y] # bez dachu: na pomoscie stoi trzech strzelcow
+def drabina(x,z,h,yaw=0,y=0,pochyl=.1): # drabina z gry, docieta skala do wysokosci pomostu; stoi z przodu wiezy (-z) i opiera sie o nia
+    import zenkit; v=zenkit.Vfs(); v.mount_disk('D:/Steam/steamapps/common/Gothic/Data/anims.VDF'); m=zenkit.Model.load(v.find('LADDER_10.MDL').data).mesh.attachments['BIP01 LADDER']; Q=np.array([(p.x,p.y,p.z) for p in m.positions],float); R=[]
+    for b in m.submeshes:
+        W=b.wedges
+        for t in b.triangles: w=[W[i] for i in t.wedges]; R.append((Q[[a.index for a in w]],np.array([(a.texture.x,a.texture.y) for a in w]),b.material.texture))
+    A=np.concatenate([t[0] for t in R]); o=np.argsort(np.ptp(A,0)); M=np.zeros((3,3)); M[o[2],1]=M[o[1],0]=M[o[0],2]=1 # najdluzszy bok w gore, najkrotszy w glab
+    if np.linalg.det(M)<0: M[o[0],2]=-1
+    R=[(p@M,u,t) for p,u,t in R]; A=np.concatenate([t[0] for t in R]); e=np.ptp(A,0)
+    mi=A.min(0); c=(A.min(0)+A.max(0))/2; sy=h/e[1]; sx=95/e[0]; o=[]
+    for p,u,t in R: q=(p-[c[0],mi[1],c[2]])*[sx,sy,sx]; q[:,2]-=(h-q[:,1])*pochyl; o.append((q,u,t))
+    a,b=math.cos(deg(yaw)),math.sin(deg(yaw)); M=np.array([[a,0,b],[0,1,0],[-b,0,a]]); return [(q@M.T+[x,y,z],u,t) for q,u,t in o]
 def nowe(f,k): # odmiany chat (B, C) i wieze straznicze, wszystko z modeli gry
     if k=='WIE':
-        if f==0: return g('OW_LOOKOUT',.66,0,0)+sum([g('OW_PALISSADE',x=x,z=z,yaw=a,fit=330) for x,z,a in((-150,-265,8),(-265,120,95),(165,262,185),(265,-110,275))],[])+g('OC_LOB_FLAG_SMALL',.95,-20,-215,0,430)
-        if f==1: return put(C('n_krata',ex='BROWNSTONE|SAND'),s=.29,yaw=0)+g('OW_LOOKOUT',.56,-15,20,0,185) # lita podstawa z bali Nowego Obozu
+        if f==0: return odkr(g('OW_LOOKOUT',.66,0,0),1000)+sum([g('OW_PALISSADE',x=x,z=z,yaw=a,fit=330) for x,z,a in((-150,-265,8),(-265,120,95),(165,262,185),(265,-110,275))],[])+g('OC_LOB_FLAG_SMALL',.95,-60,-215,0,430)+drabina(105,-190,850)
+        if f==1: return put(C('n_krata',ex='BROWNSTONE|SAND'),s=.29,yaw=0)+odkr(g('OW_LOOKOUT',.56,-15,20,0,185),1040)+drabina(-15,-165,660,0,255) # lita podstawa z bali Nowego Obozu
         if f==2:
             w=g('OW_LOOKOUT',.62); h=max(t[0][:,1].max() for t in w); w=[t for t in w if t[0][:,1].min()<h*.72]; h=h*.62/.8
-            return w+put(C('b_dom'),fit=560,yaw=deg(25),y=h*.8)+sum([g('PC_LOB_FIREBOWL',1.,a*235,-235) for a in(-1,1)],[])
-        return g('ORC_TOWER_V01',.72)+sum([g('ORC_SKULLSONSTAFF',2.,a*250,-290,a*20) for a in(-1,1)],[])+g('ORC_FIREPLACE_V1',1.,0,0,0,590)
+            return w+drabina(0,-172,800)+sum([g('PC_LOB_FIREBOWL',1.,a*235,-235) for a in(-1,1)],[])
+        return g('ORC_TOWER_V01',.72)+drabina(0,-262,590,pochyl=.14)+sum([g('ORC_SKULLSONSTAFF',2.,a*250,-290,a*20) for a in(-1,1)],[])
     B=k=='DOMB'
     if f==0: return g('MIN_LOB_SOLDIERSHUT',fit=640,yaw=70,z=60)+g('OC_BARREL_V1',1.2,-270,-270)+g('OC_BARREL_V1',1.2,-170,-310)+g('OC_SAECKE_01',1.3,230,-280) if B else g('OW_LONEHUT',fit=560,yaw=-75,x=-50,z=90)+g('OW_TUNNELCOVER',.75,190,-190,20)+g('OC_FIREWOOD_V1',fit=250,x=-230,z=-290)
     if f==1: return put(C('n_maly'),fit=740,yaw=deg(15)) if B else g('OW_PLANKHUTII',fit=700,yaw=110)+g('OC_SAECKE_02',1.3,-60,-60)

@@ -26,7 +26,7 @@ static bool wykonaj(World&W,int o,const Roz&r){
  if(!W.pl[o].alive)return 0;
  auto pkt=[&](V v){return V{std::max(1.f,std::min(W.S-1.f,v.x)),std::max(1.f,std::min(W.S-1.f,v.z))};};
  auto bud=[&](int i){return i>=0&&i<(int)W.B.size()&&W.B[i].on&&W.B[i].own==o;};
- std::vector<int>v;if(r.typ<=R_STOP)for(int x:r.u){Unit*u=W.gu(x);if(u&&u->own==o)v.push_back(x&0xFFF);}
+ std::vector<int>v;if(r.typ<=R_STOP)for(int x:r.u){Unit*u=W.gu(x);if(u&&u->own==o&&!u->dom)v.push_back(x&0xFFF);}
  switch(r.typ){
  case R_ROZKAZ:{if(v.empty()||(r.a!=MOVE&&r.a!=AMOVE&&r.a!=ATTACK))return 0;V p=pkt(r.p),c;int t=0,wl;float R;if(r.a==ATTACK){if(!W.tinfo(r.b,c,wl,R)||(wl>=0&&!W.wr(wl,o)))return 0;t=r.b;p=c;}W.rozkaz(v,r.a,p,t);return 1;}
  case R_SZYK:if(v.empty()||(r.a!=MOVE&&r.a!=AMOVE)||dist(r.p,r.q)<1)return 0;W.formacja(v,r.a,pkt(r.p),pkt(r.q));return 1;

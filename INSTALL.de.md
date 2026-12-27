@@ -14,7 +14,7 @@
 
 ## Installation
 
-1. Lade **[Bitwa-o-Bariere-4.0-instalator.exe](../../releases/download/v4.0/Bitwa-o-Bariere-4.0-instalator.exe)** herunter (33 MB).
+1. Lade **[Bitwa-o-Bariere-4.1-instalator.exe](../../releases/download/v4.1/Bitwa-o-Bariere-4.1-instalator.exe)** herunter (33 MB).
 2. Starte die Datei. Sie hat keine kostenpflichtige digitale Signatur, deshalb kann Windows vor einem unbekannten Herausgeber warnen. Wähle dann „Weitere Informationen“ und „Trotzdem ausführen“.
 3. Prüfe den Ordner von Gothic 1. Das Programm findet die Steam-Version selbst, und im Fenster kannst du die Sprache wählen.
 4. Klicke auf **Installieren** und warte. Die Mod wird aus deinem eigenen Spiel gebaut, das dauert einige Minuten.
@@ -30,7 +30,7 @@ Beim ersten Start richtet sich die Mod nach der Sprache von Windows. Ändern kan
 
 ## Aktualisieren und entfernen
 
-Eine neue Version installierst du genauso, ohne die alte zu entfernen. Das klappt auch über Version 3.7.1. Zum Entfernen startest du dieselbe Datei und klickst auf **Mod entfernen**, oder du nimmst die App-Liste in den Windows-Einstellungen. Gothic selbst und deine Spielstände bleiben unverändert.
+Nutze die Verknüpfung **Bitwa o Bariere - aktualizacja** auf dem Desktop: Sie sucht auf GitHub nach einer neueren Version und installiert sie, wenn du zustimmst. Version 4.0 und ältere haben sie nicht. Lade dafür **[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.1/Aktualizuj-Bitwa-o-Bariere.exe)** herunter und starte die Datei. Du kannst eine neue Version auch selbst über die alte installieren. Zum Entfernen startest du das Installationsprogramm erneut und klickst auf **Mod entfernen**, oder du nimmst die App-Liste in den Windows-Einstellungen. Gothic selbst und deine Spielstände bleiben unverändert.
 
 ## Wenn etwas nicht klappt
 

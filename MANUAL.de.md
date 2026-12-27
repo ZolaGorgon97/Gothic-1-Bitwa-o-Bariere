@@ -26,6 +26,7 @@ Zerstöre die Festungen aller Gegner. Du verlierst, wenn deine letzte Festung f�
 |---|---|
 | Linke Maustaste | Auswählen, auch mit einem Rahmen. Doppelklick wählt alle Einheiten dieses Typs |
 | Rechte Maustaste | Bewegen, angreifen oder Sammelpunkt eines Gebäudes setzen. Auf einem Symbol bricht sie Bau oder Ausbildung ab |
+| Umschalt + rechte Taste | gemeinsamer Sammelpunkt für alle Gebäude (bei ausgewähltem Gebäude) |
 | Rechte Taste gehalten | Linie ziehen: die Truppen stellen sich daran auf (mit Strg: Angriffsmarsch) |
 | `F` + linke Maustaste | Angriffsmarsch |
 | `G` | Halt |
@@ -92,11 +93,39 @@ Computer. Die Verteidigung gibt es online nicht.
 
 Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
 
+## Kampf
+
+- Höchstens 3 Gegner kämpfen im Nahkampf gegen einen Soldaten. Die anderen warten im Kreis oder suchen ein
+  anderes Ziel. Für Schützen, Magier und schießende Kreaturen gilt das nicht.
+- Krieger schlagen in Serien aus zwei oder drei Hieben und umkreisen dazwischen den Gegner.
+  Ein Treffer von der Seite macht 20% mehr Schaden, ein Treffer in den Rücken 50% mehr.
+- Soldaten parieren Hiebe mit der Waffe. Am besten können das Gomez, Lee, Elitewachen und Erzbarone.
+  Von der Seite gelingt es halb so oft, gegen Treffer in den Rücken nie.
+- Der Dämon verletzt alle in einem großen Umkreis und setzt sie 4 Sekunden lang in Brand.
+- Trupps im Nahkampf drängen gegeneinander, und der stärkere schiebt den schwächeren zurück.
+- Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm. Die Macht Feuerregen
+  deckt eine dreimal so große Fläche ab.
+- Ein Ring am Boden zeigt die Reichweite eines Flächenangriffs. Der Kreis unter einer Einheit hat die Farbe
+  ihres Spielers.
+
+## Bewohner und Wachen
+
+Rund um jedes Haus, jede Hütte und jede Jurte leben 3 bis 6 Krieger. Sie verteidigen die Umgebung, nehmen aber
+keine Befehle an und belegen keinen Platz im Limit. Gefallene werden nach einiger Zeit ersetzt.
+
+Auf jedem Wachturm stehen 3 Wachen, die auf Feinde schießen.
+
+Für 250 Erz und 100 Holz baust du einen Turm aus (Taste U): Ein Magier, Guru oder Schamane stellt sich dazu
+und trifft ganze Gruppen von Feinden.
+
+Den Schläfer umgeben Minecrawler, die von selbst patrouillieren und ihn verteidigen.
+
+Golems gehen zu dritt: Der steinerne hat 40% mehr Leben, der feurige verbrennt, der eisige verlangsamt Gegner.
+
 ## Katapult und Troll
 
 Das Katapult (Kaserne, 280 Erz und 260 Holz) schießt sehr weit und zerstört Gebäude, ist gegen Truppen aber
-schwach. Mit "Geschosse aus magischem Erz" (600 Erz, 250 Holz) trifft es auch Truppen und weckt manchmal
-einen Golem. Orks haben stattdessen den versklavten Troll (Hauptquartier, 520 Erz und 220 Holz): zäh, gut
+schwach. Mit "Geschosse aus magischem Erz" (600 Erz, 250 Holz) trifft es auch Truppen. Orks haben stattdessen den versklavten Troll (Hauptquartier, 520 Erz und 220 Holz): zäh, gut
 gegen Gebäude und Truppen. Trollhiebe und Katapultgeschosse stoßen Gegner zurück.
 
 ## Anführer der Fraktionen

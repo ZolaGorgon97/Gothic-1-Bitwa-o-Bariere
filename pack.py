@@ -6,7 +6,8 @@ base=lambda p:os.path.basename(p).upper()
 tex=[(base(p),rd(p)) for p in sorted(glob.glob(O+'*.TEX'))]
 mrm=[(base(p),rd(p)) for p in sorted(glob.glob(O+'*.MRM'))]
 src=[(base(p),rd(p)) for p in sorted(glob.glob(O+'RTS_*.3DS'))]
-tree=[('_WORK',[('DATA',[('MESHES',([('_COMPILED',mrm)] if mrm else [])+src+[('RTSWORLD.3DS',rd(O+'RTSWORLD.3DS'))]),('TEXTURES',[('_COMPILED',tex)])])])]
+ani=[(base(p),rd(p)) for p in sorted(glob.glob(O+'SLEEPER-*.MAN'))]; mds=[('SLEEPER.MDS',rd(O+'SLEEPER.MDS'))] if ani else []
+tree=[('_WORK',[('DATA',([('ANIMS',mds+[('_COMPILED',ani)])] if ani else [])+[('MESHES',([('_COMPILED',mrm)] if mrm else [])+src+[('RTSWORLD.3DS',rd(O+'RTSWORLD.3DS'))]),('TEXTURES',[('_COMPILED',tex)])])])]
 rows=[]; q=[(tree,None)]
 while q:
     lst,par=q.pop(0)

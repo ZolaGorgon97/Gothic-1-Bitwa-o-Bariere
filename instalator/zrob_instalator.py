@@ -1,10 +1,10 @@
 # zrob_instalator.py: robi plik exe z instalatorem, ktory sklada moda u gracza. W srodku nie ma plikow gry. Kod bierze z kopii na GitHub (bez wlasnych map).
 import os,re,shutil,subprocess,sys,tempfile,zipfile,zenkit
-R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='4.0'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
+R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='4.1'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
 B=T+'paczka/'; P=B+'program/'
 if os.path.isdir(B): shutil.rmtree(B)
 os.makedirs(P+'skrypty'); os.makedirs(P+'gotowe')
-for m in'wyt orkobj beben art mapa swiat bud teren zbiorka baner ikony ikonbud ikonpost czcionka tytul pack czesci gen kaw komnata modele obozy wyglad zamek modele38 ikony38'.split():
+for m in'wyt orkobj beben art mapa swiat bud teren zbiorka baner ikony ikonbud ikonpost czcionka tytul pack czesci gen kaw komnata modele obozy wyglad zamek modele38 ikony38 wiazki sniacy'.split():
     s=open(H+m+'.py',encoding='utf-8').read()
     open(P+'skrypty/'+m+'.py','w',encoding='utf-8').write(s)
 shutil.copy(T+'voby.py',P+'skrypty/'); shutil.copy(H+'src/plugin.cpp',P+'skrypty/')

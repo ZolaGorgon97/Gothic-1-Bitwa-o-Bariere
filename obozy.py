@@ -64,6 +64,30 @@ def widok(tr,yaw=-.7854,pit=.7): # bez scian odwroconych od kamery, jak w silnik
 def _kw(put,tr,obr,szer,pod,xz=(0,0)):
     from kaw import np as _n
     return put(tr,fit=szer,yaw=obr,y=0,base=pod,x=xz[0],z=xz[1])
+def dachy(tr): # w grze domy zaslanial strop jaskini: wnetrza dostaja sciany i stropy widoczne z zewnatrz, a domy magow dachy
+    DOM=re.compile('^NCODWAPUTZ|^NC.DWAROOF|^OMWAGREEN|^NCODWATILE'); R=list(tr)
+    for p,u,t in tr:
+        if DOM.search(t): n=np.cross(p[1]-p[0],p[2]-p[0]); n=n/(np.linalg.norm(n)+1e-6); R.append((p[[0,2,1]]+n*3,np.asarray(u)[[0,2,1]],'NCODWAROOF03.TGA' if t=='NCIDWAROOF01.TGA' and n[1]>.7 else t))
+    # domy Magow Wody: sciany z zielonego kamienia, bez stropu
+    Z=np.concatenate([x[0] for x in tr if x[2].startswith(('NCODWATILE','NCODWAPUTZORN'))])
+    for G in spojne([x for x in tr if x[2].startswith('NCODFLKACHELN')]):
+        q=np.concatenate([x[0] for x in G]); a,b=q.min(0),q.max(0); w=Z[(Z[:,0]>a[0]-120)&(Z[:,0]<b[0]+120)&(Z[:,2]>a[2]-120)&(Z[:,2]<b[2]+120)&(Z[:,1]>a[1]-50)&(Z[:,1]<a[1]+1500)]
+        if len(w)<6 or np.ptp(w[:,1])<300 or min(b[0]-a[0],b[2]-a[2])<150: continue
+        a,b=w.min(0),w.max(0); z=sorted(set(map(tuple,np.round(w[:,[0,2]]).tolist())))
+        def pol(L):
+            h=[]
+            for v in L:
+                while len(h)>1 and (h[-1][0]-h[-2][0])*(v[1]-h[-2][1])-(h[-1][1]-h[-2][1])*(v[0]-h[-2][0])<=0: h.pop()
+                h.append(v)
+            return h[:-1]
+        H=np.array(pol(z)+pol(z[::-1])); c=H.mean(0); H=c+(H-c)*1.1; y=b[1]+5; s=np.array([c[0],y+min(420.,.4*min(b[0]-a[0],b[2]-a[2])),c[1]]); dl=0.
+        for i in range(len(H)):
+            e,f=H[i],H[(i+1)%len(H)]; w=float(np.hypot(*(f-e))); v=float(np.hypot(*((e+f)/2-c)))
+            t=np.array([[e[0],y,e[1]],[f[0],y,f[1]],s]); u=np.array([[dl/500,v/500],[(dl+w)/500,v/500],[(dl+w/2)/500,0]]); dl+=w
+            u=.16+.68*(t[:,[0,2]]-H.min(0))/(H.max(0)-H.min(0)) # sam srodek tekstury, bez bialej ramki
+            if np.cross(t[1]-t[0],t[2]-t[0])[1]>0: t,u=t[[0,2,1]],u[[0,2,1]]
+            R+=[(t,u,'NCODWAROOF02.TGA'),(t[[0,2,1]],u[[0,2,1]],'NCODWAROOF02.TGA')]
+    return R
 def nowy(put,G,F,r=4300,sr=(-55700,4200),pokaz=0): # cala jaskinia: tarasy chat, wykop posrodku, brama w glebi; przod = wejscie
     k=krag(sr[0],sr[1],r); n=klip(wyb(sr[0],sr[1],r+300,1000,5200,'^OW|GRAS|TUNNEL'),k)
     pl=float(np.median(np.concatenate([t[0] for t in n if 'SAND' in t[2]])[:,1])) # poziom piasku przy wejsciu
@@ -73,6 +97,7 @@ def nowy(put,G,F,r=4300,sr=(-55700,4200),pokaz=0): # cala jaskinia: tarasy chat,
     n=[(np.stack([p[:,0],np.where(p[:,1]<pl,pl-(pl-p[:,1])*.35,p[:,1]),p[:,2]],1),u,t) for p,u,t in n] # plytszy wykop = nizsza podstawa
     dol=min(float(np.concatenate([t[0] for t in n])[:,1].min()),pl-250)-20
     n+=cokol(n,k,dol,'NCODWADARKROCK01.TGA',sr)+put(G('NC_OREHEAP'),x=-56287,z=3513,y=dol+25) # kopa rudy magow wody w wykopie
+    n=dachy(n)
     return _kw(put,n,2.356+.7854,F,dol+20)
 def swiatynia(put,G,F,sr=(48450,-3900),r=4000,prog=-1990.,sc=.3): # caly dziedziniec swiatyni: schody i portal w skale, slupy z misami, krag, kamienne bloki
     import pickle

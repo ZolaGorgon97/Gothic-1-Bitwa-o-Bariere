@@ -15,4 +15,5 @@ def zbuduj(wy,zas):
 RM=[(R+a,'readme_%s.txt'%k) for k,a in(('pl','CZYTAJ_TO.txt'),('en','READ_ME.txt'),('de','READ_ME.de.txt'),('ru','READ_ME.ru.txt'),('uk','READ_ME.uk.txt'))]
 if len(sys.argv)>4: RM=[(os.path.join(sys.argv[4],f),f) for f in os.listdir(sys.argv[4]) if f.endswith('.txt')]
 zbuduj(D+'usun.exe',[(T+'teksty.txt','teksty.txt')]); zbuduj(WY,[(T+'teksty.txt','teksty.txt'),(PACZKA,'paczka.zip'),(D+'usun.exe','usun.exe')]+RM)
+shutil.copy(D+'usun.exe',os.path.dirname(os.path.abspath(WY))+'/Aktualizuj-Bitwa-o-Bariere.exe') # aktualizator do osobnego pobrania
 shutil.rmtree(D); print(WY,round(os.path.getsize(WY)/1e6,1),'MB')

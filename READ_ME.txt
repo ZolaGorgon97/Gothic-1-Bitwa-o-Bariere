@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 4.0 "Xardas' Tower"
+Version 4.1
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -15,6 +15,10 @@ To remove the mod use the same setup ("Remove mod"), the app list in Windows Set
 STARTING THE GAME
 Use the "Bitwa o Bariere" shortcut on your desktop. If it is not there, run "Bitwa o Bariere.bat"
 in the game folder.
+
+UPDATING
+The "Bitwa o Bariere - aktualizacja" shortcut on the desktop checks GitHub for a newer version. Click "Update"
+and it downloads the installer, verifies it and starts it. Your settings, own maps and music are kept.
 
 LANGUAGE
 Options, the "Language" row: English, German, Russian, Ukrainian and Polish. On first launch the mod
@@ -68,9 +72,30 @@ Ore barons and elites    mages and golems
 Golems, catapults, trolls  buildings
 Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
 
+COMBAT
+- At most 3 enemies can fight one soldier hand to hand. The others wait around them or look for another target.
+  This does not limit archers, mages and creatures that shoot.
+- Warriors strike in series of two or three blows and circle their opponent in between.
+  A hit from the side deals 20% more damage, a hit from behind 50% more.
+- Soldiers parry blows with their weapons. Gomez, Lee, elite guards and ore barons are the best at it.
+  Parrying works half as often from the side and never against a hit from behind.
+- The demon hurts everyone in a large area and sets them on fire for 4 seconds.
+- Squads in melee push against each other, and the stronger one drives the weaker one back.
+- The Sleeper takes turns taking over troops and hurling a firestorm with his head. The Rain of Fire power covers
+  three times the area.
+- A ring on the ground shows the reach of an area attack. The circle under a unit has its player's colour.
+
+RESIDENTS AND GUARDS
+3 to 6 warriors live around every house, hut and yurt. They defend the area, but you cannot give them orders
+and they take no room in the population limit. The fallen are replaced after a while.
+Every watchtower has 3 guards who shoot at enemies.
+For 250 ore and 100 wood you can upgrade a tower (U key): a mage, guru or shaman joins the guards
+and strikes whole groups of enemies.
+The Sleeper is surrounded by crawlers that patrol and defend him on their own.
+
 CATAPULT AND TROLL
 The catapult (barracks, 280 ore and 260 wood) shoots very far and breaks buildings, but is weak against troops.
-The "Magic Ore Shot" upgrade (600 ore, 250 wood) lets it hurt troops too and sometimes wakes a golem.
+The "Magic Ore Shot" upgrade (600 ore, 250 wood) lets it hurt troops too.
 Orcs have the enslaved troll instead (headquarters, 520 ore and 220 wood): tough, good against buildings
 and troops. Troll blows and catapult shots knock enemies back.
 
@@ -107,6 +132,7 @@ The line under a bar has the player's color.
 CONTROLS
 Left button              select, drag a box, double-click = all units of that type
 Right button             move, attack, rally point of a building
+Shift + right button     shared rally point for all your buildings (with a building selected)
 Right button held        draw a line: the troops form up along it (with Ctrl: attack march)
 F + left button          attack move (on a tree: troops cut it down, you get no wood)
 M                        music on/off
@@ -131,17 +157,18 @@ F1 - F7                  powers (bar on the left), then left-click a place
 
 SQUADS
 Barracks and the mage tower train whole squads. The number next to the name is their size:
-infantry 15, archers 12, guards 10, beasts 9, ore barons and mages 6. Golems and heroes are alone.
+infantry 15, archers 12, guards 10, beasts 9, ore barons and mages 6. Heroes are alone.
+Golems walk in threes: the stone one has 40% more health, the fire one burns enemies, the ice one slows them.
 There are fewer orcs: 9 scouts, 7 crossbowmen, 6 warriors, 5 hounds, 4 elite orcs and 4 shamans.
-In return each of them is almost 2 times stronger and has 62% more health.
+In return each of them is 1.7 times stronger and has 40% more health.
 The Swamp Camp has the largest squads: 22 novices, 17 archers, 15 templars, 13 wolves,
-9 templar masters and 9 gurus. A single warrior is 13% weaker, though.
+9 templar masters and 9 gurus. A single warrior is 14% weaker, though.
 A squad stands and marches in even rows. A leader with the faction banner goes first, has twice
 the health and hits harder. When the leader falls, another soldier picks up the banner.
 Mages, gurus and shamans heal on their own: about every 8 s each heals the most badly wounded
 ally nearby.
 Near buildings and trees a squad looks for room for the whole formation and narrows if needed.
-New Camp squads hit 46% harder but have 35% less health.
+New Camp squads hit 47% harder but have 33% less health.
 Clicking one soldier selects the whole squad. Several squads line up side by side, with archers
 and mages behind the infantry. The bar above the banner shows the health of the whole squad.
 
