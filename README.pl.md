@@ -16,6 +16,8 @@ Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych 
 
 Pokazany w nim edytor map działa tylko wtedy, gdy [budujesz moda z kodu](BUDOWANIE.md). W instalatorze go nie ma.
 
+**[Jak grać na multi przez Radmin VPN](https://youtu.be/etsJP4EvXdA)** (poradnik wideo, 75 sekund, po angielsku)
+
 **[Instalacja](#instalacja)** · **[Instrukcja gry](INSTRUKCJA.md)** · **[Lista zmian](../../releases)**
 
 > W repozytorium i w instalatorze **nie ma plików gry**. Modele, tekstury, nagrania i muzykę mod bierze z Twojej

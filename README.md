@@ -16,6 +16,8 @@ or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
 The map editor shown in it works only when you [build the mod from source](BUILDING.md). The installer does not include it.
 
+**[How to play multiplayer with Radmin VPN](https://youtu.be/etsJP4EvXdA)** (video guide, 75 seconds)
+
 **[Installation](#installation)** · **[Game manual](MANUAL.md)** · **[Changelog](../../releases)**
 
 > Neither the repository nor the installer contains **any game files**. The mod takes models, textures, recordings
