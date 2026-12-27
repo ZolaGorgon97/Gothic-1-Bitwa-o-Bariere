@@ -1,0 +1,122 @@
+// ==========================================================================
+// Stan wtyczki
+// Ustawienia meczu, zaznaczenie, kamera, klawisze i mgła wojny.
+// ==========================================================================
+
+static World W;
+static bool active = 0, inited = 0;
+static int mode = 0;  // 0 menu 1 gra 2 pauza 3 koniec
+static int me = 0;
+static net::Sesja S;  /* gra sieciowa */
+// kazdy rozkaz gracza idzie tedy
+static bool zlec(const net::Roz&r) {
+    if (S.mecz) {
+        S.rozkaz(r);
+        return 1;
+    }
+    return net::wykonaj(W, me, r);
+}
+
+static bool zlecA(int typ, int a = 0, int b = 0, int c = 0, V p = V{}) {
+    net::Roz r;
+    r.typ = typ;
+    r.a = a;
+    r.b = b;
+    r.c = c;
+    r.p = p;
+    return zlec(r);
+}
+
+static int OX() {return W.map*60000;}
+static float SCX = 10000, SCZ = 10000, zoom = 2300;
+static int VW = 1366, VH = 768;
+static V3 cp, cr, cu, ca;
+static float K = 1, KB = 1, KH = 1;
+static int gUi = 60;  /* KB: menu, KH: panel i pasek mocy wedlug suwaka */
+struct UV {
+    const char*zach = 0;
+    float zT = 1;
+    void*kat = 0, *ram = 0;
+    int zbr = 0;
+    void*npc = 0;
+    void*ban = 0;
+    int wy = -1;
+    int gen = -1;
+    int an = -1;
+    int pre = 0;
+    int kf = -1;
+    float t = 0;
+    bool dead = 0;
+    float dt = 0;
+    V p{};
+    float dir = 0;
+    float sp = 0, hold = 0, lf = -1, run = 0;
+    bool fores = 0;
+    float chk = 0, zle = 0;
+    int cs = 0, krS = 0;
+    float kr = 0;
+};
+
+static int zleN = 0, zleSt = 0;
+static float zleMax = 0;
+static bool STARE = 0;
+static UV uv[4100];
+struct BV {
+    float h = 0;
+    void*v = 0;
+    bool up = 0;
+    void*cz[3] = {0, 0, 0};
+    void*flag = 0;
+    void*fire[3] = {0, 0, 0};
+    int gen = -1;
+    bool seen = 0;
+    int wl = -1;
+    void*str[4] = {0, 0, 0, 0};
+    int stP = 0, stM = 0;
+    float stT[4] = {0, 0, 0, 0}, stD[4] = {.8f, 2.9f, 5.f, 3.93f};
+    int stF[4] = {0, 0, 0, 0};
+    float stC[4] = {0, 0, 0, 0};
+};
+
+static BV bv[600];
+static std::vector<void*>ov;
+struct TreeV{void*v = 0; int gen = 0; float fall = -1; bool dirty = 0;};
+static std::vector<TreeV>tv;
+struct Corpse{void*npc; float t;};
+static std::vector<Corpse>corpses;
+struct Sel{int r;};
+static std::vector<int>sel;
+static std::vector<int>grp[10];
+struct Msg{std::string s; float t; unsigned c;};
+static std::vector<Msg>msgs;
+struct Fx{V p; float t; unsigned c; float r;};
+static std::vector<Fx>fx;
+static int mx = 0, my = 0, wheel = 0;
+static bool lb = 0, rb = 0, plb = 0, prb = 0, drag = 0;
+static int dx0, dy0;
+static bool placing = 0, amoveMode = 0;
+static int tab = 0;
+static int mapSel = 0, facSel = 0, diffSel = 1, enemySel[7] = {3, 1, 2, 0, 3, 1, 2};
+static bool keyD[256], keyP[256];
+static bool cfgAuto = 0, cfgSpec = 0;
+static int cfgMap = 0, cfgFac = 0, cfgWalka = 0;
+static float cfgSpeed = 1;
+static double fps = 0;
+static float atkMsg = 0;
+static V atkP{};
+static bool atkB = 0;  // mgla wojny: co widzi gracz (w trybie widza wszystko)
+static bool widac(V p) {return cfgSpec || cfgWalka == 41 || cfgWalka == 37 || W.fogAt(p) == 2;}
+static bool odkryte(V p) {return cfgSpec || cfgWalka == 41 || cfgWalka == 37 || W.fogAt(p)>0;}
+static bool widU(const Unit&u) {return u.own == me || widac(u.p);}
+static bool widB(size_t i) {
+    const Bld&b = W.B[i];
+    return b.own == me || cfgSpec || (i<600 && bv[i].seen && bv[i].gen == b.gen);
+}
+
+static int ufac(const Unit&u) {return u.wyg >= 0 ? u.wyg : W.pl[u.own].fac;}
+static int mocS = -1;
+static float trzes = 0, blysk = 0;  // wybrana moc; drganie kamery
+static bool conO = 0;
+static std::string conT, conH;
+static std::vector<std::string>conL;
+static bool hit(int k) {return keyD[k] && !keyP[k];}

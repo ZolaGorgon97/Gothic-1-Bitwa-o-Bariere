@@ -1,0 +1,801 @@
+// ==========================================================================
+// Widok jednostek i budynków
+// Co klatkę przenosi stan zasad gry na modele: ruch, walka, ozdoby, harpie, efekty.
+// ==========================================================================
+
+// katapulta: podwozie i osobne ramie, ktore wyrzuca glaz i wolno wraca
+// modele ozdob z gry (RTS_BEZ: krzak z fioletowymi kisciami z plikow gry) i podniesienie, gdy srodek modelu jest nad jego spodem
+static void kataV(size_t i, Unit&u, UV&v, float dt) {
+    bool wid = widU(u);
+    int ox = OX();
+    if (!v.kat) {
+        if (!wid) return;
+        char n[24];
+        sprintf(n, "RTS_KAT%d.3DS", std::min(ufac(u), 2));
+        v = UV();
+        v.gen = u.gen;
+        v.p = u.p;
+        v.dir = u.dir;
+        v.kat = vob(n, ox+u.p.x, -4000, u.p.z, 0);
+        v.ram = vob("RTS_RAM.3DS", ox+u.p.x, -4000, u.p.z, 0);
+    }
+    float k = 1-expf(-dt*9);
+    v.p.x += (u.p.x-v.p.x)*k;
+    v.p.z += (u.p.z-v.p.z)*k;
+    float d = u.dir-v.dir;
+    while (d>3.1416f) d -= 6.2832f;
+    while (d<-3.1416f) d += 6.2832f;
+    v.dir += d*(1-expf(-dt*3.5f));
+    const float S = 1.5f;
+    float y = (wid ? 0 : -4000)+(u.moving ? 2.5f*sinf(GetTickCount()*.02f+i) : 0), t = UD[KATA].cd-u.cd,
+        a = u.cd <= 0 || t<0 ? -1.12f : t<.16f ? -1.12f+1.45f*t/.16f : t<.6f ? .33f
+        : std::max(-1.12f, .33f-1.45f*(t-.6f)/2.8f);
+    setPos(v.kat, ox+v.p.x, y, v.p.z, v.dir, S);
+    float X = v.p.x+sinf(v.dir)*10*S, Z = v.p.z+cosf(v.dir)*10*S;
+    tilt(v.ram, ox+X, y+75*S+wys(ox+v.p.x, v.p.z)-wys(ox+X, Z), Z, v.dir, S, a, v.dir);
+}
+
+static const struct {
+    const char*m;
+    float y;
+}OZM[23] = {{"OW_LOB_BUSH_V1", 0}, {"OW_LOB_BUSH_V7", 0}, {"OW_LOB_BUSH_V2", 0}, {"OW_BUSHES_01", 0}, {"RTS_BEZ", 0},
+    {"OW_LOB_BUSH_V8", 4}, {"OW_LOB_BUSH_V2", 0}, {"OW_LOB_BUSH_REED_V1", 0}, {"MIN_LOB_COUPLESTONES", 60},
+    {"OW_LOB_TREE_DESTROYED_V2", 0}, {"OW_LOB_TREE_ROOT_V2", 70}, {"ORC_SKELETON_V2", 16},
+    {"OC_BARRELS_STRUBBELIG", 52}, {"OW_LOB_FENCE_V1", 0}, {"ORC_BROKENCART", 150}, {"OC_FIREWOOD_V2", 0},
+    {"ITFO_PLANTS_HERB_03", 0}, {"ITFO_PLANTS_SERAPHIS_01", 1}, {0, 0}, {0, 0}, {"MIN_LOB_SOLDIERSHUT", 0},
+    {"OW_PLANKHUTII", 60}, {"OW_BROKENHUT", 235}};
+
+// harpie: kraza nad cala mapa jak ptaki; nie sa jednostkami, wiec nikt ich nie atakuje
+static void ozdobyV(float dt) {
+    static float t = 0;
+    if (ozV.size() != W.OZ.size()) {
+        for (auto&o : ozV) rmVob(o.v);
+        ozV.assign(W.OZ.size(), OzV());
+        t = 0;
+        for (size_t i = 0; i<W.OZ.size(); i++) {
+            auto&o = W.OZ[i];
+            if (!OZM[o.t].m) continue;
+            char n[48];
+            sprintf(n, "%s.3DS", OZM[o.t].m);
+            ozV[i].v = vob(n, OX()+o.p.x, OZM[o.t].y*o.sc, o.p.z, o.dir, o.sc);
+            ozV[i].y = wys(OX()+o.p.x, o.p.z);
+        }
+    }
+    if ((t -= dt)>0) return;
+    t = .4f;
+    for (size_t i = 0; i<ozV.size(); i++) {
+        auto&v = ozV[i];
+        if (!v.v || v.off) continue;
+        auto&o = W.OZ[i];
+        for (auto&b : W.B)
+            if (b.on && o.t<World::OZ_CHATA && dist(b.p, o.p)<BD[b.type].size*130+90) {
+                v.off = 1;
+                rmVob(v.v);
+                break;
+            }
+        if (v.off) continue;
+        float y = wys(OX()+o.p.x, o.p.z);
+        if (fabsf(y-v.y)>3) v.y = y, setPos(v.v, OX()+o.p.x, OZM[o.t].y*o.sc, o.p.z, o.dir, o.sc);
+    }
+}
+
+static void harpie(float dt) {
+    auto los = [](float a, float b) {return a+(b-a)*(rand()/(float)RAND_MAX);};
+    if (HA.empty()) {
+        int n = std::max(4, std::min(12, W.S/2600));
+        for (int i = 0; i<n; i++) {
+            Harpia h;
+            h.p = {los(.05f, .95f)*W.S, los(.05f, .95f)*W.S};
+            if (TST && cfgWalka == 37) h.p = {SCX+los(-900, 900), SCZ+los(-700, 700)};
+            h.cel = {los(.05f, .95f)*W.S, los(.05f, .95f)*W.S};
+            if (TST && cfgWalka == 37) h.cel = {SCX, SCZ};
+            h.dir = los(0, 6.28f);
+            h.ob = los(0, 6.28f);
+            h.y = los(520, 820);
+            h.gl = los(4, 40);
+            int wm;
+            h.n = mkNpc(0, HARP, OX()+h.p.x, h.p.z, h.dir, &wm);
+            if (h.n) HA.push_back(h);
+        }
+        if (HA.empty()) HA.push_back(Harpia());
+    }
+    for (auto&h : HA) {
+        if (!h.n) continue;
+        float o = dist(h.p, h.cel);
+        if (o<700 && !(TST && cfgWalka == 37)) h.cel = {los(.04f, .96f)*W.S, los(.04f, .96f)*W.S};
+        h.ob += dt*.5f;
+        float d = atan2f(h.cel.x-h.p.x, h.cel.z-h.p.z)+.9f*sinf(h.ob*.7f)-h.dir;
+        while (d>3.1416f) d -= 6.2832f;
+        while (d<-3.1416f) d += 6.2832f;
+        h.dir += std::max(-.75f, std::min(.75f, d))*dt;
+        h.p.x += sinf(h.dir)*430*dt;
+        h.p.z += cosf(h.dir)*430*dt;
+        h.p.x = std::max(100.f, std::min(W.S-100.f, h.p.x));
+        h.p.z = std::max(100.f, std::min(W.S-100.f, h.p.z));
+        if ((h.chk -= dt) <= 0) {
+            h.chk = .6f;
+            if (!isAni(h.n, "S_FISTRUNL")) ani(h.n, "S_FISTRUNL");
+        }
+        if (void*m = model(h.n))
+            for (int c = 0, ile = std::min(6, F(m, 0x34, int)); c<ile; c++)
+                if (void*a = F(m, 0x38+4*c, void*))
+                    if (void*pr = F(a, 0, void*)) F(pr, 0xE0, u8) &= ~0x10;
+        bool wi = odkryte(h.p);
+        setPos(h.n, OX()+h.p.x, wi ? h.y+70*sinf(h.ob*1.3f) : -4000, h.p.z, h.dir);
+        if ((h.gl -= dt) <= 0) {
+            h.gl = los(25, 70);
+            if (wi && dist(h.p, {SCX, SCZ})<zoom) snd("HAR_AMBIENT", h.p, .35f);
+        }
+    }
+}
+
+static void syncScene(float dt) {
+    int ox = OX();
+    ozdobyV(dt);
+    harpie(dt);  // fale i blyskawice Bariery
+    if (wodV) {
+        DWORD n = GetTickCount();
+        static DWORD nx[3] = {};
+        static bool on[3] = {};
+        for (int k = 1; k<3; k++)
+            if (n>nx[k]) {
+                on[k] = !on[k];
+                nx[k] = n+(on[k] ? 90+rand()%260 : 500+rand()%2600);
+                setPos(barV[k], ox, on[k] ? 0 : -6000, 0, 0);
+            }
+    }
+    for (size_t i = 0; i<W.U.size() && i<4100; i++) {
+        Unit&u = W.U[i];
+        UV&v = uv[i];
+        if (v.kat && (!u.on || v.gen != u.gen || u.type != KATA)) {
+            V q = v.p;
+            rmVob(v.kat);
+            rmVob(v.ram);
+            v = UV();
+            pfx("STOMPERDUST", q, 40, 2);
+            pfx("CPFX_WOOD", q, 90, 1.5f);
+            pfx("FIRE_SMOKE", q, 30, 3);
+        }
+        if (v.npc && (!u.on || v.gen != u.gen)) {
+            ani(v.npc, "T_DEADB");
+            corpses.push_back({v.npc, 6});
+            rmVob(v.ban);
+            v = UV();
+        }
+        if (!u.on) continue;
+        if (u.type == KATA) {
+            kataV(i, u, v, dt);
+            continue;
+        }
+        bool wid = widU(u);
+        int zb = u.type == HERO0 ? W.upMa(u.own, UP_RUNY)+2*W.upMa(u.own, UP_URI) : 0;
+        if (v.npc && zb != v.zbr) {
+            rmVob(v.npc);
+            v = UV();
+        }
+        upW = zb;
+        if (!v.npc && !wid) continue;
+        if (v.npc && v.fores != u.fores) {
+            rmVob(v.npc);
+            rmVob(v.ban);
+            v = UV();
+        }
+        if (!v.npc) {
+            v.fores = u.fores;
+            v.zbr = zb;
+            v.npc = mkNpc(ufac(u), u.fores ? -1 : wygT(u), ox+u.p.x, u.p.z, u.dir, &v.pre, u.kto,
+                u.od || u.type == GOLEM ? u.wz : (int)i*3+u.gen);
+            if (v.pre == 6 && ufac(u) == 3) v.pre = 8;
+            v.gen = u.gen;
+            v.p = u.p;
+            v.dir = u.dir;
+            v.an = -1;
+            if (!v.npc) continue;
+        }
+        float k = 1-expf(-dt*11);
+        V op = v.p;
+        v.p.x += (u.p.x-v.p.x)*k;
+        v.p.z += (u.p.z-v.p.z)*k;
+        float stp = dist(op, v.p);
+        v.sp += (stp/std::max(dt, .001f)-v.sp)*(1-expf(-dt*9));
+        float d = u.dir-v.dir;
+        while (d>3.1416f) d -= 6.2832f;
+        while (d<-3.1416f) d += 6.2832f;
+        // wysokosc z kosci stop, na biezaco; szczyt z ostatniej chwili, zeby bieg nie wbijal postaci w ziemie
+        v.dir += d*(1-expf(-dt*8));
+        static float off[4100];
+        if (v.t <= 0 || (wid && ((GetTickCount()>>4)+i)%4 == 0)) {
+            float k = kosc(v.npc), n;
+            if (u.type == DEMON) {
+                void*m = model(v.npc);
+                n = m && F(m, 0xE8, float)<-10 && F(m, 0xE8, float)>-400 ? -F(m, 0xE8, float) : 150;
+            } else n = k>-400 && k<-10 ? -k+4*usc(u.type) : 100;
+            if (v.t <= 0) off[i] = n, v.t = 1;
+            else off[i] = n>off[i] ? std::min(n, off[i]+20) : std::max(n, off[i]-2.5f);
+        }
+        // baner na plecach dowodcy, kolysze sie w marszu
+        setPos(v.npc, ox+v.p.x, off[i]-(wid ? 0 : 4000), v.p.z, v.dir);
+        if (u.dow) {
+            if (!v.ban) {
+                char b[32];
+                sprintf(b, u.own<GRM ? "RTS_BAN%dK%d.3DS" : "RTS_BAN%d.3DS", ufac(u), u.own<GRM ? kolG[u.own] : 0);
+                v.ban = vob(b, ox+v.p.x, -4000, v.p.z, v.dir);
+            }
+            float kr = std::min(1.f, v.sp/300), y = wid ? -6+7*kr*sinf(GetTickCount()*.012f+i) : -4000;
+            setPos(v.ban, ox+v.p.x, y, v.p.z, v.dir+.05f*kr*sinf(GetTickCount()*.006f+i), 1.2f);
+        } else if (v.ban) rmVob(v.ban);
+        bool sp = World::spokoj(u);
+        bool work = (u.ord == GORE || u.ord == GWOOD || u.ord == PLANT) && u.atk>0 && !u.moving;
+        bool mv;
+        if (STARE) {
+            if (u.moving) v.hold = .18f;
+            else v.hold -= dt;
+            mv = u.moving || (v.hold>0 && u.atk <= 0 && v.sp>60);
+        } else {
+            if (u.moving) v.hold = .4f;
+            else v.hold -= dt;
+            mv = v.an == 1 ? (v.sp>70 && v.hold>0 && (u.moving || u.atk <= 0)) : (u.moving && v.sp>100);
+        }  // bieg tylko przy faktycznym ruchu; zablokowany w tloku stoi
+        if (sp) mv = u.moving || (v.an == 4 && v.sp>25 && v.hold>0);
+        if (u.okr || u.blok>0) mv = 0;
+        int w = mv ? (sp || u.type == WAZ ? 4 : 1) : u.blok>0 ? 5 : (u.atk>0 ? (work ? 3 : 2) : 0);
+        if (u.okr) v.kr = .15f, v.krS = u.okr;
+        else v.kr -= dt;
+        if (w == 0 && v.kr>0) w = v.krS>0 ? 6 : 7;
+        v.cs = u.cios;
+        bool re = w == 2 && u.atk>v.dt+.01f;
+        v.dt = u.atk;
+        if ((w == 3 || w == 0) && v.an == w) {
+            static float chk[4100];
+            chk[i] -= dt;
+            if (chk[i] <= 0) {
+                chk[i] = 1.2f;
+                re = 1;
+            }
+        }
+        if (w>5 && v.an == w) {
+            static float c3[4100];
+            if ((c3[i] -= dt) <= 0) {
+                c3[i] = .25f;
+                char b[32];
+                sprintf(b, "T_%sRUNSTRAFE%c", PRE[v.pre], w == 6 ? 'L' : 'R');
+                re = !isAni(v.npc, b);
+            }
+        }
+        if (w == 1 && v.an == 1) {
+            static float ch2[4100];
+            ch2[i] -= dt;
+            if (ch2[i] <= 0) {
+                ch2[i] = .8f;
+                char b[32];
+                anBg(b, v.pre);
+                re = !isAni(v.npc, b);
+            }
+        }
+        // spokojne stworzenie: skubie trawe, drapie sie, weszy, spi
+        if (i<4100 && u.type == SNI && !mv && (sniC[i]>0 || (u.tgt && u.cd<.5f && u.cd>.05f && v.an != 12))) {
+            if (sniC[i]>0) {
+                sniC[i] -= dt;
+                if (v.an != 13) ani(v.npc, "T_SLECAST"), v.an = 13;
+                if (sniC[i] <= 0) v.an = -1;
+            } else if (u.cios || u.tgt>>28 == 2) {
+                const char*a = "S_FISTATTACK";
+                ani(v.npc, a);
+                if (TST) lg("Sniacy %s gra=%d", a, isAni(v.npc, a));
+                v.an = 12;
+            }
+            if (v.an >= 12) v.run = 0, v.lf = -1;
+        } else if (i<4100 && u.type == SNI && !mv && v.an >= 12 && (u.atk>0 || u.cd<.5f)) {}
+        else if (i<4100 && v.pre == 7 && !mv && u.type != SNI && ((u.tgt && u.kom) || u.atk>0 || leczL[i]
+            || stz[i].f == 5)) {
+            Strz&s = stz[i];
+            if (s.gen != u.gen) s = Strz(), s.gen = u.gen;
+            static float pc[4100];
+            bool nw = u.cd<.2f && pc[i] >= .2f && u.tgt && u.kom;
+            pc[i] = u.cd;
+            if (re && !leczL[i] && s.f != 2 && s.f != 3) nw = 1;
+            czaruj(v.npc, ufac(u) == 3, s, nw, leczL[i], dt);
+            leczL[i] = 0;
+            v.an = 2;
+            v.run = 0;
+            v.lf = -1;
+        } else if (i<4100 && u.type == ARCH && (v.pre == 5 || v.pre == 6 || v.pre == 8) && !mv
+            && ((u.tgt && u.kom) || u.atk>0)) {
+            Strz&s = stz[i];
+            if (s.gen != u.gen) s = Strz(), s.gen = u.gen;
+            strzal(v.npc, v.pre, s, re, dt);
+            v.an = 2;
+            v.run = 0;
+            v.lf = -1;
+        } else if (i<4100 && (u.type == ARCH || v.pre == 7) && stz[i].f) {
+            stz[i].f = 0;
+            v.an = -1;
+            animate(v, w == 2 ? 0 : w, wygT(u), 1);
+        } else if (w == 3 && u.type == WORK && !u.fores && u.ord != PLANT) {
+            int f = u.work<W.RUDT*.4f ? 0 : 1;
+            v.an = 3;
+            v.run = 0;
+            v.lf = -1;  // zamach zgrany z uderzeniem: ludzie oburacz, orkowie znad glowy jedna reka, jak w Gothicu
+            if (f != v.kf) {
+                v.kf = f;
+                if (f) ani(v.npc, rand()&1 ? "T_2HATTACKL" : "T_2HATTACKR");
+            }
+        } else {
+            if (v.pre != 8 || w != 2) v.kf = -1;
+            animate(v, w, wygT(u), re && w != 0);
+            if (v.pre == 8 && w == 2) {
+                if (re || v.kf<0) v.kf = 0;
+                if (!v.kf && u.atk<.6f) v.kf = 1, ani(v.npc, "T_CBOWRELOAD");
+            }
+        }  // strzal, potem naciaganie kuszy
+        // animacje z flaga "bezczynnosc" silnik zamraza z dala od kamery (nogi zastygaly w pol kroku), wiec zdejmujemy flage
+        if (sp && w == 0 && v.an == 0 && dziki(u.type)) {
+            static const char*Z[9][4] = {{"R_SCRATCH", "R_HOWL", "T_STAND_2_EAT", "R_SCRATCH"},
+                {"T_STAND_2_EAT", "T_STAND_2_EAT", "T_STAND_2_EAT", "R_PICKFLY"},
+                {"T_DIG", "T_SNIFF", "R_SCRATCH", "T_DIG"}, {"T_STAND_2_EAT", "T_STAND_2_SLEEP", "T_PERCEPTION",
+                "T_STAND_2_EAT"}, {"R_CLEAN", "T_STAND_2_EAT", "R_HAPPY", "R_CLEAN"},
+                {"R_SCRATCHFLOOR", "R_SNIFF", "R_SCRATCH", "R_SNIFF"}, {"T_STAND_2_SLEEP", "R_SCRATCH2", "R_SNIFF",
+                "T_STAND_2_SLEEP"}, {"S_FISTWALK", "S_FISTWALK", "S_FISTWALK", "S_FISTWALK"}, {0, 0, 0, 0}};
+            v.zT -= dt;
+            if (v.zach) {
+                bool dl = strncmp(v.zach, "T_STAND_2", 9) == 0 || v.zach[0] == 'S';
+                if (v.zT <= 0 || (!dl && v.zT<5.6f && !isAni(v.npc, v.zach))) {
+                    if (dl) ani(v.npc, strstr(v.zach, "EAT") ? "T_EAT_2_STAND" : "S_FISTRUN");
+                    v.zach = 0;
+                    v.chk = dl ? 1.f : 0;
+                    v.zT = 1.f+(rand()%50)*.1f;
+                }
+            } else if (v.zT <= 0) {
+                v.zach = Z[u.type-WILK][rand()&3];
+                v.zT = v.zach ? 6.f+(rand()%50)*.1f+(u.type == WAZ ? 14 : 0) : 5;
+                if (v.zach) ani(v.npc, v.zach);
+            }
+        } else if (v.zach) {
+            v.zach = 0;
+            v.zT = 1.5f;
+            v.chk = 0;
+            if (w) animate(v, w, wygT(u), 1);
+        }
+        if (!STARE)
+            if (void*m = model(v.npc))
+                for (int c = 0, ile = std::min(6, F(m, 0x34, int)); c<ile; c++)
+                    if (void*a = F(m, 0x38+4*c, void*))
+                        if (void*pr = F(a, 0, void*)) F(pr, 0xE0, u8) &= ~0x10;
+        if (w == 0 && !STARE && !v.zach && v.an<12 && !(i<4100 && stz[i].f) && (v.chk -= dt) <= 0) {
+            v.chk = .2f;
+            char b[32];
+            anSt(b, v.pre);
+            if (!isAni(v.npc, b)) ani(v.npc, b);
+        }  // silnik czasem gubi przejscie do stania
+        if (TST) {
+            char b[32];
+            anBg(b, v.pre);
+            float wg = 1;
+            if (void*m = model(v.npc))
+                if (F(m, 0x34, int)>0)
+                    if (void*a = F(m, 0x38, void*)) wg = F(a, 0x7C, float);
+            if (v.sp<40 && (isAni(v.npc, b) || (w == 0 && wg<.5f))) {
+                v.zle += dt;
+                zleMax = std::max(zleMax, v.zle);
+                if (v.zle>.3f && v.zle-dt <= .3f) zleN++;
+            } else v.zle = 0;
+            if (w == 0 && v.an == 0) zleSt++;
+        }
+        if (void*m = model(v.npc)) {
+            float ks = krok(ufac(u), wygT(u), v.pre)*usc(u.type), ts = w == 4
+                ? std::max(.5f, std::min(1.9f, v.sp/World::chod(u.type))) : sp ? 1.f : w == 1
+                ? std::max(.35f, std::min(2.2f, v.sp/ks)) : TV[tempoSel];
+            F(m, 0x1D0, float) = u.stan == 1 && u.sen>0 ? .02f : ts;
+            if (TST && w == 1) {
+                v.run += dt;
+                if (void*a = F(m, 0x38, void*)) {
+                    float fr = F(a, 0xC, float), df = fr-v.lf;
+                    if (v.run>1.f && v.lf >= 0 && df >= 0 && df<6) {
+                        mStr[u.type] += df/25*ks;
+                        mDis[u.type] += stp;
+                    }
+                    v.lf = fr;
+                }
+            }
+        }
+    }
+    for (size_t i = 0; i<W.B.size() && i<600; i++) {
+        Bld&b = W.B[i];
+        BV&v = bv[i];
+        if (v.v && (!b.on || v.gen != b.gen)) {
+            rmVob(v.v);
+            for (auto&c : v.cz) rmVob(c);
+            rmVob(v.flag);
+            for (auto&f : v.fire) rmVob(f);
+            for (auto&f : v.str) rmVob(f);
+            v = BV();
+        }
+        if (!b.on) continue;
+        if (!v.seen) {
+            if (b.own != me && !cfgSpec && !flaga(b.type) && !W.fogB(b)) continue;
+            v.seen = 1;
+        }
+        if (!v.v) {
+            static const char*N[] = {"HQ", "DOM", "KOP", "KOS", "MAG", "LES", "WIE", "FLA", "SUP", "XAR"},
+                *OD[3] = {"", "B", "C"};
+            char n[40];
+            sprintf(n, "RTS_%s%s%d.3DS", N[b.type], b.type == DOM ? OD[b.var%3] : "", W.pl[b.own].fac);
+            if (b.type == FLA) strcpy(n, "RTS_FLA.3DS");
+            if (b.type == XAR) strcpy(n, "RTS_XAR.3DS");
+            if (b.type == SUP) strcpy(n, "RTS_SUP0.3DS");
+            wyrownaj(b);
+            v.h = podest(b);
+            v.v = vob(n, ox+b.p.x, v.h, b.p.z, 0);
+            if (b.type == HQ)
+                for (int k = 0; k<3; k++) {
+                    sprintf(n, "RTS_HQ%d%c.3DS", W.pl[b.own].fac, 66+k);
+                    v.cz[k] = vob(n, ox+b.p.x, v.h, b.p.z, 0);
+                }  // jeden plik >1 MB wywala silnik, stad czesci
+            if (b.type == HQ) {
+                bool jest = 0;
+                for (auto&g : ZI) jest |= g.hq && dist(g.p, b.p)<80 && g.f == W.pl[b.own].fac;
+                if (!jest) ZI.push_back({b.p, W.pl[b.own].fac, 1, 2730*gndSc(b.p), 0});
+                gndH.push_back({b.p, v.h});
+            } else if (b.type != FLA) {
+                bool X = b.type == XAR;
+                int f = X ? 4 : W.pl[b.own].fac;
+                bool jest = 0;
+                for (size_t k = 0; k<ZI.size();) {
+                    Zi&g = ZI[k];
+                    if (!g.hq && dist(g.p, b.p)<80) {
+                        if (g.f != f) {
+                            ZI.erase(ZI.begin()+k);
+                            continue;
+                        }
+                        jest = 1;
+                    }
+                    k++;
+                }
+                if (!jest)
+                    ZI.push_back({b.p, f, 0, X ? 1440*(W.wyspa ? .81f : 1.28f) : 900*BD[b.type].size/4.f,
+                        X ? 0 : (int)i%4});
+            }  // ziemia frakcji zostaje takze po zburzeniu
+            v.gen = b.gen;
+        }
+        {
+            float R = BD[b.type].size*45.f, q = b.hp/(float)b.maxhp;
+            for (int k = 0; k<3; k++) {
+                bool w = q<.6f-.2f*k;
+                if (w && !v.fire[k]) {
+                    static const float ax[3] = {-.4f, .6f, 0}, az[3] = {-.5f, .1f, .6f};
+                    v.fire[k] = pfxVob(k == 0 ? "FIRE_SMOKE" : "FIRE_HOT", ox+b.p.x+ax[k]*R, k ? 160 : 260,
+                        b.p.z+az[k]*R);
+                } else if (!w && v.fire[k]) rmVob(v.fire[k]);
+            }
+        }
+        if (b.type == WIE && b.age>1.5f && b.own<NEU) {
+            static const float PY[4] = {800, 864, 751, 503};
+            int fa = W.pl[b.own].fac;
+            for (int k = 0; k<(b.lvl>0 ? 4 : 3); k++) {
+                bool mg = k == 3;
+                int&stP = mg ? v.stM : v.stP;
+                V st = World::naWiezy(b, k);
+                if (!v.str[k]) {
+                    v.str[k] = mkNpc(fa, mg ? MAGE : ARCH, ox+st.x, st.z, v.stD[k], &stP, 0, (int)i*3+k);
+                    if (stP == 6 && fa == 3) stP = 8;
+                    v.stF[k] = 0;
+                    if (!v.str[k]) continue;
+                    char a[32];
+                    anSt(a, stP);
+                    ani(v.str[k], a);
+                }
+                bool nw = 0;
+                if (v.stT[k]>0) v.stT[k] -= dt;
+                for (auto&q : W.P)
+                    if (q.src == W.bref((int)i) && (q.kind == 1) == mg && q.t<.08f && dist(q.a, st)<30
+                        && v.stT[k]<(mg ? 1.f : 2.2f)) {
+                        v.stT[k] = 2.6f;
+                        nw = 1;
+                        v.stD[k] = atan2f(q.b.x-st.x, q.b.z-st.z);
+                    }
+                if (v.stT[k]>0) {
+                    Strz s;
+                    s.f = v.stF[k];
+                    s.t = v.stC[k];
+                    if (mg) czaruj(v.str[k], fa == 3, s, nw, 0, dt);
+                    else strzal(v.str[k], v.stP, s, nw, dt);
+                    v.stF[k] = s.f;
+                    v.stC[k] = s.t;
+                } else if (v.stF[k]) {
+                    v.stF[k] = 0;
+                    char a[32];
+                    anSt(a, stP);
+                    ani(v.str[k], a);
+                }
+                void*m = model(v.str[k]);
+                float of = 140;
+                if (m) {
+                    float y0 = kosc(v.str[k]);
+                    if (y0<-10 && y0>-400) of = -y0+6;
+                    for (int c = 0, ile = std::min(6, F(m, 0x34, int)); c<ile; c++)
+                        if (void*a = F(m, 0x38+4*c, void*))
+                            if (void*pr = F(a, 0, void*)) F(pr, 0xE0, u8) &= ~0x10;
+                }
+                setPos(v.str[k], ox+st.x, PY[fa]+v.h+of+wys(ox+b.p.x, b.p.z)-wys(ox+st.x, st.z), st.z, v.stD[k]);
+            }
+        }
+        if (flaga(b.type)) {
+            float fd = b.type == XAR ? -590.f : 0, fs = b.type == XAR ? 2.6f : 1.38f, fk = b.type == XAR ? -2.356f
+                : .785f;
+            if (v.wl<0 || ((cfgSpec || b.own == me || v.wl == me || W.fogB(b)) && v.wl != b.own)) {
+                bool byl = v.wl >= 0;
+                v.wl = b.own;
+                rmVob(v.flag);
+                char n[32];
+                sprintf(n, b.type == XAR ? "RTS_BAN%d.3DS" : "RTS_ZB%d.3DS", b.own == NEU ? 4 : W.pl[b.own].fac);
+                v.flag = b.type == XAR && b.own == NEU ? 0 : vob(n, ox+b.p.x+fd, v.h, b.p.z+fd, fk, fs);
+                if (byl) fx.push_back({b.p, .9f, PC[b.own], b.type == XAR ? World::XR : World::FLR});
+            }
+            if (v.flag)
+                setPos(v.flag, ox+b.p.x+fd, v.h, b.p.z+fd, fk+.06f*sinf(GetTickCount()*.0017f+i)*(b.type != XAR), fs);
+        }
+        if (b.lvl && b.type == SUP && !v.up) {
+            v.up = 1;
+            char n[32];
+            sprintf(n, "RTS_BAN%d.3DS", W.pl[b.own].fac);
+            v.cz[0] = vob(n, ox+b.p.x-430, 0, b.p.z-430, -2.356f, 1.6f);
+        }
+        if (b.lvl && b.type == DOM && !v.up) {
+            v.up = 1;
+            setPos(v.v, ox+b.p.x, v.h, b.p.z, 0, 1.22f);
+            char n[32];
+            sprintf(n, "RTS_BAN%d.3DS", W.pl[b.own].fac);
+            v.cz[0] = vob(n, ox+b.p.x-330, 0, b.p.z-370, -2.356f, 1.35f);
+        }  // ulepszona chata: wieksza, z banerem
+        float g = std::min(1.f, b.age/1.2f);
+        if (b.age<1.5f && !v.up) {
+            setPos(v.v, ox+b.p.x, v.h+(b.type == HQ ? -1500 : -900)*(1-g), b.p.z, 0);
+            for (auto c : v.cz)
+                if (c) setPos(c, ox+b.p.x, v.h-1500*(1-g), b.p.z, 0);
+        }
+    }  // drzewa: rosna, drza od uderzen, a wyczerpane przewracaja sie, odbijaja i zapadaja w ziemie
+    if (tv.size()<W.T.size()) tv.resize(W.T.size());
+    for (size_t i = 0; i<W.T.size(); i++) {
+        Tree&t = W.T[i];
+        TreeV&v = tv[i];
+        bool up = t.wood>0 || t.grow<1;
+        float x = ox+t.p.x, z = t.p.z, yaw = z*.013f+t.p.x*.01f, sc = .9f+.0008f*(int(z)%400);
+        if (v.gen != t.gen) {
+            rmVob(v.v);
+            v = TreeV();
+            v.gen = t.gen;
+        }
+        if (!v.v) {
+            if (!up || v.fall >= 0) continue;
+            v.v = vob(TREE[t.vis&3], x, -10, z, yaw, t.grow<1 ? .12f*sc : sc);
+            v.dirty = t.grow<1;
+        }
+        if (up) {
+            if (t.grow<1) {
+                setPos(v.v, x, -10, z, yaw, sc*(.12f+.88f*t.grow));
+                v.dirty = 1;
+            } else if (t.hit>0) {
+                tilt(v.v, x, -10, z, yaw, sc, .035f*sinf(t.hit*45)*t.hit/.3f, z);
+                v.dirty = 1;
+            } else if (v.dirty) {
+                setPos(v.v, x, -10, z, yaw, sc);
+                v.dirty = 0;
+            }
+            continue;
+        }
+        float o = v.fall;
+        if (o<0) v.fall = 0;
+        v.fall += dt;
+        float f = v.fall, a = 1.46f*powf(std::min(1.f, f/1.5f), 2.6f);
+        if (f>1.5f && f<2.1f) a -= .09f*sinf((f-1.5f)/.6f*3.1416f);
+        if (o<1.5f && f >= 1.5f) {
+            for (int k = 1; k<4; k++) pfx("STOMPERDUST", {t.p.x+sinf(t.fdir)*k*210, z+cosf(t.fdir)*k*210}, 25, 1.6f);
+            pfx("CPFX_WOOD", {t.p.x+sinf(t.fdir)*450, z+cosf(t.fdir)*450}, 60, 1.2f);
+            snd("CS_IHO_WO_EA", t.p, 1);
+            snd("GOL_FALLDOWN", t.p, .35f);
+        }
+        if (f>5) rmVob(v.v);
+        else tilt(v.v, x, -10-(f>2.8f ? (f-2.8f)*190 : 0), z, yaw, sc, a, t.fdir);
+    }
+    for (size_t i = 0; i<corpses.size();) {
+        corpses[i].t -= dt;
+        if (corpses[i].t <= 0) {
+            rmVob(corpses[i].npc);
+            corpses[i] = corpses.back();
+            corpses.pop_back();
+        } else i++;
+    }
+}
+
+static const struct MF {
+    const char*fly, *hit, *sc, *sh;
+}MAGIC[4] = {{"MFX_FIREBALL_CAST_L2", "MFX_FIREBALL_INVEST_BLAST", "MFX_FIREBALL_CAST", "MFX_FIREBALL_COLLIDE2"},
+    {"MFX_ICECUBE_CAST", "MFX_ICESPELL_COLLIDE", "MFX_ICECUBE_CAST", "MFX_ICECUBE_COLLIDE"},
+    {"MFX_DESTROYUNDEAD_CAST", "MFX_DESTROYUNDEAD_COLLIDE", "MFX_DESTROYUNDEAD_CAST", "MFX_DESTROYUNDEAD_COLLIDE"},
+    {"MFX_THUNDERBALL_CAST_L2", "MFX_THUNDERBALL_INVEST_BLAST", "MFX_THUNDERBALL_CAST", "MFX_THUNDERBALL_COLLIDE2"}};
+
+static void ogien(float dt) {
+    {
+        static float zp[4100];
+        for (size_t i = 0; i<W.U.size() && i<4100; i++) {
+            Unit&u = W.U[i];
+            float z = u.on ? u.zim : 0;
+            if (z>zp[i]+1.f && widU(u)) pfx("MFX_ICESPELL_COLLIDE", u.p, 90, 1.f);
+            if (z <= 0 || z>zp[i]+1.f) zp[i] = z;
+        }
+    }
+    for (size_t i = 0; i<W.U.size() && ogV.size()<50; i++) {
+        Unit&u = W.U[i];
+        if (!u.on || u.ogT <= 0 || !widU(u)) continue;
+        int r = W.uref((int)i);
+        bool j = 0;
+        for (auto&o : ogV) j |= o.u == r;
+        if (!j) ogV.push_back({pfxVob("FIRE_MEDIUM", OX()+u.p.x, 60, u.p.z), r, 0});
+    }
+    for (size_t i = 0; i<ogV.size();) {
+        auto&o = ogV[i];
+        Unit*u = W.gu(o.u);
+        if (!u || u->ogT <= 0 || !widU(*u)) {
+            rmVob(o.v);
+            o = ogV.back();
+            ogV.pop_back();
+        } else {
+            size_t k = u-&W.U[0];
+            V q = k<4100 && uv[k].npc ? uv[k].p : u->p;
+            setPos(o.v, OX()+q.x, 60, q.z, 0);
+            i++;
+        }
+    }
+}
+
+static void probaZb(float dt);
+static void syncFx(float dt) {
+    int ox = OX();
+    if (TST && cfgWalka == 75) SCX += 170*dt;
+    if (TST && cfgWalka == 73) probaZb(dt);
+    ogien(dt);  // oryginalny deszcz ognia z Gothica: smugi i plomienie na ziemi z jednego efektu gry
+    for (auto&z : W.Z)
+        if (z.typ == PW_OGIEN) {
+            if (z.nx_ != 2 && int((z.t+.45f)/1.6f) != int((z.t+.45f+dt)/1.6f)) {
+                for (int k = 0; k<4; k++)
+                    pfx("MFX_FIRERAIN_RAIN", {z.p.x+cosf(k*1.5708f+.6f)*760, z.p.z+sinf(k*1.5708f+.6f)*760}, 0, 4.5f,
+                        1);
+            }
+        }
+    for (size_t i = 0; i<zbV.size();) {
+        Bld*b = W.gb(zbV[i].r);
+        if (!b || !b->hasRally || std::find(sel.begin(), sel.end(), zbV[i].r) == sel.end()) {
+            rmVob(zbV[i].v);
+            zbV[i] = zbV.back();
+            zbV.pop_back();
+        } else i++;
+    }
+    for (int r : sel)
+        if (auto*b = W.gb(r))
+            if (b->own == me && b->hasRally) {
+                Zb*q = 0;
+                for (auto&z : zbV)
+                    if (z.r == r) q = &z;
+                if (!q) {
+                    char n[32];
+                    sprintf(n, "RTS_ZB%d.3DS", W.pl[me].fac);
+                    zbV.push_back({vob(n, ox+b->rally.x, 0, b->rally.z, 0), r});
+                    q = &zbV.back();
+                }
+                setPos(q->v, ox+b->rally.x, 0, b->rally.z, .785f+.06f*sinf(GetTickCount()*.0017f));
+            }
+    for (size_t i = 0; i<wyb.size();) {
+        Wyb&w = wyb[i];
+        if ((w.t -= dt)>0) {
+            i++;
+            continue;
+        }
+        static const char*N[6] = {"MFX_FIREBALL_INVEST_BLAST", "MFX_THUNDERBALL_INVEST_BLAST",
+            "MFX_FIRESTORM_INVESTBLAST4", "STOMPERDUST", "EXPLOSION2", "GOLEMDUST"};
+        Wyb q = w;
+        wyb[i] = wyb.back();
+        wyb.pop_back();
+        pfx(N[q.n%6], q.p, 70+(q.n%3)*110.f, 2.2f);
+        if (q.n%5 == 0) pfx("FIRE_HOT", q.p, 20, 8);
+        if (q.n%5 == 2) pfx("FIRE_SMOKE", q.p, 40, 9);
+        if (q.n%4 == 0) snd("MFX_FIREBALL_COLLIDE4", q.p, .9f);
+    }
+    for (size_t i = 0; i<odl.size();) {
+        Odl&o = odl[i];
+        o.t += dt;
+        float q = o.t/o.T;
+        if (q >= 1) {
+            rmVob(o.v);
+            V k = o.k;
+            odl[i] = odl.back();
+            odl.pop_back();
+            pfx("STOMPERDUST", k, 30, 1.5f);
+            continue;
+        }
+        setPos(o.v, ox+o.p.x+(o.k.x-o.p.x)*q, 60+o.h*4*q*(1-q), o.p.z+(o.k.z-o.p.z)*q, o.o+o.t*7, .6f);
+        i++;
+    }
+    for (size_t i = 0; i<met.size();) {
+        Met&m = met[i];
+        m.t -= dt;
+        if (m.t <= 0) {
+            rmVob(m.v);
+            V q = m.p;
+            met[i] = met.back();
+            met.pop_back();
+            pozar(q, 0);
+            snd("MFX_FIREBALL_COLLIDE2", q, .7f);
+        } else {
+            setPos(m.v, ox+m.p.x-m.t*1270, 40+m.t*2300, m.p.z+m.t*900, 0);
+            i++;
+        }
+    }
+    for (size_t i = 0; i<pozV.size();)
+        if ((pozV[i].t -= dt) <= 0) {
+            rmVob(pozV[i].v);
+            pozV[i] = pozV.back();
+            pozV.pop_back();
+        } else i++;
+    static int nid = 0;
+    for (auto&j : pjs) j.seen = 0;
+    for (auto&p : W.P) {
+        float t = std::min(1.f, p.t/p.T), x = ox+p.a.x+(p.b.x-p.a.x)*t, z = p.a.z+(p.b.z-p.a.z)*t,
+            y = 130+p.h*(1-t)+(p.kind == 1 ? 0 : p.kind ? 120*(1-t)-90*t+std::min(2600.f, dist(p.a, p.b))*t*(1-t)
+            : 300*t*(1-t))-(widac({x-ox, z}) ? 0 : 5000), dir = atan2f(p.b.x-p.a.x, p.b.z-p.a.z);
+        PJ*j = 0;
+        if (!p.id) {
+            p.id = ++nid;
+            if (pjs.size()<80) {
+                int f = W.pl[p.own].fac;
+                pjs.push_back({p.id, p.kind == 4 ? pfxVob("MFX_FIREBALL_CAST_L4", x, y, z) : p.kind>1
+                    ? vob(p.kind == 3 ? "MIN_ORE_BIG_V1.3DS" : "MIN_LOB_STONE_V2_30.3DS", x, y, z, dir, p.kind == 3
+                    ? .5f : .42f) : p.kind ? pfxVob(MAGIC[f].fly, x, y, z)
+                    : vob(belt(p) ? "ITAM_BOLT_01.3DS" : "ITAM_ARROW_01.3DS", x, y, z, dir, 2.2f), 1});
+            }
+        }
+        for (auto&q : pjs)
+            if (q.id == p.id) j = &q;
+        if (j) {
+            j->seen = 1;
+            setPos(j->v, x, y, z, p.kind>1 ? dir+t*6 : p.kind ? dir : dir+1.5708f, p.kind == 3 ? .5f : p.kind == 2
+                ? .42f : p.kind ? 1 : belt(p) ? 5.5f : 2.2f);
+            if (!p.kind) {
+                if (!widac({x-ox, z})) sladUsun(j->sl);
+                else {
+                    if (!j->sl) j->sl = sladNowy(j->v);
+                    if (j->sl) {
+                        int us = 0;
+                        float&st = F(j->sl, 0x50, float);
+                        if (st>12) st = 12;
+                        if (cfgSpeed>0) T_<>(0x618A80, j->sl, j->v, &us);
+                    }
+                }
+            }
+        }
+    }
+    for (size_t i = 0; i<pjs.size();)
+        if (!pjs[i].seen) {
+            sladUsun(pjs[i].sl);
+            rmVob(pjs[i].v);
+            pjs[i] = pjs.back();
+            pjs.pop_back();
+        } else i++;
+    for (size_t i = 0; i<pfxs.size();)
+        if ((pfxs[i].t -= dt) <= 0) {
+            rmVob(pfxs[i].v);
+            pfxs[i] = pfxs.back();
+            pfxs.pop_back();
+        } else i++;
+    for (size_t i = 0; i<lecV.size();) {
+        auto&l = lecV[i];
+        auto*u = W.gu(l.u);
+        if ((l.t -= dt) <= 0 || !u || !widU(*u)) {
+            rmVob(l.v);
+            l = lecV.back();
+            lecV.pop_back();
+        } else {
+            setPos(l.v, ox+u->p.x, 215, u->p.z, 0);
+            i++;
+        }
+    }
+}

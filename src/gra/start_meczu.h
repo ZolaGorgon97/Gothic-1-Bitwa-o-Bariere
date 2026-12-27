@@ -1,0 +1,482 @@
+// ==========================================================================
+// Start meczu
+// Sprzątanie po poprzednim meczu i ustawienie wszystkiego na mapie.
+// ==========================================================================
+
+static void startGame(bool siec = 0) {
+    if (!siec && jednaDruzyna()) return;
+    clearScene();
+    if (TST && (cfgWalka == 51 || cfgWalka == 50))
+        for (int i = 0; i<GRM; i++) teamSel[i] = 1+i/2;
+    for (int i = 0; i<GRM; i++)
+        W.tm[i] = trybSel != 2 && i<MP[mapSel] && teamSel[i]<druzyn(MP[mapSel]) ? teamSel[i] : 0;
+    W.tryb = trybSel;
+    W.ludzie = 0;
+    stNowy = 1;
+    int f[GRM] = {facSel};
+    for (int i = 1; i<GRM; i++) f[i] = enemySel[i-1];
+    me = 0;
+    if (siec) {
+        S.swiat(W);
+        me = S.slot;
+        if (TST) wygrTest(W);
+    } else W.init(mapSel, f, cfgSpec ? -1 : 0, GetTickCount()|1, diffSel);
+    for (int i = 0; i<GRM; i++) kolG[i] = siec ? S.lb.s[i].kol : kolSel[i], PC[i] = PAL[kolG[i]];
+    SCX = W.pl[me].start.x;
+    SCZ = W.pl[me].start.z;
+    zoom = 2600;
+    terenStart();
+    {
+        char n[32];
+        for (int k = 0; k<(int)LW[W.map].size(); k++) {
+            V c = LW[W.map][k];
+            float x = OX()+c.x;
+            sprintf(n, "RTS_WOD%d_%d.3DS", W.map, k);
+            gnd.push_back(szklo(vob(n, x, -wys(x, c.z), c.z, 0)));
+        }
+        wodV = gnd.empty() ? 0 : gnd.back();
+        for (int k = 0; k<3; k++) {
+            sprintf(n, "RTS_BAR%d%c.3DS", W.map, 65+k);
+            gnd.push_back(szklo(vob(n, OX(), k ? -6000 : 0, 0, 0)));
+            barV[k] = gnd.back();
+        }
+        for (int k = 0; k<(int)MO[W.map].size(); k++) {
+            V c = MO[W.map][k];
+            float x = OX()+c.x;
+            sprintf(n, "RTS_MOST%d_%d.3DS", W.map, k);
+            gnd.push_back(vob(n, x, -wys(x, c.z), c.z, 0));
+        }
+        for (auto&l : W.L)
+            if (l.jas) {
+                V c = W.jaskinia(l);
+                gnd.push_back(vob("RTS_JASK.3DS", OX()+c.x, 0, c.z, 0));
+            }
+    }
+    conO = 0;
+    mocS = -1;
+    trzes = blysk = 0;
+    atkB = 0;
+    met.clear();
+    conL.clear();
+    if (W.wyspa && W.xar >= 0) {
+        V c = W.B[W.xar].p;
+        gnd.push_back(vob("RTS_WYSPA.3DS", OX()+c.x, -wys(OX()+c.x, c.z), c.z, 0));
+        for (auto&g : W.GR_)
+            gnd.push_back(vob("RTS_GROBLA.3DS", OX()+g.x, -wys(OX()+g.x, g.z), g.z, atan2f(g.x-c.x, g.z-c.z)));
+    }
+    for (auto&o : W.O) ov.push_back(vob("RTS_ORE.3DS", OX()+o.p.x, -5, o.p.z, o.p.x));
+    if (cfgWalka == 9) {
+        Player&p = W.pl[0];
+        p.bJob = LES;
+        p.bReady = 1;
+        int h = int(p.start.x/CELL), k = int(p.start.z/CELL);
+        bool ok = 0;
+        for (int r = 6; r<16 && !ok; r++)
+            for (int a = -r; a <= r && !ok; a++)
+                for (int q = 0; q<4 && !ok; q++)
+                    ok = W.place(0, h+(q<2 ? a : q == 2 ? r : -r), k+(q<2 ? (q ? r : -r) : a));
+        p.ore = p.wood = 2000;
+        for (auto&b : W.B)
+            if (b.on && b.type == LES) SCX = b.p.x, SCZ = b.p.z, W.grove({b.p.x+900, b.p.z-500}, 500, 6);
+        for (int i = 0; i<18; i++)
+            W.addU(0, i%3 == 0 ? GUARD : i%3 == 1 ? ARCH : BEAST, {SCX-900.f+(i%6)*150, SCZ-900-(i/6)*150});
+        for (auto&t : W.T)
+            if (dist(t.p, {SCX, SCZ})<1700) t.wood = 28;
+    }
+    if (cfgWalka && cfgWalka<8) {
+        V c{W.S*.5f, W.S*.5f};
+        SCX = c.x;
+        SCZ = c.z;
+        int e = cfgWalka-1;
+        W.pl[1].fac = e;
+        for (auto&b : W.B)
+            if (b.on && b.own == 1) b.on = 0;
+        int hb = W.addB(1, HQ, int(c.x/CELL)+6, int(c.z/CELL)-5);
+        W.B[hb].hp = W.B[hb].maxhp*6/10;
+        for (int o = 0; o<2; o++)
+            for (int t = INF; t<HERO0+8; t++) {
+                if (t >= WILK && t<HERO0) continue;
+                if (t >= HERO0 && HF[t-HERO0] != W.pl[o].fac) continue;
+                for (int k = 0; k<(t<LORD ? 3 : t<HERO0 ? 2 : 1); k++) {
+                    int u = W.addU(o, t, {c.x+(o ? 500.f : -900.f)+k*110, c.z-600+(t-1)*150});
+                    if (u >= 0) W.order(u, AMOVE, {c.x+(o ? -700.f : 1500.f), c.z});
+                }
+            }
+    }
+    if (cfgWalka == 10) {
+        int h = int(W.pl[0].start.x/CELL)+7, k = int(W.pl[0].start.z/CELL)-1;
+        for (auto&t : W.T)
+            if (dist(t.p, {(h+2)*CELL*1.f, (k+2)*CELL*1.f})<900) t.wood = 0;
+        W.addB(0, MAG, h, k);
+        SCX = (h+2)*CELL;
+        SCZ = (k+2)*CELL;
+        zoom = 1500;
+    }
+    if (cfgWalka == 11) {
+        for (auto&l : W.L)
+            if (l.jas) {
+                SCX = l.p.x;
+                SCZ = l.p.z;
+                zoom = 1700;
+                for (int i = 0; i<5; i++) W.addU(NEU, WILK, {l.p.x-300+i*70, l.p.z-500});
+                break;
+            }
+        SCX -= 500;
+        SCZ -= 500;
+        for (int i = 0; i<4; i++) W.addU(0, MAGE, {SCX-900+i*150, SCZ-600});
+    }
+    if (cfgWalka == 15) {
+        for (int z = 0; z<W.G; z++)
+            for (int x = 0; x<W.G; x++)
+                if (W.ter(x, z) == 4) {
+                    SCX = x*CELL;
+                    SCZ = z*CELL;
+                    z = x = W.G;
+                }
+        zoom = 2600;
+        if (W.map>4 && !MO[W.map].empty()) {
+            SCX = MO[W.map][0].x;
+            SCZ = MO[W.map][0].z;
+            int u = W.oddzial(0, INF, W.freeNear({SCX-1700, SCZ-700}, {SCX-2000, SCZ-900}));
+            W.rozkaz(W.sklad(u), MOVE, {SCX+2300, SCZ+900});
+        } else if (NL_[W.map]) {
+            const float*q = KL[W.map];
+            if (W.map != 0 && W.map != 4) SCX = q[0], SCZ = q[1];
+        }
+        W.oddzial(0, INF, {SCX-500, SCZ-900});
+    }
+    if (cfgWalka == 18) {
+        W.pl[0].ore = W.pl[0].wood = 2000;
+        int k = W.zoneOre(W.pl[0].start);
+        if (k >= 0) {
+            SCX = W.O[k].p.x;
+            SCZ = W.O[k].p.z;
+        }
+        zoom = 1900;
+        for (size_t i = 0; i<W.B.size(); i++)
+            if (W.B[i].on && W.B[i].own == 0 && W.B[i].type == HQ) sel = {W.bref((int)i)};
+    }
+    if (cfgWalka == 19) {
+        V c = W.freeNear({W.S*.33f, W.S*.33f}, W.pl[0].start);
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = 2600;
+        W.addB(0, MAG, int(c.x/CELL)+5, int(c.z/CELL)+4);
+        int k = 0;
+        for (int t : {INF, GUARD, ARCH, MAGE}) {
+            W.oddzial(0, t, W.freeNear({c.x-700+k%2*1000.f, c.z-600+k/2*900.f}, c));
+            k++;
+        }
+        W.pl[0].ulv = 3;
+        for (auto&u : W.U)
+            if (u.on && u.own == 0 && (u.type == INF || u.type == GUARD)) u.hp = u.maxhp*35/100;
+    }
+    if (cfgWalka == 17) {
+        V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = 2900;
+        int x = int(c.x/CELL), z = int(c.z/CELL);
+        W.addB(0, KOS, x-9, z-2);
+        W.addB(0, DOM, x+4, z+3);
+        W.addB(0, MAG, x-2, z+5);
+        W.addB(0, DOM, x+5, z-7);
+        for (int t : {INF, GUARD, MAGE}) {
+            int u = W.oddzial(0, t, W.freeNear({c.x-1800+t*300.f, c.z-1500}, c));
+            W.rozkaz(W.sklad(u), MOVE, {c.x+(t == INF ? 900.f : t == GUARD ? -1000.f : 0.f),
+                c.z+(t == MAGE ? 900.f : 400.f)});
+        }
+    }
+    if (cfgWalka == 16) {
+        SCX = SCZ = W.S-1800;
+        zoom = 3400;
+        for (int t = INF; t <= MAGE; t++) W.oddzial(0, t, {W.S-3000-(t-1)%3*900, W.S-3000-(t-1)/3*900});
+    }
+    if (cfgWalka == 14) {
+        V c = W.pl[0].start;
+        zoom = 4200;
+        for (int i = 0; i<110; i++) W.oddzial(0, i%3 ? INF : ARCH, {c.x-3500+i%10*850, c.z+2200+i/10*700});
+        SCX = c.x;
+        SCZ = c.z+4000;
+        W.pl[0].capB = 2000;
+        W.recount(0);
+    }
+    if (cfgWalka == 23) {
+        V c{};
+        float bd = 1e9f;
+        for (auto&b : W.B)
+            if (b.type == FLA && dist(b.p, W.pl[0].start)<bd) bd = dist(b.p, W.pl[0].start), c = b.p;
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = 2700;
+        for (int t : {INF, ARCH, GUARD}) W.oddzial(0, t, {c.x-300+t*350, c.z-900});
+        for (int h = 0; h<8; h++)
+            if (HF[h] == W.pl[0].fac) W.addU(0, HERO0+h, {c.x-700+h*180, c.z-500});
+        W.pl[0].ulv = 2;
+        W.pl[0].ore = W.pl[0].wood = 5000;
+        W.pl[0].capB = 100;
+        for (auto&u : W.U)
+            if (u.own == 0 && u.type != WORK) u.hp = std::max(1, u.maxhp*(40+rand()%50)/100);
+    }
+    if (cfgWalka == 24) {
+        V c = W.freeNear({W.S*.33f, W.S*.33f}, W.pl[0].start);
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = 1300;
+        W.pl[0].ore = W.pl[0].wood = 9000;
+        W.oddzial(0, ARCH, {c.x-100, c.z-200});
+        for (auto&u : W.U)
+            if (u.own == 0 && u.type != ARCH && u.type != WORK) u.on = 0;
+        W.oddzial(1, INF, {c.x-1000, c.z-150});
+        for (auto&u : W.U)
+            if (u.own == 1 && u.type == INF) u.hp = u.maxhp = 9000, u.sen = 99, u.stan = 1;
+        for (auto&t : W.T)
+            if (dist(t.p, c)<1900) t.wood = 0;
+    }
+    if (cfgWalka == 13) {
+        V c = W.pl[0].start;
+        int k = 0;
+        W.pl[0].ore = W.pl[0].wood = 5000;
+        W.pl[0].capB = 60;
+        W.addB(0, KOS, int(c.x/CELL)-12, int(c.z/CELL)-3);
+        W.addB(0, DOM, int(c.x/CELL)-8, int(c.z/CELL)-10);
+        W.addB(0, DOM, int(c.x/CELL)-3, int(c.z/CELL)-10);
+        for (int t : {INF, ARCH, BEAST, GUARD, LORD, MAGE}) W.oddzial(0, t, {c.x-1700+k++*800, c.z-2700});
+        W.oddzial(0, GOLEM, {c.x+3200, c.z-2700});
+        for (int h = 0; h<8; h++)
+            if (HF[h] == W.pl[0].fac) W.addU(0, HERO0+h, {c.x-900+h*300, c.z-1750});
+        W.addB(0, MAG, int(c.x/CELL)+9, int(c.z/CELL)+2);
+        W.recount(0);
+        for (auto&b : W.B)
+            if (b.on && b.type == KOS) b.hasRally = 1, b.rally = {b.p.x+300, b.p.z-1900};
+        SCX = c.x;
+        SCZ = c.z-2300;
+        zoom = 3000;
+    }
+    if (cfgWalka == 12) {
+        Player&p = W.pl[0];
+        V c = p.start;
+        int n = 0;
+        for (int t : {DOM, DOM, DOM, WIE, KOS, WIE}) {
+            p.bJob = t;
+            p.bReady = 1;
+            int h = int(c.x/CELL), k = int(c.z/CELL);
+            bool ok = 0;
+            for (int r = 7; r<20 && !ok; r++)
+                for (int a = -r; a <= r && !ok; a += 2) ok = W.place(0, h+a, k-r) || W.place(0, h-r, k+a);
+            p.bJob = -1;
+        }
+        zoom = 3000;
+        for (int i = 0; i<9; i++) W.addU(NEU, SCIER, {c.x-1500+i*60, c.z-3300});
+    }
+    if (cfgWalka >= 71 && cfgWalka <= 79) {
+        V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = 1500;
+        W.pl[0].ore = W.pl[0].wood = 20000;
+        W.pl[0].capB = 250;
+        for (auto&t : W.T)
+            if (dist(t.p, c)<3000) t.wood = 0;
+        for (auto&u : W.U)
+            if (dist(u.p, c)<3000) u.on = 0;
+        int cx = int(c.x/CELL), cz = int(c.z/CELL);
+        if (cfgWalka == 71) {
+            W.oddzial(0, GUARD, {c.x-500, c.z-300});
+            W.oddzial(0, LORD, {c.x+300, c.z-700});
+            W.oddzial(1, GUARD, {c.x+200, c.z+500});
+            W.oddzial(1, INF, {c.x+900, c.z+100});
+            W.addU(0, HERO0, {c.x, c.z});
+        }
+        if (cfgWalka == 72) {
+            W.oddzial(0, MAGE, {c.x-900, c.z-500});
+            W.oddzial(0, ARCH, {c.x-300, c.z-1000});
+            int d = W.addU(0, DEMON, {c.x+100, c.z+100});
+            W.U[d].hp = W.U[d].maxhp = 4000;
+            for (int k = 0; k<2; k++) W.oddzial(1, INF, {c.x+500+k*300, c.z+600-k*500});
+            W.oddzial(1, MAGE, {c.x+900, c.z+900});
+        }
+        if (cfgWalka == 73 || cfgWalka == 75) {
+            zoom = cfgWalka == 75 ? 2400 : 1700;
+            SCX += 900;
+            SCZ += 250;
+            SCX += 700;
+            SCZ += 250;
+            W.addB(0, DOM, cx-6, cz-2);
+            W.addB(0, DOM, cx-1, cz-3);
+            W.B[W.addB(0, WIE, cx+4, cz-2)].lvl = 1;
+            W.addB(0, KOS, cx-4, cz+4);
+            W.addB(0, DOM, cx+3, cz+3);
+            W.addU(1, INF, {c.x+1500, c.z-1400});
+            for (int k = 0; k<4; k++) {
+                int u = W.addU(1, GUARD, {c.x+1700+k*90, c.z-1200});
+                W.U[u].hp = W.U[u].maxhp = 2500;
+            }
+        }
+        if (cfgWalka == 77) {
+            zoom = 700;
+            SCX -= 150;
+            SCZ += 150;
+            W.oddzial(0, MAGE, {c.x-300, c.z+200});
+            W.oddzial(1, GUARD, {c.x+700, c.z-800});
+            for (auto&u : W.U)
+                if (u.on && u.own == 1 && dist(u.p, c)<2500) u.hp = u.maxhp = 90000, u.sen = 99, u.stan = 1;
+        }
+        if (cfgWalka == 79) {
+            zoom = 2300;
+            W.oddzial(0, INF, {c.x-1900, c.z});
+            W.addU(1, HERO0+2, c);
+            for (auto&u : W.U)
+                if (u.on && u.own == 1 && dist(u.p, c)<2500) u.hp = u.maxhp = 90000, u.sen = 99, u.stan = 1;
+            W.Z.push_back({PW_OGIEN, 0, c, 60, 0});
+        }
+        if (cfgWalka == 78) {
+            zoom = 1300;
+            W.addU(0, SNI, {c.x-500, c.z+300});
+            W.oddzial(1, GUARD, {c.x+900, c.z-300});
+            W.oddzial(1, GUARD, {c.x+900, c.z+300});
+            for (auto&u : W.U)
+                if (u.on && u.own == 1 && dist(u.p, c)<2500) u.hp = u.maxhp = 90000, u.sen = 99, u.stan = 1;
+        }
+        if (cfgWalka == 76) {
+            zoom = 520;
+            SCX -= 250;
+            SCZ += 150;
+            W.oddzial(0, ARCH, {c.x-300, c.z+200});
+            for (auto&u : W.U)
+                if (u.on && u.own == 0 && u.type == ARCH && u.wz%5>3) u.on = 0;
+            W.oddzial(1, GUARD, {c.x+700, c.z-800});
+            for (auto&u : W.U)
+                if (u.on && u.own == 1 && dist(u.p, c)<2500) u.hp = u.maxhp = 90000, u.sen = 99, u.stan = 1;
+        }
+        if (cfgWalka == 74) {
+            zoom = 2300;
+            W.oddzial(0, GOLEM, {c.x+300, c.z+300});
+            int u = W.addU(0, SNI, {c.x-900, c.z-900});
+            W.order(u, MOVE, {c.x+1500, c.z-900});
+        }
+        W.recount(0);
+    }
+    if (cfgWalka == 34) {
+        V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = 2300;
+        Player&p = W.pl[0];
+        p.ore = p.wood = 20000;
+        p.capB = 250;
+        for (auto&t : W.T)
+            if (dist(t.p, c)<2600) t.wood = 0;
+        int cx = int(c.x/CELL), cz = int(c.z/CELL);
+        int k = W.addB(0, SUP, cx-9, cz-2);
+        W.B[k].lvl = 1;
+        W.addB(0, KOS, cx-3, cz+7);
+        W.addB(0, MAG, cx+4, cz+6);
+        if (p.fac == 1 || p.fac == 0) p.upM[UP_RUNY] = p.upM[UP_URI] = p.upM[UP_AMUN] = 1;
+        int n = 0;
+        for (int t : {(int)KATA, (int)TROLL, (int)ELITA, (int)YBER, (int)SNI, (int)SATUR, (int)LEE, (int)GOMEZ,
+            (int)HERO0}) {
+            int i = W.addU(0, t, {c.x-900+n%5*520.f, c.z-700-n/5*560.f});
+            W.U[i].dir = -2.356f;
+            n++;
+        }
+        for (int t : {INF, GUARD}) W.oddzial(1, t, {c.x+300+t*300, c.z-3200});
+        W.recount(0);
+        for (int i = 0; i<3; i++) W.train(0, i%2 ? ARCH : INF);
+        W.train(0, GUARD);
+        W.startB(0, DOM);
+        W.recount(0);
+    }
+    if (cfgWalka == 35) {
+        V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = 2500;
+        for (auto&t : W.T)
+            if (dist(t.p, c)<2600) t.wood = 0;
+        for (int t : {INF, GUARD, ARCH, LORD})
+            for (int i : W.sklad(W.oddzial(0, t, {c.x-1500+t*500, c.z-1700}))) (void)i;
+        W.addU(0, KATA, {c.x-1500, c.z-2100});
+        W.addU(0, GOMEZ, {c.x-1200, c.z-2300});
+    }
+    if (cfgWalka == 36 && W.xar >= 0) {
+        V c = W.B[W.xar].p;
+        SCX = c.x-250;
+        SCZ = c.z-250;
+        zoom = 3300;
+    }
+    if (cfgWalka == 38 && W.tryb == 2) {
+        int f = mapSel == 2 ? 4 : mapSel == 0 ? 8 : mapSel == 1 ? 10 : mapSel == 3 ? 12 : 15;
+        V c = W.pl[0].start;
+        zoom = 3300;
+        W.pl[0].capB = 200;
+        for (int t : {INF, ARCH, GUARD, LORD})
+            for (int k = 0; k<2; k++) W.oddzial(0, t, {c.x+900+t*260, c.z+900+k*400});
+        W.falaN = f;
+        W.falaT = .1f;
+        V d = W.faP[0];
+        float l = dist(c, d);
+        W.faP = {{c.x+(d.x-c.x)/l*4000, c.z+(d.z-c.z)/l*4000}};
+        SCX = c.x+(d.x-c.x)/l*2500;
+        SCZ = c.z+(d.z-c.z)/l*2500;
+    }
+    if (cfgWalka == 39) {
+        for (int i = 0; i<(int)W.OZ.size(); i++)
+            if (W.OZ[i].t == World::OZ_CHATA+cfgFac%3) {
+                SCX = W.OZ[i].p.x;
+                SCZ = W.OZ[i].p.z;
+                break;
+            }
+        zoom = 2600;
+        W.addU(0, INF, W.freeNear({SCX+900, SCZ}, {SCX, SCZ}));
+        W.addU(0, INF, W.freeNear({SCX-900, SCZ+500}, {SCX, SCZ}));
+    }
+    if (cfgWalka == 41) {
+        V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
+        SCX = c.x;
+        SCZ = c.z-100;
+        zoom = 1500;
+        for (auto&t : W.T)
+            if (dist(t.p, c)<2600) t.wood = 0;
+        W.L.push_back({{c.x, c.z}, SCIER, 0, 0, 90});
+        for (int k = 0; k<9; k++) {
+            int t = WILK+k;
+            for (int q = 0; q<(t == SCIER ? 3 : 1); q++) {
+                int i = W.addU(NEU, t, {c.x-900+(k%5)*450+q*120, c.z+500-(k/5)*750-q*150});
+                W.U[i].mine = (int)W.L.size()-1;
+                W.U[i].home = W.U[i].p;
+                W.U[i].work = k%3 ? 99 : 3;
+                W.U[i].dir = -2.3f+k*.3f;
+            }
+        }
+    }
+    if (cfgWalka == 40) {
+        for (auto&o : W.OZ)
+            if (o.t == 4) {
+                SCX = o.p.x;
+                SCZ = o.p.z;
+                break;
+            }
+        zoom = 1700;
+        for (int k = -1; k<2; k += 2) W.addU(0, INF, W.freeNear({SCX+k*700, SCZ+300*k}, {SCX, SCZ}));
+    }
+    if (cfgWalka == 37) {
+        V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = 3000;
+        for (int k = -1; k<2; k++) W.addU(0, INF, W.freeNear({SCX+k*1300, SCZ+(k ? 700 : -700)}, {SCX, SCZ}));
+    }
+    if (cfgWalka)
+        for (auto&x : W.pl[0].pcd) x = 0;
+    fogKrok(9);
+    mode = 1;
+    tab = 0;
+    placing = 0;
+    say(W.tryb == 2 ? "Obroń się przed szesnastoma falami stworów!" : W.tryb
+        ? "Zdobądź Wieżę Xardasa i utrzymaj ją przez 8 minut!" : "Zniszcz wszystkie kwatery główne wroga!");
+    if (!cfgSpec) say("Kopacze sami wydobywają rudę. Drewno zbierają leśnicy z chaty leśniczego", 0xFFFFE070);
+    lg("start mapa %d frakcja %d drzewa %zu", mapSel, facSel, W.T.size());
+}
+
+static int wygT(const Unit&u) {return u.tren ? INF : u.type;}  // dowodca bestii to treser
