@@ -10,11 +10,9 @@ Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych 
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
-**[Obejrzyj trailer na YouTube](https://youtu.be/kdgVMp-IOrI)** (67 sekund, po angielsku, pokazuje wersję 3.7). Polską wersję możesz [pobrać](../../releases/download/v3.7.1/Bitwa-o-Bariere-trailer-PL.mp4) (61 MB).
+**[Zobacz na YouTube, co nowego w wersji 4.0](https://youtu.be/uT4UxxdzKA8)** (67 sekund)
 
-[![Trailer: bitwa, menu i edytor map](zrzuty/pl/trailer.jpg)](https://youtu.be/kdgVMp-IOrI)
-
-Pokazany w nim edytor map działa tylko wtedy, gdy [budujesz moda z kodu](BUDOWANIE.md). W instalatorze go nie ma.
+[![Wersja 4.0: Wieża Xardasa](zrzuty/pl/film40.jpg)](https://youtu.be/uT4UxxdzKA8)
 
 **[Jak grać na multi przez Radmin VPN](https://youtu.be/etsJP4EvXdA)** (poradnik wideo, 75 sekund, po angielsku)
 
@@ -68,7 +66,7 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 - **Superbroń:** Kopiec rudy co 4 minuty daje wielki wybuch magicznej rudy. Komputer też jej używa
 - **Posterunki:** przejmujesz flagi, budujesz wokół nich i zamieniasz je w kolejne twierdze
 - **Żywy świat:** mgła wojny, rzeki z mostami, jaskinie z wilkami, dzikie stwory i harpie na niebie
-- **Edytor map:** rysujesz własną mapę i grasz na niej ([jak to działa](INSTRUKCJA.md#edytor-map))
+- **Edytor map:** rysujesz własną mapę i grasz na niej ([jak to działa](INSTRUKCJA.md#edytor-map)). Działa tylko wtedy, gdy [budujesz moda z kodu](BUDOWANIE.md), w instalatorze go nie ma
 - **Muzyka z internetu:** film z YouTube gra w małym odtwarzaczu obok minimapy, a plik mp3 albo radio w tle
 - **Okno albo pełny ekran:** do wyboru w Opcjach, razem z rozdzielczością
 - **Po meczu:** wykresy armii, surowców, zabitych i budynków, a po wygranej możesz grać dalej

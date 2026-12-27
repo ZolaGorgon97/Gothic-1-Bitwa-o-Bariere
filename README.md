@@ -10,11 +10,9 @@ or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
-**[Watch the trailer on YouTube](https://youtu.be/kdgVMp-IOrI)** (67 seconds, shows version 3.7)
+**[Watch what is new in version 4.0 on YouTube](https://youtu.be/qXfDaPP7sOo)** (67 seconds)
 
-[![Trailer: battle, menu and map editor](zrzuty/trailer.jpg)](https://youtu.be/kdgVMp-IOrI)
-
-The map editor shown in it works only when you [build the mod from source](BUILDING.md). The installer does not include it.
+[![Version 4.0: Xardas' Tower](zrzuty/film40.jpg)](https://youtu.be/qXfDaPP7sOo)
 
 **[How to play multiplayer with Radmin VPN](https://youtu.be/etsJP4EvXdA)** (video guide, 75 seconds)
 
@@ -70,7 +68,7 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 - **Superweapon:** every 4 minutes the Ore Mound gives you a huge magic ore blast. The computer uses it too
 - **Outposts:** capture flags, build around them and turn them into more fortresses
 - **A living world:** fog of war, rivers with bridges, caves with wolves, wild creatures and harpies in the sky
-- **Map editor:** draw your own map and play on it ([how it works](MANUAL.md#map-editor))
+- **Map editor:** draw your own map and play on it ([how it works](MANUAL.md#map-editor)). It works only when you [build the mod from source](BUILDING.md), the installer does not include it
 - **Music from the web:** a YouTube video plays in a small player next to the minimap, an mp3 file or web radio plays
   in the background
 - **Windowed or full screen:** choose it in Options, together with the resolution
