@@ -492,6 +492,17 @@ static void scenaStart(bool nowy) {
         W.addU(0, INF, W.freeNear({SCX+900, SCZ}, {SCX, SCZ}));
         W.addU(0, INF, W.freeNear({SCX-900, SCZ+500}, {SCX, SCZ}));
     }
+    if (cfgWalka >= 111 && cfgWalka <= 115) {  // biomy
+        for (int i = 0; i<NB_[W.map]; i++)
+            if (int(KBI[W.map][i*5+3]) == cfgWalka-110) {
+                SCX = KBI[W.map][i*5];
+                SCZ = KBI[W.map][i*5+1];
+                break;
+            }
+        zoom = 3600;
+        for (V d : {V{0, 0}, V{1500, 900}, V{-1500, 900}, V{900, -1500}, V{-900, -1500}})
+            W.oddzial(0, INF, W.freeNear({SCX+d.x, SCZ+d.z}, {SCX, SCZ}));
+    }
     if (cfgWalka == 41) {
         V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
         SCX = c.x;

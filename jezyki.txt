@@ -9,6 +9,15 @@ Gothic - Nowy Obóz | Gothic - New Camp | Gothic - Neues Lager | Gothic - Нов
 Gothic - Obóz na Bagnie | Gothic - Swamp Camp | Gothic - Sumpflager | Gothic - Болотный лагерь | Gothic - Болотяний табір
 Gothic - Orkowie | Gothic - Orcs | Gothic - Orks | Gothic - Орки | Gothic - Орки
 Gothic - Stara Kopalnia | Gothic - Old Mine | Gothic - Alte Mine | Gothic - Старая шахта | Gothic - Стара шахта
+Dynamiczna - zależna od frakcji i walki | Dynamic - follows your faction and battles | Dynamisch - je nach Fraktion und Kampf | Динамическая - по фракции и бою | Динамічна - за фракцією та боєм
+Gothic - przy ognisku | Gothic - by the campfire | Gothic - am Lagerfeuer | Gothic - у костра | Gothic - біля багаття
+Gothic - noc na Bagnie | Gothic - night in the Swamp | Gothic - Nacht im Sumpf | Gothic - ночь на болоте | Gothic - ніч на болоті
+Gothic - bandyci | Gothic - bandits | Gothic - Banditen | Gothic - бандиты | Gothic - бандити
+Gothic - kamienny krąg | Gothic - stone circle | Gothic - Steinkreis | Gothic - каменный круг | Gothic - кам'яне коло
+Gothic - orkowy cmentarz | Gothic - orc graveyard | Gothic - Orkfriedhof | Gothic - кладбище орков | Gothic - цвинтар орків
+Gothic - walka (Nowy Obóz) | Gothic - battle (New Camp) | Gothic - Kampf (Neues Lager) | Gothic - бой (Новый лагерь) | Gothic - бій (Новий табір)
+Gothic - walka (Bagno) | Gothic - battle (Swamp) | Gothic - Kampf (Sumpf) | Gothic - бой (болото) | Gothic - бій (болото)
+Gothic - walka (orkowie) | Gothic - battle (orcs) | Gothic - Kampf (Orks) | Gothic - бой (орки) | Gothic - бій (орки)
 Gothic - walka | Gothic - battle | Gothic - Kampf | Gothic - бой | Gothic - бій
 Bitwa o Barierę: wybierz utwory | Battle for the Barrier: choose tracks | Kampf um die Barriere: Musik auswählen | Битва за Барьер: выберите музыку | Битва за Бар'єр: виберіть музику
 Wybierz pliki w otwartym oknie | Choose files in the open window | Wähle Dateien im geöffneten Fenster | Выберите файлы в открытом окне | Виберіть файли у відкритому вікні

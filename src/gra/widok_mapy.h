@@ -39,12 +39,15 @@ static void kataV(size_t i, Unit&u, UV&v, float dt) {
 static const struct {
     const char*m;
     float y;
-}OZM[23] = {{"OW_LOB_BUSH_V1", 0}, {"OW_LOB_BUSH_V7", 0}, {"OW_LOB_BUSH_V2", 0}, {"OW_BUSHES_01", 0}, {"RTS_BEZ", 0},
+}OZM[36] = {{"OW_LOB_BUSH_V1", 0}, {"OW_LOB_BUSH_V7", 0}, {"OW_LOB_BUSH_V2", 0}, {"OW_BUSHES_01", 0}, {"RTS_BEZ", 0},
     {"OW_LOB_BUSH_V8", 4}, {"OW_LOB_BUSH_V2", 0}, {"OW_LOB_BUSH_REED_V1", 0}, {"MIN_LOB_COUPLESTONES", 60},
     {"OW_LOB_TREE_DESTROYED_V2", 0}, {"OW_LOB_TREE_ROOT_V2", 70}, {"ORC_SKELETON_V2", 16},
     {"OC_BARRELS_STRUBBELIG", 52}, {"OW_LOB_FENCE_V1", 0}, {"ORC_BROKENCART", 150}, {"OC_FIREWOOD_V2", 0},
     {"ITFO_PLANTS_HERB_03", 0}, {"ITFO_PLANTS_SERAPHIS_01", 1}, {0, 0}, {0, 0}, {"MIN_LOB_SOLDIERSHUT", 0},
-    {"OW_PLANKHUTII", 60}, {"OW_BROKENHUT", 235}};
+    {"OW_PLANKHUTII", 60}, {"OW_BROKENHUT", 235},
+    {"RTS_PAL0", 0}, {"RTS_PAL1", 0}, {"ORC_STATUE_02", 353}, {"ORC_SKULLSONSTAFF", 49}, {"ORC_SKULLSONFLOOR", 16},
+    {"ORC_STANDING_LAMP_LARGE", 113}, {"ORC_SKELETON_V1", 34}, {"ORC_SKELETON_V3", 12}, {"ORC_SKELETON_V4", 17},
+    {"RTS_TREE8", 0}, {"OW_LOOKOUT", 0}, {"OW_LOB_BUSH_WATER_V1", 0}, {"RTS_DOM3", 0}};
 
 static void ozdobyV(float dt) {
     static float t = 0;
@@ -68,7 +71,7 @@ static void ozdobyV(float dt) {
         if (!v.v || v.off) continue;
         auto&o = W.OZ[i];
         for (auto&b : W.B)
-            if (b.on && o.t<World::OZ_CHATA && dist(b.p, o.p)<BD[b.type].size*130+90) {
+            if (b.on && !World::ozTwarda(o.t) && dist(b.p, o.p)<BD[b.type].size*130+90) {
                 v.off = 1;
                 rmVob(v.v);
                 break;
@@ -614,7 +617,7 @@ static void syncScene(float dt) {
         }
         if (!v.v) {
             if (!up || v.fall >= 0) continue;
-            v.v = vob(TREE[t.vis&3], x, -10, z, yaw, t.grow<1 ? .12f*sc : sc);
+            v.v = vob(drzewo(t.p, t.vis, W.biom(t.p)), x, -10, z, yaw, t.grow<1 ? .12f*sc : sc);
             v.dirty = t.grow<1;
         }
         if (up) {

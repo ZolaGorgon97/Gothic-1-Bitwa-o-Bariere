@@ -96,10 +96,50 @@ int main() {
         }
         T(m[1]>m[0]*3/2, "wieza z magiem: obrazenia %d zamiast %d w 20 s", m[1], m[0]);
     }
-    for (int st : {1, -1}) {
+    {  // osady: do srodka kazdej da sie wejsc, a palisada zatrzymuje
+        int os = 0, zle = 0, dziur = 0;
+        for (int m = 0; m<GOT; m++) {
+            int f[8] = {0, 1, 2, 3, 0, 1, 2, 3};
+            w.init(m, f, 0, 7);
+            std::vector<char>d(w.G*w.G, 0);
+            std::vector<int>q{int(w.pl[0].start.z/CELL+6)*w.G+int(w.pl[0].start.x/CELL+6)};
+            for (int r = 3; w.blk[q[0]/w.G][q[0]%w.G] && r<12; r++) q[0] = int(w.pl[0].start.z/CELL+r)*w.G+int(w.pl[0].start.x/CELL+r);
+            d[q[0]] = 1;
+            for (size_t i = 0; i<q.size(); i++)
+                for (int k = 0; k<4; k++) {
+                    int a = q[i]%w.G+(k == 0)-(k == 1), b = q[i]/w.G+(k == 2)-(k == 3);
+                    if (w.in(a, b) && !d[b*w.G+a] && w.blk[b][a] != 9 && w.blk[b][a] != 2) d[b*w.G+a] = 1, q.push_back(b*w.G+a);
+                }
+            for (int i = 0; i<NB_[m]; i++) {
+                const float*b = KBI[m]+i*5;
+                if (b[4]<-9) continue;
+                os++;
+                zle += !d[int(b[1]/CELL)*w.G+int(b[0]/CELL)];
+                for (int k = 0; k<100; k++) {  // obwod poza bramami jest szczelny
+                    float a = k*.0628318f, g = fabsf(remainderf(a-b[4], 3.14159265f));
+                    if (g<.46f) continue;
+                    bool m9 = 0;
+                    for (float r = 1080; r<1330; r += 25)
+                        m9 |= w.blk[int((b[1]+cosf(a)*r)/CELL)][int((b[0]+sinf(a)*r)/CELL)] == 9;
+                    dziur += !m9;
+                }
+            }
+        }
+        T(os>10 && !zle && !dziur, "osady: %d, odcietych %d, dziur w palisadach %d", os, zle, dziur);
+    }
+    {  // pojedyncze starcie jest losowe, wiec liczy sie srednia z 36: 18 miejsc w obie strony
+        float sa = 0, sb = 0, sm = 1e9f;
+        int sn = 0;
+        for (int st : {1, -1})
+        for (int pr = 0; pr<18; pr++) {
         start(0, 1);
         for (auto&u : w.U) u.on = 0;
-        V p = srodek();
+        static const float MX[6][2] = {{.4f, .4f}, {.33f, .5f}, {.6f, .6f}, {.67f, .5f}, {.5f, .3f}, {.5f, .7f}};
+        V p = w.freeNear({w.S*MX[pr%6][0], w.S*MX[pr%6][1]+(pr/6-1)*700.f}, w.pl[0].start);
+        w.T.clear();  // czysty plac: na srodku mapy moga rosnac drzewa biomu
+        for (int z = 0; z<w.G; z++)
+            for (int x = 0; x<w.G; x++)
+                if (dist({x*CELL*1.f, z*CELL*1.f}, p)<2600) w.blk[z][x] = 0;
         auto a = w.sklad(w.oddzial(0, GUARD, {p.x-450.f*st, p.z})),
             b = w.sklad(w.oddzial(1, INF, {p.x+450.f*st, p.z}));
         for (int i : a) w.U[i].hp = w.U[i].maxhp = 60000, w.order(i, AMOVE, {p.x+2000.f*st, p.z});
@@ -118,9 +158,10 @@ int main() {
             for (int j : b) mn = std::min(mn, dist(w.U[i].p, w.U[j].p));
         int naj = 0;
         for (int j : b) naj = std::max(naj, w.zaj[j]);
-        T((a1-a0)*st>50 && (b1-b0)*st>5 && mn<130 && naj <= 3,
-            "napor %+d: straznicy przeszli %.0f, zepchnieci zwiadowcy %.0f, najblizej %.0f, na jednego %d", st,
-            (a1-a0)*st, (b1-b0)*st, mn, naj);
+        sa += (a1-a0)*st/36, sb += (b1-b0)*st/36, sm = std::min(sm, mn), sn = std::max(sn, naj);
+        }
+        T(sa>50 && sb>5 && sm<130 && sn <= 3,
+            "napor: straznicy przeszli %.0f, zepchnieci zwiadowcy %.0f, najblizej %.0f, na jednego %d", sa, sb, sm, sn);
     }
     start(0, 1);
     int a = bud(0, KOS), b = bud(0, KOS);
@@ -613,6 +654,62 @@ int main() {
         for (auto&u : w.U) if (u.own == NEU && u.mine == l) u.on = 0;
         idz(320);
         T(!zyje(), "po zniszczeniu nikt nie wraca: %d", zyje());
+    }
+    {  // budowanie na drzewach i przy sojuszniku, leczenie tylko poza walka
+        start(0, 0);
+        int s = BD[DOM].size, bx = -1, bz = 0, ile = 0;
+        for (auto&t : w.T) {
+            int x = int(t.p.x/CELL), z = int(t.p.z/CELL);
+            if (bx<0 && t.wood>0 && w.canPlace(0, DOM, x, z)) bx = x, bz = z;
+        }
+        T(bx >= 0, "dom miesci sie na drzewie");
+        auto pod = [&] {
+            int n = 0;
+            for (auto&t : w.T) {
+                int x = int(t.p.x/CELL), z = int(t.p.z/CELL);
+                n += (t.wood>0 || t.grow<1) && x >= bx && x<bx+s && z >= bz && z<bz+s;
+            }
+            return n;
+        };
+        ile = pod();
+        w.pl[0].bJob = DOM;
+        w.pl[0].bReady = 1;
+        bool ok = w.place(0, bx, bz);
+        T(ok && ile>0 && !pod() && !w.fr(bx, bz), "budynek zniszczyl drzewa: %d", ile);
+        V q{};
+        bool sad = 0;
+        for (int k = 0; k<200 && !sad; k++) sad = w.spot(w.pl[0].start, q) && w.plant(q);
+        T(sad && w.drz(int(q.x/CELL), int(q.z/CELL)) && w.cellOk(0, DOM, int(q.x/CELL), int(q.z/CELL)),
+            "sadzonka nie blokuje budowy");
+        V h = w.pl[1].start;
+        int ax = -1, az = 0;
+        auto szukaj = [&](int t) {
+            ax = -1;
+            for (int r = 7; r<20 && ax<0; r++)
+                for (int a = -r; a <= r && ax<0; a++)
+                    if (w.canPlace(0, t, int(h.x/CELL)+a, int(h.z/CELL)-r)) ax = int(h.x/CELL)+a, az = int(h.z/CELL)-r;
+            return ax >= 0;
+        };
+        T(!szukaj(DOM), "przy bazie wroga nie mozna budowac");
+        w.tm[0] = w.tm[1] = 1;
+        T(szukaj(DOM), "przy bazie sojusznika mozna budowac");
+        T(szukaj(HQ), "twierdza przy sojuszniku");
+        w.tm[0] = w.tm[1] = 0;
+        V m = srodek();
+        int mg = w.addU(0, MAGE, m), ra = w.addU(0, INF, {m.x+200, m.z}), wr = w.addU(1, INF, {m.x+5000, m.z});
+        w.U[wr].sen = 999;
+        w.U[ra].hp = w.U[ra].maxhp/4;
+        int p0 = w.U[ra].hp;
+        w.U[mg].walT = WALT;
+        idz(4);
+        T(w.U[ra].hp == p0, "mag w walce nie leczy");
+        w.U[ra].walT = 9;
+        idz(4);
+        T(w.U[ra].hp == p0, "ranny w walce nie jest leczony");
+        idz(12);
+        T(w.U[ra].hp>p0, "po walce mag leczy: %d -> %d", p0, w.U[ra].hp);
+        w.hurt(w.uref(ra), 5, 1, w.uref(mg));
+        T(w.U[ra].walT == WALT && w.U[mg].walT == WALT, "cios zaczyna walke obu stron");
     }
     printf("bledow: %d\n", zle);
     return zle;

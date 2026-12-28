@@ -451,6 +451,9 @@ static void frameStep() {
             lg("test: zapisane %dx%d", VW, VH);
         }
     }
+    if (TST && mode == 1 && getenv("DUCH"))  // proba podgladu budowy na drzewach
+        for (auto&b : W.B)
+            if (b.on && b.own == me && b.type == HQ) b.bJob = plB = DOM, b.bReady = placing = 1;
     music(dt);
     {
         static std::vector<int>os;

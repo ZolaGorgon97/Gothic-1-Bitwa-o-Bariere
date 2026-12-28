@@ -414,7 +414,23 @@ static void kolka() {
     ost = n;
 }
 
-static bool click(float x, float y, float w, float h) {return mx >= x && mx<x+w && my >= y && my<y+h && lb && !plb;}
+static int klikD = 0;  // 1: kliknieto przycisk, 2: powrot albo zamkniecie; dzwiek gra raz na klatke
+static void klikDzw() {
+    if (klikD && TST) lg("klik %d", klikD);
+    if (klikD) sndUi(klikD == 2 ? "MENU_ESC" : "MENU_SELECT", .9f);
+    klikD = 0;
+}
+static bool click(float x, float y, float w, float h) {
+    bool k = mx >= x && mx<x+w && my >= y && my<y+h && lb && !plb;
+    if (k) klikD = std::max(klikD, 1);
+    return k;
+}
+static bool powrot(const char*t) {
+    static const char*const P[] = {"Wróć", "Wstecz", "Anuluj", "Gotowe", "Zamknij", "Powrót", "Rozłącz", "Wyjdź"};
+    for (auto*p : P)
+        if (!strncmp(t, p, strlen(p))) return 1;
+    return 0;
+}
 static bool over(float x, float y, float w, float h) {return mx >= x && mx<x+w && my >= y && my<y+h;}
 static bool rclick(float x, float y, float w, float h) {return over(x, y, w, h) && rb && !prb;}
 static void*tSlot, *tSlotH, *tSlotE, *tBack, *tBtn, *tBar, *tBarH, *tBarM, *tBarN, *tLogo, *tTyt[5];
@@ -528,7 +544,9 @@ static bool button(float x, float y, float w, float h, const char*t, bool on = 0
     float z = (t[1] ? 22 : 26)*K, m = w-e*1.75f;
     while (t[1] && tw(t, z)>m && z>11*K) z *= .96f;
     text(x+w/2, y+h/2-z*.56f, t, z, on ? 0xFFFFECB0 : o ? 0xFFFFF6D8 : 0xFFD0BC94, 1);
-    return click(x, y, w, h);
+    bool k = click(x, y, w, h);
+    if (k && powrot(t)) klikD = 2;
+    return k;
 }
 
 static bool pozycja(float cx, float y, const char*t, float z, int id = 0) {
@@ -539,11 +557,13 @@ static bool pozycja(float cx, float y, const char*t, float z, int id = 0) {
         tile(tGlow, cx-w*.8f, y-h*.12f, w*1.6f, h*1.2f, 0, 0, 1, 1, 0xFFFFFFFF);
         if (ost != id) {
             ost = id;
-            snd("INV_CHANGE", {0, 0}, .35f, 1);
+            sndUi("MENU_BROWSE", 1);
         }
     } else if (ost == id) ost = 0;
     text(cx, y+(h-z*1.12f)/2, t, z, o ? 0xFFFFF4D0 : 0xFFC8AC7C, 1);
-    return click(cx-w/2, y, w, h);
+    bool k = click(cx-w/2, y, w, h);
+    if (k && powrot(t)) klikD = 2;
+    return k;
 }
 
 static void naglowek(float cx, float y, float w, const char*t, float z, unsigned c = 0xFFE8C890) {

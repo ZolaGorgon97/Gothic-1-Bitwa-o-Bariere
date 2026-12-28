@@ -211,16 +211,24 @@ static void romb(V2*q, unsigned c) {
 }
 
 static void placeGhost() {
+    static const bool DUCH = TST && getenv("DUCH");  // proba: dom ustawiany na drzewach obok bazy
     if (!placing || W.gotowa(me, plB)<0) {
         placing = 0;
         return;
     }
     int s = BD[plB].size, ox = OX();
     V g = ground(mx, my);
+    if (DUCH) {
+        float bd = 1e9f;
+        V h{SCX, SCZ};
+        for (auto&t : W.T)
+            if (t.wood>0 && dist(t.p, h)<bd && W.canPlace(me, plB, int(t.p.x/CELL)-s/2, int(t.p.z/CELL)-s/2)) bd = dist(t.p, h), g = t.p;
+        if (bd<1e8f) SCX = g.x, SCZ = g.z;
+    }
     int cx = int(floorf(g.x/CELL))-s/2, cz = int(floorf(g.z/CELL))-s/2;
     for (auto&b : W.B)
-        if (b.on && b.own == me && (b.type == HQ || b.type == FLA))
-            ring(b.p, b.type == HQ ? World::ZONE : World::OZONE, 0xFF60A0FF, 90);
+        if (b.on && !W.wr(b.own, me) && (b.type == HQ || b.type == FLA))  // moje i sojusznikow
+            ring(b.p, b.type == HQ ? World::ZONE : World::OZONE, b.own == me ? 0xFF60A0FF : 0xFF60E0A0, 90);
     {
         V c{(cx+s*.5f)*CELL, (cz+s*.5f)*CELL};
         if (plB == KOP || plB == HQ) mineZone(c);
@@ -234,7 +242,8 @@ static void placeGhost() {
             static const float U[4] = {.06f, .94f, .94f, .06f}, H[4] = {.06f, .06f, .94f, .94f};
             bool v = 1;
             for (int i = 0; i<4; i++) v &= proj(ox+(cx+x+U[i])*CELL, 3, (cz+z+H[i])*CELL, q[i].x, q[i].y);
-            if (v) romb(q, ok ? 0x8050E050 : 0x90E04030);
+            bool dr = ok && W.drz(cx+x, cz+z);  // drzewo, ktore budynek zniszczy
+            if (v) romb(q, dr ? 0x90E0B030 : ok ? 0x8050E050 : 0x90E04030);
         }
     if (mx<VW-PW()) {
         if (lb && !plb) {
@@ -527,7 +536,7 @@ static void events() {
             if (e.a == me) atkP = e.p, atkB = 1;
             if (e.a == me && atkMsg <= 0) {
                 atkMsg = 14;
-                snd("MFX_FEAR_CAST", e.p, .5f, 1);
+                alarm();
                 say(skTekst("Jesteśmy atakowani! (%s - pokaż)", {SK_ATAK}).c_str(), 0xFFFF6050);
             }
             break;

@@ -117,16 +117,21 @@ if __name__=='__main__':
         M=[]; w,h=im.size
         while min(im.size)>=8: a=np.asarray(im).astype(np.uint16)>>4; M.append((a[...,3]<<12|a[...,0]<<8|a[...,1]<<4|a[...,2]).astype('<u2').tobytes()); im=im.resize((im.size[0]//2,im.size[1]//2),Image.BOX)
         import struct; open(gen.O+name+'-C.TEX','wb').write(b'ZTEX'+struct.pack('<7I',0,6,w,h,len(M),w,h)+bytes((60,90,40,255))+b''.join(M[::-1]))
-    for k,wz in(('01',(1.2,1.4,.95)),('02',(1.45,1.85,1.05))):
+    for k,wz in(('01',(1.2,1.4,.95)),('02',(1.45,1.85,1.05)),('03',(1.35,1.6,1.))):
         a=tex('MOWOTREETOP%s.TGA'%k).astype(float).copy(); a[...,:3]=np.clip(a[...,:3]*np.array(wz),0,255); ztexm(Image.fromarray(a.astype(np.uint8)),'RTS_LISC'+k)
     # drzewa z gry: korony dwustronne, zeby z gory nie bylo dziur
-    for i,(n,h) in enumerate((('OW_LOB_TREE_V5',880),('OW_LOB_TREE_V2',820),('OW_LOB_TREE_V3',860),('OW_LOB_TREE_V8',840))):
+    for i,(n,h) in enumerate((('OW_LOB_TREE_V5',880),('OW_LOB_TREE_V2',820),('OW_LOB_TREE_V3',860),('OW_LOB_TREE_V8',840),('OW_LOB_TREE_V4',860),('OW_LOB_TREE_V6',900),('OW_LOB_TREE_V9',700),('OW_LOB_TREE_V10',780),
+        ('OW_LOB_TREE_V11',800),('OW_FOREST_TREE_V2',930),('OW_FOREST_TREE_V3',960),('OW_LOB_TREE_V12',720))):
         tr=G(n); q=np.concatenate([t[0] for t in tr]); tr=put(tr,s=h/np.ptp(q[:,1])); R=[]
         for p,u,t in tr:
             R.append((p,u,t))
-            if 'TOP' in t: a=np.cross(p[1]-p[0],p[2]-p[0]); a=a/(np.linalg.norm(a)+1e-6)*2.5; R.append((p[[0,2,1]]+a,np.asarray(u)[[0,2,1]],t))
+            if any(x in t for x in('TOP','ROOT','PCODWA')): a=np.cross(p[1]-p[0],p[2]-p[0]); a=a/(np.linalg.norm(a)+1e-6)*2.5; R.append((p[[0,2,1]]+a,np.asarray(u)[[0,2,1]],t))
         R=[(p,u,t.replace('MOWOTREETOP','RTS_LISC')) for p,u,t in R]
         print('RTS_TREE%d'%i,zapisz(R,'RTS_TREE%d'%i))
+    # palisady osad: dwa plaszcze z gry na odcinek; orkowa ma zaostrzone pale i czaszki
+    pal=lambda x,yaw,h:[(p*np.array([1,h,1]),u,t) for p,u,t in put(G('OW_PALISSADE'),fit=320,x=x,yaw=yaw)]
+    print('RTS_PAL0',zapisz(pal(-145,.12,1)+pal(145,-.1,1.06),'RTS_PAL0'))
+    print('RTS_PAL1',zapisz(put(G('OW_TROLLPALISSADE'),fit=600,y=-55)+put(G('ORC_SKULLSONSTAFF'),s=1.7,x=285,z=20,y=70),'RTS_PAL1'))
     print('RTS_SUP0',zapisz(kopiec(),'RTS_SUP0'))
     j=jaskinia(); print('RTS_JASK',zapisz(j,'RTS_JASK')); im.paste(render(j,380,yaw=-.785,pit=.6),(6*380,3*380))
     im.save('out/bud.png')

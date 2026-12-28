@@ -200,7 +200,23 @@ static void clearScene() {
     for (auto&g : grp) g.clear();
 }
 
-static const char*TREE[4] = {"RTS_TREE0.3DS", "RTS_TREE1.3DS", "RTS_TREE2.3DS", "RTS_TREE3.3DS"};
+// drzewa z Gothica: 0-3 z 4.6, 4-7 lisciaste, 8 nagie, 9-10 wysokie z ciemnego lasu, 11 stare omszale
+static const int NTREE = 12;
+static const char*drzewo(V p, int vis, int biom) {  // kazdy zagajnik ma swoje gatunki; to tylko wyglad, zasady ich nie znaja
+    static char n[NTREE][16];
+    if (!n[0][0])
+        for (int i = 0; i<NTREE; i++) sprintf(n[i], "RTS_TREE%d.3DS", i);
+    static const int G[6][4] = {{0, 5, 6, 2}, {1, 4, 3, 4}, {7, 2, 6, 5}, {9, 10, 9, 10}, {0, 7, 1, 3}, {11, 8, 6, 0}};
+    auto los = [](int a, int b) {
+        unsigned h = unsigned(a)*374761393u+unsigned(b)*668265263u;
+        h = (h^(h>>13))*1274126177u;
+        return h^(h>>16);
+    };
+    unsigned g = los(int(p.x/2400), int(p.z/2400)), q = los(int(p.x), int(p.z)+vis);
+    static const int GB[6][4] = {{}, {8, 1, 8, 3}, {11, 0, 5, 11}, {9, 10, 9, 5}, {8, 8, 1, 8}, {0, 7, 1, 3}};
+    if (biom) return n[GB[biom][(q>>8)&3]];
+    return n[q%23 == 0 ? 8 : G[g%6][(q>>8)&3]];
+}
 static void say(const char*s, unsigned c = 0xFFFFE8B0) {
     for (auto&m : msgs)
         if (m.s == s) {

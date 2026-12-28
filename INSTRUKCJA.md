@@ -292,7 +292,10 @@ Są darmowe, ale się odnawiają. Gdy stracisz wieżę magów, znów są zabloko
 - Dowódca z banerem ma dwa razy więcej zdrowia. Gdy padnie, baner podnosi inny żołnierz.
   Stado wilków prowadzi większy szary wilk, a orkowe psy czarny pies. Nie noszą banera.
 - Bohaterowie wzmacniają wojsko wokół siebie. Aury kilku bohaterów się sumują.
-- Magowie, guru i szamani sami leczą rannych. Ich czary rażą obszar, ale nie ranią swoich.
+- Magowie, guru i szamani sami leczą rannych, ale tylko poza walką: 5 sekund po ostatnim ciosie. Ich czary rażą
+  obszar, ale nie ranią swoich.
+- Budynki postawisz też wokół twierdz i posterunków sojuszników. Możesz budować na drzewach i sadzonkach: budynek je
+  zniszczy, a takie pola są przy ustawianiu pomarańczowe.
 - Wieża strażnicza strzela do trzech wrogów naraz.
 
 ## Paski
@@ -326,9 +329,18 @@ Mapa pojawi się w menu „Potyczka”. W grze mieści się najwyżej 6 własnyc
 
 ![Edytor map](zrzuty/pl/edytor.jpg)
 
+## Krainy i osady
+
+Na mapach są krainy: orkowa, bagienna, leśna, cmentarna i obozowa. Każda ma własną ziemię, drzewa i ozdoby. W krainach
+orkowych i obozowych stoją opuszczone osady z palisadą. Palisada zatrzymuje wojsko, a do środka wchodzi się dwiema
+bramami, z których jedna patrzy na drogę.
+
 ## Opcje i własna muzyka
 
 - Głośność, tempo, kamerę, rozdzielczość i grę w oknie zmienisz w Opcjach, z menu głównego albo po naciśnięciu `Esc`.
+- Domyślnie muzyka jest dynamiczna: każda frakcja ma własne utwory, a w bitwie gra utwór bojowy. Początek bitwy
+  ogłasza sygnał frakcji: trąba, bębny, głos Śniącego albo ryk orków. W Opcjach możesz wybrać zamiast tego jeden stały
+  utwór.
 - Własną muzykę (mp3, wav, wma) dodasz tam przyciskiem „Dodaj”.
 - „Otwórz link” gra w samej grze film z YouTube, plik mp3 albo radio internetowe. Film widać w małym odtwarzaczu obok
   minimapy, z paskiem do przewijania i głośnością. Potrzebny jest internet i składnik Windows WebView2 (Windows 11 ma go

@@ -305,6 +305,7 @@ struct Unit {
     int ogO = 0;
     int xp = 0, poz = 0;  // doswiadczenie i awanse (0 = swiezy); oddzial ma je wspolne
     float zdT = 0, zd2T = 0;
+    float walT = 0;  // ile jeszcze sekund jednostka jest w walce (od ostatniego zadanego albo otrzymanego ciosu)
     int zad = 0;  // zadanie na mapie: 1 tragarz konwoju, 2 jego straz, 3 wielki potwor
 };
 
@@ -324,8 +325,9 @@ inline int szer(int t) {
 }
 
 // ulepszenia twierdzy po 3 poziomy: Nowy Oboz +UND obrazen calego wojska, Stary Oboz stale dostawy od krola
-static float HARTD = 1.24f, HARTH = .67f;  // szklana armata: obrazenia i zdrowie
+static float HARTD = 1.2f, HARTH = .67f;  // szklana armata: obrazenia i zdrowie
 static float LECZ = 60;
+static const float WALT = 5;  // tyle sekund po ciosie trwa walka: magowie wtedy nie lecza ani nie sa leczeni
 static const float LECT = 8, LECR = 1000;  // leczenie: zdrowie na maga (razy jego sila), co ile sekund, zasieg
 static float BARP = .1f;
 static const float BARC = 6, BARN = 8;
@@ -339,8 +341,8 @@ static float KROLS = .06f;  // KROLS: o ile szybciej szkoli Stary Oboz za kazdy 
 // Orkowie: mniej liczne oddzialy, ale kazdy wojownik duzo potezniejszy (mnoznik zdrowia i sily)
 static const float UPT = 35, KROLT = 60;
 // Bagno: najliczniejsze oddzialy w grze, pojedynczy wojownik troche slabszy
-static float ORKS = 1.95f, ORKH = 1.45f;  // sila, zdrowie
-static float BAGS = .87f, STAS = 1.2f;
+static float ORKS = 2.07f, ORKH = 1.45f;  // sila, zdrowie
+static float BAGS = .87f, STAS = 1.26f;
 inline int ileF(int f, int t) {
     static const int Q[2][7] = {{1, 22, 17, 13, 15, 9, 9}, {1, 9, 7, 5, 6, 4, 4}};
     return f>1 && f<4 && t <= MAGE ? Q[f-2][t] : ile(t);
@@ -830,7 +832,7 @@ struct World {
     void tree(float x, float z) {
         int cx = int(x/CELL), cz = int(z/CELL);
         if (!in(cx, cz) || cx<1 || cz<1 || cx>G-2 || cz>G-2 || blk[cz][cx] || ter(cx, cz)) return;
-        if (odDrogi({x, z})<330) return;
+        if (odDrogi({x, z})<330 || wOsadzie({x, z}, 350)) return;
         for (auto&g : GR_)
             if (dist(g, {x, z})<560) return;
         for (auto&b : B)
@@ -843,6 +845,65 @@ struct World {
             if (dist(pl[i].start, {x, z})<1500) return;
         blk[cz][cx] = 1;
         T.push_back({{(cx+.5f)*CELL, (cz+.5f)*CELL}, TWOOD, int(rng.n()%5), 0});
+    }
+    // ---------- Biomy i osady ----------
+    enum{ORKOWY = 1, BAGNISTY, LESNY, CMENTARZ, OBOZOWY};
+    static constexpr float OSR = 1200;  // promien palisady
+    // biom w tym miejscu, 0 gdy zwykla ziemia mapy
+    int biom(V p) const {
+        for (int i = 0; i<NB_[map]; i++) {
+            const float*q = KBI[map]+i*5;
+            if (dist({q[0], q[1]}, p)<q[2]) return int(q[3]);
+        }
+        return 0;
+    }
+    bool wOsadzie(V p, float m) const {
+        for (int i = 0; i<NB_[map]; i++) {
+            const float*q = KBI[map]+i*5;
+            if (q[4]>-9 && dist({q[0], q[1]}, p)<OSR+m) return 1;
+        }
+        return 0;
+    }
+    // osada: palisada z dwiema bramami (jedna od strony drogi), dwa budynki i wolna droga przez srodek
+    void osady() {
+        for (int i = 0; i<NB_[map]; i++) {
+            const float*q = KBI[map]+i*5;
+            if (q[4]<-9) continue;
+            V c{q[0], q[1]};
+            bool ork = int(q[3]) == ORKOWY;
+            auto P0 = [&](float a, float r) {return V{c.x+sinD(a)*r, c.z+cosD(a)*r};};
+            auto zajmij = [&](V p, int r) {
+                int x = int(p.x/CELL), z = int(p.z/CELL);
+                for (int b = -r; b <= r; b++)
+                    for (int a = -r; a <= r; a++)
+                        if (in(x+a, z+b)) blk[z+b][x+a] = 9;
+            };
+            for (int s = 0; s<2; s++)
+                for (int k = 0; k<5; k++) {
+                    float a = q[4]+s*3.14159f+.42f+.46f*(k+.5f);
+                    V p = P0(a, OSR), t{cosD(a), -sinD(a)};
+                    OZ.push_back({p, ork ? OZ_PALO : OZ_PAL, a, 1});
+                    for (float u = -290; u <= 290; u += 40) zajmij({p.x+t.x*u, p.z+t.z*u}, 0);
+                }
+            V a = P0(q[4]+1.5708f, 660), b = P0(q[4]-1.5708f, 660);
+            OZ.push_back({a, ork ? OZ_ORKD : OZ_CHATA, q[4]-1.5708f, ork ? .85f : .95f});
+            OZ.push_back({b, ork ? OZ_POSAG : OZ_CHATA+1, q[4]+1.5708f, ork ? .8f : .62f});
+            zajmij(a, 1);
+            zajmij(b, 1);
+            if (!ork) {
+                V w = P0(q[4]+2.45f, 830);
+                OZ.push_back({w, OZ_WIEZA, q[4], .5f});
+                zajmij(w, 0);
+            }
+            for (int s = 0; s<4; s++)  // przy bramach
+                OZ.push_back({P0(q[4]+(s>1 ? 3.14159f : 0)+(s&1 ? .37f : -.37f), OSR+40), ork ? 26 : 28, q[4], ork ? 2.1f : .8f});
+            const int W0[2][6] = {{12, 15, 12, 15, 13, 11}, {27, 26, 27, 31, 26, 14}};
+            for (int k = 0; k<6; k++) {
+                int t = W0[ork][k];
+                OZ.push_back({P0(q[4]+(k&1 ? 1.5708f : -1.5708f)+(k-2.5f)*.33f, k<2 ? 330.f : 960.f), t, k*1.3f,
+                    t == 14 ? .4f : t == 11 ? 1.f : t>25 ? 1.9f : .65f});
+            }
+        }
     }
     void grove(V c, float R, int n) {
         for (int i = 0; i<n; i++) {
@@ -880,6 +941,7 @@ struct World {
             if (b.on && flaga(b.type) && dist(b.p, p)<2600) return 0;
         for (auto&l : L)
             if (dist(l.p, p)<2300) return 0;
+        if (wOsadzie(p, 1100)) return 0;
         if (!lad({p.x+(j ? 400.f : 0.f), p.z+(j ? 400.f : 0.f)}, j ? 1000.f : 500.f)) return 0;
         return !j || odDrogi({p.x+500, p.z+500})>950;
     }
@@ -1318,6 +1380,8 @@ struct World {
         }
         for (int i = 0; i<NO[m]; i++) ore({KO[m][i*2], KO[m][i*2+1]});
         drogi();
+        OZ.clear();
+        osady();
         wieza();
         posterunki();
         natura();
@@ -1342,6 +1406,13 @@ struct World {
             for (auto&l : L)
                 if (dist(g, l.p)<900) ok = 0;
             if (ok) grove(g, rng.r(500, 1000), 14);
+        }
+        for (int i = 0; i<NB_[m] && !NG_[m]; i++) {  // las gestszy, na bagnie i cmentarzu pojedyncze drzewa
+            const float*q = KBI[m]+i*5;
+            int t = int(q[3]);
+            if (t == LESNY)
+                for (int k = 0; k<3; k++) grove({q[0]+cosD(k*2.09f)*q[2]*.5f, q[1]+sinD(k*2.09f)*q[2]*.5f}, 800, 15);
+            else if (t == BAGNISTY || t == CMENTARZ) grove({q[0], q[1]}, q[2]*.8f, t == BAGNISTY ? 12 : 8);
         }
         for (int i = 0; i<np; i++) {
             if (!pl[i].alive) continue;
@@ -1625,20 +1696,21 @@ struct World {
     float UTAI = 240;  // od kiedy komputer ulepsza twierdze orkow
     float RUDR = 440, RUDT = 1.f;
     int RUDW = 5;  // kopanie: odleglosc od srodka bryly, czas uderzenia, ruda z uderzenia
+    bool drz(int x, int z) const {return blk[z][x] == 1;}  // na polu rosnie drzewo albo sadzonka
     bool cellOk(int own, int type, int x, int z) {
-        if (x<1 || z<1 || x>G-2 || z>G-2 || blk[z][x] || ter(x, z)) return 0;
+        if (x<1 || z<1 || x>G-2 || z>G-2 || (blk[z][x] && !drz(x, z)) || ter(x, z)) return 0;
         for (auto&b : B)
             if (b.on && (wPlacu(b, x, z) || (b.type == XAR && x >= b.cx-2 && x<b.cx+8 && z >= b.cz-2 && z<b.cz+8)))
                 return 0;
         V c{(x+.5f)*CELL, (z+.5f)*CELL};
         if (type == HQ) {
             for (auto&b : B)
-                if (b.on && b.own != own && dist(b.p, c)<3500) return 0;
+                if (b.on && wr(b.own, own) && dist(b.p, c)<3500) return 0;
             return 1;
         }
         for (auto&b : B)
-            if (b.on && b.own == own && (b.type == HQ ? dist(b.p, c)<ZONE : b.type == FLA && dist(b.p, c)<OZONE))
-                return 1;
+            if (b.on && !wr(b.own, own) && (b.type == HQ ? dist(b.p, c)<ZONE : b.type == FLA && dist(b.p, c)<OZONE))
+                return 1;  // takze wokol baz i posterunkow sojusznikow
         return 0;
     }
     bool canPlace(int own, int type, int cx, int cz) {
@@ -1651,10 +1723,18 @@ struct World {
                 return 0;
         return 1;
     }
+    void wytnij(int cx, int cz, int s) {  // budynek niszczy drzewa i sadzonki, na ktorych staje
+        V m{(cx+s*.5f)*CELL, (cz+s*.5f)*CELL};
+        for (auto&t : T) {
+            int x = int(t.p.x/CELL), z = int(t.p.z/CELL);
+            if ((t.wood>0 || t.grow<1) && x >= cx && x<cx+s && z >= cz && z<cz+s) cut(t, t.wood, m);
+        }
+    }
     bool place(int own, int cx, int cz, int t = -1) {
         Player&p = pl[own];
         if (p.bJob >= 0 && p.bReady) {
             if (!canPlace(own, p.bJob, cx, cz)) return 0;
+            wytnij(cx, cz, BD[p.bJob].size);
             addB(own, p.bJob, cx, cz);
             p.bJob = -1;
             recount(own);
@@ -1664,6 +1744,7 @@ struct World {
         if (h<0 || !canPlace(own, t = B[h].bJob, cx, cz)) return 0;
         B[h].bJob = -1;
         B[h].bReady = 0;
+        wytnij(cx, cz, BD[t].size);
         int i = addB(own, t, cx, cz);
         ev(EV_BUILT, B[i].p, own, t);
         if (t == SUP) p.pcd[PW_SUPER] = PD[PW_SUPER].cd;
@@ -2250,16 +2331,17 @@ struct World {
         if (st<NEU) recount(st);
         recount(o);
         ev(EV_PRZEJ, u.p, i, o);
-    }  // mag, guru, szaman: sam leczy najciezej rannego sojusznika w poblizu, nie przerywajac walki
+    }  // mag, guru, szaman: poza walka sam leczy najciezej rannego sojusznika w poblizu
     void leczMag(int i, float dt) {
         Unit&u = U[i];
         if ((u.lecT -= dt)>0) return;
         u.lecT = .5f+rng.f()*.3f;
+        if (u.walT>0 || u.tgt) return;
         int b = -1;
         float bf = .8f;
         for (size_t k = 0; k<U.size(); k++) {
             Unit&q = U[k];
-            if (!q.on || wr(q.own, u.own) || q.zycie>0 || q.hp >= q.maxhp*8/10 || dist(q.p, u.p)>LECR) continue;
+            if (!q.on || wr(q.own, u.own) || q.zycie>0 || q.walT>0 || q.hp >= q.maxhp*8/10 || dist(q.p, u.p)>LECR) continue;
             float f = q.hp/(float)q.maxhp;
             if (f<bf) bf = f, b = (int)k;
         }
@@ -2317,7 +2399,9 @@ struct World {
             cut(*t, d, f);
             return;
         }
+        if (auto*a = gu(src)) a->walT = WALT;
         if (auto*u = gu(r)) {
+            u->walT = WALT;
             if (int ob = u->aO+(u->trans>0 ? 35 : 0)) {
                 float q = d*100.f/(100+ob);
                 d = std::max(1, int(q+rng.f()));
@@ -3236,7 +3320,9 @@ struct World {
             if (dist(u.p, q)>260) order((int)i, AMOVE, freeNear(q, u.p));
         }
     }  // --- ozdoby: krzaki, trawa, kwiaty, zlom i opuszczone chaty; tylko chaty zajmuja pola ---
-    enum{OZ_CHATA = 20};
+    // 20-25 i wieza stoja na zajetych polach; reszta znika, gdy ktos postawi obok budynek
+    enum{OZ_CHATA = 20, OZ_PAL = 23, OZ_PALO, OZ_POSAG, OZ_WIEZA = 33, OZ_ORKD = 35};
+    static bool ozTwarda(int t) {return (t >= OZ_CHATA && t <= OZ_POSAG) || t == OZ_WIEZA || t == OZ_ORKD;}
     struct Oz{V p; int t; float dir, sc; bool off = 0;};
     std::vector<Oz>OZ;
 
@@ -3255,12 +3341,11 @@ struct World {
         return 1;
     }
     void ozdoby() {
-        OZ.clear();
         unsigned rs = rng.s;
         auto R = [&](float a, float b) {return rng.r(a, b);};
         auto gdz = [&]{return V{R(500, S-500.f), R(500, S-500.f)};};
         auto dod = [&](V p, int t, float s, float dr = 230) {
-            if (OZ.size()<700 && ozWolne(p, 60, dr)) OZ.push_back({p, t, R(0, 6.28f), s*R(.85f, 1.2f)});
+            if (OZ.size()<900 && ozWolne(p, 60, dr)) OZ.push_back({p, t, R(0, 6.28f), s*R(.85f, 1.2f)});
         };
         auto wok = [&](V c, float r) {
             float a = R(0, 6.28f), q = R(.3f, 1)*r;
@@ -3301,7 +3386,24 @@ struct World {
                     : k == 9 ? .6f : 1);
         }
         int n = int(S*(float)S/5.5e6f);
-        for (int i = 0; i<n && OZ.size()<640; i++) {
+        // ozdoby biomow
+        static const struct {
+            int t;
+            float s;
+        }BO[6][8] = {{}, {{26, 2.1f}, {27, 2}, {4, 1.1f}, {32, .9f}, {31, 1.3f}, {8, .8f}, {26, 1.8f}, {14, .5f}},
+            {{7, .6f}, {34, .8f}, {3, 1}, {7, .6f}, {6, .5f}, {10, .6f}, {34, .7f}, {7, .55f}},
+            {{0, 1}, {1, 1}, {9, .75f}, {16, 2.4f}, {2, 1.1f}, {10, .6f}, {5, 1}, {17, 2.2f}},
+            {{29, 1.3f}, {30, 1.4f}, {31, 1.4f}, {27, 2}, {32, .9f}, {8, .9f}, {30, 1.3f}, {4, 1}},
+            {{13, 1}, {12, .7f}, {15, .8f}, {5, 1}, {13, 1}, {11, 1}, {6, .45f}, {2, 1}}};
+        for (int i = 0; i<NB_[map]; i++) {
+            const float*q = KBI[map]+i*5;
+            for (int j = std::min(26, 420/NB_[map]); j--;) {
+                V p = wok({q[0], q[1]}, q[2]);
+                auto&o = BO[int(q[3])][j&7];
+                if (!wOsadzie(p, 200)) dod(p, o.t, o.s);
+            }
+        }
+        for (int i = 0; i<n && OZ.size()<840; i++) {
             V c = gdz();
             int k = rng.n()%16;
             if (k<5) {
@@ -3320,7 +3422,7 @@ struct World {
             else if (k == 14) dod(c, 10, .6f), dod(wok(c, 380), 6, .45f);
             else dod(c, rng.n()&1 ? 11 : 14, rng.n()&1 ? 1.1f : .5f);
         }
-        for (int i = 0; i<n*5 && OZ.size()<700; i++) {
+        for (int i = 0; i<n*5 && OZ.size()<900; i++) {
             V c = gdz();
             int cx = int(c.x/CELL), cz = int(c.z/CELL);
             if (!in(cx-2, cz-2) || !in(cx+2, cz+2) || ter(cx, cz)) continue;
@@ -3399,6 +3501,7 @@ struct World {
             if (u.type == SNI) strazy.push_back((int)i);
             if (u.atk>0) u.atk -= dt;
             if (u.hurt>0) u.hurt -= dt;
+            if (u.walT>0) u.walT -= dt;
             switch (u.ord) {
             case MOVE:
                 {
@@ -4160,12 +4263,16 @@ struct World {
         float bd = 1e18f;
         int bx = -1, bz = 0;
         int cx = int(h.x/CELL)-s/2, cz = int(h.z/CELL)-s/2;
+        // najpierw miejsca wolne od drzew; niszczy je dopiero, gdy innego nie ma
+        for (int las = 0; las<2 && bx<0; las++)
         for (int z = cz-20; z <= cz+20; z++)
             for (int x = cx-20; x <= cx+20; x++) {
                 if (!canPlace(o, b, x, z)) continue;
                 bool gap = 1;
+                auto wol = [&](int a, int c) {return fr(a, c) || (las && in(a, c) && drz(a, c));};
                 for (int k = -1; k <= s && gap; k++)
-                    if (!fr(x+k, z-1) || !fr(x+k, z+s) || !fr(x-1, z+k) || !fr(x+s, z+k)) gap = 0;
+                    if (!wol(x+k, z-1) || !wol(x+k, z+s) || !wol(x-1, z+k) || !wol(x+s, z+k)) gap = 0;
+                for (int k = 0; k<s*s && gap && !las; k++) gap = !drz(x+k%s, z+k/s);
                 if (!gap) continue;
                 V c{(x+s*.5f)*CELL, (z+s*.5f)*CELL};
                 float d = dist(c, h);

@@ -32,7 +32,7 @@ static std::string datMapy(const char*mod) {
 // jedna zepsuta mapa zatrzymuje wczytywanie nastepnych, a mapy z moda dzialaja zawsze
 static int mapyGracza(const std::string&d) {
     size_t p = 0;
-    bool ok = d.size()>12 && !memcmp(&d[0], "RTSMAPY1", 8);
+    bool ok = d.size()>12 && !memcmp(&d[0], "RTSMAPY2", 8);
     p = 8;
     auto I = [&]{
         int v = 0;
@@ -68,10 +68,11 @@ static int mapyGracza(const std::string&d) {
         int g = S/200;
         ok = ok && (int)tk.size() == g*g && (int)ht.size() == (g+1)*(g+1)*2;
         for (char c : tk) ok &= c>='0' && c<='4';
-        std::vector<float>v[8];
+        std::vector<float>v[9];
         int ile2[6] = {mp*2, no*2, nl*3, 1, ng*3, nf*2};
-        for (int q = 0; q<8; q++) v[q] = L(q<6 ? ile2[q] : 0);
-        if (!ok) break;
+        for (int q = 0; q<9; q++) v[q] = L(q<6 ? ile2[q] : 0);
+        if (!ok || v[8].size()%5 || v[8].size()>400) break;
+        int nb = (int)v[8].size()/5;
         size_t r = 0;  // drogi: liczba punktow, punkty, na koncu 0
         while (r<v[3].size() && v[3][r]>0) r += 1+2*(size_t)v[3][r];
         if (r != v[3].size()-1) break;
@@ -89,6 +90,8 @@ static int mapyGracza(const std::string&d) {
         KR[m] = trzymaj(v[3]);
         KG[m] = trzymaj(v[4]);
         KF[m] = trzymaj(v[5]);
+        KBI[m] = trzymaj(v[8]);
+        NB_[m] = nb;
         MS[m] = S;
         MP[m] = mp;
         NO[m] = no;

@@ -246,7 +246,7 @@ static void opcjeBlok(float x, float&y, float w) {
     {
         const Utw*u = utwor();
         if (button(x+530*K, y, 110*K, 42*K, "Dodaj")) dodaj();
-        if (button(x+190*K, y, 332*K, 42*K, skroc(u ? u->naz : "-", 262*K, 22*K).c_str())) {
+        if (button(x+190*K, y, 332*K, 42*K, skroc(u ? TL(u->naz.c_str()) : "-", 262*K, 22*K).c_str())) {
             utwory();
             wybL = 1;
             wybH = "";

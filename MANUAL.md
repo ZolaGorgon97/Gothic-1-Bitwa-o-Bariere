@@ -51,7 +51,9 @@ Destroy the fortresses of all your enemies. You lose when your last fortress fal
 |---|---|
 | **Destroy enemy** | a normal match: destroy the strongholds of all enemies |
 | **Lord of the Tower** | Xardas' Tower stands in the middle of the map, guarded by golems and demons. Beat the guards, take the tower with troops and hold it for 8 minutes. Destroying all enemies wins too. |
-| **Defence** | you play alone or with friends against 16 waves of creatures, two waves of each kind: molerats, scavengers, goblins, snappers, minecrawlers, minecrawler warriors, razors and undead orcs. The Sleeper leads the last wave. The first one comes after 150 seconds. |
+| **Defence** | you play alone or with friends against 16 waves of creatures, two waves of each kind: molerats,
+  scavengers, goblins, snappers, minecrawlers, minecrawler warriors, razors and undead orcs. The Sleeper leads the
+  last wave. The first one comes after 150 seconds. |
 
 ## Campaign
 
@@ -294,7 +296,10 @@ They are free but need time to recharge. If you lose your mage tower, they are l
 - The leader with the banner has twice the health. When the leader falls, another soldier picks up the banner.
   Wolf packs are led by a larger grey wolf and orc dogs by a black dog. They carry no banner.
 - Heroes strengthen the troops around them. The auras of several heroes add up.
-- Mages, gurus and shamans heal the wounded on their own. Their spells hit an area but do not hurt their own side.
+- Mages, gurus and shamans heal the wounded on their own, but only out of combat: 5 seconds after the last blow. Their
+  spells hit an area but do not hurt their own side.
+- You can also build around your allies' strongholds and outposts. You can build on trees and saplings: the building
+  destroys them, and such squares are orange while you place it.
 - A watchtower shoots at three enemies at once.
 
 ## Bars
@@ -328,10 +333,19 @@ The map appears in the "Skirmish" menu. The game holds at most 6 maps of your ow
 
 ![Map editor](zrzuty/edytor.jpg)
 
+## Lands and settlements
+
+The maps have orc, swamp, forest, graveyard and camp lands, each with its own ground, trees and decorations. Orc and
+camp lands have abandoned settlements with a palisade. The palisade stops troops; you enter through two gates, one of
+them facing the road.
+
 ## Options and your own music
 
 - Change the volume, game speed, camera, resolution and windowed mode in Options, from the main menu or after pressing
   `Esc`.
+- By default the music is dynamic: every faction has its own tracks, and a battle track plays during a fight. The
+  start of a battle is announced by your faction's signal: a trumpet, drums, the Sleeper's voice or an orc roar. In
+  Options you can choose one fixed track instead.
 - Add your own music (mp3, wav, wma) there with the "Add" button.
 - "Open link" plays a YouTube video, an mp3 file or web radio inside the game. The video is shown in a small player next
   to the minimap, with a seek bar and volume. It needs the internet and the Windows WebView2 component (included in

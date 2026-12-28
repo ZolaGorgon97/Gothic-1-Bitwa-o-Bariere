@@ -302,8 +302,10 @@ Sie sind kostenlos, müssen sich aber aufladen. Verlierst du deinen Magierturm, 
 - Der Anführer mit dem Banner hat doppelt so viel Leben. Fällt er, hebt ein anderer Soldat das Banner auf.
   Wolfsrudel führt ein größerer grauer Wolf, Orkhunde ein schwarzer Hund. Sie tragen kein Banner.
 - Helden stärken die Truppen um sich herum. Die Auren mehrerer Helden addieren sich.
-- Magier, Gurus und Schamanen heilen Verwundete von selbst. Ihre Zauber treffen eine Fläche, verletzen aber keine
-  Eigenen.
+- Magier, Gurus und Schamanen heilen Verwundete von selbst, aber nur außerhalb des Kampfes: 5 Sekunden nach dem
+  letzten Schlag. Ihre Zauber treffen eine Fläche, verletzen aber keine Eigenen.
+- Du kannst auch rund um die Festungen und Außenposten deiner Verbündeten bauen. Bauen geht auch auf Bäumen und
+  Setzlingen: Das Gebäude zerstört sie, solche Felder sind beim Platzieren orange.
 - Ein Wachturm schießt auf drei Gegner gleichzeitig.
 
 ## Balken
@@ -338,9 +340,18 @@ Die Karte erscheint im Menü „Gefecht“. Ins Spiel passen höchstens 6 eigene
 
 ![Karteneditor](zrzuty/edytor.jpg)
 
+## Gebiete und Siedlungen
+
+Auf den Karten gibt es Ork-, Sumpf-, Wald-, Friedhofs- und Lagergebiete mit eigenem Boden, eigenen Bäumen und
+Verzierungen. In Ork- und Lagergebieten stehen verlassene Siedlungen mit Palisade. Die Palisade hält Truppen auf;
+hinein geht es durch zwei Tore, eines davon zeigt zur Straße.
+
 ## Optionen und eigene Musik
 
 - Lautstärke, Tempo, Kamera, Auflösung und Fenstermodus änderst du in den Optionen, im Hauptmenü oder nach `Esc`.
+- Die Musik ist standardmäßig dynamisch: Jede Fraktion hat eigene Stücke, und im Kampf läuft ein Kampfstück. Den
+  Beginn einer Schlacht kündigt das Signal deiner Fraktion an: Trompete, Trommeln, die Stimme des Schläfers oder
+  Orkgebrüll. In den Optionen kannst du stattdessen ein festes Stück wählen.
 - Eigene Musik (mp3, wav, wma) fügst du dort mit dem Knopf „Neu“ hinzu.
 - „Link öffnen“ spielt ein YouTube-Video, eine mp3-Datei oder ein Webradio im Spiel ab. Das Video läuft in einem kleinen
   Player neben der Minikarte, mit Leiste zum Spulen und Lautstärke. Nötig sind Internet und die Windows-Komponente

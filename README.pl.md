@@ -6,7 +6,7 @@ Nieoficjalny, fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczyw
 rudę, budujesz bazę, prowadzisz oddziały z dowódcami i bohaterami, a na końcu burzysz twierdze wrogów.
 Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych Barierą.
 
-**Aktualna wersja: 4.6** · [co nowego](../../releases/tag/v4.6)
+**Aktualna wersja: 4.7** · [co nowego](../../releases/tag/v4.7)
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
@@ -28,7 +28,7 @@ Starsze filmy: [wersja 4.2](https://youtu.be/SwIQYGADgIs) (72 sekundy, po angiel
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
 i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-1. Pobierz **[Bitwa-o-Bariere-4.6-instalator.exe](../../releases/download/v4.6/Bitwa-o-Bariere-4.6-instalator.exe)** (36 MB).
+1. Pobierz **[Bitwa-o-Bariere-4.7-instalator.exe](../../releases/download/v4.7/Bitwa-o-Bariere-4.7-instalator.exe)** (36 MB).
 2. Uruchom go. Plik nie ma płatnego podpisu cyfrowego, więc Windows może ostrzec przed nieznanym wydawcą. Wybierz wtedy „Więcej informacji” i „Uruchom mimo to”.
 3. Sprawdź folder Gothica 1. Instalator sam znajduje wersję ze Steama, a w oknie możesz wybrać język.
 4. Kliknij **Zainstaluj** i poczekaj. Mod powstaje z plików Twojej własnej gry, co trwa od jednej do kilku minut.
@@ -36,7 +36,7 @@ i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji języ
 
 **Aktualizacja:** mod (od wersji 4.1) dodaje na pulpicie skrót **Bitwa o Bariere - aktualizacja**. Sprawdza on na GitHubie, czy jest
 nowsza wersja, i instaluje ją, gdy się zgodzisz. Jeśli masz wersję 4.0 lub starszą, pobierz aktualizator:
-**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.6/Aktualizuj-Bitwa-o-Bariere.exe)**.
+**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.7/Aktualizuj-Bitwa-o-Bariere.exe)**.
 
 Okno instalatora i gra same wybierają język Windows. Żeby usunąć moda, uruchom ponownie instalator i kliknij **Usuń mod**. Zwykły Gothic i jego zapisy zostają bez zmian.
 
@@ -66,7 +66,7 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 - **Zapisy, powtórki i samouczek:** także zapisy meczów multiplayer oraz powtórki w tempie do 8x
 - **Doświadczenie:** bohaterowie dochodzą do 10. poziomu i mają po dwie zdolności, a oddziały do 5. poziomu
 - **Dwa rodzaje robotników:** kopacze wydobywają rudę, a leśnicy sadzą i ścinają drzewa
-- **Budowa bazy:** domy, kopalnie, koszary, wieże magów, chaty leśniczego i wieże strażnicze
+- **Budowa bazy:** domy, kopalnie, koszary, wieże magów, chaty leśniczego i wieże strażnicze, także wokół baz sojuszników i w miejscu drzew
 - **Multiplayer:** od 2 do 8 osób po adresie IP, a wolne miejsca zajmuje komputer ([jak grać razem](INSTRUKCJA.md#gra-ze-znajomymi-multiplayer))
 - **Trzy tryby gry:** zniszcz wroga, utrzymaj Wieżę Xardasa przez 8 minut albo przetrwaj 16 fal stworów, sam lub razem ze znajomymi
 - **Zadania na mapie (Tab):** konwój z rudą, wielki troll, królowa pełzaczy i wielki cieniostwór
@@ -79,9 +79,11 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 - **Przywódcy frakcji i machiny wojenne:** Gomez, Saturas i Lee, Y'Berion, Śniący, katapulty i trolle
 - **Moce:** deszcz ognia, przyzwanie demona, armia nieumarłych i moce własne każdej frakcji
 - **Superbroń:** Kopiec rudy co 4 minuty daje wielki wybuch magicznej rudy. Komputer też jej używa
+- **Krainy na mapach:** orkowe, bagienne, leśne, cmentarne i obozowe, z opuszczonymi osadami za palisadą
 - **Posterunki:** przejmujesz flagi, budujesz wokół nich i zamieniasz je w kolejne twierdze
 - **Żywy świat:** mgła wojny, rzeki z mostami, dzikie stwory, których legowiska niszczysz dla rudy, i harpie na niebie
 - **Edytor map:** rysujesz własną mapę i grasz na niej ([jak to działa](INSTRUKCJA.md#edytor-map)). Jest w instalatorze, a w grze sieciowej mapa sama wysyła się do pozostałych graczy
+- **Dynamiczna muzyka:** każda frakcja ma własne utwory z Twojego Gothica, muzykę bitewną i sygnał na początku walki
 - **Muzyka z internetu:** film z YouTube gra w małym odtwarzaczu obok minimapy, a plik mp3 albo radio w tle
 - **Okno albo pełny ekran:** do wyboru w Opcjach, razem z rozdzielczością
 - **Po meczu:** wykresy armii, surowców, zabitych i budynków, a po wygranej możesz grać dalej

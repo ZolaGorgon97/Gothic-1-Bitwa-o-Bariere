@@ -240,16 +240,16 @@ Barracks and the mage tower train whole squads. The number next to the name is t
 infantry 15, archers 12, guards 10, beasts 9, ore barons and mages 6. Heroes are alone.
 Golems walk in threes: the stone one has 40% more health, the fire one burns enemies, the ice one slows them.
 There are fewer orcs: 9 scouts, 7 crossbowmen, 6 warriors, 5 hounds, 4 elite orcs and 4 shamans.
-In return each of them is almost twice as strong and has 45% more health.
+In return each of them is more than twice as strong and has 45% more health.
 The Swamp Camp has the largest squads: 22 novices, 17 archers, 15 templars, 13 wolves,
 9 templar masters and 9 gurus. A single warrior is 13% weaker, though.
 A squad stands and marches in even rows. A leader with the faction banner goes first, has twice
 the health and hits harder. When the leader falls, another soldier picks up the banner.
 Wolf packs are led by a larger grey wolf and orc dogs by a black dog. They carry no banner.
-Mages, gurus and shamans heal on their own: about every 8 s each heals the most badly wounded
+Mages, gurus and shamans heal on their own when out of combat: about every 8 s each heals the most badly wounded
 ally nearby.
 Near buildings and trees a squad looks for room for the whole formation and narrows if needed.
-New Camp squads hit 24% harder but have 33% less health. Old Camp squads hit 20% harder.
+New Camp squads hit 20% harder but have 33% less health. Old Camp squads hit 26% harder.
 Clicking one soldier selects the whole squad. Several squads line up side by side, with archers
 and mages behind the infantry. The bar above the banner shows the health of the whole squad.
 
@@ -364,10 +364,22 @@ Options, the "Display" row: full screen or a window that you can move, resize an
 The game remembers your choice. You can change the resolution next to it; in a window the picture is
 sharpest when the resolution is lower than your monitor's.
 
+LANDS AND SETTLEMENTS
+The maps have orc, swamp, forest, graveyard and camp lands, each with its own ground, trees and
+decorations. Orc and camp lands have abandoned settlements with a palisade. The palisade stops
+troops; you enter through two gates, one of them facing the road.
+
+BUILDING
+You can also build around your allies' strongholds and outposts. You can build on trees and
+saplings: the building destroys them, and such squares are orange while you place it.
+
 MUSIC
+By default the music is dynamic: every faction has its own tracks, and a battle track plays during a
+fight. The start of a battle is announced by your faction's signal: a trumpet, drums, the Sleeper's
+voice or an orc roar. In Options you can choose one fixed track instead.
 Esc, Options, then the button next to "Track": the list of music. It has the In Extremo concert and
-8 themes from your copy of Gothic, at 20% volume by default. The mod is quiet on purpose: 100% on the
-slider is 40% of full volume for music and 7.5% for sounds and voices.
+16 themes from your copy of Gothic, at 20% volume by default. The mod is quiet on purpose: 100% on the
+slider is 28% of full volume for music and 5.5% for sounds and voices.
 If you cannot hear something, move its slider up.
 Add your own music (mp3, wav, wma) with the "Add" button in the options under Esc. The game copies
 the files to the "Muzyka RTS" folder in the game folder. Deleting a file there removes the track.

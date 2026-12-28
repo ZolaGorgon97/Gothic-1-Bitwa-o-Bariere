@@ -229,15 +229,15 @@ Koszary i wieża magów szkolą całe oddziały. Liczba przy nazwie mówi, ilu i
 piechota 15, łucznicy 12, straż 10, bestie 9, magnaci i magowie 6. Bohater jest sam.
 Golemy chodzą po trzy: kamienny ma o 40% więcej zdrowia, ognisty podpala, a lodowy spowalnia wrogów.
 Orków jest mniej: 9 zwiadowców, 7 kuszników, 6 wojowników, 5 psów, 4 elitarnych i 4 szamanów.
-Za to każdy z nich jest prawie 2 razy silniejszy i ma o 45% więcej zdrowia.
+Za to każdy z nich jest ponad 2 razy silniejszy i ma o 45% więcej zdrowia.
 Obóz na Bagnie ma największe oddziały: 22 nowicjuszy, 17 łuczników, 15 strażników, 13 wilków,
 9 mistrzów straży i 9 guru. Pojedynczy wojownik jest za to o 13% słabszy.
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
 Stado wilków prowadzi większy szary wilk, a orkowe psy czarny pies. Nie noszą banera.
-Magowie, guru i szamani sami leczą: każdy co około 8 s najciężej rannego sojusznika w pobliżu.
+Magowie, guru i szamani sami leczą: poza walką każdy co około 8 s najciężej rannego sojusznika w pobliżu.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
-Oddziały Nowego Obozu biją o 24% mocniej, ale mają o 33% mniej zdrowia. Oddziały Starego Obozu biją o 20% mocniej.
+Oddziały Nowego Obozu biją o 20% mocniej, ale mają o 33% mniej zdrowia. Oddziały Starego Obozu biją o 26% mocniej.
 Kliknięcie jednego żołnierza zaznacza cały oddział. Kilka oddziałów ustawia się w linii,
 łucznicy i magowie za piechotą. Pasek nad banerem pokazuje zdrowie całego oddziału.
 
@@ -345,10 +345,22 @@ OBRAZ
 Opcje, wiersz "Obraz": pełny ekran albo okno, które można przesuwać, rozciągać i zwijać.
 Gra zapamiętuje wybór. Obok zmienisz rozdzielczość; w oknie najostrzejszy obraz daje niższa niż monitora.
 
+KRAINY I OSADY
+Na mapach są krainy: orkowa, bagienna, leśna, cmentarna i obozowa. Każda ma własną ziemię, drzewa i
+ozdoby. W krainach orkowych i obozowych stoją opuszczone osady z palisadą. Palisada zatrzymuje
+wojsko, a do środka wchodzi się dwiema bramami, z których jedna patrzy na drogę.
+
+BUDOWANIE
+Budynki postawisz też wokół twierdz i posterunków sojuszników. Możesz budować na drzewach i
+sadzonkach: budynek je zniszczy, a takie pola są przy ustawianiu pomarańczowe.
+
 MUZYKA
+Domyślnie muzyka jest dynamiczna: każda frakcja ma własne utwory, a w bitwie gra utwór bojowy.
+Początek bitwy ogłasza sygnał frakcji: trąba, bębny, głos Śniącego albo ryk orków. W Opcjach możesz
+wybrać zamiast tego jeden stały utwór.
 Esc, Opcje, potem przycisk przy napisie "Utwór": lista muzyki. Są na niej koncert In Extremo
-i 8 motywów z Twojego Gothica, domyślnie na 20% głośności. Suwaki działają teraz ciszej:
-100% to 40% dawnej głośności muzyki i 7,5% dawnej głośności dźwięków i głosów.
+i 16 motywów z Twojego Gothica, domyślnie na 20% głośności. Suwaki działają teraz ciszej:
+100% to 28% dawnej głośności muzyki i 5,5% dawnej głośności dźwięków i głosów.
 Jeśli czegoś nie słychać, przesuń suwak wyżej.
 Własną muzykę (mp3, wav, wma) dodasz przyciskiem "Dodaj" w opcjach pod Esc. Gra skopiuje pliki
 do folderu "Muzyka RTS" w folderze gry. Usunięcie pliku z tego folderu usuwa utwór z listy.

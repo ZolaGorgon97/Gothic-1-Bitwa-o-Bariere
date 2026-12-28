@@ -77,7 +77,7 @@ static void wybor(float cx, float cy) {
     const Utw*ak = utwor();
     for (int i = wybS*N; i<(int)UT.size() && i<wybS*N+N; i++, y += 48*K) {
         Utw&q = UT[i];
-        if (button(x, y, w, 44*K, skroc(q.naz, w-90*K, 22*K).c_str(), &q == ak)) {
+        if (button(x, y, w, 44*K, skroc(TL(q.naz.c_str()), w-90*K, 22*K).c_str(), &q == ak)) {
             gUtw = q.id;
             musOn = 1;
             linStop();

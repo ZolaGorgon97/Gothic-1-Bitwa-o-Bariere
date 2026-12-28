@@ -186,7 +186,30 @@ def zbuduj(m):
         q=(K==1)&vis
         for s in ST: q&=np.hypot(CX-s[0],CZ-s[1])>4700
         while len(leg)<2*np_ and q.any(): i=np.argmin(np.where(q,np.hypot(CX-S/2,CZ-S/2),1e9)); leg.append((CX.flat[i],CZ.flat[i],len(leg)%3)); q&=np.hypot(CX-leg[-1][0],CZ-leg[-1][1])>3000
-    return dict(c=c,m=m,S=S,n=n,G=G,ST=ST,O=O,T=T,mo=mo,Y=Y,K=K,leg=leg,dep=dep,mt=mt,rd=rd,d=d,wolne=wolne,bu=bu)
+    # biomy: 1 orkowy, 2 bagienny, 3 lesny, 4 cmentarny, 5 obozowy; kazdy ma odbicia dla pozostalych graczy
+    # orkowy i obozowy dostaja osade z palisada: rowny, suchy plac blisko drogi, brama patrzy na droge
+    bio=[]; gz,gx=np.gradient(gladko(I(Y),G),CELL); dro=I(rd); zly=(K!=0)|(np.hypot(gx,gz)>.24)|(dro<260); zly[:1]=zly[-1:]=True; zly[:,:1]=zly[:,-1:]=True; pla=edt(~zly)*CELL; lad=edt(K==0)*CELL
+    odS=np.min([np.hypot(CX-s[0],CZ-s[1]) for s in ST],0); odO=np.min([np.hypot(CX-o[0],CZ-o[1]) for o in O],0); odL=np.min([np.hypot(CX-q[0],CZ-q[1]) for q in leg],0) if leg else np.full((G,G),1e9)
+    ID,DD,MT=I(rd),I(d),I(mt); kol=[5,1,4,2,3]; kol=kol[zi%2:2]+kol[:zi%2]+kol[2+zi%3:]+kol[2:2+zi%3]
+    for runda in range(1 if S<30000 else 2):
+        for t in kol:
+            os_=t in(1,5) and not wl; r=1900. if t in(1,5) else 2100.+100*(zi%3)
+            ok=(pla>1450)&(odS>5000)&(odO>2000)&(odL>2000) if os_ else (lad>500)&(odS>r+2300)&(np.minimum(np.minimum(CX,S-CX),np.minimum(CZ,S-CZ))>1300)
+            for x,z,r2,t2,g_ in bio: ok&=np.hypot(CX-x,CZ-z)>(r+r2)*(.9 if S<30000 else 1.05)
+            ce=np.abs(ID-1700)*.6 if os_ else np.abs(DD+500) if t==2 else -np.minimum(ID,2500) if t==3 else np.abs(ID-1300)-np.minimum(edt(K!=3)*-CELL,0)*.2
+            ce=ce+szum(G,S,2500,zi*50+20+t+7*runda,2)*900; ob=c['op'](CX/S,CZ/S); w=ok.copy(); su=np.zeros((G,G)); pr=[]
+            for x,z in ob:
+                i=np.clip((z*S/CELL).astype(int),0,G-1); j=np.clip((x*S/CELL).astype(int),0,G-1); w&=ok[i,j]; su+=ce[i,j]
+                for a,b in pr: q=np.hypot(x*S-a,z*S-b); w&=(q>2*r)|(q<250)
+                pr.append((x*S,z*S))
+            if not w.any(): continue
+            k=np.argmin(np.where(w,su,1e18))
+            for a,b in dict.fromkeys((int(a.flat[k]/CELL),int(b.flat[k]/CELL)) for a,b in pr):
+                x,z=(a+.5)*CELL,(b+.5)*CELL; g_=-99.
+                if any(math.hypot(x-q[0],z-q[1])<600 for q in bio): continue # odbicie w tym samym miejscu
+                if os_: q=min((q for L in T for q in L),key=lambda q:math.dist(q,(x,z)),default=(S/2,S/2)); g_=math.atan2(q[0]-x,q[1]-z)
+                bio.append((x,z,r,t,g_))
+    return dict(c=c,m=m,S=S,n=n,G=G,ST=ST,O=O,T=T,mo=mo,Y=Y,K=K,leg=leg,bio=bio,dep=dep,mt=mt,rd=rd,d=d,wolne=wolne,bu=bu)
 def wezly(Y,dep): # wezly siatki 400; dno pod woda nie moze wystawac nad tafle
     a=Y[::8,::8].round(); g=np.pad(dep,4,mode='edge'); m=np.max([g[4+i:4+i+Y.shape[0]:8,4+j:4+j+Y.shape[1]:8] for i in(-4,-2,0,2,4) for j in(-4,-2,0,2,4)],0)
     return np.where(m>38,np.minimum(a,-60),a)
@@ -203,18 +226,20 @@ def naglowek(W):
         o.append('static const float KR%d[]={%s,0};'%(m,j(r)))
     wl=lambda w,k:(w['c'].get('wl') or {}).get(k,[])
     for w in W: o.append('static const float KG%d[]={%s};static const float KF%d[]={%s};'%(w['m'],j(v for p in wl(w,'drzewa') for v in p) or '0',w['m'],j(v for p in wl(w,'flagi') for v in p) or '0'))
+    for w in W: o.append('static const float KBI%d[]={%s};'%(w['m'],','.join('%.5g'%v for p in w['bio'] for v in p) or '0'))
     f=lambda n,t:'static const %s*%s[16]={%s};'%(t,n,','.join('%s%d'%(n,w['m']) for w in W))
-    o+=['// tabele maja 16 miejsc: za mapami z moda dopisuja sie mapy gracza (src/mapywl.h)']+[f('HT','short'),f('TK','char'),f('KS','float'),f('KO','float'),f('KL','float'),f('KR','float'),f('KG','float'),f('KF','float')]
+    o+=['// tabele maja 16 miejsc: za mapami z moda dopisuja sie mapy gracza (src/mapywl.h)']+[f('KBI','float'),f('HT','short'),f('TK','char'),f('KS','float'),f('KO','float'),f('KL','float'),f('KR','float'),f('KG','float'),f('KF','float')]
+    o.append('static int NB_[16]={%s};'%j(len(w['bio']) for w in W))
     N=len(W); o.append('static const int GOT=%d;static int NMAP=%d;static int MS[16]={%s},MP[16]={%s},NO[16]={%s},NL_[16]={%s},NG_[16]={%s},NF_[16]={%s},MW[16]={%s};'%(N,N,j(w['S'] for w in W),j(len(w['ST']) for w in W),j(len(w['O']) for w in W),j(len(w['leg']) for w in W),j(len(wl(w,'drzewa')) for w in W),j(len(wl(w,'flagi')) for w in W),j(w['c']['w'] for w in W)))
     o.append('static const char*MN[16]={%s};'%','.join('"%s"'%w['c']['n'] for w in W)); open('src/teren.h','w',encoding='utf-8').write('\n'.join(o)+'\n')
 def dane(W,LW,MO): # uklad map gracza dla gry, czyta go src/mapywl.h
-    I=lambda *v:struct.pack('<%di'%len(v),*v); F=lambda v:(lambda v:I(len(v))+struct.pack('<%df'%len(v),*v))([float('%g'%round(float(x),1)) for x in v]); B=lambda b:I(len(b))+b; o=b'RTSMAPY1'+I(len(W))
+    I=lambda *v:struct.pack('<%di'%len(v),*v); F=lambda v:(lambda v:I(len(v))+struct.pack('<%df'%len(v),*v))([float('%g'%round(float(x),1)) for x in v]); B=lambda b:I(len(b))+b; o=b'RTSMAPY2'+I(len(W))
     for w,l,q in zip(W,LW,MO):
         c=w['c']; g=lambda k:[v for p in c['wl'].get(k,[]) for v in p]; r=[]
         for p in w['T']: r+=[len(p)]+[v for a in p for v in a]
         o+=B(c['n'].encode()[:60])+B(open(c['plik'],'rb').read())+I(w['S'],len(w['ST']),len(w['O']),len(w['leg']),len(c['wl'].get('drzewa',[])),len(c['wl'].get('flagi',[])),c['w'])
         o+=B(siatka4(w['Y'],w['dep']).astype('<i2').tobytes())+B(''.join(map(str,w['K'].ravel())).encode())
-        for v in([v for p in w['ST'] for v in p],[v for p in w['O'] for v in p],[v for p in w['leg'] for v in p],r+[0],g('drzewa'),g('flagi'),[v for p in l for v in p],[v for p in q for v in p]): o+=F(v)
+        for v in([v for p in w['ST'] for v in p],[v for p in w['O'] for v in p],[v for p in w['leg'] for v in p],r+[0],g('drzewa'),g('flagi'),[v for p in l for v in p],[v for p in q for v in p],[v for p in w['bio'] for v in p]): o+=F(v)
     open('out/RTS_MAPY.DAT','wb').write(o)
 def klucz(m,*pliki): # zmienia sie, gdy zmieni sie mapa albo skrypt, ktory ja liczy
     h=hashlib.md5(repr((m,json.dumps(D[m].get('wl'),sort_keys=True))).encode())
@@ -229,7 +254,7 @@ def uklad(m): return gotowa(m) or zbuduj(m)
 def rob(m):
     w=gotowa(m)
     if w: w['c']=None; return w
-    w=zbuduj(m); w['c']=None; np.savez('build/mapa%d.npz'%m,**{k:w[k] for k in('Y','dep','mt','rd','d','bu')}); pickle.dump((klucz(m),w),open('build/mapa%d.pkl'%m,'wb')); return w
+    w=zbuduj(m); w['c']=None; np.savez('build/mapa%d.npz'%m,**{k:w[k] for k in('Y','dep','mt','rd','d','bu')},bio=np.array(w['bio'],float).reshape(-1,5)); pickle.dump((klucz(m),w),open('build/mapa%d.pkl'%m,'wb')); return w
 if __name__=='__main__' and 'wlasne' in sys.argv:
     with Pool(max(1,min(5,len(D)-GOT))) as p: p.map(rob,range(GOT,len(D)))
 elif __name__=='__main__':
@@ -242,5 +267,6 @@ elif __name__=='__main__':
         for p in w['ST']: x,y=f(p); e.ellipse((x-9,y-9,x+9,y+9),fill=(255,0,0))
         for p in w['O']: x,y=f(p); e.ellipse((x-5,y-5,x+5,y+5),fill=(70,70,255))
         for x,z,t in w['leg']: x,y=f((x,z)); e.text((x-3,y-5),'TWK'[t],fill=(255,255,0))
+        for x,z,r,t,g_ in w['bio']: x,y=f((x,z)); r*=k; e.ellipse((x-r,y-r,x+r,y+r),outline=[0,(255,60,0),(0,255,120),(20,120,0),(230,230,230),(255,190,0)][int(t)],width=3); e.text((x-10,y-5),' OBLCX'[int(t)]+('#' if g_>-9 else ''),fill=(255,255,255))
         im.paste(q,(w['m']%4*600,w['m']//4*600)); print(w['m'],'mosty',len(w['mo']),[int(math.dist(a,b)) for a,b in w['mo']],'drogi',len(w['T']),'legowiska',len(w['leg']),'klasy',np.bincount(w['K'].ravel()),'Y',int(Y.min()),int(Y.max()))
     im.save('out/a.png')

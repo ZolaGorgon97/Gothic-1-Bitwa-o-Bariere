@@ -41,6 +41,14 @@ def ziemia(m,X,Z,w,f):
             q=mix(kaf(a,X,Z,900),kaf(b,X,Z,1050),st(n1+.25*(n3-.5),.5,.66)); q=mix(q,kaf(e,X,Z,800),st(n2*.6+n0*.4+.2*(n3-.5),.6,.72)*.8); C=C+q*k[...,i:i+1]
         return C
     q=mix(kaf(g1,X,Z,900),kaf(g2,X,Z,1070),st(n1+.3*(n3-.5),.46,.62)); return mix(q,kaf(dirt,X,Z,800),st(n2*.55+n0*.45+.22*(n3-.5),.62,.74)*.75)
+BZ={1:('ORKODFLFLOOR01','ORKODFLTRFLOOR10','ORKODFLFLOOR05',(1.45,1.2,1.05)),2:('OWODFLUNDERWATER','PCODFLSWAMP01','OCODFLROUGHSTONE',(.85,.95,.85)),3:('OCODFLLIGHTGROUNDDA','OCODFLDARKDIRTSTONE','OWODFLLIGHTGROUNDGEROLL',(.95,1.05,.85)),4:('OTFLDIRT01','NCODFLGREY03','OTFLTILE02',(1.35,1.4,1.5)),5:('OTFLBROWN01','OCODFLSAND','OWODFLWALDTERMITE',(1,.95,.85))}
+def biomy(C,X,Z,w,f): # ziemia biomow: orkowa, bagienna, lesna, cmentarna i wydeptana przy obozach; brzegi postrzepione szumem
+    for x,z,r,t,g in w['bio']:
+        if x+r+900<X.min() or x-r-900>X.max() or z+r+900<Z.min() or z-r-900>Z.max(): continue
+        n1,n2,n3=f('n1'),f('n2'),f('n3'); a,b,e,j=BZ[int(t)]; q=mix(kaf(a,X,Z,900),kaf(b,X,Z,1050),st(n1+.25*(n3-.5),.48,.64)); q=mix(q,kaf(e,X,Z,800),st(n2*.7+.3*n3,.58,.72)*.7)
+        q=q*np.float32(j)
+        C=mix(C,q,st(r+(n1-.5)*1100+(n2-.5)*700+(n3-.5)*200-np.hypot(X-x,Z-z),0,450)*.97)
+    return C
 def kafel(a):
     m,i,j=a; c=D[m]; k=c['k']; L=c['S']/k; w=pola(m); s=L/(PX-2*GT); v=(np.arange(PX)+.5-GT)*s; X,Z=np.meshgrid(np.clip(i*L+v,0,c['S']-1),np.clip((j+1)*L-v,0,c['S']-1),sparse=True); dr=np.random.default_rng(m*1000+i*10+j).random((PX,PX))
     im=Image.fromarray(np.concatenate([pas(m,c,w,X,Z[q:q+64],dr[q:q+64]) for q in range(0,PX,64)]),'RGB'); zapisz1(im,'RTS_M%d_%d%d'%(m,i,j)); return m,i,j,im.resize((120,120),Image.BOX)
@@ -49,7 +57,7 @@ def pas(m,c,w,X,Z,dr): # kafel liczy sie pasami po 64 wiersze, bo tyle miesci si
     def f(n):
         if n not in F: F[n]=pob(w[n],X,Z)
         return F[n]
-    n2,n3=f('n2'),f('n3'); G=C=ziemia(m,X,Z,w,f); sl,mt,d,dep,rd=f('sl'),f('mt'),f('d'),f('dep'),f('rd'); rock=c['tr'][3]
+    n2,n3=f('n2'),f('n3'); G=C=biomy(ziemia(m,X,Z,w,f),X,Z,w,f); sl,mt,d,dep,rd=f('sl'),f('mt'),f('d'),f('dep'),f('rd'); rock=c['tr'][3]
     # rumosz i skala
     C=mix(C,kaf('NCODWASTONEMUD' if c['w']!=3 else 'NCODPASTONEMUD',X,Z,700,.95),st(mt+120*(n2-.5),8,75)*.85); R=mix(kaf(rock,X,Z,1300,1.12),kaf('NCODWADARKROCK01',X+300,Z,900,1.05),st(n2,.5,.7)*.6)
     C=mix(C,R,np.maximum(st(mt+170*(n2-.5)+60*(n3-.5),70,190),st(sl+.3*(n3-.5),.5,.8)))

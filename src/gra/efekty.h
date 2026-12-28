@@ -86,7 +86,36 @@ static bool sndOk() {
     return k;
 }
 
-static void snd(const char*n, V p, float vol = 1, bool ui = 0, int hz = -1) {
+// uderzenia, bloki, czary i smierc: gdy walcza cale oddzialy, gra ich naraz wiele, wiec sa cichsze
+static bool dzwWalki(const char*n) {
+    static const char*const D[] = {"CS_IA", "CS_IH", "MFX_", "WHOOSH", "BOW", "CROSSBOW", "PILLAR", "GOL_STEPBOOM",
+        "STEPBOOM", "PARAD"};
+    if (!strncmp(n, "CS_IAL_ME_WO", 12) || !strncmp(n, "CS_IHO_WO_EA", 12)) return 0;  // siekiera i drzewo
+    for (auto*d : D)
+        if (!strncmp(n, d, strlen(d))) return 1;
+    return strstr(n, "_DIE") || strstr(n, "_DEAD") || strstr(n, "_AARGH") || strstr(n, "_ATTACK") || strstr(n, "_HURT");
+}
+
+static void snd(const char*n, V p, float vol = 1, bool ui = 0, int hz = -1);
+// dzwieki menu Gothica i alarm: nagrania menu sa w grze bardzo ciche, wiec maja glosnosc podana wprost
+static void sndUi(const char*n, float vol) {snd(n, {0, 0}, vol/ODZW, 1);}
+
+static float alarmO = -1e9f;
+// poczatek walki, najwyzej raz na 45 sekund: traba Starego Obozu, bebny Nowego, glos Sniacego na Bagnie, ryk orkow
+static void alarm() {
+    float t = GetTickCount()*.001f;
+    if (t-alarmO<45) return;
+    alarmO = t;
+    static const struct {
+        const char*n;
+        float vol;
+    }A[4] = {{"INST_ALARM", .14f}, {"INST_CONGA01", .062f}, {"SLE_AMBIENT", .1f}, {"ORC_WARN", .062f}};
+    auto&a = A[W.pl[me].fac&3];
+    sndUi(a.n, a.vol);
+    if (TST) lg("alarm %s", a.n);
+}
+
+static void snd(const char*n, V p, float vol, bool ui, int hz) {
     if (!sndOk() || (!ui && !widac(p))) return;
     struct S{std::string n; void*f; DWORD l;};
     static std::vector<S>c;
@@ -114,7 +143,7 @@ static void snd(const char*n, V p, float vol = 1, bool ui = 0, int hz = -1) {
         pan = std::max(-.8f, std::min(.8f, ((p.x-SCX)*cr.x+(p.z-SCZ)*cr.z)/R));
     }
     if (vol<.05f || !gDzw) return;
-    vol *= gDzw*.01f*ODZW;
+    vol *= gDzw*.01f*ODZW*(!ui && dzwWalki(n) ? OWAL : 1);
     e->l = t;
     T_<int>(0x4E3220, sys, e->f, 0, hz, vol, pan);
 }

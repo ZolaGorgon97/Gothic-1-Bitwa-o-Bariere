@@ -248,17 +248,17 @@ Kaserne und Magierturm bilden ganze Trupps aus. Die Zahl beim Namen ist ihre Gr�
 Infanterie 15, Bogenschützen 12, Garde 10, Bestien 9, Erzbarone und Magier 6. Helden sind allein.
 Golems gehen zu dritt: Der steinerne hat 40% mehr Leben, der feurige verbrennt, der eisige verlangsamt Gegner.
 Orks sind weniger: 9 Späher, 7 Armbrustschützen, 6 Krieger, 5 Hunde, 4 Elite-Orks und 4 Schamanen.
-Dafür ist jeder von ihnen fast doppelt so stark und hat 45% mehr Leben.
+Dafür ist jeder von ihnen mehr als doppelt so stark und hat 45% mehr Leben.
 Das Sumpflager hat die größten Trupps: 22 Novizen, 17 Bogenschützen, 15 Templer, 13 Wölfe,
 9 Templermeister und 9 Gurus. Der einzelne Krieger ist dafür 13% schwächer.
 Ein Trupp steht und marschiert in geraden Reihen. Vorn geht ein Anführer mit dem Banner der Fraktion:
 Er hat doppelt so viel Leben und schlägt härter zu. Fällt er, hebt ein anderer Soldat das Banner auf.
 Wolfsrudel führt ein größerer grauer Wolf, Orkhunde ein schwarzer Hund. Sie tragen kein Banner.
-Magier, Gurus und Schamanen heilen selbst: jeder etwa alle 8 s den am schwersten verletzten Verbündeten
+Magier, Gurus und Schamanen heilen außerhalb des Kampfes selbst: jeder etwa alle 8 s den am schwersten verletzten Verbündeten
 in der Nähe.
 An Gebäuden und Bäumen sucht ein Trupp Platz für die ganze Formation und wird bei Enge schmaler.
-Trupps des Neuen Lagers schlagen 24% härter zu, haben aber 33% weniger Leben. Trupps des Alten Lagers
-schlagen 20% härter zu.
+Trupps des Neuen Lagers schlagen 20% härter zu, haben aber 33% weniger Leben. Trupps des Alten Lagers
+schlagen 26% härter zu.
 Ein Klick auf einen Soldaten wählt den ganzen Trupp aus. Mehrere Trupps stellen sich in einer Linie auf,
 Bogenschützen und Magier hinter der Infanterie. Der Balken über dem Banner zeigt das Leben des Trupps.
 
@@ -373,10 +373,23 @@ Optionen, Zeile "Anzeige": Vollbild oder ein Fenster, das du verschieben, ziehen
 Das Spiel merkt sich deine Wahl. Daneben änderst du die Auflösung; im Fenster ist das Bild am schärfsten,
 wenn sie niedriger ist als die des Monitors.
 
+GEBIETE UND SIEDLUNGEN
+Auf den Karten gibt es Ork-, Sumpf-, Wald-, Friedhofs- und Lagergebiete mit eigenem Boden, eigenen
+Bäumen und Verzierungen. In Ork- und Lagergebieten stehen verlassene Siedlungen mit Palisade. Die
+Palisade hält Truppen auf; hinein geht es durch zwei Tore, eines davon zeigt zur Straße.
+
+BAUEN
+Du kannst auch rund um die Festungen und Außenposten deiner Verbündeten bauen. Bauen geht auch auf
+Bäumen und Setzlingen: Das Gebäude zerstört sie, solche Felder sind beim Platzieren orange.
+
 MUSIK
+Die Musik ist standardmäßig dynamisch: Jede Fraktion hat eigene Stücke, und im Kampf läuft ein
+Kampfstück. Den Beginn einer Schlacht kündigt das Signal deiner Fraktion an: Trompete, Trommeln, die
+Stimme des Schläfers oder Orkgebrüll. In den Optionen kannst du
+stattdessen ein festes Stück wählen.
 Esc, Optionen, dann der Knopf neben "Titel": die Musikliste. Darin sind das Konzert von In Extremo und
-8 Themen aus deinem Gothic, standardmäßig mit 20% Lautstärke. Die Mod ist absichtlich leise: 100% am Regler
-sind 40% der vollen Lautstärke bei Musik und 7,5% bei Geräuschen und Stimmen.
+16 Themen aus deinem Gothic, standardmäßig mit 20% Lautstärke. Die Mod ist absichtlich leise: 100% am Regler
+sind 28% der vollen Lautstärke bei Musik und 5,5% bei Geräuschen und Stimmen.
 Hörst du etwas nicht, schiebe den Regler höher.
 Eigene Musik (mp3, wav, wma) fügst du in den Optionen unter Esc mit dem Knopf "Neu" hinzu. Das Spiel
 kopiert die Dateien in den Ordner "Muzyka RTS" im Spielordner. Löschst du dort eine Datei, verschwindet

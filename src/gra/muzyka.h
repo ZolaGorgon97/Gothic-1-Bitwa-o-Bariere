@@ -71,7 +71,8 @@ static int TC hkSnd3D(void*t, void*fx, void*vob, int slot, float*p) {
     float q[8];
     if (p) memcpy(q, p, 32);
     else T_<>(0x5E6020, (void*)q);
-    q[1] *= gDzw*.01f*ODZW;
+    const char*na = F(fx, 0x18, const char*);
+    q[1] *= gDzw*.01f*ODZW*(na && dzwWalki(na) ? OWAL : 1);
     return T_<int>(0x4E37D0, t, fx, vob, slot, (float*)q);
 }
 
@@ -87,8 +88,61 @@ static void hakDzwiek() {
     } else lg("inny system dzwieku");
 }
 
+// Muzyka dynamiczna: kazda frakcja ma w spokoju trzy utwory na zmiane i osobny na czas walki.
+static bool wojna = 0;
+static void wykryjWalke(float dt) {
+    static float t = 0, cisza = 0;
+    if (mode != 1) {
+        if (mode != 2) wojna = 0;  // pauza nie przerywa muzyki
+        return;
+    }
+    if ((t -= dt)>0) return;
+    t = .5f;
+    int n = 0;  // potyczka paru zolnierzy to jeszcze nie bitwa
+    for (auto&u : W.U)
+        if (u.on && u.own == me && u.type != WORK && u.walT>0) n += u.type >= HERO0 ? 4 : duzy(u.type) ? 2 : 1;
+    for (auto&b : W.B)
+        if (b.on && b.own == me && b.hurt>0) n += 4;
+    if (n) cisza = 0;
+    else cisza += .5f;
+    if (!wojna && n >= 4) {
+        wojna = 1;
+        alarm();
+        if (TST) lg("walka: poczatek (%d)", n);
+    } else if (wojna && cisza >= 6) {
+        wojna = 0;
+        if (TST) lg("walka: koniec");
+    }
+}
+
+static const Utw*dynamiczna(float dt) {
+    static const char*const SP[4][3] = {{"OC_DAY_STD", "OW_DAY_STD", "CAM_DAY_STD"},
+        {"NCI_DAY_STD", "CAM_DAY_STD", "OW_DAY_STD"}, {"PSI_DAY_STD", "PSI_NGT_STD", "FOC_DAY_STD"},
+        {"ORC_DAY_STD", "BAN_DAY_STD", "OGY_DAY_STD"}};
+    static const char*const WA[4] = {"OC_DAY_FGT", "NCI_DAY_FGT", "PSI_DAY_FGT", "OGY_DAY_FGT"};
+    static Utw u{1, "", "", L""};
+    static float gra = 0;
+    static int nr = 0;
+    static bool byla = 0, mecz = 0;
+    if (!mode) {
+        mecz = 0;
+        u.id = "SYS_MENU";
+    } else {
+        if (!mecz) mecz = 1, nr = 0, gra = 0, byla = 0;
+        if (byla && !wojna) nr++, gra = 0;  // po bitwie zaczyna sie inny utwor
+        byla = wojna;
+        if (!wojna && (gra += dt)>210) nr++, gra = 0;
+        int f = std::max(0, std::min(3, W.pl[me].fac));
+        u.id = wojna ? WA[f] : SP[f][nr%3];
+    }
+    u.naz = u.id;
+    return &u;
+}
+
 static void music(float dt) {
     hakDzwiek();
+    klikDzw();
+    wykryjWalke(dt);
     static float t = 0;
     static void*f = 0;
     static int h = 0;
@@ -98,6 +152,7 @@ static void music(float dt) {
     dodKoniec();
     linRuch();
     const Utw*u = utwor();
+    if (u && u->typ == 3) u = dynamiczna(dt);
     bool gra = musOn && !linC && gMus>0 && u;
     std::string chce = gra ? u->id : "";
     t -= dt;
@@ -116,7 +171,7 @@ static void music(float dt) {
             T_<>(0x4E4610, s, &h);
             h = 0;
         }
-        if (typ == 1 && d) T_<>(0x4DCBF0, d);
+        if (typ == 1 && d && !(gra && u->typ == 1)) T_<>(0x4DCBF0, d);  // miedzy utworami gry przejscie robi silnik
         if (typ == 2) {
             mci(L"close rtsmuz");
         }

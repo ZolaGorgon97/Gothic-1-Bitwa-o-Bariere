@@ -143,9 +143,10 @@ static void anBg(char*b, int pre) {
 
 static bool stopP = 0;  // pauza pod P: walka stoi, kamera i rozkazy dzialaja
 static int tempoSel = 1;
-/* OGOL: muzyka i film, suwak 100 to 40% pelnej glosnosci; ODZW: dzwieki i glosy postaci, suwak 100 to 7,5% */
+/* OGOL: muzyka i film, suwak 100 to 28% pelnej glosnosci; ODZW: dzwieki i glosy postaci, suwak 100 to 5,5%;
+   OWAL: dzwieki walki sa jeszcze cichsze */
 static const float TV[3] = {.65f, 1, 1.5f};  // opcje gracza (0-100), zapisywane w system\\GothicRTS_opcje.ini
-static const float OGOL = .4f, ODZW = .075f;
+static const float OGOL = .28f, ODZW = .055f, OWAL = .55f;
 static int gMus = 20, gDzw = 100, gGlos = 100, gPrz = 50, gKraw = 1;
 static std::string SYS;
 struct Opc{const char*n; int*v; int mx;};
@@ -156,14 +157,14 @@ static std::wstring TLW(const char*);
 static float PW();  /*linC: muzyka gry milczy, bo gra cos w przegladarce; linO: okno z adresem*/
 static bool musOn = 1, linC = 0, linO = 0;
 static int musI = 1, gOkn = 0;
-// lista utworow: 0 nagranie z gry, 1 muzyka Gothica (DirectMusic), 2 plik gracza z folderu "Muzyka RTS"
+// lista utworow: 0 nagranie z gry, 1 muzyka Gothica (DirectMusic), 2 plik gracza z folderu "Muzyka RTS", 3 dynamiczna
 static Opc OPC[] = {{"muzyka", &gMus, 100}, {"dzwieki", &gDzw, 100}, {"glosy", &gGlos, 100},
     {"przewijanie", &gPrz, 100}, {"krawedzie", &gKraw, 1}, {"tempo", &tempoSel, 2}, {"muzyka_wlaczona", &musI, 1},
     {"jezyk", &gJez, 4}, {"okno", &gOkn, 1}, {"wielkosc_ui", &gUi, 100}};
 static const char*OPLIK() {return TST ? "GothicRTS_opcje_test.ini" : "GothicRTS_opcje.ini";}
 struct Utw{int typ; std::string id, naz; std::wstring plik;};
 static std::vector<Utw>UT;
-static std::string gUtw = "CS_INEXTREMO";
+static std::string gUtw = "AUTO";
 static bool wybL = 0;
 static int wybS = 0;
 static std::string wybH;
@@ -176,11 +177,16 @@ static std::string doU8(const std::wstring&w) {
 
 static void utwory() {
     UT.clear();
+    UT.push_back({3, "AUTO", "Dynamiczna - zależna od frakcji i walki"});
     UT.push_back({0, "CS_INEXTREMO", "In Extremo - Herr Mannelig"});
     static const char*D[][2] = {{"SYS_MENU", "Gothic - menu"}, {"OW_DAY_STD", "Gothic - Kolonia"},
         {"OC_DAY_STD", "Gothic - Stary Obóz"}, {"NCI_DAY_STD", "Gothic - Nowy Obóz"},
         {"PSI_DAY_STD", "Gothic - Obóz na Bagnie"}, {"ORC_DAY_STD", "Gothic - Orkowie"},
-        {"OLM_DAY_STD", "Gothic - Stara Kopalnia"}, {"OC_DAY_FGT", "Gothic - walka"}};
+        {"OLM_DAY_STD", "Gothic - Stara Kopalnia"}, {"CAM_DAY_STD", "Gothic - przy ognisku"},
+        {"PSI_NGT_STD", "Gothic - noc na Bagnie"}, {"BAN_DAY_STD", "Gothic - bandyci"},
+        {"FOC_DAY_STD", "Gothic - kamienny krąg"}, {"OGY_DAY_STD", "Gothic - orkowy cmentarz"},
+        {"OC_DAY_FGT", "Gothic - walka"}, {"NCI_DAY_FGT", "Gothic - walka (Nowy Obóz)"},
+        {"PSI_DAY_FGT", "Gothic - walka (Bagno)"}, {"OGY_DAY_FGT", "Gothic - walka (orkowie)"}};
     for (auto&d : D) UT.push_back({1, d[0], d[1]});
     wchar_t b[MAX_PATH];
     MultiByteToWideChar(CP_ACP, 0, SYS.c_str(), -1, b, MAX_PATH);
@@ -341,7 +347,7 @@ static void dodKoniec() {
 /* kolory do wyboru w lobby */
 static const Utw*utwor() {
     for (auto&u : UT)
-        if (u.id == gUtw && (u.typ<2 || !u.plik.empty())) return &u;
+        if (u.id == gUtw && (u.typ != 2 || !u.plik.empty())) return &u;
     return UT.empty() ? 0 : &UT[0];
 }
 
@@ -365,7 +371,10 @@ static void opcjeCzytaj() {
     }
     {
         char b[600];
-        GetPrivateProfileStringA("OPCJE", "utwor", "CS_INEXTREMO", b, 600, (SYS+OPLIK()).c_str());
+        // do 4.6 domyslne bylo jedno nagranie; kto go nie zmienial, dostaje muzyke dynamiczna
+        GetPrivateProfileStringA("OPCJE", "utwor", "AUTO", b, 600, (SYS+OPLIK()).c_str());
+        gUtw = strcmp(b, "CS_INEXTREMO") ? b : "AUTO";
+        GetPrivateProfileStringA("OPCJE", "utwor47", gUtw.c_str(), b, 600, (SYS+OPLIK()).c_str());
         gUtw = b;
         utwory();
     }
@@ -392,7 +401,7 @@ static void opcjeZapisz() {
     {
         static std::string o;
         static bool m2 = 0;
-        if (m2 && o != gUtw) WritePrivateProfileStringA("OPCJE", "utwor", gUtw.c_str(), (SYS+OPLIK()).c_str());
+        if (m2 && o != gUtw) WritePrivateProfileStringA("OPCJE", "utwor47", gUtw.c_str(), (SYS+OPLIK()).c_str());
         o = gUtw;
         m2 = 1;
     }
