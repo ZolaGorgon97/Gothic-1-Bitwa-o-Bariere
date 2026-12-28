@@ -10,11 +10,13 @@ or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
-**[Watch what is new in version 4.0 on YouTube](https://youtu.be/qXfDaPP7sOo)** (67 seconds)
+**[Watch what is new in version 4.2 on YouTube](https://youtu.be/SwIQYGADgIs)** (72 seconds)
 
-[![Version 4.0: Xardas' Tower](zrzuty/film40.jpg)](https://youtu.be/qXfDaPP7sOo)
+[![New in version 4.2](zrzuty/film42.jpg)](https://youtu.be/SwIQYGADgIs)
 
 **[How to play multiplayer with Radmin VPN](https://youtu.be/etsJP4EvXdA)** (video guide, 75 seconds)
+
+[What was new in version 4.0](https://youtu.be/qXfDaPP7sOo) (67 seconds)
 
 **[Installation](#installation)** · **[Game manual](MANUAL.md)** · **[Changelog](../../releases)**
 

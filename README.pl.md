@@ -10,11 +10,13 @@ Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych 
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
-**[Zobacz na YouTube, co nowego w wersji 4.0](https://youtu.be/uT4UxxdzKA8)** (67 sekund)
+**[Zobacz na YouTube, co nowego w wersji 4.2](https://youtu.be/SwIQYGADgIs)** (72 sekundy, po angielsku)
 
-[![Wersja 4.0: Wieża Xardasa](zrzuty/pl/film40.jpg)](https://youtu.be/uT4UxxdzKA8)
+[![Nowości wersji 4.2](zrzuty/film42.jpg)](https://youtu.be/SwIQYGADgIs)
 
 **[Jak grać na multi przez Radmin VPN](https://youtu.be/etsJP4EvXdA)** (poradnik wideo, 75 sekund, po angielsku)
+
+[Co było nowego w wersji 4.0](https://youtu.be/uT4UxxdzKA8) (67 sekund)
 
 **[Instalacja](#instalacja)** · **[Instrukcja gry](INSTRUKCJA.md)** · **[Lista zmian](../../releases)**
 
