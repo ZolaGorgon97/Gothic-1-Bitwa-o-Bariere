@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 4.4
+Wersja 4.5
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.

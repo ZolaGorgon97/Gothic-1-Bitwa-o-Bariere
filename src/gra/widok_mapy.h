@@ -129,6 +129,13 @@ static void harpie(float dt) {
     }
 }
 
+// znak oddzialu na sztandarze dowodcy, numery jak ZN w baner.py
+static int znakOd(int f, int t) {
+    static const int Z[2][7] = {{-1, 0, 1, -1, 3, 4, 5}, {-1, 6, 2, -1, 7, 8, 9}};
+    if (t<INF || t>MAGE) return -1;
+    return t == ARCH && f == 0 ? 2 : Z[f == 3][t];
+}
+
 static void syncScene(float dt) {
     int ox = OX();
     ozdobyV(dt);
@@ -195,8 +202,18 @@ static void syncScene(float dt) {
         }
         float k = 1-expf(-dt*11);
         V op = v.p;
-        v.p.x += (u.p.x-v.p.x)*k;
-        v.p.z += (u.p.z-v.p.z)*k;
+        V cel = u.p;
+        if (i<4100 && wilczy(u)) {
+            Gryz&g = gryz[i];
+            if (g.gen != u.gen) g = Gryz(), g.gen = u.gen;
+            if (g.walka>0) {
+                float o = (wypad(g.t)*105-45)*(przew(u) ? 1.4f : 1)*std::min(1.f, g.walka*3);
+                cel.x += sinf(u.dir)*o;
+                cel.z += cosf(u.dir)*o;
+            }
+        }
+        v.p.x += (cel.x-v.p.x)*k;
+        v.p.z += (cel.z-v.p.z)*k;
         float stp = dist(op, v.p);
         v.sp += (stp/std::max(dt, .001f)-v.sp)*(1-expf(-dt*9));
         float d = u.dir-v.dir;
@@ -218,11 +235,18 @@ static void syncScene(float dt) {
         if (u.dow && !przew(u)) {
             if (!v.ban) {
                 char b[32];
-                sprintf(b, u.own<GRM ? "RTS_BAN%dK%d.3DS" : "RTS_BAN%d.3DS", ufac(u), u.own<GRM ? kolG[u.own] : 0);
+                int zn = znakOd(ufac(u), u.type);
+                if (u.own<GRM && zn >= 0) sprintf(b, "RTS_BJ%dK%d.3DS", zn, kolG[u.own]);
+                else sprintf(b, "RTS_BAN%d.3DS", ufac(u));
                 v.ban = vob(b, ox+v.p.x, -4000, v.p.z, v.dir);
             }
             float kr = std::min(1.f, v.sp/300), y = wid ? -6+7*kr*sinf(GetTickCount()*.012f+i) : -4000;
             setPos(v.ban, ox+v.p.x, y, v.p.z, v.dir+.05f*kr*sinf(GetTickCount()*.006f+i), 1.2f);
+        } else if (World::niesie(u)) {  // ladunek na plecach: worek rudy albo skrzynka z drewnem, modele z Gothica
+            if (!v.ban) v.ban = vob(u.ctype ? "DT_CRATE_V1.3DS" : "OC_SACK_V01.3DS", ox+v.p.x, -4000, v.p.z, v.dir);
+            bool ork = ufac(u) == 3;
+            float b = ork ? 42 : 27, y = wid ? (ork ? 168 : 150)+2.5f*sinf(GetTickCount()*.0136f+i) : -4000;
+            setPos(v.ban, ox+v.p.x-sinf(v.dir)*b, y, v.p.z-cosf(v.dir)*b, v.dir, (u.ctype ? .8f : .86f)*(ork ? 1.2f : 1));
         } else if (v.ban) rmVob(v.ban);
         bool sp = World::spokoj(u);
         bool work = (u.ord == GORE || u.ord == GWOOD || u.ord == PLANT) && u.atk>0 && !u.moving;
@@ -237,13 +261,31 @@ static void syncScene(float dt) {
             mv = v.an == 1 ? (v.sp>70 && v.hold>0 && (u.moving || u.atk <= 0)) : (u.moving && v.sp>100);
         }  // bieg tylko przy faktycznym ruchu; zablokowany w tloku stoi
         if (sp) mv = u.moving || (v.an == 4 && v.sp>25 && v.hold>0);
+        if (World::niesie(u)) mv = u.moving || (v.sp>25 && v.hold>0);
         if (u.okr || u.blok>0) mv = 0;
-        int w = mv ? (sp || u.type == WAZ ? 4 : 1) : u.blok>0 ? 5 : (u.atk>0 ? (work ? 3 : 2) : 0);
+        int w = mv ? (sp || u.type == WAZ || World::niesie(u) ? 4 : 1) : u.blok>0 ? 5 : (u.atk>0 ? (work ? 3 : 2) : 0);
         if (u.okr) v.kr = .15f, v.krS = u.okr;
         else v.kr -= dt;
         if (w == 0 && v.kr>0) w = v.krS>0 ? 6 : 7;
         v.cs = u.cios;
-        bool re = w == 2 && u.atk>v.dt+.01f;
+        bool re = w == 2 && u.atk>v.dt+.01f, wGryz = 0;
+        if (i<4100 && wilczy(u)) {
+            Gryz&g = gryz[i];
+            if (u.atk>v.dt+.01f) g.ile = std::min(g.ile+1, 2), g.walka = 2.5f;
+            g.walka -= dt;
+            if (g.t>0) g.t -= dt;
+            if (w == 1) g = Gryz(), g.gen = u.gen;
+            if (g.t <= 0 && g.ile) {
+                g.ile--;
+                g.t = GRYZ_T;
+                ani(v.npc, "S_FISTATTACK");
+                v.an = 2;
+                v.run = 0;
+                v.lf = -1;
+            }
+            wGryz = g.t>0;
+            if (w == 2) w = 0, re = 0;
+        }
         v.dt = u.atk;
         if ((w == 3 || w == 0) && v.an == w) {
             static float chk[4100];
@@ -273,7 +315,8 @@ static void syncScene(float dt) {
             }
         }  // spokojne stworzenie: skubie trawe, drapie sie, weszy, spi
         // animacje z flaga "bezczynnosc" silnik zamraza z dala od kamery (nogi zastygaly w pol kroku), wiec zdejmujemy flage
-        if (i<4100 && u.type == SNI && !mv && (sniC[i]>0 || (u.tgt && u.cd<.5f && u.cd>.05f && v.an != 12))) {
+        if (wGryz) {}  // ugryzienie trwa do konca
+        else if (i<4100 && u.type == SNI && !mv && (sniC[i]>0 || (u.tgt && u.cd<.5f && u.cd>.05f && v.an != 12))) {
             if (sniC[i]>0) {
                 sniC[i] -= dt;
                 if (v.an != 13) ani(v.npc, "T_SLECAST"), v.an = 13;

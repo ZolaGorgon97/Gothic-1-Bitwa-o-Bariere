@@ -318,9 +318,28 @@ static void ui() {
                 *q.t = C_<void*>(0x5C8AF0, &n, 0);
                 if (!*q.t) *q.t = texF;
             }
+            void*O[6] = {tBack, 0, tSlot, tSlotH, tSlotE, tBtn};
+            for (int f = 0; f<4; f++)
+                for (int i = 0; i<6; i++) {
+                    if (f<3 && !i) {
+                        char z[24];
+                        sprintf(z, "RTS_ZNK%d.TGA", f);
+                        ZS n(z);
+                        tZnk[f] = C_<void*>(0x5C8AF0, &n, 0);
+                    }
+                    if (f == 3) {
+                        uiT[f][i] = O[i];
+                        continue;
+                    }
+                    char b[24];
+                    sprintf(b, "RTS_U%d%c.TGA", f, "RPSHEB"[i]);
+                    ZS n(b);
+                    uiT[f][i] = C_<void*>(0x5C8AF0, &n, 0);
+                }
         }
         lg("tekstury %p %p ekran %dx%d", texF, texI, VW, VH);
     }
+    uiFrakcja(mode && me >= 0 && me<W.np ? W.pl[me].fac : 3);
     void*r = rnd();
     T_<>(0x719F40, r, &bl);
     T_<>(0x719E60, r, &ze);

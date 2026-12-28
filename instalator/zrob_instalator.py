@@ -1,10 +1,10 @@
 # zrob_instalator.py: robi plik exe z instalatorem, ktory sklada moda u gracza. W srodku nie ma plikow gry. Kod bierze z kopii na GitHub (bez wlasnych map).
 import os,re,shutil,subprocess,sys,tempfile,zipfile,zenkit
-R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='4.4'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
+R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='4.5'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
 B=T+'paczka/'; P=B+'program/'
 if os.path.isdir(B): shutil.rmtree(B)
 os.makedirs(P+'skrypty'); os.makedirs(P+'gotowe')
-for m in'wyt orkobj beben art mapa swiat bud teren zbiorka baner ikony ikonbud ikonpost czcionka tytul pack czesci gen kaw komnata modele obozy wyglad zamek modele38 ikony38 sniacy scena tlo_menu tlo_ladowanie przewodnik'.split():
+for m in'wyt orkobj beben art mapa swiat bud teren zbiorka baner ikony ikonbud ikonpost czcionka tytul pack czesci gen kaw komnata modele obozy wyglad zamek modele38 ikony38 sniacy scena tlo_menu tlo_ladowanie przewodnik znaki_obozow ui_frakcje'.split():
     s=open(H+m+'.py',encoding='utf-8').read()
     open(P+'skrypty/'+m+'.py','w',encoding='utf-8').write(s)
 shutil.copy(T+'voby.py',P+'skrypty/'); import glob; open(P+'skrypty/plugin.cpp','w',encoding='utf-8').write(''.join(open(f,encoding='utf-8').read() for f in [H+'src/plugin.cpp']+sorted(glob.glob(H+'src/gra/*.h')))) # skrypty czytaja z kodu tabele jednostek i kolory

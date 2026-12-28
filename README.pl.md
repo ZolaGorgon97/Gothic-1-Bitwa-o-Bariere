@@ -6,7 +6,7 @@ Nieoficjalny, fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczyw
 rudę, budujesz bazę, prowadzisz oddziały z dowódcami i bohaterami, a na końcu burzysz twierdze wrogów.
 Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych Barierą.
 
-**Aktualna wersja: 4.4** · [co nowego](../../releases/tag/v4.4)
+**Aktualna wersja: 4.5** · [co nowego](../../releases/tag/v4.5)
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
@@ -28,7 +28,7 @@ Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych 
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
 i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-1. Pobierz **[Bitwa-o-Bariere-4.4-instalator.exe](../../releases/download/v4.4/Bitwa-o-Bariere-4.4-instalator.exe)** (33 MB).
+1. Pobierz **[Bitwa-o-Bariere-4.5-instalator.exe](../../releases/download/v4.5/Bitwa-o-Bariere-4.5-instalator.exe)** (33 MB).
 2. Uruchom go. Plik nie ma płatnego podpisu cyfrowego, więc Windows może ostrzec przed nieznanym wydawcą. Wybierz wtedy „Więcej informacji” i „Uruchom mimo to”.
 3. Sprawdź folder Gothica 1. Instalator sam znajduje wersję ze Steama, a w oknie możesz wybrać język.
 4. Kliknij **Zainstaluj** i poczekaj. Mod powstaje z plików Twojej własnej gry, co trwa kilka minut.
@@ -36,7 +36,7 @@ i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji języ
 
 **Aktualizacja:** mod (od wersji 4.1) dodaje na pulpicie skrót **Bitwa o Bariere - aktualizacja**. Sprawdza on na GitHubie, czy jest
 nowsza wersja, i instaluje ją, gdy się zgodzisz. Jeśli masz wersję 4.0 lub starszą, pobierz aktualizator:
-**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.4/Aktualizuj-Bitwa-o-Bariere.exe)**.
+**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.5/Aktualizuj-Bitwa-o-Bariere.exe)**.
 
 Okno instalatora i gra same wybierają język Windows. Żeby usunąć moda, uruchom ponownie instalator i kliknij **Usuń mod**. Zwykły Gothic i jego zapisy zostają bez zmian.
 

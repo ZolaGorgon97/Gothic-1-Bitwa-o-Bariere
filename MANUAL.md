@@ -13,6 +13,7 @@ Destroy the fortresses of all your enemies. You lose when your last fortress fal
 1. **Build a forester's hut** (Buildings tab, `Z`) close to a forest. It costs only 80 ore, and its three foresters
    plant and cut trees. This is your main source of wood.
 2. **Diggers mine ore.** The fortress has three of them, and every mine with ore in its zone gives three more.
+   They walk back more slowly with a load on their backs, so build mines close to the ore.
 3. **Build a house.** It raises the population limit by 10, or by 30 once upgraded. Your limit can reach 300, the
    computer's 100.
 4. **Build barracks** and train squads in the Army tab (`X`). Orcs train everything in their headquarters, two squads
@@ -104,7 +105,8 @@ Resources and building stay separate. If you lose your last stronghold you lose,
 
 Click the coloured field next to a player and pick one of 14 colours. Two players cannot have the same one.
 Online everyone picks their own, and the host sets the computers' colours. The colour is used on the minimap,
-on health bars and on the leaders' banners. The sign on the banner shows the faction.
+on health bars and on the leaders' banners. The sign on the banner shows the kind of squad, such
+as a bow for archers; the camp signs are on the outpost flags.
 
 ## Playing with friends (multiplayer)
 

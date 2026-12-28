@@ -2032,6 +2032,10 @@ struct World {
         static const float C[9] = {94, 70, 62, 122, 166, 171, 233, 89, 124};
         return dziki(t) ? C[t-WILK]*(t == CIEN || t == WAZ ? 1.15f : 1.4f) : 100;
     }
+    static bool niesie(const Unit&u) {return u.type == WORK && u.ord == RET && u.carry>0;}  // wraca powoli z ladunkiem na plecach
+    float NIESO = .61f;  // orkowie sa silniejsi i niosa szybciej
+    float NIES = .45f;  // tempo z ladunkiem: krok S_WALKL z Gothica
+    int LADR = 2, LADD = 6;  // premia rudy i drewna za kurs wyrownuje wolniejszy powrot (zmierzone w build/zarobek.cpp)
     bool walk(Unit&u, V to, float dt) {
         u.repath -= dt;
         if (u.path.empty() || (u.repath <= 0 && dist(to, u.path.back())>300)) {
@@ -2044,7 +2048,7 @@ struct World {
         }
         V t = u.path[u.pi];
         float dx = t.x-u.p.x, dz = t.z-u.p.z, l = len(dx, dz), sp = (spokoj(u) ? chod(u.type) : u.type == WAZ ? 175.f
-            : UD[u.type].speed)*dt*(u.szal>0 ? 1.35f : 1)*(u.zim>0 ? .6f : 1)*tempoOd(u)*(terP(u.p) == 1
+            : UD[u.type].speed)*dt*(u.szal>0 ? 1.35f : 1)*(u.zim>0 ? .6f : 1)*tempoOd(u)*(niesie(u) ? pl[u.own].fac == 3 ? NIESO : NIES : 1)*(terP(u.p) == 1
             && u.type != TOPI && u.type != WAZ && u.type != KRWIO ? .65f : 1);
         if (l <= sp+20) {
             u.pi++;
@@ -2778,6 +2782,7 @@ struct World {
         if (u.ord == RET) {
             int d = u.mine;
             if (edge(u.p, d)<170) {
+                u.carry += u.ctype ? u.carry*LADD/42 : u.carry*LADR/(RUDW*4);
                 u.carry += u.carry*pl[u.own].mo[u.ctype ? M_DREW : M_RUDA]/100;
                 (u.ctype ? pl[u.own].wood : pl[u.own].ore) += u.carry;
                 pl[u.own].zeb += u.carry;

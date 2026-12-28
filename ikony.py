@@ -105,6 +105,7 @@ def zadanie(a):
         if k=='bud': return nieco(rysuj(bud3ds(arg),128,-.7854 if (arg=='RTS_MAG1' or arg.startswith('RTS_HQ')) else .55,.6 if (arg=='RTS_MAG1' or arg.startswith('RTS_HQ')) else .55,gain=1.9),1)
         if k=='runa': return nieco(rysuj(mrm(arg[0]),128,arg[1] if len(arg)>1 else 0,arg[1] if len(arg)>1 else 1.35,gain=2.4),1)
         if k=='ork' : return nieco(rysuj(mrm('ITMI_NUGGET_01'),128,.4,.5,gain=2.2),1)
+        if k=='baner' and arg<3: import baner; im=Image.new('RGBA',(128,128)); q=baner.symbol(arg,120); im.paste(q,(4,4),q); return im
         if k=='baner': import baner; q=baner.plotno(arg); im=Image.new('RGBA',(128,128)); q=q.resize((62,124),Image.LANCZOS); im.paste(q,(33,2),q); return nieco(im,1)
         if k=='log': return nieco(rysuj(log(),128,.6,.45),1)
         d,b,typ=arg; t=postac(d); hum=bool(d.get('head'))

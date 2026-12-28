@@ -78,7 +78,7 @@ static void overlay() {
             q.o += u.aO;
             if (u.dow || !q.d) {
                 float a2 = a, b2 = b;
-                proj(ox+u.p.x, u.dow && u.type != BEAST ? 590.f : 300.f, u.p.z, a2, b2);
+                proj(ox+u.p.x, u.dow && u.type != BEAST ? 674.f : 300.f, u.p.z, a2, b2);
                 q.x = a2;
                 q.y = b2;
                 q.d = u.dow;
@@ -93,7 +93,6 @@ static void overlay() {
             pasek(a-w/2, b, w, h, u.hp/(float)u.maxhp, tBarH, PC[u.own], s && bo);
         } else rect(a-4*K, b+1*K, 8*K, 3*K, PC[u.own]);
         if (u.type >= HERO0) IM.push_back({a, b-(W.maxBar(u)>0 ? 39 : 31)*K, 0, (int)i, s});
-        if (u.carry && u.type == WORK) rect(a+w/2+2, b, 5*K, 5*K, u.ctype ? 0xFFB07838 : 0xFF60B8FF);
     }
     for (auto&q : PO)
         if (q.n) {

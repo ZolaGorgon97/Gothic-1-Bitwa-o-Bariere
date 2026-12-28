@@ -11,8 +11,8 @@ static void slot(int i, float x0, float y0, int ic, const char*name, int ore, in
     bool o = over(x, y, s, h), poor = W.pl[me].ore<ore || W.pl[me].wood<wood;
     rect(x+3*K, y+3*K, s-6*K, h-6*K, 0xC0060504);
     tile(ready ? tSlotE : o && ok ? tSlotH : tSlot, x, y, s, h, 0, 0, 1, 1, 0xFFFFFFFF);
-    float z = 98*K;
-    icon(ic, x+(s-z)/2, y+3*K, z, !ok ? 0xFF585450 : poor && prog<0 ? 0xFFA09080 : o ? 0xFFFFFFFF : 0xFFECE8E0);
+    float z = 64*K;  // obrazek nie dotyka zdobien ramki
+    icon(ic, x+(s-z)/2-3*K, y+11*K, z, !ok ? 0xFF585450 : poor && prog<0 ? 0xFFA09080 : o ? 0xFFFFFFFF : 0xFFECE8E0);
     if (prog >= 0 && !ready) {
         rect(x+4*K, y+4*K, s-8*K, (h-8*K)*(1-prog), 0xA0000000);
         textf(x+s/2, y+28*K, 28*K, 0xFFFFFFFF, 1, "%d%%", int(prog*100));
@@ -159,7 +159,7 @@ static void poziomPanel(float x, float y, float w, const Unit&u) {
         bool ma = u.poz >= (nr ? POZ2 : 1), o = over(bx, by, w/2-4*K, s), moj = u.own == me && !powt;
         rect(bx+3*K, by+3*K, s-6*K, s-6*K, zdS == nr && moj ? 0xFF502410 : 0xA0000000);
         tile(o && moj ? tSlotH : tSlot, bx, by, s, s, 0, 0, 1, 1, 0xFFFFFFFF);
-        icon(z.ik, bx+5*K, by+5*K, s-10*K, ma && t <= 0 ? 0xFFFFFFFF : 0xFF706C64);
+        icon(z.ik, bx+8*K, by+9*K, s-18*K, ma && t <= 0 ? 0xFFFFFFFF : 0xFF706C64);
         if (ma && t>0) {
             rect(bx+4*K, by+4*K, s-8*K, (s-8*K)*std::min(1.f, t/z.cd), 0xA0000000);
             textf(bx+s/2, by+17*K, 21*K, 0xFFFFFFFF, 1, "%d", (int)ceilf(t/TV[tempoSel]));
@@ -213,7 +213,7 @@ static void panel() {
         bool o = over(X, y, bw, bw);
         rect(X+2*K, y+2*K, bw-4*K, bw-4*K, tab == i ? 0xFF502410 : 0x90000000);
         tile(tab == i ? tSlotE : o ? tSlotH : tSlot, X, y, bw, bw, 0, 0, 1, 1, 0xFFFFFFFF);
-        icon(TI[i], X+4*K, y+4*K, bw-8*K, tab == i || o ? 0xFFFFFFFF : 0xFF989088);
+        icon(TI[i], X+7*K, y+8*K, bw-16*K, tab == i || o ? 0xFFFFFFFF : 0xFF989088);
         if (o) tip1 = std::string(TL(TN[i]))+" ["+"ZXCV"[i]+"]";
         if (click(X, y, bw, bw)) tab = i;
     }
@@ -307,7 +307,9 @@ static void panel() {
                 if (HF[h] == p.fac && HERO0+h != LEE && lider(HERO0+h) == (c == 1)) unit(HERO0+h);
         for (int k : {UP_RUNY, UP_URI, UP_MAGN}) ul(k);
     }  // zaznaczenie: portret, nazwa, pasek zycia z gry; przy grupie portrety wedlug typu
-    if (sel.empty() && y+(n+1)/2*109*K<VH-130*K) maska(x+w/2, VH-112*K, 150*K, 0xB0FFFFFF);
+    if (uiF<3 && tZnk[uiF] && sel.empty() && y+(n+1)/2*109*K<VH-160*K)
+        tile(tZnk[uiF], x+w/2-62*K, VH-150*K, 124*K, 124*K, 0, 0, 1, 1, 0xF0FFFFFF);
+    else if (sel.empty() && y+(n+1)/2*109*K<VH-130*K) maska(x+w/2, VH-112*K, 150*K, 0xB0FFFFFF);
     float iy = y+(n+1)/2*109*K+4*K;
     if (!sel.empty()) {
         int hp = 0, mhp = 0, cnt = 0, one = 0, mine = 0;

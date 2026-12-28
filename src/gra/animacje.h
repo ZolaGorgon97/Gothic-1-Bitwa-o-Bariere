@@ -92,6 +92,22 @@ static void czaruj(void*n, bool ork, Strz&s, bool nowy, bool lecz, float dt) {
     }
 }
 
+// Wilki i orkowe psy: cale ugryzienie z Gothica (19 klatek), jedno po drugim, z wypadem w przod jak w oryginale.
+// Zasady walki licza ciosy szybciej, dlatego kolejne ugryzienia czekaja w kolejce zamiast urywac poprzednie.
+static const float GRYZ_T = .76f;
+struct Gryz{int gen = -1, ile = 0; float t = 0, walka = 0;};
+static Gryz gryz[4100];
+static bool wilczy(const Unit&u) {return u.type == BEAST || u.type == WILK;}
+static float wypad(float zostalo) {
+    // droga korzenia z WOLF-S_FISTATTACK.MAN, potem powrot na miejsce
+    static const float D[20] = {0, -.09f, -.06f, .01f, .11f, .24f, .42f, .63f, .82f, .95f, 1, .95f, .85f, .72f, .58f,
+        .44f, .3f, .18f, .08f, 0};
+    if (zostalo <= 0) return 0;
+    float f = std::min(18.99f, (GRYZ_T-zostalo)*25);
+    int k = (int)f;
+    return D[k]+(D[k+1]-D[k])*(f-k);
+}
+
 static void animate(UV&v, int want, int type, bool force) {
     // 0 stoi 1 biegnie 2 atak 3 praca
     if (v.an == want && !force) return;

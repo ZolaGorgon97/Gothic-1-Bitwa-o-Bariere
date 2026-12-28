@@ -425,8 +425,52 @@ static int uic(int f, int t) {
         ? 207 : t == LEE ? 200 : t >= HERO0 ? 52+t-HERO0 : t == WORK ? 62 : 19+f*8+t;
 }
 
+// Interfejs frakcji: ramka, wnetrze, pola i przyciski z materialow Gothica (ui_frakcje.py). Orkowie, menu i edytor: oryginal.
+static void*tZnk[3];  // okragle znaki obozow
+static void*uiT[4][6];  // R ramka, P wnetrze, S pole, H wskazane, E wybrane, B przycisk
+static int uiF = 3;
+static void uiFrakcja(int f) {
+    uiF = f >= 0 && f<3 && uiT[f][0] ? f : 3;
+    void**t = uiT[uiF];
+    tBack = t[0];
+    tSlot = t[2];
+    tSlotH = t[3];
+    tSlotE = t[4];
+    tBtn = t[5];
+}
+
+// material powtarzany co z pikseli
+static void powtorz(void*t, float x, float y, float w, float h, float z, unsigned c) {
+    for (float b = 0; b<h; b += z)
+        for (float a = 0; a<w; a += z) {
+            float p = std::min(z, w-a), q = std::min(z, h-b);
+            tile(t, x+a, y+b, p, q, 0, 0, p/z, q/z, c);
+        }
+}
+
+static void ramkaU(float x, float y, float w, float h, float d, unsigned c) {
+    const float R = .21f, L = d*(1-2*R)/R;
+    float e = d*.72f;
+    powtorz(uiT[uiF][1], x+e, y+e, w-2*e, h-2*e, 200*K, c);
+    for (float a = 0; a<w-2*d; a += L) {
+        float p = std::min(L, w-2*d-a), u = R+(1-2*R)*p/L;
+        tile(tBack, x+d+a, y, p, d, R, 0, u, R, c);
+        tile(tBack, x+d+a, y+h-d, p, d, R, 1-R, u, 1, c);
+    }
+    for (float a = 0; a<h-2*d; a += L) {
+        float p = std::min(L, h-2*d-a), u = R+(1-2*R)*p/L;
+        tile(tBack, x, y+d+a, d, p, 0, R, R, u, c);
+        tile(tBack, x+w-d, y+d+a, d, p, 1-R, R, 1, u, c);
+    }
+    tile(tBack, x, y, d, d, 0, 0, R, R, c);
+    tile(tBack, x+w-d, y, d, d, 1-R, 0, 1, R, c);
+    tile(tBack, x, y+h-d, d, d, 0, 1-R, R, 1, c);
+    tile(tBack, x+w-d, y+h-d, d, d, 1-R, 1-R, 1, 1, c);
+}
+
 static void nine(void*t, float x, float y, float w, float h, float b, float d, unsigned c = 0xFFFFFFFF,
     float by = -1) {
+    if (t == tBack && uiF<3) return ramkaU(x, y, w, h, d, c);
     if (by<0) by = b;
     float X[4] = {x, x+d, x+w-d, x+w}, Y[4] = {y, y+d, y+h-d, y+h}, U[4] = {0, b, 1-b, 1}, V[4] = {0, by, 1-by, 1};
     for (int j = 0; j<3; j++)

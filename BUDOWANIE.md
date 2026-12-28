@@ -44,6 +44,7 @@ zobacz [Instalacja](README.pl.md#instalacja).
    python czcionka.py
    python tytul.py
    python ikony38.py
+   python ui_frakcje.py
    python przewodnik.py
    python tlo_menu.py
    python tlo_ladowanie.py

@@ -13,6 +13,7 @@ Zerstöre die Festungen aller Gegner. Du verlierst, wenn deine letzte Festung f�
 1. **Baue eine Försterhütte** (Reiter Gebäude, Taste `Z`) nahe am Wald. Sie kostet nur 80 Erz, und ihre drei Förster
    pflanzen und fällen Bäume. Das ist deine Hauptquelle für Holz.
 2. **Erz bauen die Buddler ab.** Die Festung hat drei davon, und jede Mine mit Erz in ihrer Zone bringt drei weitere.
+   Mit der Last auf dem Rücken gehen sie langsamer zurück, baue Minen also nahe am Erz.
 3. **Baue ein Haus.** Es erhöht das Bevölkerungslimit um 10, ausgebaut um 30. Dein Limit steigt höchstens auf 300,
    das des Computers auf 100.
 4. **Baue eine Kaserne** und bilde Trupps im Reiter Truppen (`X`) aus. Orks bilden alles in ihrem Hauptquartier aus,
@@ -108,7 +109,8 @@ ein Verbündeter noch kämpft.
 
 Klicke auf das farbige Feld neben einem Spieler und wähle eine von 14 Farben. Keine Farbe gibt es doppelt.
 Im Netzwerkspiel wählt jeder seine eigene, die Farben der Computer bestimmt der Gastgeber. Die Farbe siehst du
-auf der Minikarte, an den Lebensbalken und auf den Bannern der Anführer. Das Zeichen darauf zeigt die Fraktion.
+auf der Minikarte, an den Lebensbalken und auf den Bannern der Anführer. Das Zeichen darauf zeigt
+die Art des Trupps, etwa einen Bogen bei Bogenschützen; die Zeichen der Lager sind auf den Flaggen der Außenposten.
 
 ## Mit Freunden spielen (Multiplayer)
 

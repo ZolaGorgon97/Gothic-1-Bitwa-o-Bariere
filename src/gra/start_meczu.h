@@ -317,7 +317,7 @@ static void scenaStart(bool nowy) {
         zoom = 3000;
         for (int i = 0; i<9; i++) W.addU(NEU, SCIER, {c.x-1500+i*60, c.z-3300});
     }
-    if (cfgWalka >= 71 && cfgWalka <= 79) {
+    if ((cfgWalka >= 71 && cfgWalka <= 79) || cfgWalka == 99) {
         V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
         SCX = c.x;
         SCZ = c.z;
@@ -369,6 +369,23 @@ static void scenaStart(bool nowy) {
             W.oddzial(1, GUARD, {c.x+700, c.z-800});
             for (auto&u : W.U)
                 if (u.on && u.own == 1 && dist(u.p, c)<2500) u.hp = u.maxhp = 90000, u.sen = 99, u.stan = 1;
+        }
+        if (cfgWalka == 99) {  // wszystkie oddzialy obok siebie: sztandary
+            zoom = 1700;
+            if (zoom<1000) SCZ -= 900;
+            static const int T[5] = {INF, ARCH, GUARD, LORD, MAGE}; W.NIES = W.NIESO = .08f;
+            for (int k = 0; k<5; k++) W.oddzial(0, T[k], {c.x-1100+k*550, c.z+550-k*550});
+            for (auto&b : W.B)
+                if (b.on && b.type == FLA && dist(b.p, c)<2500 && W.pl[0].fac != 3) b.own = 0;
+            for (int k = 0; k<2; k++) {
+                int u = W.addU(0, WORK, {c.x-450+k*300, c.z-950.f});
+                W.U[u].carry = 20;
+                W.U[u].ctype = k;
+                W.U[u].fores = 0;
+                for (size_t q = 0; q<W.B.size(); q++)
+                    if (W.B[q].on && W.B[q].own == 0 && W.B[q].type != FLA) {W.U[u].mine = W.bref((int)q); break;}
+                W.U[u].ord = RET;
+            }
         }
         if (cfgWalka == 79) {
             zoom = 2300;

@@ -6,7 +6,7 @@ An unofficial fan mod that turns Gothic 1 into a real-time strategy game. You ga
 lead squads with their leaders and heroes, and finally tear down the enemy fortresses. You play alone
 or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
-**Current version: 4.4** · [what is new](../../releases/tag/v4.4)
+**Current version: 4.5** · [what is new](../../releases/tag/v4.5)
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
@@ -29,7 +29,7 @@ or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 message and does not run, and the game itself stays unchanged. Other releases and language versions have not been
 tested yet.
 
-1. Download **[Bitwa-o-Bariere-4.4-instalator.exe](../../releases/download/v4.4/Bitwa-o-Bariere-4.4-instalator.exe)** (33 MB).
+1. Download **[Bitwa-o-Bariere-4.5-instalator.exe](../../releases/download/v4.5/Bitwa-o-Bariere-4.5-instalator.exe)** (33 MB).
 2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
 3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
 4. Click **Install** and wait. Setup builds the mod from your own game, which takes a few minutes.
@@ -37,7 +37,7 @@ tested yet.
 
 **Updating:** the mod (since version 4.1) puts a **Bitwa o Bariere - aktualizacja** shortcut on your desktop. It checks GitHub for a newer version
 and installs it when you agree. If you have version 4.0 or older, download the updater:
-**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.4/Aktualizuj-Bitwa-o-Bariere.exe)**.
+**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.5/Aktualizuj-Bitwa-o-Bariere.exe)**.
 
 To remove the mod, run the installer again and click **Remove mod**. Regular Gothic and its saves stay unchanged.
 The installer and the game use the language of your Windows. More details: [installation guide](INSTALL.en.md).

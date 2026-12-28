@@ -32,6 +32,7 @@ N=[
  ('portrety', 'portraits', 'Porträts', 'портреты', 'портрети'),
  ('chodzący Śniący', 'the walking Sleeper', 'der laufende Schläfer', 'идущий Спящий', 'Сплячий, що ходить'),
  ('przewodnicy stad', 'pack leaders', 'Rudelführer', 'вожаки стай', 'ватажки зграй'),
+ ('interfejsy frakcji', 'faction interfaces', 'Oberflächen der Fraktionen', 'интерфейсы фракций', 'інтерфейси фракцій'),
  ('tło menu', 'menu background', 'Menühintergrund', 'фон меню', 'тло меню'),
  ('ekran ładowania', 'loading screen', 'Ladebildschirm', 'экран загрузки', 'екран завантаження'),
  ('archiwum moda', 'mod archive', 'Archiv der Mod', 'архив мода', 'архів мода'),

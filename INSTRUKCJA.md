@@ -13,6 +13,7 @@ Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią 
 1. **Postaw chatę leśniczego** (zakładka Budynki, klawisz `Z`) blisko lasu. Kosztuje tylko 80 rudy, a jej trzej
    leśnicy sadzą i ścinają drzewa. To główne źródło drewna.
 2. **Rudę wydobywają kopacze.** Twierdza ma ich trzech, a każda kopalnia z rudą w strefie daje trzech kolejnych.
+   Z ładunkiem na plecach wracają wolniej, więc stawiaj kopalnie blisko rudy.
 3. **Postaw dom.** Podnosi limit populacji o 10, a po ulepszeniu o 30. Twój limit rośnie najwyżej do 300,
    a komputera do 100.
 4. **Postaw koszary** i szkol oddziały w zakładce Wojsko (`X`). Orkowie szkolą wszystko w swojej kwaterze,
@@ -106,7 +107,8 @@ Gdy stracisz ostatnią twierdzę, przegrywasz, nawet jeśli sojusznik jeszcze wa
 
 Kliknij kolorowe pole przy graczu i wybierz jedną z 14 barw. Dwóch graczy nie może mieć tej samej. W grze
 sieciowej każdy wybiera swoją, a kolory komputerów ustawia zakładający. Barwa jest na minimapie, na paskach
-życia i na sztandarach dowódców. Znak na sztandarze pokazuje frakcję.
+życia i na sztandarach dowódców. Znak na sztandarze pokazuje rodzaj oddziału, np. łuk
+u łuczników, a znaki obozów są na flagach posterunków.
 
 ## Gra ze znajomymi (multiplayer)
 
