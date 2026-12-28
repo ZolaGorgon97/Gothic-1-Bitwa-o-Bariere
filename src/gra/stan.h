@@ -2,18 +2,23 @@
 // Stan wtyczki
 // Ustawienia meczu, zaznaczenie, kamera, klawisze i mgła wojny.
 // ==========================================================================
-
 static World W;
 static bool active = 0, inited = 0;
 static int mode = 0;  // 0 menu 1 gra 2 pauza 3 koniec
 static int me = 0;
 static net::Sesja S;  /* gra sieciowa */
-// kazdy rozkaz gracza idzie tedy
+static net::Przebieg PRZ;  // mecz z komputerem od poczatku: ustawienia i rozkazy
+static float zapS = 0;  // czas gry czekajacy na nastepny krok zasad
+static bool powt = 0, powM = 0;  // ogladana powtorka; powM: bez mgly
+static net::Przebieg&prz() {return S.mecz ? S.prz : PRZ;}  // kazdy rozkaz gracza idzie tedy; w powtorce nie ma nowych
 static bool zlec(const net::Roz&r) {
+    if (powt) return 0;
     if (S.mecz) {
         S.rozkaz(r);
         return 1;
     }
+    PRZ.zapisz(me, r);
+    net::Rowno rowne;
     return net::wykonaj(W, me, r);
 }
 
@@ -105,12 +110,12 @@ static double fps = 0;
 static float atkMsg = 0;
 static V atkP{};
 static bool atkB = 0;  // mgla wojny: co widzi gracz (w trybie widza wszystko)
-static bool widac(V p) {return cfgSpec || cfgWalka == 41 || cfgWalka == 37 || W.fogAt(p) == 2;}
-static bool odkryte(V p) {return cfgSpec || cfgWalka == 41 || cfgWalka == 37 || W.fogAt(p)>0;}
+static bool widac(V p) {return cfgSpec || powM || cfgWalka == 41 || cfgWalka == 37 || W.fogAt(p) == 2;}
+static bool odkryte(V p) {return cfgSpec || powM || cfgWalka == 41 || cfgWalka == 37 || W.fogAt(p)>0;}
 static bool widU(const Unit&u) {return u.own == me || widac(u.p);}
 static bool widB(size_t i) {
     const Bld&b = W.B[i];
-    return b.own == me || cfgSpec || (i<600 && bv[i].seen && bv[i].gen == b.gen);
+    return b.own == me || cfgSpec || powM || (i<600 && bv[i].seen && bv[i].gen == b.gen);
 }
 
 static int ufac(const Unit&u) {return u.wyg >= 0 ? u.wyg : W.pl[u.own].fac;}
@@ -120,3 +125,22 @@ static bool conO = 0;
 static std::string conT, conH;
 static std::vector<std::string>conL;
 static bool hit(int k) {return keyD[k] && !keyP[k];}
+static int menuT = 0;  // ekran menu: 0 glowny, 1 opcje, 2 nowa gra, 4-5 siec, 6-8 listy plikow
+static int zdS = -1;  // zdolnosc bohatera czekajaca na wskazanie miejsca
+struct Znak{V p; int typ, kto; float t;};
+static std::vector<Znak>znV;  // sygnaly sojusznikow na mapie
+static void sygnal(V p, int typ);
+static void znakiMapy();
+static void samDalej();
+static void zapiszPowtorke();
+static void doMenu();
+static void lobbyZapisu();
+static void otworzPliki(int t);
+static bool oknoPlikow(float cx, float cy);
+static void startSamouczka();
+static void probaZapisu();
+static void kampania();
+static void kampKoniec(bool win);
+static const char*wynikK();
+static int kaWyn = 0;
+static void*tMapa;  // mapa Kolonii z gry

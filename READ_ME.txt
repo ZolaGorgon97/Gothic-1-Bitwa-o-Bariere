@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 4.2
+Version 4.3
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -40,8 +40,49 @@ Defence                  you play alone against 16 waves of creatures, two waves
                          scavengers, goblins, snappers, minecrawlers, minecrawler warriors, razors and undead
                          orcs. The Sleeper leads the last wave. The first one comes after 150 seconds.
 
+CAMPAIGN
+You lead an expedition across the Colony, from the exchange place to the Orc City. On the map from
+the game you choose your road among 19 places. Each is a match with a given enemy, strength and
+reward.
+- Before a battle you choose one of three bonuses. It lasts for the whole expedition, and bonuses
+  add up.
+- Victories bring ore. In the "Upgrades" window it buys permanent upgrades that also stay for later
+  expeditions.
+- You may lose one battle and try again. The second defeat ends the expedition, unless you have the
+  "Medics" upgrade or the "Second chance" bonus.
+- The further you go and the more expeditions you complete, the stronger the enemies and the bigger
+  the rewards.
+
+TUTORIAL
+Choose "Tutorial" in the main menu. Thirteen short steps teach building, fighting, groups, heroes
+and powers. You can skip any step.
+
+SAVING AND LOADING A MATCH
+- Saving: Esc, then "Save match". The game also saves by itself every 5 min.
+- Loading: "Load match" in the main menu or the pause menu.
+- In a network game everyone gets the save. To resume, the host clicks "Load a saved match" in the
+  lobby and the others join as usual. The computer plays for those who are absent.
+- Saves from another version of the mod cannot be loaded.
+
+REPLAYS
+Every match longer than a minute is saved by itself. In the "Replays" menu you can watch it at 1x to
+8x speed, turn off the fog and see it through the eyes of any player.
+
+CHAT AND SIGNALS
+In a network game Enter opens the chat and Tab switches between everyone and allies. Alt + left
+button places an "Attack" mark for your allies, Alt + right button "Defence". T moves the camera to
+the last mark.
+
+HERO AND SQUAD LEVELS
+- Heroes gain experience for beaten enemies, up to level 10. Every level gives +10% damage and
+  health.
+- From level 2 a hero has an ability on R. At level 5 his attacks hit an area and he gets a second,
+  mighty ability on Y.
+- Squads have 5 levels, each giving +8% damage and health.
+- The level is shown next to the unit and in the panel on the right.
+
 ALLIANCES
-On maps for 3 or more players you can set teams before the match. In the "Singleplayer" menu click the number
+On maps for 3 or more players you can set teams before the match. In the "Skirmish" menu click the number
 field next to yourself and the computer players: the same number means an alliance, a dash means playing alone.
 Allies do not fight each other, share their view of the map, heal and defend each other, and win together.
 Resources and building stay separate. If you lose your last stronghold you lose, even if an ally fights on.
@@ -84,7 +125,8 @@ COMBAT
 - The Sleeper takes turns taking over troops and hurling a firestorm with his head. The Rain of Fire power covers
   three times the area.
 - A fighter surrounded by three enemies cannot be pushed.
-- Gothic's own explosions show the reach of an area attack. The circle under a unit has its player's colour.
+- Gothic's own explosions show the reach of an area attack.
+- Every shooter in a squad aims at a different enemy; they share one when there are too few. The circle under a unit has its player's colour.
 
 RESIDENTS AND GUARDS
 3 to 6 warriors live around every house, hut and yurt. They defend the area, but you cannot give them orders
@@ -202,7 +244,7 @@ The editor works on a computer where the mod is built from source. The package d
 3. Look at the "Check" list and fix what it reports.
 4. Click "Build map". The game closes for about half a minute and starts again by itself.
 A map can be small, medium, large or huge. The right button removes objects, Ctrl+Z undoes a change.
-The map appears in the "Singleplayer" menu. The game holds at most 3 maps of your own.
+The map appears in the "Skirmish" menu. The game holds at most 3 maps of your own.
 
 BUILDINGS
 Clicking a building opens its tab: barracks - Army, mage tower - Magic,
@@ -275,7 +317,7 @@ RULES
   and do not speed up marching.
 - A tree holds 150 wood. When used up it falls over and makes room for building.
   Magic destroys trees too.
-- In the "Singleplayer" menu you choose the map (for 2 to 8 players), faction, enemies, difficulty
+- In the "Skirmish" menu you choose the map (for 2 to 8 players), faction, enemies, difficulty
   and game speed.
 
 DISPLAY

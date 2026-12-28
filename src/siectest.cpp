@@ -7,6 +7,21 @@ using namespace net;
 static World W;
 static Sesja S;
 static int nieu = 0, wyd = 0;
+static int zapN = 0, wiN = 0, wiS = 0;
+static std::string plikN(int slot) {
+    return std::string("build/")+(getenv("ZAPIS") ? getenv("ZAPIS") : "zs")+std::to_string(slot)+".boz";
+}
+static bool bierz(const std::string&n, Plik&f) {
+    FILE*h = fopen(n.c_str(), "rb");
+    if (!h) return 0;
+    std::string t;
+    char b[65536];
+    for (size_t k; (k = fread(b, 1, sizeof b, h))>0;) t.append(b, k);
+    fclose(h);
+    return plikO(t, f) == PL_OK;
+}
+
+static int ktory = 0;
 int main(int c, char**v) {
     char ro = v[1][0];
     int mapa = atoi(v[2]), tryb = atoi(v[3]), gr = atoi(v[4]), z = atoi(v[5]), op = c>6 ? atoi(v[6]) : 0,
@@ -37,6 +52,14 @@ int main(int c, char**v) {
         return 0;
     }
     S.blad = [](int) {nieu++; return 0;};
+    if (getenv("ZAPIS"))
+        S.zapisuj = [](bool sam) {
+            if (sam || zapN) return;
+            std::string t = plikZ(S.prz, &W, "");
+            if (FILE*h = fopen(plikN(S.slot).c_str(), "wb")) fwrite(t.data(), 1, t.size(), h), fclose(h), zapN++;
+        };
+    ktory = getenv("KTORY") ? atoi(getenv("KTORY")) : 0;
+    S.znajdz = [](u32, u32, Plik&f) {return bierz(plikN(ktory), f);};
     if (ro == 'h') {
         if (!S.zaloz(port)) {
             printf("port zajety\n");
@@ -60,13 +83,19 @@ int main(int c, char**v) {
     bool st = 0;
     int ost = 0;
     while (GetTickCount()-t0<(getenv("CZAS") ? atoi(getenv("CZAS")) : 55000)) {
-        if (ro == 'h' && !S.mecz && S.ludzi() == gr) {
+        if (ro == 'h' && !S.mecz && S.ludzi() == gr && getenv("WCZYTAJ")) {
+            static Plik f;
+            if (!S.zZap && bierz(plikN(ktory), f)) S.zapisLobby(&f);
+            if (S.zapisGotowy()) S.start(1);
+        } else if (ro == 'h' && !S.mecz && S.ludzi() == gr) {
             S.uloz(1, 0);
             S.start(z*7919+1);
         }
         if (S.nowyStart) {
             S.nowyStart = 0;
             S.swiat(W);
+            if (getenv("WCZYTAJ"))
+                printf("%c wczytany slot %d czas %.1f odcisk %08x\n", ro, S.slot, W.time, W.odcisk());
             wygrTest(W);
             if (getenv("MAGW"))
                 for (int o = 0; o<2; o++) {
@@ -142,7 +171,7 @@ int main(int c, char**v) {
                 r.p = L();
                 break;
             case 10:
-                r.typ = 1+rand()%14;
+                r.typ = 1+rand()%16;
                 r.a = rand()%60-5;
                 r.b = rand()%300-5;
                 r.c = rand()%20-3;
@@ -172,6 +201,16 @@ int main(int c, char**v) {
         }
         ;
         W.E.clear();
+        if (getenv("ZAPIS") && !getenv("WCZYTAJ") && ro == 'h' && st && W.time>60 && !zapN) {
+            static bool b = 0;
+            Roz r;
+            r.typ = R_ZAPIS;
+            if (!b) S.rozkaz(r);
+            b = 1;
+        }
+        if (st && rand()%150 == 0) S.powiedz(rand()%4, "", V{5, 5}), S.powiedz(rand()%2, "Zażółć gęślą jaźń %s %d");
+        for (auto&w : S.wi) wiN++, wiS += w.kto != S.slot && w.typ && !S.sojusz(w.kto, S.slot);
+        S.wi.clear();
         if (S.powod) {
             printf("%c przerwane: powod %d t=%.1f tura %d\n", ro, S.powod, W.time, S.tura);
             if (ro == 'h' || S.rola == NIC) break;
@@ -183,6 +222,7 @@ int main(int c, char**v) {
         }
         Sleep(op ? rand()%8 == 0 ? rand()%op : 1 : 1);
     }
+    printf("%c wiadomosci %d, podsluchane %d\n", ro, wiN, wiS);
     printf("%c m%d t%d s%d slot %d: czas %.1f tura %d odcisk %08x koniec %d wygral %d rozkazy %d nieudane %d jednostek %zu odeszli %zu rozjazd %d\n", ro, mapa, tryb, z, S.slot, W.time, S.tura, W.odcisk(), W.over, W.winner, wyd, nieu, W.U.size(), S.odeszli.size(), S.powod == P_ROZJAZD);
     S.koniec();
     return 0;

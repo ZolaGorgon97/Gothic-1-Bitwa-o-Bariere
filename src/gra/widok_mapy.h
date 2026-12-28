@@ -2,9 +2,9 @@
 // Widok jednostek i budynków
 // Co klatkę przenosi stan zasad gry na modele: ruch, walka, ozdoby, harpie, efekty.
 // ==========================================================================
-
 // katapulta: podwozie i osobne ramie, ktore wyrzuca glaz i wolno wraca
-// modele ozdob z gry (RTS_BEZ: krzak z fioletowymi kisciami z plikow gry) i podniesienie, gdy srodek modelu jest nad jego spodem
+// modele ozdob z gry (RTS_BEZ: krzak z fioletowymi kisciami z plikow gry) i podniesienie, gdy srodek modelu jest nad
+// jego spodem
 static void kataV(size_t i, Unit&u, UV&v, float dt) {
     bool wid = widU(u);
     int ox = OX();
@@ -35,6 +35,7 @@ static void kataV(size_t i, Unit&u, UV&v, float dt) {
     tilt(v.ram, ox+X, y+75*S+wys(ox+v.p.x, v.p.z)-wys(ox+X, Z), Z, v.dir, S, a, v.dir);
 }
 
+// harpie: kraza nad cala mapa jak ptaki; nie sa jednostkami, wiec nikt ich nie atakuje
 static const struct {
     const char*m;
     float y;
@@ -45,7 +46,6 @@ static const struct {
     {"ITFO_PLANTS_HERB_03", 0}, {"ITFO_PLANTS_SERAPHIS_01", 1}, {0, 0}, {0, 0}, {"MIN_LOB_SOLDIERSHUT", 0},
     {"OW_PLANKHUTII", 60}, {"OW_BROKENHUT", 235}};
 
-// harpie: kraza nad cala mapa jak ptaki; nie sa jednostkami, wiec nikt ich nie atakuje
 static void ozdobyV(float dt) {
     static float t = 0;
     if (ozV.size() != W.OZ.size()) {
@@ -200,8 +200,8 @@ static void syncScene(float dt) {
         v.sp += (stp/std::max(dt, .001f)-v.sp)*(1-expf(-dt*9));
         float d = u.dir-v.dir;
         while (d>3.1416f) d -= 6.2832f;
-        while (d<-3.1416f) d += 6.2832f;
         // wysokosc z kosci stop, na biezaco; szczyt z ostatniej chwili, zeby bieg nie wbijal postaci w ziemie
+        while (d<-3.1416f) d += 6.2832f;
         v.dir += d*(1-expf(-dt*8));
         static float off[4100];
         if (v.t <= 0 || (wid && ((GetTickCount()>>4)+i)%4 == 0)) {
@@ -212,8 +212,7 @@ static void syncScene(float dt) {
             } else n = k>-400 && k<-10 ? -k+4*usc(u.type) : 100;
             if (v.t <= 0) off[i] = n, v.t = 1;
             else off[i] = n>off[i] ? std::min(n, off[i]+20) : std::max(n, off[i]-2.5f);
-        }
-        // baner na plecach dowodcy, kolysze sie w marszu
+        }  // baner na plecach dowodcy, kolysze sie w marszu
         setPos(v.npc, ox+v.p.x, off[i]-(wid ? 0 : 4000), v.p.z, v.dir);
         if (u.dow) {
             if (!v.ban) {
@@ -271,8 +270,8 @@ static void syncScene(float dt) {
                 anBg(b, v.pre);
                 re = !isAni(v.npc, b);
             }
-        }
-        // spokojne stworzenie: skubie trawe, drapie sie, weszy, spi
+        }  // spokojne stworzenie: skubie trawe, drapie sie, weszy, spi
+        // animacje z flaga "bezczynnosc" silnik zamraza z dala od kamery (nogi zastygaly w pol kroku), wiec zdejmujemy flage
         if (i<4100 && u.type == SNI && !mv && (sniC[i]>0 || (u.tgt && u.cd<.5f && u.cd>.05f && v.an != 12))) {
             if (sniC[i]>0) {
                 sniC[i] -= dt;
@@ -328,7 +327,6 @@ static void syncScene(float dt) {
                 if (!v.kf && u.atk<.6f) v.kf = 1, ani(v.npc, "T_CBOWRELOAD");
             }
         }  // strzal, potem naciaganie kuszy
-        // animacje z flaga "bezczynnosc" silnik zamraza z dala od kamery (nogi zastygaly w pol kroku), wiec zdejmujemy flage
         if (sp && w == 0 && v.an == 0 && dziki(u.type)) {
             static const char*Z[9][4] = {{"R_SCRATCH", "R_HOWL", "T_STAND_2_EAT", "R_SCRATCH"},
                 {"T_STAND_2_EAT", "T_STAND_2_EAT", "T_STAND_2_EAT", "R_PICKFLY"},
@@ -412,7 +410,7 @@ static void syncScene(float dt) {
         }
         if (!b.on) continue;
         if (!v.seen) {
-            if (b.own != me && !cfgSpec && !flaga(b.type) && !W.fogB(b)) continue;
+            if (b.own != me && !cfgSpec && !powM && !flaga(b.type) && !W.fogB(b)) continue;
             v.seen = 1;
         }
         if (!v.v) {
@@ -522,7 +520,7 @@ static void syncScene(float dt) {
         if (flaga(b.type)) {
             float fd = b.type == XAR ? -590.f : 0, fs = b.type == XAR ? 2.6f : 1.38f, fk = b.type == XAR ? -2.356f
                 : .785f;
-            if (v.wl<0 || ((cfgSpec || b.own == me || v.wl == me || W.fogB(b)) && v.wl != b.own)) {
+            if (v.wl<0 || ((cfgSpec || powM || b.own == me || v.wl == me || W.fogB(b)) && v.wl != b.own)) {
                 bool byl = v.wl >= 0;
                 v.wl = b.own;
                 rmVob(v.flag);

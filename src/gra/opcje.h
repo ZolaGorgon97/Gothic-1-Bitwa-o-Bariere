@@ -2,7 +2,6 @@
 // Postacie, opcje gracza i lista utworów
 // Tworzenie postaci z wyposażeniem, zapis opcji, wybór i kopiowanie muzyki.
 // ==========================================================================
-
 static const char*imieU(const Unit&u) {return u.type >= HERO0 ? HN[u.type-HERO0] : dowI(u.kto).n;}
 static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kto = 0, int wz = 0) {
     ND d = type == HARP ? HARPN : type<0 ? NL[fac] : type == SZKIEL || type == ZOMBI ? NU[type-SZKIEL] : dziki(type)
@@ -94,8 +93,8 @@ static void anBg(char*b, int pre) {
 
 static bool stopP = 0;  // pauza pod P: walka stoi, kamera i rozkazy dzialaja
 static int tempoSel = 1;
-static const float TV[3] = {.65f, 1, 1.5f};  // opcje gracza (0-100), zapisywane w system\\GothicRTS_opcje.ini
 /* OGOL: muzyka i film, suwak 100 to 40% pelnej glosnosci; ODZW: dzwieki i glosy postaci, suwak 100 to 7,5% */
+static const float TV[3] = {.65f, 1, 1.5f};  // opcje gracza (0-100), zapisywane w system\\GothicRTS_opcje.ini
 static const float OGOL = .4f, ODZW = .075f;
 static int gMus = 20, gDzw = 100, gGlos = 100, gPrz = 50, gKraw = 1;
 static std::string SYS;
@@ -104,14 +103,13 @@ static void linStop();
 static int gJez = 0;
 static const char*TL(const char*);
 static std::wstring TLW(const char*);
-static float PW();
-/*linC: muzyka gry milczy, bo gra cos w przegladarce; linO: okno z adresem*/
+static float PW();  /*linC: muzyka gry milczy, bo gra cos w przegladarce; linO: okno z adresem*/
 static bool musOn = 1, linC = 0, linO = 0;
 static int musI = 1, gOkn = 0;
+// lista utworow: 0 nagranie z gry, 1 muzyka Gothica (DirectMusic), 2 plik gracza z folderu "Muzyka RTS"
 static Opc OPC[] = {{"muzyka", &gMus, 100}, {"dzwieki", &gDzw, 100}, {"glosy", &gGlos, 100},
     {"przewijanie", &gPrz, 100}, {"krawedzie", &gKraw, 1}, {"tempo", &tempoSel, 2}, {"muzyka_wlaczona", &musI, 1},
     {"jezyk", &gJez, 4}, {"okno", &gOkn, 1}, {"wielkosc_ui", &gUi, 100}};
-// lista utworow: 0 nagranie z gry, 1 muzyka Gothica (DirectMusic), 2 plik gracza z folderu "Muzyka RTS"
 static const char*OPLIK() {return TST ? "GothicRTS_opcje_test.ini" : "GothicRTS_opcje.ini";}
 struct Utw{int typ; std::string id, naz; std::wstring plik;};
 static std::vector<Utw>UT;
@@ -119,13 +117,13 @@ static std::string gUtw = "CS_INEXTREMO";
 static bool wybL = 0;
 static int wybS = 0;
 static std::string wybH;
+// dodawanie wlasnych utworow: okno wyboru pliku w osobnym watku, plik kopiowany do folderu "Muzyka RTS"
 static std::string doU8(const std::wstring&w) {
     char b[600];
     int n = WideCharToMultiByte(CP_UTF8, 0, w.c_str(), -1, b, 600, 0, 0);
     return n>0 ? b : "";
 }
 
-// dodawanie wlasnych utworow: okno wyboru pliku w osobnym watku, plik kopiowany do folderu "Muzyka RTS"
 static void utwory() {
     UT.clear();
     UT.push_back({0, "CS_INEXTREMO", "In Extremo - Herr Mannelig"});
@@ -290,13 +288,13 @@ static void dodKoniec() {
     lg("dodawanie muzyki: dodane %d, pominiete %d, pelny ekran %d", dodN, dodZ, dodMin);
 }
 
+/* kolory do wyboru w lobby */
 static const Utw*utwor() {
     for (auto&u : UT)
         if (u.id == gUtw && (u.typ<2 || !u.plik.empty())) return &u;
     return UT.empty() ? 0 : &UT[0];
 }
 
-/* kolory do wyboru w lobby */
 static const unsigned PAL[] = {0xFFE04030, 0xFF4080FF, 0xFF30C848, 0xFFF8D028, 0xFFA050F0, 0xFFFF8018, 0xFF30D8D8,
     0xFFFFA0D0, 0xFFF4F4F4, 0xFF96582C, 0xFFE81898, 0xFF1E7840, 0xFF3038B8, 0xFFB8F838};
 static unsigned PC[GRM+1] = {PAL[0], PAL[1], PAL[2], PAL[3], PAL[4], PAL[5], PAL[6], PAL[7], 0xFFB8A888};

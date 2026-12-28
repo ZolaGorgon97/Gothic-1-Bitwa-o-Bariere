@@ -2,7 +2,6 @@
 // Podpięcia do silnika
 // Funkcje, które gra woła w swojej pętli.
 // ==========================================================================
-
 static void TC hkView(void*v) {
     T_<>(0x7535D0, v);
     if (inited) {

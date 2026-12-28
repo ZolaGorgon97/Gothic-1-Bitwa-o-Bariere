@@ -11,7 +11,8 @@ for nr,l in enumerate(open('jezyki.txt',encoding='utf-8'),1):
     if p[0] in [t[0] for t in T]: print('powtorka',p[0]); zle=1
     T.append(p)
 K={t[0] for t in T}; L=set()
-for q in('src/plugin.cpp','src/edytor.h','src/sim.h','src/teren.h'):
+import glob
+for q in ['src/plugin.cpp','src/edytor.h','src/sim.h','src/teren.h','src/lobby.h']+glob.glob('src/gra/*.h'):
     s=open(q,encoding='utf-8').read(); s=re.sub(r'(?m)//[^"\n]*$','',s); L|=set(m[1] for m in re.finditer(r'"((?:[^"\\\n]|\\.)*)"',s))
 for t in K-L: print('nie ma w kodzie:',t)
 for t in sorted(L-K):

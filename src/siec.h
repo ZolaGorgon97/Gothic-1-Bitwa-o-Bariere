@@ -12,13 +12,13 @@
 namespace net {
 using namespace sim;
 typedef unsigned char u8;
-typedef unsigned u32;
+typedef unsigned u32;  /* od R_ODSZEDL: nigdy od gracza z sieci */
 enum{R_ROZKAZ = 1, R_SZYK, R_STOP, R_ZBIORKA, R_SZKOL, R_ODSZKOL, R_BADAJ, R_ODBADAJ, R_ULEPSZ, R_BUDUJ, R_COFNIJ,
-    R_COFNIJH, R_STAW, R_MOC, R_ODSZEDL};
+    R_COFNIJH, R_STAW, R_MOC, R_ZDOL, R_ZAPIS, R_ODSZEDL, R_KOD, R_WOLNA};
 struct Roz{int typ = 0, a = 0, b = 0, c = 0; V p{}, q{}; std::vector<int>u;};
-static const int PORT = 27610, TIK = 4;
-// --- zapis i odczyt; odczyt pilnuje dlugosci, bo dane przychodza z zewnatrz
-static const float DT = .025f;  // tura = TIK krokow po DT
+// --- wykonanie rozkazu gracza o; wszystko sprawdzane, bo rozkaz moze dotyczyc czegos, co w miedzyczasie zginelo albo nie nalezy do gracza
+static const int PORT = 27610, TIK = 4;  // --- zapis i odczyt; odczyt pilnuje dlugosci, bo dane przychodza z zewnatrz
+// odcisk mapy: gracze moga miec wlasne mapy z edytora, wiec porownujemy zawartosc, nie numer
 struct Zap {
     std::string s;
     void b(int v) {s += (char)v;}
@@ -56,6 +56,7 @@ struct Odc {
     }
 };
 
+// --- gniazdo z buforami; ramka: 4 bajty dlugosci, typ, dane
 static void pisz(Zap&z, const Roz&r) {
     z.b(r.typ);
     z.i(r.a);
@@ -70,7 +71,6 @@ static void pisz(Zap&z, const Roz&r) {
     for (int k = 0; k<n; k++) z.i(r.u[k]);
 }
 
-// --- wykonanie rozkazu gracza o; wszystko sprawdzane, bo rozkaz moze dotyczyc czegos, co w miedzyczasie zginelo albo nie nalezy do gracza
 static bool czytaj(Odc&o, Roz&r) {
     r.typ = o.b();
     r.a = o.i();
@@ -87,12 +87,27 @@ static bool czytaj(Odc&o, Roz&r) {
     return !o.zle;
 }
 
-// odcisk mapy: gracze moga miec wlasne mapy z edytora, wiec porownujemy zawartosc, nie numer
 static bool wykonaj(World&W, int o, const Roz&r) {
     if (o<0 || o >= W.np || !W.pl[o].on) return 0;
     if (r.typ == R_ODSZEDL) {
         W.pl[o].human = 0;
         W.recount(o);
+        return 1;
+    }
+    if (r.typ == R_ZAPIS) return 1;
+    if (r.typ == R_WOLNA) {
+        W.over = 0;
+        W.wolna = 1;
+        W.winner = -1;
+        return 1;
+    }
+    if (r.typ == R_KOD) {
+        Player&p = W.pl[o];
+        if (r.a == 1) p.ore = std::min(999999, p.ore+r.b), p.wood = std::min(999999, p.wood+r.b);
+        if (r.a == 2) p.capB += std::max(0, std::min(r.b, 99999-p.capB)), W.recount(o);
+        if (r.a == 3)
+            for (size_t i = 0; i<W.U.size(); i++)
+                if (W.U[i].on && W.U[i].own == o && W.U[i].type >= HERO0) W.dosw(W.uref((int)i), r.b);
         return 1;
     }
     if (!W.pl[o].alive) return 0;
@@ -157,6 +172,11 @@ static bool wykonaj(World&W, int o, const Roz&r) {
         return W.place(o, r.a, r.b, r.c);
     case R_MOC:
         return W.moc(o, r.a, pkt(r.p));
+    case R_ZDOL:
+        {
+            Unit*u = W.gu(r.a);
+            return u && u->own == o && W.zdolnosc(r.a&0xFFF, r.b, pkt(r.p));
+        }
     }
     return 0;
 }
@@ -181,14 +201,15 @@ static u32 mapaH(int m) {
     return pam[m] = h ? h : 1;
 }
 
-// --- gniazdo z buforami; ramka: 4 bajty dlugosci, typ, dane
 static int mapaZ(u32 h) {
     for (int i = 0; i<NMAP; i++)
         if (mapaH(i) == h) return i;
     return -1;
 }
 
-enum{M_WITAJ = 1, M_ODMOWA, M_LOBBY, M_WYBOR, M_START, M_GOTOW, M_ROZ, M_TURA, M_STAN, M_ZYJE, M_ROZJAZD};
+#include "zapis.h"
+enum{M_WITAJ = 1, M_ODMOWA, M_LOBBY, M_WYBOR, M_START, M_GOTOW, M_ROZ, M_TURA, M_STAN, M_ZYJE, M_ROZJAZD, M_CZAT,
+    M_ZAPIS};
 struct Gniazdo {
     SOCKET s = INVALID_SOCKET;
     std::string we, wy;
@@ -268,6 +289,7 @@ struct Gniazdo {
 };
 
 static const int NKOL = 14;  /* kolory graczy do wyboru, wieksza liczba niz miejsc */
+// wiadomosc albo sygnal na mapie; nie wplywa na zasady gry
 struct Miejsce{u8 czlowiek = 0, fac = 0, team = 0, kol = 0;};
 struct Lobby{u32 mapa = 0; int tryb = 0, diff = 1, tempo = 1; Miejsce s[GRM];};
 struct Klient {
@@ -275,13 +297,24 @@ struct Klient {
     bool witaj = 0, gotow = 0, rozjazd = 0;
     std::vector<u32>mapy;
     int slot = -1, fac = 0, team = 0, kol = 0, tura = 0;
+    int zs = -1;  // zapis meczu: -1 nie wiadomo, 0 nie ma, 1+miejsce
+    int wiN = 0;
+    DWORD wiT = 0;
     std::string adr;
     DWORD ur = GetTickCount();
 };
 
+struct Wiad{int kto = 0, typ = 0; std::string t; V p{};};
+enum{W_CZAT, W_SOJ, W_ATAK, W_OBRONA};  // adresy tego komputera; Radmin VPN daje adresy 26.*
+static bool dobryTekst(const std::string&t) {
+    if (t.empty() || t.size()>240) return 0;
+    for (char c : t)
+        if ((u8)c<32) return 0;
+    return MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, t.data(), (int)t.size(), 0, 0)>0;
+}
+
 enum{NIC, GOSPODARZ, GOSC};  // powody odmowy i rozlaczenia
 enum{P_BRAK, P_WERSJA, P_PELNO, P_TRWA, P_POLACZENIE, P_KONIEC, P_ROZJAZD, P_ADRES, P_PORT};
-// adresy tego komputera; Radmin VPN daje adresy 26.*
 struct Sesja {
     int rola = NIC;
     bool laczy = 0, mecz = 0, wczytany = 0;
@@ -304,6 +337,13 @@ struct Sesja {
     std::map<int, u32>odc;
     std::vector<int>odeszli;
     bool czeka = 0;
+    Przebieg prz;  // mecz od poczatku: ustawienia i rozkazy
+    static const u32 AUTOZ = 12000;  // samoczynny zapis co 5 minut gry
+    void(*zapisuj)(bool sam) = 0;
+    bool zZap = 0;  // mecz z zapisu: kazdy komputer ma swoj plik tego samego meczu
+    Plik zp;
+    bool(*znajdz)(u32 seed, u32 krok, Plik&f) = 0;
+    std::vector<Wiad>wi;
     int kfac[GRM] = {3, 3, 1, 2, 0, 3, 1, 2}, kteam[GRM] = {}, kkol[GRM] = {0, 1, 2, 3, 4, 5, 6, 7};
     int(*blad)(int typ) = 0;  // rozkaz gracza przy tym komputerze nie doszedl do skutku
     static bool wsa() {
@@ -324,6 +364,9 @@ struct Sesja {
         if (ls != INVALID_SOCKET) closesocket(ls);
         ls = INVALID_SOCKET;
         rola = NIC;
+        zZap = 0;
+        zp = Plik();
+        wi.clear();
         laczy = mecz = wczytany = nowyStart = czeka = 0;
         powod = p;
         kol.clear();
@@ -382,6 +425,22 @@ struct Sesja {
         return n;
     }  // lobby u zakladajacego: ludzie zajmuja pierwsze miejsca, reszte komputery
     void uloz(int fac, int team, int kol = 0) {
+        if (zZap) {
+            const Przebieg&p = zp.p;
+            lb.mapa = p.mapa;
+            lb.tryb = p.tryb;
+            lb.diff = p.diff;
+            lb.tempo = p.tempo;
+            slot = p.ja;
+            for (int i = 0; i<GRM; i++) lb.s[i] = {(u8)(i == slot), (u8)p.fac[i], (u8)p.team[i], (u8)p.kol[i]};
+            for (auto*k : kl) {
+                k->slot = -1;
+                if (!k->witaj || k->zs<1 || k->zs>GRM || lb.s[k->zs-1].czlowiek) continue;
+                k->slot = k->zs-1;
+                lb.s[k->slot].czlowiek = 1;
+            }
+            return;
+        }
         int np = MP[mapaZ(lb.mapa)<0 ? 0 : mapaZ(lb.mapa)];
         lb.s[0] = {1, (u8)fac, (u8)team, (u8)kol};
         int n = 1;
@@ -410,6 +469,9 @@ struct Sesja {
         z.b(lb.diff);
         z.b(lb.tempo);
         for (auto&m : lb.s) z.b(m.czlowiek), z.b(m.fac), z.b(m.team), z.b(m.kol);
+        z.b(zZap);
+        z.i(zZap ? zp.p.seed : 0);
+        z.i(zZap ? zp.p.krok : 0);
         return z.s;
     }
     bool lobbyC(Odc&o) {
@@ -419,14 +481,78 @@ struct Sesja {
         lb.diff = std::min(o.b(), 2);
         lb.tempo = std::min(o.b(), 2);
         for (auto&m : lb.s) m.czlowiek = o.b()&1, m.fac = o.b()&3, m.team = o.b()&7, m.kol = std::min(o.b(), NKOL-1);
-        return !o.zle;
-    }
-    // czy kazdy ma te mape; zwraca miejsce gracza bez mapy albo -1
+        bool z = o.b() != 0;
+        u32 sd = o.i(), kr = o.i();
+        if (o.zle) return 0;
+        if (z && (!zZap || zp.p.seed != sd || zp.p.krok != kr)) {
+            zp = Plik();
+            bool jest = znajdz && znajdz(sd, kr, zp) && zp.p.siec && zp.p.seed == sd && zp.p.krok == kr;
+            if (!jest) zp = Plik(), zp.p.seed = sd, zp.p.krok = kr;
+            Zap a;
+            a.b(jest ? 1+zp.p.ja : 0);
+            g.wyslij(M_ZAPIS, a.s);
+        }
+        zZap = z;
+        return 1;
+    }  // czy kazdy ma te mape; zwraca miejsce gracza bez mapy albo -1
     void rozeslij() {for (auto*k : kl)if (k->witaj)k->g.wyslij(M_LOBBY, lobbyD(k->slot));}
     int bezMapy() {
         for (auto*k : kl)
             if (k->witaj && std::find(k->mapy.begin(), k->mapy.end(), lb.mapa) == k->mapy.end()) return k->slot;
         return -1;
+    }
+    void zapisLobby(const Plik*f) {
+        zZap = f != 0;
+        zp = f ? *f : Plik();
+        slot = 0;
+        for (auto*k : kl) k->zs = -1;
+        if (zZap) uloz(0, 0);
+        rozeslij();
+    }  // czy kazdy z polaczonych ma ten zapis i wlasne miejsce
+    bool zapisGotowy() const {
+        for (auto*k : kl)
+            if (k->witaj && k->slot<0) return 0;
+        return zZap;
+    }  // gospodarz rozdaje wiadomosc: do wszystkich albo tylko do sojusznikow nadawcy
+    bool sojusz(int a, int b) const {return a == b || (lb.s[a&7].team && lb.s[a&7].team == lb.s[b&7].team);}
+    void rozdaj(const Wiad&w, const Klient*od) {
+        bool wsz = w.typ == W_CZAT;
+        if (wsz || sojusz(w.kto, slot)) wi.push_back(w);
+        Zap z;
+        z.b(w.kto);
+        z.b(w.typ);
+        z.f(w.p.x);
+        z.f(w.p.z);
+        z.s += w.t;
+        for (auto*k : kl)
+            if (k != od && k->witaj && k->slot >= 0 && (wsz || sojusz(w.kto, k->slot))) k->g.wyslij(M_CZAT, z.s);
+    }
+    static bool wiadO(const std::string&d, Wiad&w) {
+        Odc o(d);
+        w.kto = o.b()&7;
+        w.typ = o.b();
+        w.p.x = o.f();
+        w.p.z = o.f();
+        if (o.zle || w.typ>W_OBRONA) return 0;
+        w.t.assign(o.p, o.k-o.p);
+        return w.typ>W_SOJ ? w.t.empty() : dobryTekst(w.t);
+    }
+    void powiedz(int typ, const std::string&t, V p = V{}) {
+        Wiad w;
+        w.kto = slot;
+        w.typ = typ;
+        w.t = t;
+        w.p = p;
+        if (rola == GOSPODARZ) rozdaj(w, 0);
+        if (rola != GOSC) return;
+        Zap z;
+        z.b(slot);
+        z.b(typ);
+        z.f(p.x);
+        z.f(p.z);
+        z.s += t;
+        g.wyslij(M_CZAT, z.s);
+        wi.push_back(w);
     }
     void start(u32 sd) {
         seed = sd;
@@ -451,21 +577,41 @@ struct Sesja {
         odeszli.clear();
         for (auto*k : kl) k->gotow = 0, k->tura = 0;
     }  // swiat od zera: zadnych resztek po poprzednim meczu
-    void swiat(World&W) {
-        W.~World();
-        memset((void*)&W, 0, sizeof W);
-        new((void*)&W)World;
-        int m = mapaZ(lb.mapa);
-        if (m<0) m = 0;
-        int f[GRM], lu = 0;
+    bool swiat(World&W) {
+        if (zZap) {
+            prz = zp.p;
+            slot = prz.ja;
+            if (!wczytajSwiat(W, zp)) {
+                koniec(P_ROZJAZD);
+                return 0;
+            }
+            if (rola == GOSPODARZ)
+                for (int i = 0; i<W.np; i++)
+                    if (W.pl[i].human && !lb.s[i].czlowiek) {
+                        Roz r;
+                        r.typ = R_ODSZEDL;
+                        zeb.push_back({(u8)i, r});
+                    }
+            gotowe();
+            return 1;
+        }
+        Przebieg p;
+        p.mapa = lb.mapa;
+        p.seed = seed;
+        p.tryb = lb.tryb;
+        p.diff = lb.diff;
+        p.tempo = lb.tempo;
+        p.siec = 1;
+        p.ja = slot;
+        p.ludzie = 0;
         for (int i = 0; i<GRM; i++)
-            f[i] = lb.s[i].fac, lu |= lb.s[i].czlowiek<<i, W.tm[i] = MP[m]>2 && i<MP[m] ? lb.s[i].team : 0;
-        W.tryb = lb.tryb;
-        W.ludzie = lu;
-        unsigned cs = _mm_getcsr();
-        _mm_setcsr(0x1F80);
-        W.init(m, f, -1, seed, lb.diff);
-        _mm_setcsr(cs);
+            p.fac[i] = lb.s[i].fac, p.team[i] = lb.s[i].team, p.kol[i] = lb.s[i].kol, p.ludzie |= lb.s[i].czlowiek<<i;
+        prz = p;
+        swiatOd(W, prz);
+        gotowe();
+        return 1;
+    }
+    void gotowe() {
         wczytany = 1;
         if (rola == GOSC) g.wyslij(M_GOTOW, "");
     }
@@ -474,7 +620,7 @@ struct Sesja {
             Zap z;
             pisz(z, r);
             g.wyslij(M_ROZ, z.s);
-        } else zeb.push_back({0, r});
+        } else zeb.push_back({(u8)slot, r});
     }
     void lacznosc() {
         if (rola == GOSPODARZ) {
@@ -574,10 +720,19 @@ struct Sesja {
             k.kol = std::min(o.b(), NKOL-1);
             return 1;
         }
+        if (t == M_ZAPIS && zZap && !mecz) {
+            k.zs = o.b();
+            return 1;
+        }
+        if (t == M_CZAT && k.slot >= 0) {
+            Wiad w;
+            if (GetTickCount()-k.wiT>5000) k.wiT = GetTickCount(), k.wiN = 0;
+            if (k.wiN++<10 && wiadO(d, w)) w.kto = k.slot, rozdaj(w, &k);
+        }
         if (t == M_GOTOW) k.gotow = 1;
         if (t == M_ROZ && mecz) {
             Roz r;
-            if (czytaj(o, r) && r.typ != R_ODSZEDL && zeb.size()<2000) zeb.push_back({(u8)k.slot, r});
+            if (czytaj(o, r) && r.typ<R_ODSZEDL && zeb.size()<2000) zeb.push_back({(u8)k.slot, r});
         }
         if (t == M_STAN && mecz) {
             int n = o.i();
@@ -625,6 +780,10 @@ struct Sesja {
             kol.push_back(q);
         }
         if (t == M_ROZJAZD) powod = P_ROZJAZD;
+        if (t == M_CZAT) {
+            Wiad w;
+            if (wiadO(d, w) && wi.size()<100) wi.push_back(w);
+        }
     }
     void zamknijTure() {
         Tura q;
@@ -662,13 +821,17 @@ struct Sesja {
                     while (odc.size()>400) odc.erase(odc.begin());
                 }
             }
+            bool zap = prz.krok && prz.krok%AUTOZ == 0;
             for (auto&x : q.r) {
+                zap |= x.second.typ == R_ZAPIS;
+                prz.zapisz(x.first, x.second);
                 bool ok = wykonaj(W, x.first, x.second);
                 if (x.second.typ == R_ODSZEDL) odeszli.push_back(x.first);
                 else if (!ok && x.first == slot && blad) blad(x.second.typ);
             }
+            if (zap && zapisuj) zapisuj(prz.krok%AUTOZ == 0);  // wszyscy w tej samej turze, wiec maja ten sam zapis
         }
-        W.tick(DT);
+        krokSwiata(W, prz);
         tik = (tik+1)%TIK;
         return 1;
     }  // czas gry: gosc trzyma maly zapas tur na nierowne lacze i nadrabia, gdy zostal w tyle

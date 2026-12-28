@@ -2,7 +2,6 @@
 // Nakładka na mapie i zdarzenia
 // Paski życia, strefy budowy oraz reakcje na zdarzenia z zasad gry.
 // ==========================================================================
-
 static void overlay() {
     int ox = OX();
     float a, b;
@@ -47,6 +46,7 @@ static void overlay() {
             }
         }
     }
+    znakiMapy();
     IM.clear();
     for (size_t i = 0; i<W.U.size(); i++) {
         Unit&u = W.U[i];
@@ -73,6 +73,7 @@ static void overlay() {
             q.n++;
             q.s |= s;
             q.own = u.own;
+            q.poz = std::max(q.poz, u.poz);
             q.a += u.aA;
             q.o += u.aO;
             if (u.dow || !q.d) {
@@ -99,6 +100,11 @@ static void overlay() {
             float w = 80*K, h = 11.5f*K, X = q.x-w/2, Y = q.y-12*K;
             if (q.bm>0) pasek(X, Y-h*.86f, w, h*.85f, q.br/q.bm, tBarN);
             pasek(X, Y, w, h, q.hp/(float)std::max(1, q.mx), tBarH, PC[q.own], q.s);
+            for (int k = 0; k<q.poz; k++) {
+                float gx = X+3*K+k*10*K, gy = Y-(q.bm>0 ? h*.86f : 0)-8*K;
+                rect(gx-K, gy-K, 9*K, 8*K, 0xE0080604);
+                rect(gx, gy, 7*K, 6*K, 0xFFFFD040);
+            }
             if (q.a+q.o>0 && q.own == me)
                 textf(q.x+w/2+5*K, Y-4*K, 15*K, 0xFFFFD860, 0, "+%d%% / +%d%%", q.a/q.n, q.o/q.n);
         }
@@ -118,8 +124,8 @@ static void overlay() {
         Bld&h = W.B[i];
         if (!h.on) continue;
         if (flaga(h.type)) {
-            if ((h.own == me || cfgSpec || W.fogB(h)) && proj(ox+h.p.x, 1330, h.p.z, a, b) && a<VW-PW()+60*K && a>-80
-                && (h.zaj>0 || h.sporny)) {
+            if ((h.own == me || cfgSpec || powM || W.fogB(h)) && proj(ox+h.p.x, 1330, h.p.z, a, b) && a<VW-PW()+60*K
+                && a>-80 && (h.zaj>0 || h.sporny)) {
                 float w = 120*K;
                 pasek(a-w/2, b, w, 14*K, h.zaj, tBarM, h.zajO >= 0 ? PC[h.zajO] : 0);
                 text(a, b-22*K, h.sporny ? "Miejsce sporne" : h.own == me
@@ -132,8 +138,8 @@ static void overlay() {
             }
             continue;
         }
-        if ((h.own == me || cfgSpec || W.fogB(h)) && (h.hp<h.maxhp || h.type == HQ) && proj(ox+h.p.x, 650, h.p.z, a,
-            b) && a<VW-PW()+60*K && a>-80) {
+        if ((h.own == me || cfgSpec || powM || W.fogB(h)) && (h.hp<h.maxhp || h.type == HQ)
+            && proj(ox+h.p.x, 650, h.p.z, a, b) && a<VW-PW()+60*K && a>-80) {
             float w = (h.type == HQ ? 150 : 104)*K;
             pasek(a-w/2, b, w, (h.type == HQ ? 16 : 13)*K, h.hp/(float)h.maxhp, tBarH, PC[h.own]);
         }
@@ -161,6 +167,7 @@ static void overlay() {
     }
 }
 
+// wypelniony czworokat wypukly z poziomych paskow
 static void mineZone(V c, int m = 0) {
     bool o = W.zoneOre(c) >= 0;
     ring(c, World::MZONE, o ? 0xFFFFC040 : 0xFFFF5040, 110);
@@ -175,7 +182,6 @@ static void mineZone(V c, int m = 0) {
     }
 }
 
-// wypelniony czworokat wypukly z poziomych paskow
 static void lesZone(V c, int m = 0) {
     int n = 0, y = 0;
     for (auto&t : W.T)
@@ -337,7 +343,7 @@ static void events() {
         case EV_OBSZAR:
             if (widac(e.p)) {
                 int t = e.a;
-                float R = W.obszar(t, e.b);
+                float R = t >= HERO0 ? std::max(OBSH, W.obszar(t, e.b)) : W.obszar(t, e.b);
                 auto wok = [&](const char*n, int m, float zy) {
                     for (int k = 0; k<m; k++)
                         pfx(n, {e.p.x+cosf(k*6.2832f/m)*R*.7f, e.p.z+sinf(k*6.2832f/m)*R*.7f}, 50, zy);
@@ -347,7 +353,94 @@ static void events() {
                     pfx("MFX_FIREBALL_INVEST_BLAST", e.p, 80, 1.4f);
                     snd("MFX_FIREBALL_COLLIDE2", e.p, .7f);
                 } else if (t == GOLEM || t == TROLL) wok("GOLEMDUST", 4, 1.3f);
-                else if (t == LORD || t == ELITA) wok("STOMPERDUST", 3, 1.f);
+                else if (t == LORD || t == ELITA || (t >= HERO0 && !UD[t].rng)) wok("STOMPERDUST", 3, 1.f);
+            }
+            break;
+        case EV_AWANS:
+            if (e.a<0 || e.a >= (int)W.U.size() || !widac(e.p)) break;
+            {
+                Unit&u = W.U[e.a];
+                pfx("MFX_HEAL_START", e.p, 100, 1.8f);
+                if (u.own != me || cfgSpec) break;
+                snd("LEVELUP", e.p, u.type >= HERO0 ? .8f : .4f);
+                if (u.type<HERO0) break;
+                char b[200];
+                sprintf(b, TL("%s: poziom %d"), TL(imieU(u)), e.b+1);
+                std::string t = b;
+                if (e.b == 1) t += std::string(", ")+TL("nowa zdolność [R]: ")+TL(ZD[u.type-HERO0].n);
+                if (e.b == POZ2)
+                    t += std::string(", ")+TL("ataki obszarowe i nowa zdolność [Y]: ")+TL(ZD2[u.type-HERO0].n);
+                say(t.c_str(), 0xFFFFE070);
+            }
+            break;
+        case EV_ZDOL:
+            {
+                const ZDef&z = (e.a&1 ? ZD2 : ZD)[e.a>>1];
+                if (!widac(e.p)) break;
+                fx.push_back({e.p, .6f, 0xFFFFC040, z.r});
+                auto pole = [&](const char*n, int m, float zy) {
+                    for (int k = 0; k<m; k++) {
+                        float a = k*2.4f, d = z.r*.9f*sqrtf((k+.3f)/m);
+                        pfx(n, {e.p.x+cosf(a)*d, e.p.z+sinf(a)*d}, 60, zy);
+                    }
+                };
+                auto nasi = [&](const char*n) {
+                    int m = 0;
+                    for (auto&u : W.U)
+                        if (u.on && u.own == e.b && u.type != WORK && dist(u.p, e.p)<z.r && m++<40)
+                            pfx(n, u.p, 110, 1.8f);
+                };
+                switch (z.typ) {
+                case Z_CIOS:
+                    pole("STOMPERDUST", e.a&1 ? 16 : 8, 1.4f);
+                    snd("GOL_STEPBOOM", e.p, .9f);
+                    if (e.a&1) trzes = std::max(trzes, .4f);
+                    break;
+                case Z_KULA:
+                    pole("MFX_FIRESTORM_INVESTBLAST4", 8, 1.4f);
+                    pfx("MFX_FIREBALL_INVEST_BLAST", e.p, 80, 1.6f);
+                    snd("MFX_FIREBALL_COLLIDE4", e.p, .9f);
+                    break;
+                case Z_OGIEN:
+                    snd("MFX_FIRERAIN_INVEST", e.p, 1);
+                    break;
+                case Z_SZAL:
+                case Z_TRANS:
+                case Z_GEN:
+                    nasi("MFX_BERZERK_TARGET");
+                    snd("ORC_HAPPY", e.p, .8f);
+                    break;
+                case Z_LECZ:
+                    nasi("MFX_HEAL_START");
+                    snd("MFX_HEAL_CAST", e.p, 1);
+                    break;
+                case Z_SEN:
+                    pole("MFX_SLEEP_ORIGIN", 9, 1.8f);
+                    snd("MFX_SLEEP_CAST", e.p, 1);
+                    break;
+                case Z_LOD:
+                case Z_ZIMA:
+                    pole("MFX_ICESPELL_COLLIDE", z.typ == Z_ZIMA ? 16 : 9, 1.6f);
+                    pfx("MFX_ICEWAVE_WAVE", e.p, 80, 2);
+                    snd("MFX_ICEWAVE_CAST", e.p, 1);
+                    break;
+                case Z_KONTR:
+                    snd("MFX_CONTROL_CAST", e.p, 1);
+                    break;
+                case Z_STRACH:
+                case Z_ZGROZA:
+                    pole("MFX_CONTROL_TARGET", 7, 1.6f);
+                    if (z.typ == Z_ZGROZA) pfx("MFX_MASSDEATH_CAST", e.p, 80, 2.5f);
+                    snd("MFX_FEAR_CAST", e.p, .9f);
+                    break;
+                case Z_TRZES:
+                    pole("GOLEMDUST", 10, 1.6f);
+                    trzes = std::max(trzes, .4f);
+                    snd("GOL_STEPBOOM", e.p, 1);
+                }
+                if (e.b == me && !cfgSpec) break;
+                if (W.wr(e.b, me) && !cfgSpec && e.a&1)
+                    say((std::string(TL(HN[e.a>>1]))+": "+TL(z.n)+"!").c_str(), 0xFFFF9060);
             }
             break;
         case EV_BLOK:

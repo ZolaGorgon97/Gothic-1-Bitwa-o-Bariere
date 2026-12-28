@@ -2,7 +2,6 @@
 // Kamera
 // Widok z góry, zbliżenie i zamiana punktu ekranu na punkt mapy.
 // ==========================================================================
-
 // modele postaci maja wlasny limit rysowania (4500), za krotki dla dalszej kamery
 static void zasieg() {
     auto f = [](void*v) {
@@ -22,8 +21,8 @@ static void zasieg() {
 static void camera() {
     // bez upraszczania modeli z odleglosci: kamera stoi daleko i silnik gubil sciany i podlogi
     G(float, 0x8418BC) = 0;
-    G(float, 0x8418C0) = 0;
     // izometria: skos 45 st., 40 st. w dol, waski obiektyw (odleglosc z niego wynika, wiec zoom = polowa szerokosci widoku)
+    G(float, 0x8418C0) = 0;
     if (mode == 0) {
         SCX = W.S*.5f;
         SCZ = W.S*.5f;

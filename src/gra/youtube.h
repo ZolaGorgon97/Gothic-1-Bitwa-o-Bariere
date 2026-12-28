@@ -2,7 +2,6 @@
 // Odtwarzacz YouTube i tło menu
 // Muzyka z linku w osobnym oknie przeglądarki.
 // ==========================================================================
-
 // adres do otwarcia w przegladarce; gra niczego nie pobiera
 static std::string linT, linK, linG;
 static bool linP = 0, linB = 0, linF = 0;  /*linG: skad gra muzyka; linP: trwa laczenie; linB: zostala przegladarka*/
@@ -63,12 +62,13 @@ static bool linYT() {
     return h == "youtu.be" || h == "youtube.com" || h.size()>12 && h.compare(h.size()-12, 12, ".youtube.com") == 0;
 }
 
+// miejsce odtwarzacza: gora, obok minimapy (w menu: prawy gorny rog); 240x200 to prawie najmniejszy rozmiar dozwolony przez YouTube (200x200)
 static void linZapisz(const std::string&a) {
     WritePrivateProfileStringA("OPCJE", "link", a.c_str(), (SYS+OPLIK()).c_str());
 }
-// miejsce odtwarzacza: gora, obok minimapy (w menu: prawy gorny rog); 240x200 to prawie najmniejszy rozmiar dozwolony przez YouTube (200x200)
 static DWORD linP0 = 0;
 static float odtX() {return VW-(mode ? PW() : 0)-8*KB;}
+/* linF: gra film z YouTube */
 static void odtMiejsce() {
     HWND h = hwnd();
     RECT c;
@@ -80,7 +80,6 @@ static void odtMiejsce() {
     yt::ry = p.y;
 }
 
-/* linF: gra film z YouTube */
 static void linGraj() {
     std::string a = linPopraw(linT);
     if (a.empty()) {
@@ -326,7 +325,6 @@ static void opcjeBlok(float x, float&y, float w) {
     y += 56*K;
 }
 
-static int menuT = 0;  // ekran menu: 0 glowny, 1 opcje, 2 nowa gra
 static void tloMenu(unsigned cien) {
     float w = std::max((float)VW, VH*4/3.f), h = w*.75f, x = (VW-w)/2, y = -(h-VH)*.38f;
     rect(0, 0, (float)VW, (float)VH, 0xFF000000);

@@ -2,8 +2,8 @@
 // Muzyka
 // Nagranie z gry, muzyka Gothica i własne utwory.
 // ==========================================================================
-
 // sciezka dzwiekowa: nagranie koncertu z sound.VDF gry, w petli, glosnosc 50%
+// DirectMusic gry; 0 gdy muzyka jest wylaczona w systemie
 static void setup() {
     void*p = G(void*, 0x8DBBB0);
     if (p) {
@@ -35,7 +35,7 @@ static void setup() {
     inited = 1;
 }
 
-// DirectMusic gry; 0 gdy muzyka jest wylaczona w systemie
+// skala DirectMusic jest w decybelach (3334 = 33 dB) i gra duzo ciszej niz nagrania; tu wyrownanie
 static bool mci(const std::wstring&c) {
     DWORD e = mciSendStringW(c.c_str(), 0, 0, 0);
     if (e) {
@@ -49,7 +49,6 @@ static bool mci(const std::wstring&c) {
     return !e;
 }
 
-// skala DirectMusic jest w decybelach (3334 = 33 dB) i gra duzo ciszej niz nagrania; tu wyrownanie
 static void*dmus() {
     void*m = G(void*, 0x86D47C);
     return m && (*(unsigned**)m)[2] == 0x4DBA20 ? m : 0;

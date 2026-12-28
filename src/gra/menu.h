@@ -2,15 +2,16 @@
 // Menu, mgła wojny, moce i konsola
 // Menu główne, pasek mocy po lewej i konsola.
 // ==========================================================================
-
-// mgla: poziome paski o wyrownanej przezroczystosci, liczone z punktu ziemi pod pikselem (w wierszu ekranu ziemia zmienia sie liniowo)
+// mgla: poziome paski o wyrownanej przezroczystosci, liczone z punktu ziemi pod pikselem (w wierszu ekranu ziemia
+// zmienia sie liniowo)
+// pasek mocy po lewej: wspolne i frakcyjne, klawisze F1-F5
 static void menu() {
     {
         static bool raz = 1;
         if (raz) {
             raz = 0;
             if (TST && cfgWalka == 61)
-                menuT = 5, mapSel = getenv("WYGR") ? 0 : cfgMap, trybSel = 0, teamSel[0] = 1, S.zaloz();
+                menuT = 5, mapSel = getenv("WYGR") ? 0 : cfgMap, trybSel = 0, teamSel[0] = 1, S.zaloz(), probaZapisu();
             if (TST && cfgWalka == 64) menuT = 2, trybSel = 2, mapSel = 5;
             if (TST && cfgWalka == 62) menuT = 4, facSel = 3, teamSel[0] = 1, S.dolacz("127.0.0.1");
             if (TST && cfgWalka == 63) menuT = 4;
@@ -54,29 +55,51 @@ static void menu() {
         if (r == 2) KON();
         return;
     }
+    if (menuT == 9) {
+        tloMenu(0xB0000000);
+        kampania();
+        return;
+    }
+    if (menuT >= 6) {
+        tloMenu(0xA0000000);
+        if (oknoPlikow(cx, VH*.5f) && !mode) menuT = menuT == 8 ? (S.zZap ? 5 : 4) : 0;
+        return;
+    }
     if (!menuT) {
         tloMenu(0);
         float y = VH*.5f-122*K;
         tile(tTyt[gJez], cx-385*K, y, 770*K, 192.5f*K, 0, 0, 1, 1, 0xFFFFFFFF);
-        y = VH*.5f+84*K;
-        if (pozycja(cx, y, "Singleplayer", 38*K, 1)) menuT = 2;
-        float od = (ED ? 54 : 62)*K;
+        y = VH*.5f+(ED ? 50 : 58)*K;
+        const float mz = (ED ? 30 : 32)*K;
+        if (pozycja(cx, y, "Potyczka", mz, 1)) menuT = 2;
+        float od = (ED ? 44 : 48)*K;
         y += od;
-        if (pozycja(cx, y, "Multiplayer", 38*K, 14)) menuT = 4;
+        if (pozycja(cx, y, "Kampania", mz, 18)) menuT = 9;
+        y += od;
+        if (pozycja(cx, y, "Multiplayer", mz, 14)) menuT = 4;
+        y += od;
+        if (pozycja(cx, y, "Samouczek", mz, 15)) {
+            startSamouczka();
+            return;
+        }
+        y += od;
+        if (pozycja(cx, y, "Wczytaj mecz", mz, 16)) menuT = 6, otworzPliki(0);
+        y += od;
+        if (pozycja(cx, y, "Powtórki", mz, 17)) menuT = 7, otworzPliki(1);
         y += od;
         if (ED) {
-            if (pozycja(cx, y, "Edytor map", 38*K, 9)) {
+            if (pozycja(cx, y, "Edytor map", mz, 9)) {
                 menuT = 3;
                 eStart();
             }
             y += od;
         }
-        if (pozycja(cx, y, "Opcje", 38*K, 2)) {
+        if (pozycja(cx, y, "Opcje", mz, 2)) {
             menuT = 1;
             suwA = -1;
         }
         y += od;
-        if (pozycja(cx, y, "Wyjdź z gry", 38*K, 3)) KON();
+        if (pozycja(cx, y, "Wyjdź z gry", mz, 3)) KON();
         if (hit(VK_RETURN)) menuT = 2;
         return;
     }
@@ -106,7 +129,6 @@ static void menu() {
     lobby(menuT == 5);
 }
 
-// pasek mocy po lewej: wspolne i frakcyjne, klawisze F1-F5
 static void mgla() {
     if (cfgWalka == 41 || cfgWalka == 37) return;
     if (cfgSpec) return;
@@ -245,14 +267,12 @@ static void komenda(std::string t) {
     char b[300];
     if (n == "MARVIN") {
         v = v<0 ? 5000 : std::min(v, 99999);
-        p.ore = std::min(999999, p.ore+v);
-        p.wood = std::min(999999, p.wood+v);
+        zlecA(net::R_KOD, 1, v);
         sprintf(b, TL("+%d rudy i +%d drewna"), v, v);
     } else if (n == "GOMEZ") {
         v = v<0 ? 50 : v;
         v = std::min(v, 99999-p.capB);
-        p.capB += v;
-        W.recount(me);
+        zlecA(net::R_KOD, 2, v);
         sprintf(b, TL(v ? "Limit populacji +%d, razem %d" : "Limit populacji jest już najwyższy%.0d (%d)"), v, p.cap);
     } else if (n == "POMOC") strcpy(b, TL("marvin [ile] - ruda i drewno,  gomez [ile] - limit populacji"));
     else strcpy(b, TL("Nieznana komenda. Wpisz: pomoc"));

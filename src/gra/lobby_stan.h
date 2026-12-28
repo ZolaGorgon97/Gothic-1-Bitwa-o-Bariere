@@ -2,7 +2,6 @@
 // Ustawienia lobby
 // Wysyłanie wyborów i przejście do meczu.
 // ==========================================================================
-
 static void samDalej();
 static void mpWyslij() {
     net::Lobby o = S.lb;

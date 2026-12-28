@@ -2,11 +2,16 @@
 // Panel gry i statystyki
 // Minimapa, budynki, wykres po meczu i pasek odtwarzacza.
 // ==========================================================================
-
 struct Prob{float t; int v[4][GRM];};
 static std::vector<Prob>ST;
 static float stCo = 3;
 static int stZ = 0;  // stZ: wybrany wykres
+static bool plO = 0;  // lista zapisow otwarta w pauzie
+static void zapiszMecz(bool sam);
+static void samouczek();
+static void pasekPowtorki();
+static void czatRys();
+// pasek odtwarzacza muzyki z linku: pauza, moment utworu, glosnosc, wylaczenie
 static void statProbka(bool koniec) {
     if (stNowy) stNowy = 0, ST.clear();
     if (ST.empty()) stCo = 3;
@@ -28,7 +33,6 @@ static void statProbka(bool koniec) {
     }
 }
 
-// pasek odtwarzacza muzyki z linku: pauza, moment utworu, glosnosc, wylaczenie
 static void wykres(float x, float y, float w, float h) {
     static const char*N[4] = {"Armia", "Surowce", "Zabici", "Budynki"},
         *O[4] = {"Liczba wojowników", "Zebrana ruda i drewno razem", "Zabici wrogowie i zniszczone budynki",
@@ -306,7 +310,7 @@ static void ui() {
                 {&tBar, "BAR_BACK.TGA"}, {&tBarH, "BAR_HEALTH.TGA"}, {&tBarM, "BAR_MISC.TGA"},
                 {&tBarN, "BAR_MANA.TGA"}, {&tLogo, "MENU_GOTHIC.TGA"}, {&tGlow, "MENU_BUTTONBACK.TGA"},
                 {&tStart, "STARTSCREEN.TGA"}, {&tMask, "MENU_MASKE.TGA"}, {&tPos, "MENU_SLIDER_POS.TGA"},
-                {&tTyt[0], "RTS_TYT0.TGA"}, {&tTyt[1], "RTS_TYT1.TGA"}, {&tTyt[2], "RTS_TYT2.TGA"},
+                {&tMapa, "MAP_WORLD_ORC.TGA"}, {&tTyt[0], "RTS_TYT0.TGA"}, {&tTyt[1], "RTS_TYT1.TGA"}, {&tTyt[2], "RTS_TYT2.TGA"},
                 {&tTyt[3], "RTS_TYT3.TGA"}, {&tTyt[4], "RTS_TYT4.TGA"}, {&texB[0], "RTS_ICB0.TGA"},
                 {&texB[1], "RTS_ICB1.TGA"}, {&texB[2], "RTS_ICB2.TGA"}};
             for (auto&q : Q) {
@@ -387,40 +391,52 @@ static void ui() {
             text(18*K, y, m.s.c_str(), 24*K, (m.c&0xFFFFFF)|(unsigned)(std::min(1.f, m.t)*255)<<24);
             y += 30*K;
         }
+        if (zdS >= 0) {
+            for (int r : sel)
+                if (auto*u = W.gu(r))
+                    if (u->type >= HERO0 && u->own == me)
+                        ring(ground(mx, my), (zdS ? ZD2 : ZD)[u->type-HERO0].r, 0xFFFFC040);
+            text((VW-PW())/2, VH-40*K, "Zdolność: wskaż miejsce, prawy przycisk anuluje", 24*K, 0xFFFFC080, 1);
+        }
         if (amoveMode) text((VW-PW())/2, VH-40*K, "Atak: wskaż cel lub miejsce", 24*K, 0xFFFF9080, 1);
-        moce();
+        if (!powt) moce();
         wiezaHud();
+        samouczek();
+        pasekPowtorki();
         if (conO) konsola();
         if (mode != 1) K = KB;
         float cx = (VW-PW())/2, cy = VH*.5f;
-        auto WYJ = [&]{F(G(void*, 0x85E9E4), 0x14, int) = 1;};
+        auto WYJ = [&]{zapiszPowtorke(); F(G(void*, 0x85E9E4), 0x14, int) = 1;};
         if (mode == 3) {
             float w = std::min(900*K, VW-PW()-190*K), x = cx-w/2, y = cy-352*K;
             board(x-36*K, y-10*K, w+72*K, 740*K);
             maska(cx, y-64*K, 150*K);
-            bool win = W.winner >= 0 && !W.wr(W.winner, me) && W.pl[me].alive;
-            naglowek(cx, y+18*K, w, win ? "Zwycięstwo" : "Porażka", 44*K, win ? 0xFFFFE070 : 0xFFFF7060);
+            bool win = !powt && W.winner >= 0 && !W.wr(W.winner, me) && W.pl[me].alive;
+            naglowek(cx, y+18*K, w, powt ? "Koniec powtórki" : win && W.nauka ? "Samouczek ukończony" : win
+                ? "Zwycięstwo" : "Porażka", 44*K, win || powt ? 0xFFFFE070 : 0xFFFF7060);
             textf(cx, y+72*K, 20*K, 0xFFD8C8A0, 1, "Czas %d:%02d   Zabici %d   Straty %d", int(W.time)/60,
                 int(W.time)%60, W.pl[me].kills, W.pl[me].lost);
-            wykres(x, y+106*K, w, 520*K);
+            bool ka = !powt && !S.mecz && PRZ.kampM;
+            wykres(x, y+106*K, w, (ka ? 480 : 520)*K);
+            if (ka && kaWyn) text(cx, y+600*K, wynikK(), 25*K, kaWyn&1 ? 0xFF90FF90 : 0xFFFF9070, 1);
             y += 644*K;
             float q = w/(win ? 3 : 2);
-            if (win && pozycja(cx, y, "Menu główne", 28*K, 7) || !win && pozycja(cx-q/2, y, "Menu główne", 28*K, 7)) {
-                S.koniec();
-                clearScene();
-                mode = 0;
-                menuT = 0;
+            if (ka) {
+                if (pozycja(cx-w/4, y, "Mapa kampanii", 30*K, 7) || hit(VK_RETURN)) doMenu(), menuT = 9;
+                else if (pozycja(cx+w/4, y, "Wyjdź z gry", 28*K, 8)) WYJ();
+            } else if (win && pozycja(cx, y, "Menu główne", 28*K, 7) || !win && pozycja(cx-q/2, y, "Menu główne", 28*K, 7)) {
+                doMenu();
             } else if (pozycja(win ? cx+q : cx+q/2, y, "Wyjdź z gry", 28*K, 8)) WYJ();
             else if (win && pozycja(cx-q, y, "Graj dalej", 28*K, 13)) {
                 if (S.mecz) S.koniec(), samDalej();
-                W.over = 0;
-                W.wolna = 1;
-                W.winner = -1;
+                zlecA(net::R_WOLNA);
                 mode = 1;
                 lb = plb = 0;
                 lg("graj dalej: czas %.0f", W.time);
                 say("Grasz dalej bez przeciwników");
             }
+        } else if (mode == 2 && plO) {
+            if (oknoPlikow(cx, cy)) plO = 0;
         } else if (mode == 2 && linO) linOkno(cx, cy);
         else if (mode == 2 && wybL) wybor(cx, cy);
         else if (mode == 2 && pauT) {
@@ -435,28 +451,39 @@ static void ui() {
                 suwA = -1;
             }
         } else if (mode == 2) {
-            float y = cy-200*K;
-            board(cx-210*K, y, 420*K, 400*K);
+            bool zap = !powt && !W.nauka, wcz = zap && !S.mecz;
+            float H = (400+(zap ? 64 : 0)+(wcz ? 64 : 0))*K, y = cy-H/2;
+            board(cx-210*K, y, 420*K, H);
             maska(cx, y-62*K, 170*K);
             naglowek(cx, y+34*K, 340*K, S.mecz ? "Menu gry" : "Pauza", 38*K);
             y += 108*K;
             if (pozycja(cx, y, "Wróć do gry", 30*K, 9)) mode = 1;
             y += 64*K;
+            if (zap) {
+                if (pozycja(cx, y, "Zapisz mecz", 30*K, 14)) {
+                    if (S.mecz) zlecA(net::R_ZAPIS);
+                    else zapiszMecz(0);
+                    mode = 1;
+                }
+                y += 64*K;
+            }
+            if (wcz) {
+                if (pozycja(cx, y, "Wczytaj mecz", 30*K, 15)) plO = 1, otworzPliki(0);
+                y += 64*K;
+            }
             if (pozycja(cx, y, "Opcje", 30*K, 10)) pauT = 1;
             y += 64*K;
             if (pozycja(cx, y, "Menu główne", 30*K, 11)) {
-                S.koniec();
-                clearScene();
-                mode = 0;
-                menuT = 0;
+                doMenu();
             }
             y += 64*K;
             if (pozycja(cx, y, "Wyjdź z gry", 30*K, 12)) WYJ();
         }
-        if (mode != 2) pauT = 0;
+        if (mode != 2) pauT = plO = 0;
         if (mode != 2) suwA = -1;
     }
     K = KB;
+    if (S.rola) czatRys();
     odtwarzacz();
     icon(63, (float)mx, (float)my, 44*K, amoveMode ? 0xFFFF6050 : 0xFFFFFFFF);
     int d0 = 0, z1 = 1, lt = 2;

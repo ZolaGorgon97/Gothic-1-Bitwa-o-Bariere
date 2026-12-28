@@ -4,9 +4,10 @@ from gen import *
 from PIL import Image,ImageDraw,ImageFilter
 import random
 PAL='E04030 4080FF 30C848 F8D028 A050F0 FF8018 30D8D8 FFA0D0 F4F4F4 96582C E81898 1E7840 3038B8 B8F838'.split()
-def paleta(): # te same kolory co PAL w src/plugin.cpp
-    import re,os
-    if os.path.exists('src/plugin.cpp'): assert re.findall(r'0xFF([0-9A-F]{6})',re.search(r'PAL\[\]=\{(.*?)\}',open('src/plugin.cpp',encoding='utf-8').read())[1])==PAL,'inne kolory w grze'
+def paleta(): # te same kolory co PAL w src/gra/opcje.h (instalator ma caly kod zlaczony w src/plugin.cpp)
+    import re,glob
+    k=''.join(open(f,encoding='utf-8').read() for f in ['src/plugin.cpp']+sorted(glob.glob('src/gra/*.h')))
+    assert re.findall(r'0xFF([0-9A-F]{6})',re.search(r'\bPAL\[\]\s*=\s*\{(.*?)\}',k,re.S)[1])==PAL,'inne kolory w grze'
     return [tuple(int(h[i:i+2],16) for i in(0,2,4)) for h in PAL]
 # wszystko z Gothica 1: plotno to flaga MODIFLAG01 bez miecza, znaki to miecz z tarcza, kilof, bozek Sniacego, symbol ze swiatyni orkow i maska z menu
 _mem={}

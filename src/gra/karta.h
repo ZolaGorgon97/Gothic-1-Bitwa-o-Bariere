@@ -2,7 +2,6 @@
 // Karta z obrazkiem
 // Mapa albo frakcja do wyboru w menu.
 // ==========================================================================
-
 // karta z obrazkiem i podpisem (mapa, frakcja)
 static bool karta(float x, float y, float w, float h, int ic, const char*t, bool on, int ban = -1) {
     bool o = over(x, y, w, h);

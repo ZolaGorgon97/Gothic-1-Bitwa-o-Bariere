@@ -2,7 +2,6 @@
 // Mysz i klawiatura
 // Skróty, zaznaczanie ramką, stawianie budynków i rozkazy.
 // ==========================================================================
-
 static WNDPROC oldWP;
 static LRESULT CALLBACK wp(HWND h, UINT m, WPARAM w, LPARAM l) {
     if (m == WM_SETCURSOR && LOWORD(l) == HTCLIENT) {
@@ -23,13 +22,13 @@ static LRESULT CALLBACK wp(HWND h, UINT m, WPARAM w, LPARAM l) {
 }
 
 static HHOOK mh;
+// skroty: dwa szybkie nacisniecia przenosza kamere do zaznaczonych
 static LRESULT CALLBACK mouseLL(int c, WPARAM w, LPARAM l) {
     if (c == 0 && w == WM_MOUSEWHEEL && GetForegroundWindow() == hwnd())
         InterlockedExchangeAdd((LONG*)&wheel, (short)HIWORD(((MSLLHOOKSTRUCT*)l)->mouseData));
     return CallNextHookEx(mh, c, w, l);
 }
 
-// skroty: dwa szybkie nacisniecia przenosza kamere do zaznaczonych
 static DWORD WINAPI wheelThread(void*h) {
     mh = SetWindowsHookExA(WH_MOUSE_LL, mouseLL, (HINSTANCE)h, 0);
     MSG m;
@@ -94,7 +93,7 @@ static void skroty() {
     static const int Z[4] = {'Z', 'X', 'C', 'V'};
     for (int i = 0; i<4; i++)
         if (hit(Z[i])) tab = i;
-    if (cfgSpec) return;
+    if (cfgSpec || powt) return;
     if (hit('E')) {
         sel.clear();
         for (size_t i = 0; i<W.U.size(); i++)
@@ -164,10 +163,16 @@ static void input(float dt) {
         wheel = 0;
         drag = 0;
         return;
-    } else if (hit(VK_OEM_3) && !S.mecz) {
+    } else if (hit(VK_OEM_3) && !S.mecz && !powt) {
         conO = 1;
         conT = "";
         placing = amoveMode = 0;
+        return;
+    }
+    if (czatKlawisze()) {
+        memcpy(keyP, keyD, 256);
+        wheel = 0;
+        drag = 0;
         return;
     }
     if (hit('M') && !(mode == 0 && ePis) && !linO) {
@@ -181,9 +186,9 @@ static void input(float dt) {
         return;
     }
     if (hit(VK_ESCAPE)) {
-        if (placing || amoveMode || mocS >= 0) placing = amoveMode = 0, mocS = -1;
+        if (placing || amoveMode || mocS >= 0 || zdS >= 0) placing = amoveMode = 0, mocS = zdS = -1;
         else if (mode == 1) mode = 2;
-        else if (mode == 2 && linO) ;
+        else if (mode == 2 && (linO || plO)) ;
         else if (mode == 2 && wybL) wybL = 0;
         else if (mode == 2 && pauT) pauT = 0, suwA = -1;
         else if (mode == 2) mode = 1;
@@ -253,11 +258,26 @@ static void input(float dt) {
     if (!cfgSpec)
         for (int i = 0; i<mocIle(); i++)
             if (hit(VK_F1+i)) wybierzMoc(mocN(i));
+    if (hit('R')) zdolSel(0, ground(mx, my));
+    if (hit('Y')) zdolSel(1, ground(mx, my));
     if (placing || amoveMode) mocS = -1;
-    bool ip = mx >= VW-PW() || nadMoc() || nadOdt();
+    if (placing || amoveMode || mocS >= 0 || sel.empty()) zdS = -1;
+    bool ip = mx >= VW-PW() || (!powt && nadMoc()) || nadOdt() || nadPowt() || nadSam();
     if (fDrag && !f) fDrag = 0;
     if (ip && !drag && !fDrag) return;
     if (placing) return;
+    if (keyD[VK_MENU] && S.mecz) {
+        if (lb && !plb) sygnal(ground(mx, my), net::W_ATAK);
+        if (rb && !prb) sygnal(ground(mx, my), net::W_OBRONA);
+        drag = fDrag = 0;
+        return;
+    }
+    if (zdS >= 0) {
+        drag = 0;
+        if (rb && !prb) zdS = -1;
+        else if (lb && !plb) zdolSel(zdS, ground(mx, my)), zdS = -1;
+        return;
+    }
     if (mocS >= 0) {
         drag = 0;
         if (rb && !prb) {
@@ -272,6 +292,7 @@ static void input(float dt) {
         }
         return;
     }
+    // prawy przycisk: krotko to rozkaz, przytrzymany i przeciagniety rozciaga szyk (z Ctrl: ida, walczac po drodze)
     if (lb && !plb) {
         if (amoveMode) {
             int t = pick(mx, my);
@@ -288,7 +309,6 @@ static void input(float dt) {
         dx0 = mx;
         dy0 = my;
     }
-    // prawy przycisk: krotko to rozkaz, przytrzymany i przeciagniety rozciaga szyk (z Ctrl: ida, walczac po drodze)
     if (!lb && drag) {
         drag = 0;
         bool sh = keyD[VK_SHIFT];

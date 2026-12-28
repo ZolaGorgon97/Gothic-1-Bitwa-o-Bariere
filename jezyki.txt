@@ -1,7 +1,6 @@
 # Tłumaczenia moda: polski | English | Deutsch | Русский | Українська
 # Znak ~ na początku albo końcu oznacza spację. %d, %s i %% muszą zostać w tej samej kolejności co po polsku.
 # Po zmianie: python jezyki.py, potem zbuduj moda.
-
 ## muzyka
 Gothic - menu | Gothic - menu | Gothic - Menü | Gothic - меню | Gothic - меню
 Gothic - Kolonia | Gothic - Colony | Gothic - Kolonie | Gothic - Колония | Gothic - Колонія
@@ -25,7 +24,6 @@ Wstecz | Back | Zurück | Назад | Назад
 Dalej | Next | Weiter | Далее | Далі
 Strona %d z %d | Page %d of %d | Seite %d von %d | Страница %d из %d | Сторінка %d з %d
 Gotowe | Done | Fertig | Готово | Готово
-
 ## panel
 Zniszcz wszystkie kwatery główne wroga! | Destroy all enemy headquarters! | Zerstöre alle feindlichen Hauptquartiere! | Уничтожьте все вражеские штабы! | Знищте всі ворожі штаби!
 Kopacze sami wydobywają rudę. Drewno zbierają leśnicy z chaty leśniczego | Diggers mine ore on their own. Foresters from the forester's hut gather wood | Buddler bauen Erz von selbst ab. Holz holen die Förster aus der Försterhütte | Рудокопы сами добывают руду. Древесину собирают лесники из хижины лесника | Рудокопи самі добувають руду. Деревину збирають лісники з хатини лісника
@@ -67,7 +65,6 @@ Aura +%d%% at. +%d%% obr. | Aura +%d%% att. +%d%% def. | Aura +%d%% Ang. +%d%% A
 Oddziały: %d (%d) | Squads: %d (%d) | Trupps: %d (%d) | Отряды: %d (%d) | Загони: %d (%d)
 Zaznaczono: %d | Selected: %d | Ausgewählt: %d | Выбрано: %d | Вибрано: %d
 GOTOWE | READY | FERTIG | ГОТОВО | ГОТОВО
-
 ## komunikaty w meczu
 Ustawiono punkt zbiórki | Rally point set | Sammelpunkt gesetzt | Точка сбора задана | Точку збору задано
 Tracisz posterunek! | You are losing the outpost! | Du verlierst den Posten! | Вы теряете пост! | Ви втрачаєте пост!
@@ -111,7 +108,6 @@ Muzyka wyłączona | Music off | Musik aus | Музыка выключена | �
 Nie masz chaty do ulepszenia | You have no house to upgrade | Kein Haus zum Ausbauen | Нет дома для улучшения | Немає хати для покращення
 Nie widzisz tego miejsca | You can't see that place | Diesen Ort siehst Du nicht | Это место не видно | Цього місця не видно
 Nie ma tu odpowiedniego celu | No valid target here | Hier ist kein passendes Ziel | Здесь нет подходящей цели | Тут немає відповідної цілі
-
 ## konsola
 +%d rudy i +%d drewna | +%d ore and +%d wood | +%d Erz und +%d Holz | +%d руды и +%d древесины | +%d руди і +%d деревини
 Limit populacji +%d, razem %d | Population limit +%d, total %d | Bevölkerungslimit +%d, gesamt %d | Лимит населения +%d, всего %d | Ліміт населення +%d, разом %d
@@ -119,7 +115,6 @@ Limit populacji jest już najwyższy%.0d (%d) | Population limit is already at m
 marvin [ile] - ruda i drewno,  gomez [ile] - limit populacji | marvin [n] - ore and wood,  gomez [n] - population limit | marvin [n] - Erz und Holz,  gomez [n] - Bevölkerungslimit | marvin [n] - руда и древесина,  gomez [n] - лимит населения | marvin [n] - руда і деревина,  gomez [n] - ліміт населення
 Nieznana komenda. Wpisz: pomoc | Unknown command. Type: pomoc | Unbekannter Befehl. Eingabe: pomoc | Неизвестная команда. Введите: pomoc | Невідома команда. Введіть: pomoc
 Konsola. Wpisz komendę i Enter. Lista komend: pomoc | Console. Type a command and press Enter. List: pomoc | Konsole. Befehl eingeben, dann Enter. Liste: pomoc | Консоль. Введите команду и Enter. Список: pomoc | Консоль. Введіть команду й Enter. Список: pomoc
-
 ## opcje i link
 Zostawić %d x %d? | Keep %d x %d? | %d x %d behalten? | Оставить %d x %d? | Залишити %d x %d?
 Za %d s wróci poprzednia rozdzielczość | Previous resolution returns in %d s | In %d s kehrt die alte Auflösung zurück | Через %d с вернётся прежнее разрешение | Через %d с повернеться попередня роздільність
@@ -164,7 +159,6 @@ W oknie | Windowed | Fenster | В окне | У вікні
 Zastosuj | Apply | Anwenden | Применить | Застосувати
 obecna | current | aktuell | текущее | поточна
 Język | Language | Sprache | Язык | Мова
-
 ## menu i koniec meczu
 Edytor map | Map editor | Karteneditor | Редактор карт | Редактор мап
 Opcje | Options | Optionen | Настройки | Налаштування
@@ -173,7 +167,6 @@ Wróć | Back | Zurück | Назад | Назад
 Mapa | Map | Karte | Карта | Мапа
 %d graczy | %d players | %d Spieler | Игроков: %d | Гравців: %d
 Twoja frakcja | Your faction | Deine Fraktion | Ваша фракция | Ваша фракція
-Przeciwnicy - kliknij, aby zmienić | Opponents - click to change | Gegner - klicken zum Ändern | Противники - нажмите, чтобы изменить | Супротивники - натисніть, щоб змінити
 Poziom trudności | Difficulty | Schwierigkeit | Сложность | Складність
 Łatwy | Easy | Leicht | Лёгкая | Легка
 Normalny | Normal | Normal | Обычная | Звичайна
@@ -204,7 +197,6 @@ Mokradła | Marshes | Sumpfland | Топи | Мочарі
 Trzy Obozy | Three Camps | Drei Lager | Три лагеря | Три табори
 Kocioł | Cauldron | Kessel | Котёл | Казан
 Cztery Krainy | Four Lands | Vier Länder | Четыре края | Чотири краї
-
 ## edytor map
 Moja mapa | My map | Meine Karte | Моя карта | Моя мапа
 Nie udało się zapisać mapy. | Could not save the map. | Karte ließ sich nicht speichern. | Не удалось сохранить карту. | Не вдалося зберегти мапу.
@@ -263,7 +255,6 @@ Budowanie na chwilę zamknie grę. Potem gra włączy się sama z Twoją mapą. 
 Zbuduj mapę | Build map | Karte bauen | Собрать карту | Зібрати мапу
 Najpierw popraw uwagi powyżej. | Fix the issues above first. | Behebe zuerst die Hinweise oben. | Сначала исправьте замечания выше. | Спершу виправте зауваження вище.
 Wróć do menu | Back to menu | Zurück zum Menü | Вернуться в меню | Повернутися в меню
-
 ## budynki
 Kwatera główna | Headquarters | Hauptquartier | Штаб | Штаб
 Rafineria, strefa budowy, bohaterowie | Refinery, building zone, heroes | Raffinerie, Bauzone, Helden | Переработка руды, зона строительства, герои | Переробка руди, зона будівництва, герої
@@ -294,7 +285,6 @@ Chata Guru | Guru Hut | Guru-Hütte | Хижина гуру | Хатина гу�
 Kwatera wodza | Chieftain's quarters | Häuptlingssitz | Ставка вождя | Ставка вождя
 Jurta | Yurt | Jurte | Юрта | Юрта
 Chata Szamanów | Shamans' Hut | Schamanenhütte | Хижина шаманов | Хатина шаманів
-
 ## jednostki
 Kopacz | Digger | Buddler | Рудокоп | Рудокоп
 Cień | Shadow | Schatten | Призрак | Тінь
@@ -340,7 +330,6 @@ Wąż błotny | Swampshark | Sumpfhai | Болотожор | Болотяний 
 Krwiopijca | Bloodfly | Blutfliege | Кровяной шершень | Кровопивця
 Szkielet | Skeleton | Skelett | Скелет | Скелет
 Zombie | Zombie | Zombie | Зомби | Зомбі
-
 ## moce
 Deszcz ognia | Rain of Fire | Feuerregen | Огненный дождь | Вогняний дощ
 Przez 6 sekund pali wrogów i budynki | Burns enemies and buildings for 6 seconds | Verbrennt 6 Sekunden lang Feinde und Gebäude | 6 секунд жжёт врагов и здания | 6 секунд палить ворогів і будівлі
@@ -376,7 +365,6 @@ Kopiec rudy stoi i zbiera moc | The Ore Mound stands and is gathering power | De
 : powstał kopiec magicznej rudy! | : a Magic Ore Mound has been built! | : Ein magischer Erzhaufen wurde errichtet! | : построен курган магической руды! | : збудовано курган магічної руди!
 Magiczna ruda zaraz wybuchnie! | The magic ore is about to explode! | Das magische Erz explodiert gleich! | Магическая руда сейчас взорвётся! | Магічна руда зараз вибухне!
 Uwaga! Wróg odpala kopiec magicznej rudy! | Warning! The enemy is firing the Magic Ore Mound! | Achtung! Der Feind zündet den magischen Erzhaufen! | Внимание! Враг взрывает курган магической руды! | Увага! Ворог підриває курган магічної руди!
-
 ## wersja 3.8
 Wieża Xardasa | Xardas' Tower | Turm des Xardas | Башня Ксардаса | Вежа Ксардаса
 Utrzymaj ją 8 minut | Hold it for 8 minutes | Halte ihn 8 Minuten | Удерживайте её 8 минут | Утримуйте її 8 хвилин
@@ -446,7 +434,6 @@ Fala %d z %d: %s | Wave %d of %d: %s | Welle %d von %d: %s | Волна %d из 
 Pozostało stworów: %d | Creatures left: %d | Kreaturen übrig: %d | Осталось существ: %d | Залишилось істот: %d
 Przygotuj obronę | Prepare your defence | Bereite die Verteidigung vor | Готовь оборону | Готуй оборону
 Nadchodzi Śniący! | The Sleeper is coming! | Der Schläfer kommt! | Идёт Спящий! | Іде Сплячий!
-Singleplayer | Singleplayer | Singleplayer | Singleplayer | Singleplayer
 Wszyscy są w jednej drużynie: zmień numer | Everyone is on one team: change a number | Alle sind in einem Team: ändere eine Nummer | Все в одной команде: измените номер | Усі в одній команді: змініть номер
 Multiplayer | Multiplayer | Multiplayer | Multiplayer | Multiplayer
 Gracze | Players | Spieler | Игроки | Гравці
@@ -510,3 +497,280 @@ Szaman razi grupy wrogów | The shaman strikes enemy groups | Der Schamane triff
 Na wieży stanął mag | A mage now stands on the tower | Ein Magier steht jetzt auf dem Turm | На башне встал маг | На вежі став маг
 Na wieży stanął guru | A guru now stands on the tower | Ein Guru steht jetzt auf dem Turm | На башне встал гуру | На вежі став гуру
 Na wieży stanął szaman | A shaman now stands on the tower | Ein Schamane steht jetzt auf dem Turm | На башне встал шаман | На вежі став шаман
++%d%% obrażeń i zdrowia | +%d%% damage and health | +%d%% Schaden und Leben | +%d%% к урону и здоровью | +%d%% до шкоди та здоров'я
++10%% rudy z nagród | +10%% ore from rewards | +10%% Erz aus Belohnungen | +10%% руды из наград | +10%% руди з нагород
++35% wytrzymałości | 35% more health | 35% mehr Haltbarkeit | на 35% больше прочности | на 35% більше міцності
++4%% obrażeń wojska | +4%% army damage | +4%% Schaden der Armee | +4%% к урону войска | +4%% до шкоди війська
+10% mniej zdrowia i siły | 10% less health and strength | 10% weniger Leben und Kraft | на 10% меньше здоровья и силы | на 10% менше здоров'я та сили
+Bariera pada! Wyprawa ukończona: +%d rudy | The Barrier falls! Expedition complete: +%d ore | Die Barriere fällt! Feldzug geschafft: +%d Erz | Барьер пал! Поход завершён: +%d руды | Бар'єр упав! Похід завершено: +%d руди
+Bogate złoża | Rich deposits | Reiche Vorkommen | Богатые залежи | Багаті поклади
+Bohater ma już 5. poziom. Zaznacz go | Your hero is now level 5. Select him | Dein Held hat nun Stufe 5. Wähle ihn aus | Герой уже 5 уровня. Выберите его | Герой уже 5 рівня. Виберіть його
+Bohaterowie zaczynają o poziom wyżej | Heroes start one level higher | Helden starten eine Stufe höher | Герои начинают на уровень выше | Герої починають на рівень вище
+Bractwo Śniącego broni świątyni | The Brotherhood defends its temple | Die Bruderschaft verteidigt ihren Tempel | Братство Спящего защищает храм | Братство Сплячого захищає храм
+Brakuje mapy, na której grano ten mecz | The map of this match is missing | Die Karte dieser Partie fehlt | Нет карты, на которой шёл этот матч | Немає мапи, на якій грали цей матч
+Brońcie tego miejsca! (T - pokaż) | Defend this place! (T - show) | Verteidigt diesen Ort! (T - zeigen) | Защищайте это место! (T - показать) | Захищайте це місце! (T - показати)
+Budynki powstają | Buildings are raised | Gebäude entstehen | Здания строятся | Будівлі зводяться
+Całe wojsko i bohaterowie | All troops and heroes | Alle Truppen und Helden | Всё войско и герои | Усе військо та герої
+Całe wojsko powoli | All troops slowly | Alle Truppen heilen | Всё войско медленно | Усе військо поволі
+Cień śmierci | Shadow of death | Schatten des Todes | Тень смерти | Тінь смерті
+Cieśle | Carpenters | Zimmerleute | Плотники | Теслі
+Ciężkie zbroje | Heavy armour | Schwere Rüstungen | Тяжёлые доспехи | Важкі обладунки
+Cmentarzysko Orków | Orc Graveyard | Orkfriedhof | Кладбище орков | Кладовище орків
+Do sojuszników | To allies | An Verbündete | Союзникам | Союзникам
+Do wszystkich | To everyone | An alle | Всем | Усім
+Doświadczenie: %d z %d | Experience: %d of %d | Erfahrung: %d von %d | Опыт: %d из %d | Досвід: %d з %d
+Duchy przodków | Spirits of the ancestors | Geister der Ahnen | Духи предков | Духи предків
+Dwa oddziały magnatów bronią zamku | Two armies of the barons hold the castle | Zwei Heere der Erzbarone halten die Burg | Две армии баронов защищают замок | Дві армії баронів захищають замок
+Enter: czat, Alt + klik: sygnał dla sojuszników | Enter: chat, Alt + click: signal for allies | Enter: Chat, Alt + Klick: Signal für Verbündete | Enter: чат, Alt + клик: сигнал союзникам | Enter: чат, Alt + клік: сигнал союзникам
+Generał króla | The king's general | General des Königs | Генерал короля | Генерал короля
+Gniew Śniącego | Wrath of the Sleeper | Zorn des Schläfers | Гнев Спящего | Гнів Сплячого
+Gwardia magnatów | Guard of the barons | Garde der Erzbarone | Гвардия баронов | Гвардія баронів
+Górska Forteca | Mountain Fort | Bergfestung | Горная крепость | Гірська фортеця
+Głos Śniącego | Voice of the Sleeper | Stimme des Schläfers | Голос Спящего | Голос Сплячого
+Jedna przegrana więcej na wyprawę | One more defeat allowed per expedition | Eine Niederlage mehr pro Feldzug | Ещё одно поражение за поход | Ще одна поразка за похід
+Kamienni strażnicy | Stone guardians | Steinerne Wächter | Каменные стражи | Кам'яні вартові
+Kamienny Krąg | Stone Circle | Steinkreis | Каменный круг | Кам'яне коло
+Każdy bohater zaczyna | Every hero starts | Jeder Held startet | Каждый герой начинает | Кожен герой починає
+Klawisz Q zaznacza całe wojsko. | The Q key selects your whole army. | Die Taste Q wählt die ganze Armee aus. | Клавиша Q выделяет всё войско. | Клавіша Q виділяє все військо.
+Kliknij koszary i zamów oddział w zakładce Wojsko. | Click the barracks and order a squad in the Army tab. | Klicke die Kaserne an und bestelle einen Trupp im Reiter Armee. | Нажмите на казарму и закажите отряд во вкладке войска. | Натисніть на казарму та замовте загін у вкладці війська.
+Koniec powtórki | End of replay | Ende der Aufzeichnung | Конец повтора | Кінець повтору
+Koniec wyprawy: +%d rudy, ulepszenia zostają | Expedition over: +%d ore, your upgrades remain | Feldzug vorbei: +%d Erz, Verbesserungen bleiben | Поход окончен: +%d руды, улучшения остаются | Похід закінчено: +%d руди, поліпшення залишаються
+Kopacze przynoszą | Diggers bring | Buddler bringen | Рудокопы приносят | Рудокопи приносять
+Krew przodków | Blood of the ancestors | Blut der Ahnen | Кровь предков | Кров предків
+Królewska zapłata | The king's pay | Sold des Königs | Королевская плата | Королівська платня
+Kto utrzyma wieżę, wygra | Whoever holds the tower wins | Wer den Turm hält, gewinnt | Кто удержит башню, победит | Хто втримає вежу, переможе
+Kuźnia | Forge | Schmiede | Кузница | Кузня
+Leczy wojsko w pobliżu | Heals nearby troops | Heilt Truppen in der Nähe | Лечит войско рядом | Лікує військо поруч
+Lee i magowie wody trzymają tamę | Lee and the water mages hold the dam | Lee und die Wassermagier halten den Damm | Ли и маги воды держат плотину | Лі та маги води тримають греблю
+Leśna droga | Forest Road | Waldweg | Лесная дорога | Лісова дорога
+Leśnicy | Foresters | Förster | Лесники | Лісники
+Leśnicy przynoszą | Foresters bring | Förster bringen | Лесники приносят | Лісники приносять
+Masz już: %d | You have: %d | Du hast: %d | Уже есть: %d | Вже маєте: %d
+Mgła | Fog | Nebel | Туман | Туман
+Miasto Orków | Orc City | Orkstadt | Город орков | Місто орків
+Moce z paska wracają | Powers recharge | Mächte laden | Силы восстанавливаются | Сили відновлюються
+Możesz przegrać | You may lose | Du darfst verlieren: | Можно проиграть | Можна програти
+Możesz przegrać: %d | Defeats allowed: %d | Erlaubte Niederlagen: %d | Можно проиграть: %d | Можна програти: %d
+Na stałe przejmuje do 8 wrogów we wskazanym miejscu | Permanently takes over up to 8 enemies at the chosen place | Übernimmt bis zu 8 Feinde am gewählten Ort für immer | Навсегда подчиняет до 8 врагов в указанном месте | Назавжди підкорює до 8 ворогів у вказаному місці
+Najbogatsze złoże rudy w Kolonii | The richest ore vein in the Colony | Die reichste Erzader der Kolonie | Богатейшая жила руды в Колонии | Найбагатша жила руди в Колонії
+Najemnicy nie oddadzą swojej rudy | The mercenaries will not give up their ore | Die Söldner geben ihr Erz nicht her | Наёмники не отдадут свою руду | Найманці не віддадуть своєї руди
+Najemnicy pilnują starych sztolni | Mercenaries guard the old tunnels | Söldner bewachen die alten Stollen | Наёмники стерегут старые штольни | Найманці стережуть старі штольні
+Najwyższy poziom | Highest level | Höchste Stufe | Высший уровень | Найвищий рівень
+Nauki mistrzów | Teachings of the masters | Lehren der Meister | Учение мастеров | Вчення майстрів
+Nie udało się zapisać meczu na dysku | The match could not be saved to disk | Die Partie konnte nicht gespeichert werden | Не удалось сохранить матч на диск | Не вдалося зберегти матч на диск
+Niezłomni | The unyielding | Die Unbeugsamen | Несгибаемые | Незламні
+O ruiny walczą dwie strony | Two sides fight over the ruins | Zwei Seiten kämpfen um die Ruinen | За руины дерутся две стороны | За руїни б'ються дві сторони
+Oddziały i bohaterowie | Squads and heroes | Trupps und Helden | Отряды и герои | Загони та герої
+Odpycha i spowalnia wrogów wokół | Pushes back and slows enemies around | Stößt Feinde ringsum zurück und bremst sie | Отталкивает и замедляет врагов вокруг | Відштовхує та сповільнює ворогів навколо
+Odtwórz | Play | Abspielen | Смотреть | Дивитися
+Orkowie oblegają wieżę nekromanty | Orcs besiege the necromancer's tower | Orks belagern den Turm des Nekromanten | Орки осаждают башню некроманта | Орки облягають вежу некроманта
+Orkowie zajęli stare mury | Orcs have taken the old walls | Orks haben die alten Mauern besetzt | Орки заняли старые стены | Орки зайняли старі мури
+Orkowie zeszli z gór | The orcs came down from the mountains | Die Orks kamen aus den Bergen | Орки спустились с гор | Орки спустилися з гір
+Ostatnia bitwa o Barierę | The last battle for the Barrier | Die letzte Schlacht um die Barriere | Последняя битва за Барьер | Остання битва за Бар'єр
+Pierwszy oddział | First squad | Erster Trupp | Первый отряд | Перший загін
+Pierwszy wybierzesz przed walką | You choose the first one before a battle | Den ersten wählst du vor dem Kampf | Первый выберете перед боем | Перший виберете перед боєм
+Podstępny cios | Dirty blow | Hinterhältiger Hieb | Подлый удар | Підступний удар
+Pomiń krok | Skip step | Überspringen | Пропустить | Пропустити
+Porażka: +%d rudy, możesz spróbować jeszcze raz | Defeat: +%d ore, you can try again | Niederlage: +%d Erz, du darfst es noch einmal versuchen | Поражение: +%d руды, можно попробовать ещё раз | Поразка: +%d руди, можна спробувати ще раз
+Porzuć wyprawę | Abandon expedition | Feldzug abbrechen | Бросить поход | Кинути похід
+Postaw chatę leśniczego blisko drzew: | Build a forester's hut close to trees: | Baue eine Försterhütte nahe an Bäume: | Постройте хижину лесника возле деревьев: | Збудуйте хатину лісника біля дерев:
+Postaw koszary. Rudę zbierają w tym czasie | Build the barracks. Meanwhile ore is gathered | Baue die Kaserne. Erz sammeln inzwischen | Постройте казарму. Руду тем временем добывают | Збудуйте казарму. Руду тим часом добувають
+Postaw wieżę magów, a potem wybierz moc | Build a mage tower, then choose a power | Baue einen Magierturm und wähle dann eine Macht | Постройте башню магов, затем выберите силу | Збудуйте вежу магів, а потім виберіть силу
+Potem klawisz 1 wybierze go z każdego miejsca | Then the 1 key selects it from anywhere | Danach wählt ihn die Taste 1 von überall aus | Потом клавиша 1 выберет его откуда угодно | Потім клавіша 1 вибере його звідусіль
+Potężny cios wokół bohatera, rozrzuca całe oddziały | A mighty blow around the hero that scatters whole squads | Mächtiger Hieb um den Helden, schleudert ganze Trupps fort | Мощный удар вокруг героя, разбрасывает целые отряды | Могутній удар навколо героя, розкидає цілі загони
+Powtórka zapisze się sama po każdym meczu | A replay is saved by itself after every match | Nach jeder Partie wird eine Aufzeichnung gespeichert | Повтор сохраняется сам после каждого матча | Повтор зберігається сам після кожного матчу
+Powtórki | Replays | Aufzeichnungen | Повторы | Повтори
+Prawym przyciskiem ustawisz punkt zbiórki | The right mouse button sets the rally point | Mit der rechten Maustaste setzt du den Sammelpunkt | Правой кнопкой задаётся точка сбора | Правою кнопкою задається точка збору
+Przed każdą walką wybierasz bonus, a za rudę z wygranych kupujesz ulepszenia. | Before every battle you choose a bonus, and ore from victories buys upgrades. | Vor jedem Kampf wählst du einen Bonus, mit Erz aus Siegen kaufst du Verbesserungen. | Перед каждым боем вы берёте бонус, а за руду с побед покупаете улучшения. | Перед кожним боєм ви берете бонус, а за руду з перемог купуєте поліпшення.
+Przejdź przez Kolonię od placu wymiany aż do Miasta Orków. | Cross the Colony from the exchange place to the Orc City. | Durchquere die Kolonie vom Austauschplatz bis zur Orkstadt. | Пройдите Колонию от места обмена до Города орков. | Пройдіть Колонію від місця обміну до Міста орків.
+Przesuń widok klawiszami W, S, A, D albo strzałkami | Move the view with W, S, A, D or the arrow keys | Bewege die Ansicht mit W, S, A, D oder den Pfeiltasten | Двигайте вид клавишами W, S, A, D или стрелками | Рухайте вид клавішами W, S, A, D або стрілками
+Przyzywa 8 szkieletów i 4 zombie na 45 sekund | Summons 8 skeletons and 4 zombies for 45 seconds | Beschwört 8 Skelette und 4 Zombies für 45 Sekunden | Призывает 8 скелетов и 4 зомби на 45 секунд | Прикликає 8 скелетів і 4 зомбі на 45 секунд
+Przyzywa oddział magnatów na 60 sekund | Summons a squad of barons for 60 seconds | Ruft einen Trupp Erzbarone für 60 Sekunden | Призывает отряд баронов на 60 секунд | Прикликає загін баронів на 60 секунд
+Przyzywa oddział strażników na 45 sekund | Summons a squad of guards for 45 seconds | Ruft einen Trupp Gardisten für 45 Sekunden | Призывает отряд стражников на 45 секунд | Прикликає загін вартових на 45 секунд
+Przyzywa trzy demony na 45 sekund | Summons three demons for 45 seconds | Beschwört drei Dämonen für 45 Sekunden | Призывает трёх демонов на 45 секунд | Прикликає трьох демонів на 45 секунд
+Płatnerz | Armourer | Plattner | Бронник | Зброяр
+Rani i zamraża wrogów na dużym obszarze | Wounds and freezes enemies over a large area | Verletzt und friert Feinde in großem Umkreis ein | Ранит и замораживает врагов на большой площади | Ранить і заморожує ворогів на великій площі
+Rani wszystkich wrogów wokół i odrzuca ich | Wounds all enemies around and throws them back | Verletzt alle Feinde ringsum und wirft sie zurück | Ранит всех врагов вокруг и отбрасывает их | Ранить усіх ворогів навколо та відкидає їх
+Rani, odpycha i spowalnia wrogów wokół | Wounds, pushes back and slows enemies around | Verletzt, stößt zurück und bremst Feinde ringsum | Ранит, отталкивает и замедляет врагов вокруг | Ранить, відштовхує та сповільнює ворогів навколо
+Ruda: %d   Wyprawy: %d   Ukończone: %d | Ore: %d   Expeditions: %d   Completed: %d | Erz: %d   Feldzüge: %d   Geschafft: %d | Руда: %d   Походы: %d   Завершено: %d | Руда: %d   Походи: %d   Завершено: %d
+Samouczek | Tutorial | Einführung | Обучение | Навчання
+Samouczek ukończony | Tutorial complete | Einführung geschafft | Обучение завершено | Навчання завершено
+Siła wrogów: %+d%% | Enemy strength: %+d%% | Stärke der Feinde: %+d%% | Сила врагов: %+d%% | Сила ворогів: %+d%%
+Skład | Storehouse | Lager | Склад | Склад
+Sprawni cieśle | Skilled carpenters | Geschickte Zimmerleute | Умелые плотники | Вправні теслі
+Straż Gomeza | Gomez's guard | Gomez' Garde | Стража Гомеза | Варта Гомеза
+Straż przednia | Vanguard | Vorhut | Передовой отряд | Передовий загін
+Strażnicy blokują przejście | Guards block the crossing | Gardisten versperren den Übergang | Стражники перекрыли переправу | Вартові перекрили переправу
+Sygnały widzą tylko sojusznicy, a gracz sojusznik nie jest w meczu | Only allies see signals, and no allied player is in this match | Signale sehen nur Verbündete, und kein verbündeter Spieler ist dabei | Сигналы видят только союзники, а игрока-союзника в матче нет | Сигнали бачать лише союзники, а гравця-союзника в матчі немає
+Szarża najemników | Charge of the mercenaries | Sturm der Söldner | Натиск наёмников | Натиск найманців
+Ta powtórka nie zgadza się z meczem | This replay does not match the original match | Diese Aufzeichnung weicht von der Partie ab | Этот повтор не совпадает с матчем | Цей повтор не збігається з матчем
+Ta zdolność jeszcze się odnawia | This ability is still recharging | Diese Fähigkeit lädt noch | Эта способность ещё восстанавливается | Ця здібність ще відновлюється
+Ta zdolność wymaga 2. poziomu bohatera | This ability needs hero level 2 | Diese Fähigkeit braucht Heldenstufe 2 | Для этой способности нужен 2 уровень героя | Для цієї здібності потрібен 2 рівень героя
+Ta zdolność wymaga 5. poziomu bohatera | This ability needs hero level 5 | Diese Fähigkeit braucht Heldenstufe 5 | Для этой способности нужен 5 уровень героя | Для цієї здібності потрібен 5 рівень героя
+Tab: zmień odbiorców | Tab: change recipients | Tab: Empfänger wechseln | Tab: сменить получателей | Tab: змінити отримувачів
+Trzęsienie ziemi rani wrogów i kruszy budynki | An earthquake that wounds enemies and crushes buildings | Ein Erdbeben verletzt Feinde und zerbricht Gebäude | Землетрясение ранит врагов и крушит здания | Землетрус ранить ворогів і трощить будівлі
+Tu atakujemy! (T - pokaż) | We attack here! (T - show) | Hier greifen wir an! (T - zeigen) | Атакуем здесь! (T - показать) | Атакуємо тут! (T - показати)
+Tu jesteś | You are here | Du bist hier | Вы здесь | Ви тут
+Tu zaczyna każdy skazaniec | Every convict starts here | Hier beginnt jeder Sträfling | Здесь начинает каждый каторжник | Тут починає кожен каторжник
+Twoje budynki mają | Your buildings have | Deine Gebäude haben | У ваших зданий | У ваших будівель
+Usuń | Delete | Löschen | Удалить | Видалити
+Usypia wrogów we wskazanym miejscu | Puts enemies at the chosen place to sleep | Schläfert Feinde am gewählten Ort ein | Усыпляет врагов в указанном месте | Присипляє ворогів у вказаному місці
+W lesie czają się szkodnicy | Rogues lurk in the forest | Im Wald lauern Banditen | В лесу прячутся воры | У лісі ховаються злодії
+W pełni leczy wojsko w dużym promieniu | Fully heals troops in a wide radius | Heilt Truppen in weitem Umkreis vollständig | Полностью лечит войско в большом радиусе | Повністю лікує військо у великому радіусі
+W zakładce Bohaterowie wezwij bohatera. | Call a hero in the Heroes tab. | Rufe im Reiter Helden einen Helden. | Вызовите героя во вкладке героев. | Прикличте героя у вкладці героїв.
+W zakładce Budynki kliknij Dom, a gdy będzie gotowy, | In the Buildings tab click House, and when it is ready | Klicke im Reiter Gebäude auf Haus, und wenn es fertig ist, | Во вкладке зданий нажмите на дом, а когда он будет готов, | У вкладці будівель натисніть на дім, а коли він буде готовий,
+Walka już trwa: bonus wybrany | Battle under way: bonus chosen | Kampf läuft: Bonus gewählt | Бой уже идёт: бонус выбран | Бій уже триває: бонус вибрано
+Wieża Mgieł | Fog Tower | Nebelturm | Туманная башня | Туманна вежа
+Wojska wrogów mają | Enemy troops have | Feindliche Truppen haben | У войск врага | У військ ворога
+Wojsko w pobliżu wpada w szał | Nearby troops go berserk | Truppen in der Nähe geraten in Raserei | Войско рядом впадает в ярость | Військо поруч впадає в шал
+Wojsko w pobliżu: +35% siły i mniejsze rany | Nearby troops: 35% stronger and take less damage | Truppen in der Nähe: 35% stärker und weniger Wunden | Войско рядом: на 35% сильнее и меньше ран | Військо поруч: на 35% сильніше та менше ран
+Wojsko w pobliżu: szał, siła i mniejsze rany | Nearby troops: frenzy, strength and less damage taken | Truppen in der Nähe: Raserei, Kraft und weniger Wunden | Войско рядом: ярость, сила и меньше ран | Військо поруч: шал, сила та менше ран
+Wokół własnego posterunku też można budować | You can also build around your own outpost | Auch um eigene Außenposten darf gebaut werden | Вокруг своего поста тоже можно строить | Навколо свого поста теж можна будувати
+Wybierz bonus na tę wyprawę | Choose a bonus for this expedition | Wähle einen Bonus für diesen Feldzug | Выберите бонус на этот поход | Виберіть бонус на цей похід
+Wybucha w grupie wrogów i podpala ich | Explodes among enemies and sets them on fire | Explodiert unter Feinden und setzt sie in Brand | Взрывается среди врагов и поджигает их | Вибухає серед ворогів і підпалює їх
+Wyślij wojsko pod najbliższą flagę i przejmij ją. | Send troops to the nearest flag and capture it. | Schicke Truppen zur nächsten Flagge und erobere sie. | Отправьте войско к ближайшему флагу и захватите его. | Надішліть військо до найближчого прапора та захопіть його.
+Wznów | Resume | Weiter | Дальше | Далі
+Za mostem czeka Stary Obóz | The Old Camp waits beyond the bridge | Hinter der Brücke wartet das Alte Lager | За мостом ждёт Старый лагерь | За мостом чекає Старий табір
+Za pokonanych wrogów dostaje doświadczenie, do 10. poziomu | He gains experience for beaten enemies, up to level 10 | Für besiegte Feinde bekommt er Erfahrung, bis Stufe 10 | За побеждённых врагов он получает опыт, до 10 уровня | За переможених ворогів він отримує досвід, до 10 рівня
+Za pokonanych wrogów dostajesz | For beaten enemies you get | Für besiegte Feinde gibt es | За побеждённых врагов вы берёте | За переможених ворогів ви берете
+Zaczynasz z oddziałem | You start with a squad | Du startest mit einem Trupp | Вы начинаете с отрядом | Ви починаєте із загоном
+Zamaszyste cięcie | Sweeping cut | Weiter Hieb | Размашистый удар | Розмашистий удар
+Zamraża wrogów we wskazanym miejscu | Freezes enemies at the chosen place | Friert Feinde am gewählten Ort ein | Замораживает врагов в указанном месте | Заморожує ворогів у вказаному місці
+Zatopiona Wieża | Sunken Tower | Versunkener Turm | Затонувшая башня | Затоплена вежа
+Zaznacz oddział i wciśnij Ctrl+1. | Select a squad and press Ctrl+1. | Wähle einen Trupp und drücke Strg+1. | Выберите отряд и нажмите Ctrl+1. | Виберіть загін і натисніть Ctrl+1.
+Zaznacz oddział ramką albo kliknięciem | Select a squad with a box or a click | Wähle einen Trupp mit Rahmen oder Klick | Выберите отряд рамкой или щелчком | Виберіть загін рамкою або клацанням
+Zaznacz oddział, przytrzymaj prawy przycisk | Select a squad, hold the right mouse button | Wähle einen Trupp, halte die rechte Maustaste | Выберите отряд, удерживайте правую кнопку | Виберіть загін, утримуйте праву кнопку
+Zdolności bohaterów wracają | Hero abilities recharge | Heldenfähigkeiten laden | Способности героев быстрее | Здібності героїв швидше
+Zdolność bohatera | Hero ability | Heldenfähigkeit | Способность героя | Здібність героя
+Zdolność: wskaż miejsce, prawy przycisk anuluje | Ability: choose a place, right button cancels | Fähigkeit: Ort wählen, rechte Taste bricht ab | Способность: укажите место, правая кнопка отменяет | Здібність: вкажіть місце, права кнопка скасовує
+Zew demonów | Call of demons | Ruf der Dämonen | Зов демонов | Поклик демонів
+Zioła lecznicze | Healing herbs | Heilkräuter | Целебные травы | Цілющі трави
+Zniszcz twierdzę wroga, aby skończyć samouczek | Destroy the enemy stronghold to finish the tutorial | Zerstöre die feindliche Festung, um die Einführung zu beenden | Разрушьте крепость врага, чтобы закончить обучение | Зруйнуйте фортецю ворога, щоб закінчити навчання
+ataki obszarowe i nowa zdolność [Y]:~ | area attacks and a new ability [Y]:~ | Flächenangriffe und neue Fähigkeit [Y]:~ | удары по площади и новая способность [Y]:~ | удари по площі та нова здібність [Y]:~
+golemów | of golems | Golems | големов | големів
+i przeciągnij, aby ustawić szereg | and drag to set the line | und ziehe, um die Reihe aufzustellen | и тяните, чтобы выстроить шеренгу | і тягніть, щоб вишикувати шеренгу
+i przybliż obraz kółkiem myszy | and zoom in with the mouse wheel | und zoome mit dem Mausrad heran | и приблизьте вид колесом мыши | і наблизьте вид коліщатком миші
+i użyj jego zdolności klawiszem R albo Y | and use his ability with the R or Y key | und nutze seine Fähigkeit mit der Taste R oder Y | и примените способность клавишей R или Y | і застосуйте здібність клавішею R або Y
+i wyślij go gdzieś prawym przyciskiem myszy | and send it somewhere with the right mouse button | und schicke ihn mit der rechten Maustaste irgendwohin | и отправьте его куда-нибудь правой кнопкой мыши | і надішліть його кудись правою кнопкою миші
+kliknij go jeszcze raz i postaw obok twierdzy | click it again and place it near the stronghold | klicke es erneut an und setze es neben die Festung | нажмите ещё раз и поставьте его возле крепости | натисніть ще раз і поставте його біля фортеці
+kopacze z kopalni, więc postaw też kopalnię przy rudzie | by diggers from a mine, so build a mine next to ore too | Buddler der Mine, baue also auch eine Mine am Erz | рудокопы из шахты, поэтому поставьте и шахту у руды | рудокопи з шахти, тож поставте й шахту біля руди
+leśnicy sami zaczną zwozić drewno | the foresters will start bringing wood by themselves | die Förster holen das Holz dann von selbst | лесники сами начнут носить дерево | лісники самі почнуть носити дерево
+mają +12% zdrowia | have 12% more health | haben 12% mehr Leben | имеют на 12% больше здоровья | мають на 12% більше здоров'я
+nowa zdolność [R]:~ | new ability [R]:~ | neue Fähigkeit [R]:~ | новая способность [R]:~ | нова здібність [R]:~
+o 2 poziomy wyżej | 2 levels higher | 2 Stufen höher | на 2 уровня выше | на 2 рівні вище
+o jeden mecz więcej | one more battle | ein Kampf mehr | ещё один бой | ще один бій
+obrażeń i zdrowia | damage and health | Schaden und Leben | к урону и здоровью | до шкоди та здоров'я
+oddziałem piechoty | squad of infantry | Trupp Fußvolk | отрядом пехоты | загоном піхоти
+oddziałem łuczników | squad of archers | Trupp Bogenschützen | отрядом лучников | загоном лучників
+szkolą się 20% szybciej | train 20% faster | werden 20% schneller ausgebildet | обучаются на 20% быстрее | навчаються на 20% швидше
+większe o 40% | are 40% bigger | sind 40% größer | больше на 40% | більші на 40%
+większy o 20 | is 20 higher | ist um 20 höher | больше на 20 | більший на 20
+zadają +12% obrażeń | deal 12% more damage | machen 12% mehr Schaden | наносят на 12% больше урона | завдають на 12% більше шкоди
+zdobywają +50% doświadczenia | gain 50% more experience | sammeln 50% mehr Erfahrung | получают на 50% больше опыта | отримують на 50% більше досвіду
+Łupy wojenne | Spoils of war | Kriegsbeute | Военная добыча | Воєнна здобич
+Plac wymiany | Exchange Place | Austauschplatz | Место обмена | Місце обміну
+Opuszczona kopalnia | Abandoned Mine | Verlassene Mine | Заброшенная шахта | Покинута шахта
+Most na rzece | River Bridge | Flussbrücke | Мост через реку | Міст через річку
+Brama Starego Obozu | Old Camp Gate | Tor des Alten Lagers | Ворота Старого лагеря | Брама Старого табору
+Stara Kopalnia | Old Mine | Alte Mine | Старая шахта | Стара шахта
+Kanion Trolli | Troll Canyon | Trollschlucht | Каньон троллей | Каньйон тролів
+Ruiny klasztoru | Monastery Ruins | Klosterruine | Руины монастыря | Руїни монастиря
+Wolna Kopalnia | Free Mine | Freie Mine | Свободная шахта | Вільна шахта
+Przetrwaj wszystkie fale | Survive all waves | Überstehe alle Wellen | Переживите все волны | Витримайте всі хвилі
+Dwie armie na jednym szlaku | Two armies on one trail | Zwei Heere auf einem Pfad | Две армии на одной тропе | Дві армії на одній стежці
+Ostre miecze | Sharp swords | Scharfe Schwerter | Острые мечи | Гострі мечі
++25% rudy | 25% more ore | 25% mehr Erz | на 25% больше руды | на 25% більше руди
+Dobry las | Good timber | Guter Wald | Добрый лес | Добрий ліс
++25% drewna | 25% more wood | 25% mehr Holz | на 25% больше дерева | на 25% більше дерева
+Szybkie szkolenie | Fast training | Schnelle Ausbildung | Быстрое обучение | Швидке навчання
+25% szybciej | 25% faster | 25% schneller | на 25% быстрее | на 25% швидше
+20% szybciej | 20% faster | 20% schneller | на 20% быстрее | на 20% швидше
+Grube mury | Thick walls | Dicke Mauern | Толстые стены | Товсті мури
+Legenda Kolonii | Legend of the Colony | Legende der Kolonie | Легенда Колонии | Легенда Колонії
+Bohaterowie: +25% | Heroes: +25% | Helden: +25% | Герои: +25% | Герої: +25%
+Weterani szlaku | Veterans of the trail | Veteranen des Pfades | Ветераны тропы | Ветерани стежки
+Moc run | Power of runes | Macht der Runen | Сила рун | Сила рун
+Skupienie | Focus | Konzentration | Сосредоточение | Зосередження
+15% ich ceny w rudzie | 15% of their price in ore | 15% ihres Preises in Erz | 15% их цены рудой | 15% їхньої ціни рудою
+wraca do zdrowia | recovers its health | langsam von selbst | восстанавливает здоровье | відновлює здоров'я
+Wielka osada | Great settlement | Große Siedlung | Большое поселение | Велике поселення
+Limit populacji | Population limit | Bevölkerungslimit | Предел населения | Межа населення
+Wozy z zapasami | Supply wagons | Vorratswagen | Повозки с припасами | Вози з припасами
+Zaczynasz z zapasem: | You start with extra: | Du startest zusätzlich mit: | Вы начинаете с запасом: | Ви починаєте із запасом:
++600 rudy i +400 drewna | 600 ore and 400 wood | 600 Erz und 400 Holz | 600 руды и 400 дерева | 600 руди та 400 дерева
+Zaczynasz z dodatkowym | You start with an extra | Du startest mit einem weiteren | Вы начинаете с лишним | Ви починаєте з додатковим
+Celne oko | Keen eye | Scharfes Auge | Меткий глаз | Влучне око
+Druga szansa | Second chance | Zweite Chance | Второй шанс | Другий шанс
+Strach w szeregach | Fear in the ranks | Angst in den Reihen | Страх в рядах | Страх у лавах
+Nagrody w rudzie | Ore rewards | Erzbelohnungen | Награды рудой | Нагороди рудою
++4%% zdrowia wojska | +4%% army health | +4%% Leben der Armee | +4%% к здоровью войска | +4%% до здоров'я війська
+Kopacze | Diggers | Buddler | Рудокопы | Рудокопи
++8%% rudy | +8%% ore | +8%% Erz | +8%% руды | +8%% руди
++8%% drewna | +8%% wood | +8%% Holz | +8%% дерева | +8%% дерева
++150 rudy i +100 drewna na start | +150 ore and +100 wood at the start | +150 Erz und +100 Holz zu Beginn | +150 руды и +100 дерева в начале | +150 руди та +100 дерева на початку
+Budynki 8%% szybciej | Buildings 8%% faster | Gebäude 8%% schneller | Здания на 8%% быстрее | Будівлі на 8%% швидше
+Instruktorzy | Instructors | Ausbilder | Инструкторы | Інструктори
+Szkolenie 8%% szybciej | Training 8%% faster | Ausbildung 8%% schneller | Обучение на 8%% быстрее | Навчання на 8%% швидше
+Nauczyciele | Teachers | Lehrer | Учителя | Учителі
+Medycy | Medics | Heiler | Лекари | Лікарі
+Kupcy | Merchants | Händler | Торговцы | Торговці
+Szlak otwarty: +%d rudy | Trail open: +%d ore | Pfad frei: +%d Erz | Путь открыт: +%d руды | Шлях відкрито: +%d руди
+Szlak otwarty | Trail open | Pfad frei | Путь открыт | Шлях відкрито
+Ulepszenia | Upgrades | Verbesserungen | Улучшения | Поліпшення
+Kampania | Campaign | Kampagne | Кампания | Кампанія
+Nowa wyprawa | New expedition | Neuer Feldzug | Новый поход | Новий похід
+Nagroda: %d rudy | Reward: %d ore | Belohnung: %d Erz | Награда: %d руды | Нагорода: %d руди
+Walcz | Fight | Kämpfen | В бой | До бою
+w sojuszu | allied | verbündet | в союзе | у союзі
+Nie prowadzi tu jeszcze droga | No road leads here yet | Noch führt kein Weg hierher | Сюда пока нет дороги | Сюди поки немає дороги
+Bonusy wyprawy | Expedition bonuses | Boni des Feldzugs | Бонусы похода | Бонуси походу
+Na pewno? | Are you sure? | Sicher? | Точно? | Точно?
+Mapa kampanii | Campaign map | Kampagnenkarte | Карта кампании | Мапа кампанії
+Potyczka | Skirmish | Gefecht | Схватка | Сутичка
+Wczytaj mecz | Load match | Partie laden | Загрузить матч | Завантажити матч
+Zapisz mecz | Save match | Partie speichern | Сохранить матч | Зберегти матч
+Wczytaj | Load | Laden | Загрузить | Завантажити
+Zapisane mecze | Saved matches | Gespeicherte Partien | Сохранённые матчи | Збережені матчі
+Mecz zapisany | Match saved | Partie gespeichert | Матч сохранён | Матч збережено
+Mecz wczytany | Match loaded | Partie geladen | Матч загружен | Матч завантажено
+Zapisano mecz automatycznie | Match saved automatically | Partie automatisch gespeichert | Матч сохранён автоматически | Матч збережено автоматично
+zapis automatyczny | autosave | automatisch | автосохранение | автозбереження
+Ten plik pochodzi z innej wersji moda | This file comes from another version of the mod | Diese Datei stammt aus einer anderen Mod-Version | Этот файл из другой версии мода | Цей файл з іншої версії мода
+Plik jest uszkodzony | The file is damaged | Die Datei ist beschädigt | Файл повреждён | Файл пошкоджено
+Nie masz jeszcze zapisu meczu multiplayer | You have no saved multiplayer match yet | Du hast noch keine gespeicherte Mehrspieler-Partie | У вас пока нет сохранённого сетевого матча | У вас поки немає збереженого мережевого матчу
+Nie masz jeszcze zapisanego meczu | You have no saved match yet | Du hast noch keine gespeicherte Partie | У вас пока нет сохранённых матчей | У вас поки немає збережених матчів
+Mecz z zapisu | Saved match | Gespeicherte Partie | Матч из сохранения | Матч зі збереження
+Czas meczu: %s | Match time: %s | Spielzeit: %s | Время матча: %s | Час матчу: %s
+Nie masz zapisu tego meczu | You do not have the save of this match | Du hast den Spielstand dieser Partie nicht | У вас нет сохранения этого матча | У вас немає збереження цього матчу
+Jeden z graczy nie ma tego zapisu | One of the players does not have this save | Einem Spieler fehlt dieser Spielstand | У одного из игроков нет этого сохранения | В одного з гравців немає цього збереження
+Za nieobecnych zagra komputer | The computer plays for those who are absent | Für Abwesende spielt der Computer | За отсутствующих сыграет компьютер | За відсутніх зіграє комп'ютер
+Wczytaj mecz z zapisu | Load a saved match | Spielstand laden | Загрузить сохранение | Завантажити збереження
+czekam na gracza | waiting for the player | warte auf Spieler | жду игрока | чекаю на гравця
+gotowy | ready | bereit | готов | готовий
+sojusznicy | allies | Verbündete | союзники | союзники
+Atak | Attack | Angriff | Атака | Атака
+Poziom %d | Level %d | Stufe %d | Уровень %d | Рівень %d
+poz. %d | lvl %d | St. %d | ур. %d | рів. %d
+%s: poziom %d | %s: level %d | %s: Stufe %d | %s: уровень %d | %s: рівень %d
+Kamera | Camera | Kamera | Камера | Камера
+Pierwszy dom | First house | Erstes Haus | Первый дом | Перший дім
+Drewno | Wood | Holz | Дерево | Дерево
+Rozkazy | Orders | Befehle | Приказы | Накази
+Szyk | Formation | Formation | Строй | Стрій
+Grupy | Groups | Gruppen | Группы | Групи
+Bohater | Hero | Held | Герой | Герой
+Moce | Powers | Mächte | Силы | Сили
+z paska po lewej albo klawiszem F1 | from the bar on the left or with F1 | aus der Leiste links oder mit F1 | на панели слева или клавишей F1 | на панелі зліва або клавішею F1
+Krok %d z %d | Step %d of %d | Schritt %d von %d | Шаг %d из %d | Крок %d з %d
+Wielka kula ognia | Great fireball | Großer Feuerball | Большой огненный шар | Велика вогняна куля
+Okrzyk Gorna | Gorn's war cry | Gorns Kampfschrei | Клич Горна | Клич Горна
+Bagienne ziele | Swampweed | Sumpfkraut | Болотник | Болотник
+Groza | Terror | Grauen | Ужас | Жах
+Modlitwa | Prayer | Gebet | Молитва | Молитва
+Tchnienie Adanosa | Breath of Adanos | Adanos' Atem | Дыхание Аданоса | Подих Аданоса
+Furia Uriziela | Fury of Uriziel | Zorn von Uriziel | Ярость Уризеля | Лють Урізеля
+Burza ognia | Firestorm | Feuersturm | Огненная буря | Вогняна буря
+Przez kilka sekund pali wskazane miejsce | Burns the chosen place for several seconds | Verbrennt den gewählten Ort mehrere Sekunden lang | Несколько секунд сжигает указанное место | Кілька секунд спалює вказане місце
+Wir ostrzy | Whirl of blades | Klingenwirbel | Вихрь клинков | Вихор клинків
+Przebudzenie | Awakening | Erwachen | Пробуждение | Пробудження
+Zima Adanosa | Winter of Adanos | Adanos' Winter | Зима Аданоса | Зима Аданоса

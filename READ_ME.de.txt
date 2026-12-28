@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 4.2
+Version 4.3
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -42,8 +42,49 @@ Verteidigung             Du spielst allein gegen 16 Wellen von Kreaturen, je zwe
                          Scavenger, Goblins, Snapper, Minecrawler, Minecrawler-Krieger, Razor und untote
                          Orks. Der Schläfer führt die letzte Welle. Die erste kommt nach 150 Sekunden.
 
+KAMPAGNE
+Du führst einen Feldzug durch die Kolonie, vom Austauschplatz bis zur Orkstadt. Auf der Karte aus
+dem Spiel wählst du deinen Weg durch 19 Orte. Jeder ist eine Partie mit angegebenem Gegner, Stärke
+und Belohnung.
+- Vor einem Kampf wählst du einen von drei Boni. Er gilt für den ganzen Feldzug, und Boni addieren
+  sich.
+- Siege bringen Erz. Im Fenster "Verbesserungen" kaufst du damit dauerhafte Verbesserungen, die auch
+  für spätere Feldzüge bleiben.
+- Einen Kampf darfst du verlieren und wiederholen. Die zweite Niederlage beendet den Feldzug, außer
+  du hast die Verbesserung "Heiler" oder den Bonus "Zweite Chance".
+- Je weiter du kommst und je mehr Feldzüge du schaffst, desto stärker die Gegner und desto größer
+  die Belohnungen.
+
+EINFÜHRUNG
+Wähle "Einführung" im Hauptmenü. Dreizehn kurze Schritte zeigen Bauen, Kampf, Gruppen, Helden und
+Mächte. Jeden Schritt kannst du überspringen.
+
+PARTIE SPEICHERN UND LADEN
+- Speichern: Esc, dann "Partie speichern". Das Spiel speichert auch selbst alle 5 Min.
+- Laden: "Partie laden" im Hauptmenü oder im Pausenmenü.
+- Im Netzwerkspiel erhalten alle den Spielstand. Zum Fortsetzen klickt der Gastgeber in der Lobby
+  auf "Spielstand laden", die anderen treten wie gewohnt bei. Für Abwesende spielt der Computer.
+- Spielstände aus einer anderen Mod-Version lassen sich nicht laden.
+
+AUFZEICHNUNGEN
+Jede Partie über einer Minute wird von selbst aufgezeichnet. Im Menü "Aufzeichnungen" kannst du sie
+mit 1x bis 8x Tempo ansehen, den Nebel ausschalten und die Sicht jedes Spielers wählen.
+
+CHAT UND SIGNALE
+Im Netzwerkspiel öffnet Enter den Chat, Tab wechselt zwischen allen und Verbündeten. Alt + linke
+Taste setzt für Verbündete das Zeichen "Angriff", Alt + rechte Taste "Verteidigung". T bringt die
+Kamera zum letzten Zeichen.
+
+STUFEN VON HELDEN UND TRUPPS
+- Helden sammeln Erfahrung für besiegte Feinde, bis Stufe 10. Jede Stufe gibt +10% Schaden und
+  Leben.
+- Ab Stufe 2 hat ein Held eine Fähigkeit auf R. Auf Stufe 5 treffen seine Angriffe eine Fläche, und
+  er bekommt eine zweite, mächtige Fähigkeit auf Y.
+- Trupps haben 5 Stufen, jede gibt +8% Schaden und Leben.
+- Die Stufe steht neben der Einheit und rechts in der Leiste.
+
 BÜNDNISSE
-Auf Karten ab 3 Spielern kannst du vor der Partie Teams festlegen. Klicke im Menü "Singleplayer" auf das
+Auf Karten ab 3 Spielern kannst du vor der Partie Teams festlegen. Klicke im Menü "Gefecht" auf das
 Nummernfeld bei dir und den Computergegnern: gleiche Nummer heißt Bündnis, ein Strich heißt allein.
 Verbündete bekämpfen sich nicht, teilen die Sicht auf der Karte, heilen und verteidigen einander und gewinnen
 gemeinsam. Rohstoffe und Bau bleiben getrennt. Verlierst du deine letzte Festung, hast du verloren, auch wenn
@@ -88,7 +129,8 @@ KAMPF
 - Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm. Die Macht Feuerregen
   deckt eine dreimal so große Fläche ab.
 - Ein von drei Feinden umstellter Kämpfer lässt sich nicht wegschieben.
-- Explosionen aus Gothic zeigen die Reichweite eines Flächenangriffs. Der Kreis unter einer Einheit hat die Farbe
+- Explosionen aus Gothic zeigen die Reichweite eines Flächenangriffs.
+- Jeder Schütze eines Trupps zielt auf einen anderen Feind; sind es zu wenige, teilen sie sich ein Ziel. Der Kreis unter einer Einheit hat die Farbe
   ihres Spielers.
 
 BEWOHNER UND WACHEN
@@ -208,7 +250,7 @@ Paket ist er nicht enthalten.
 3. Sieh dir die Liste "Prüfung" an und behebe die Hinweise.
 4. Klicke auf "Karte bauen". Das Spiel schließt sich etwa eine halbe Minute und startet dann von selbst.
 Eine Karte kann klein, mittel, groß oder riesig sein. Die rechte Maustaste entfernt Objekte, Strg+Z macht eine
-Änderung rückgängig. Die Karte erscheint im Menü "Singleplayer". Es passen höchstens 3 eigene Karten.
+Änderung rückgängig. Die Karte erscheint im Menü "Gefecht". Es passen höchstens 3 eigene Karten.
 
 GEBÄUDE
 Ein Klick auf ein Gebäude öffnet seinen Reiter: Kaserne - Truppen, Magierturm - Magie,
@@ -281,7 +323,7 @@ REGELN
   beschleunigen den Marsch nicht.
 - Ein Baum enthält 150 Holz. Ist er aufgebraucht, fällt er um und macht Platz zum Bauen.
   Auch Magie zerstört Bäume.
-- Im Menü "Singleplayer" wählst du Karte (für 2 bis 8 Spieler), Fraktion, Gegner, Schwierigkeit und
+- Im Menü "Gefecht" wählst du Karte (für 2 bis 8 Spieler), Fraktion, Gegner, Schwierigkeit und
   Spieltempo.
 
 ANZEIGE

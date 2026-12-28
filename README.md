@@ -6,7 +6,7 @@ An unofficial fan mod that turns Gothic 1 into a real-time strategy game. You ga
 lead squads with their leaders and heroes, and finally tear down the enemy fortresses. You play alone
 or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
-**Current version: 4.2** · [what is new](../../releases/tag/v4.2)
+**Current version: 4.3** · [what is new](../../releases/tag/v4.3)
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
@@ -29,7 +29,7 @@ or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 message and does not run, and the game itself stays unchanged. Other releases and language versions have not been
 tested yet.
 
-1. Download **[Bitwa-o-Bariere-4.2-instalator.exe](../../releases/download/v4.2/Bitwa-o-Bariere-4.2-instalator.exe)** (33 MB).
+1. Download **[Bitwa-o-Bariere-4.3-instalator.exe](../../releases/download/v4.3/Bitwa-o-Bariere-4.3-instalator.exe)** (33 MB).
 2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
 3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
 4. Click **Install** and wait. Setup builds the mod from your own game, which takes a few minutes.
@@ -37,7 +37,7 @@ tested yet.
 
 **Updating:** the mod (since version 4.1) puts a **Bitwa o Bariere - aktualizacja** shortcut on your desktop. It checks GitHub for a newer version
 and installs it when you agree. If you have version 4.0 or older, download the updater:
-**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.2/Aktualizuj-Bitwa-o-Bariere.exe)**.
+**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.3/Aktualizuj-Bitwa-o-Bariere.exe)**.
 
 To remove the mod, run the installer again and click **Remove mod**. Regular Gothic and its saves stay unchanged.
 The installer and the game use the language of your Windows. More details: [installation guide](INSTALL.en.md).
@@ -62,6 +62,10 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 
 - **Five text languages:** English, German, Russian, Ukrainian and Polish. You can improve the translations in
   [jezyki.txt](jezyki.txt)
+- **Roguelike campaign:** an expedition across the Colony, from the exchange place to the Orc City, with a choice of roads,
+  bonuses before each battle and permanent upgrades bought with ore ([how it works](MANUAL.md#campaign))
+- **Saves, replays and a tutorial:** also saves of multiplayer matches, and replays at up to 8x speed
+- **Experience:** heroes reach level 10 and gain two abilities each, squads reach level 5
 - **Two kinds of workers:** diggers mine ore, foresters plant and cut trees
 - **Base building:** houses, mines, barracks, mage towers, forester's huts and watchtowers
 - **Multiplayer:** 2 to 8 people over an IP address, with the computer in the empty slots ([how to play together](MANUAL.md#playing-with-friends-multiplayer))

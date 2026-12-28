@@ -2,13 +2,13 @@
 // Obiekty silnika Gothica
 // Tworzenie i ustawianie modeli, efektów cząsteczkowych i postaci przez funkcje gry.
 // ==========================================================================
-
 // wysokosc terenu; wszystkie y w kodzie sa liczone od ziemi
 static float wys(float x, float z) {
     V p{x-OX(), z};
     return p.x<0 || p.z<0 || p.x>W.S || p.z>W.S ? 0 : W.wys(p);
 }
 
+// jak setPos, ale z przechylem o kat a w strone fd (upadek drzewa wokol podstawy)
 static void setPos(void*v, float x, float y, float z, float dir, float sc = 1) {
     y += wys(x, z);
     M4 m{};
@@ -25,12 +25,12 @@ static void setPos(void*v, float x, float y, float z, float dir, float sc = 1) {
     T_<>(0x5EE760, v, &m);
 }
 
-// jak setPos, ale z przechylem o kat a w strone fd (upadek drzewa wokol podstawy)
 static void colOff(void*v) {
     ((void(__fastcall*)(void*, int))0x5EF8D0)(v, 0);
     ((void(__fastcall*)(void*, int))0x5EF9C0)(v, 0);
 }
 
+// prawdziwe mieszanie przezroczystosci (domyslnie silnik wycina piksele z modeli statycznych)
 static void tilt(void*v, float x, float y, float z, float dir, float sc, float a, float fd) {
     float c = cosf(dir)*sc, s = sinf(dir)*sc, R[3][3] = {{c, 0, s}, {0, sc, 0}, {-s, 0, c}}, hy = y+wys(x, z),
         k[3] = {cosf(fd), 0, -sinf(fd)}, C0 = cosf(a), S0 = sinf(a), K0[3][3] = {{0, -k[2], k[1]}, {k[2], 0, -k[0]},
@@ -46,7 +46,6 @@ static void tilt(void*v, float x, float y, float z, float dir, float sc, float a
     T_<>(0x5EE760, v, &m);
 }
 
-// prawdziwe mieszanie przezroczystosci (domyslnie silnik wycina piksele z modeli statycznych)
 static void*vob(const char*vis, float x, float y, float z, float dir, float sc = 1) {
     void*v = C_<void*>(0x5D2760);
     {
@@ -79,6 +78,7 @@ static void*szklo(void*v) {
     return v;
 }
 
+// efekt czasteczkowy trzeba zniszczyc: samo zdjecie z mapy nie oddaje czasteczek do wspolnej puli silnika i po chwili znikaja wszystkie efekty
 static void*sladNowy(void*v) {
     void*a = C_<void*>(0x61A680);
     if (a) {
@@ -88,7 +88,6 @@ static void*sladNowy(void*v) {
     return a;
 }
 
-// efekt czasteczkowy trzeba zniszczyc: samo zdjecie z mapy nie oddaje czasteczek do wspolnej puli silnika i po chwili znikaja wszystkie efekty
 static void sladUsun(void*&a) {
     if (!a) return;
     if (--F(a, 4, int) <= 0) T_<>(F(F(a, 0, void*), 0xC, unsigned), a, 1);
@@ -112,12 +111,12 @@ static void rmVob(void*&v) {
     v = 0;
 }
 
+// instancja z gry uzytkownika, tryb broni (0 brak,1 piesci,3 1H,4 2H,5 luk,6 kusza,7 magia), bron zapasowa
 static int inst(const char*n) {
     ZS s(n);
     return T_<int>(0x6EA0C0, (void*)0x8DCE08, &s);
 }
 
-// instancja z gry uzytkownika, tryb broni (0 brak,1 piesci,3 1H,4 2H,5 luk,6 kusza,7 magia), bron zapasowa
 struct ND{const char*n; int wm; const char*w;};
 static const ND NI[4][HERO0] = {{{"VLK_501_BUDDLER", 0, 0}, {"STT_304_SCHATTEN", 3, "ITMW_1H_SWORD_01"},
     {"GRD_244_GARDIST", 6, "ITRW_CROSSBOW_01"}, {"WOLF", 1, 0}, {"GRD_245_GARDIST", 3, "ITMW_1H_SWORD_03"},
@@ -146,12 +145,12 @@ static const ND NH[NHE] = {{"PC_HERO", 3, "ITMW_1H_SWORD_03"}, {"PC_MAGE", 7, 0}
 
 static int upW = 0;  /* ulepszenia Bezimiennego: 1 pancerz, 2 Uriziel */
 static void*model(void*n) {return F(n, 0xB8, void*);}
+// najnizsza kosc modelu wzgledem jego srodka (stopy); pudelko modelu siega nizej i postac wisiala nad ziemia
 static bool isAni(void*n, const char*a) {
     ZS s(a);
     return model(n) && T_<int>(0x55CEF0, model(n), &s);
 }
 
-// najnizsza kosc modelu wzgledem jego srodka (stopy); pudelko modelu siega nizej i postac wisiala nad ziemia
 static void ani(void*n, const char*a) {
     if (!model(n)) return;
     ZS s(a);

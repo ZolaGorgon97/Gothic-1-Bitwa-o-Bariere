@@ -2,7 +2,6 @@
 // Efekty i dźwięki z gry
 // Wybuchy, superbroń i dźwięki zależne od miejsca na mapie.
 // ==========================================================================
-
 struct PV{void*v; float t; bool zaw = 0;};
 static std::vector<PV>pfxs;
 struct LV{void*v; int u; float t;};
@@ -21,13 +20,13 @@ struct PJ{int id; void*v; bool seen; void*sl = 0;};
 static std::vector<PJ>pjs;
 static float SMX, SMZ;
 static std::vector<LV>ogV;  // ogien na plonacych jednostkach
+/* zaw: rysuj, chocby srodek efektu byl poza kadrem */
 static void*pfxVob(const char*n, float x, float y, float z) {
     char b[64];
     sprintf(b, "%s.PFX", n);
     return vob(b, x, y, z, 0);
 }
 
-/* zaw: rysuj, chocby srodek efektu byl poza kadrem */
 static void pfx(const char*n, V p, float y, float life, bool zaw = 0) {
     if (!widac(p) || pfxs.size()>(zaw ? 120u : 90u) || dist(p, {SCX, SCZ})>zoom*1.6f+(zaw ? 3400 : 600)) return;
     pfxs.push_back({pfxVob(n, OX()+p.x, y, p.z), life, zaw});

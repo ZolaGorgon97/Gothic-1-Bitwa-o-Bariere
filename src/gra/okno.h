@@ -2,7 +2,6 @@
 // Rozdzielczość i okno gry
 // Zmiana trybu, okno bez ramki i zwykłe okno.
 // ==========================================================================
-
 // rozdzielczosc: tryby z silnika, zmiana ta sama funkcja co w menu Gothica (zCView::SetMode); bez potwierdzenia w 15
 // s wraca poprzednia
 static std::vector<std::pair<int, int>>TR;
@@ -23,6 +22,7 @@ static void tryby() {
     lg("tryby obrazu: %zu z %d", TR.size(), n);
 }
 
+// gra startuje w oknie (zStartupWindowed=1) i dostaje okno bez ramki na caly monitor: prawdziwy pelny ekran zaslanialby film z YouTube
 static void ustawTryb(int w, int h) {
     lg("rozdzielczosc %dx%d", w, h);
     C_<void>(0x702180, w, h, 32, (void*)0);
@@ -33,15 +33,14 @@ static void ustawTryb(int w, int h) {
     lg("jest %dx%d", VW, VH);
 }
 
-// gra startuje w oknie (zStartupWindowed=1) i dostaje okno bez ramki na caly monitor: prawdziwy pelny ekran zaslanialby film z YouTube
 static void zapiszTryb() {
     std::string f = SYS+OPLIK();
     WritePrivateProfileStringA("OPCJE", "ekran_x", std::to_string(VW).c_str(), f.c_str());
     WritePrivateProfileStringA("OPCJE", "ekran_y", std::to_string(VH).c_str(), f.c_str());
 }
 
-static bool oknoT = 0;  /* -zwindow: okno do testow, z ramka */
 // opcja "W oknie": zwykle okno z ramka; obraz wiekszy od pulpitu jest pomniejszany z zachowaniem proporcji
+static bool oknoT = 0;  /* -zwindow: okno do testow, z ramka */
 static bool wOknie() {
     void*r = rnd();
     return ((int(TC*)(void*))(*(void***)r)[0x114/4])(r) == 1;

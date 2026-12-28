@@ -2,9 +2,9 @@
 // Szybsze ładowanie świata
 // Zamienniki trzech wolnych funkcji silnika.
 // ==========================================================================
-
 // Szybsze ladowanie swiata. Silnik porownywal kazdy wierzcholek ze wszystkimi poprzednimi (AddVertexSmart) i liczyl
 // drzewo bryl calego swiata.
+// MergeMesh 0x5532A8: ta sama petla wpisana w srodek funkcji; ebp siatka, esp+18 punkt
 static int __cdecl szukajW(void*m, const float*p) {
     static void*M = 0;
     static int n = 0;
@@ -50,7 +50,6 @@ static int __cdecl szukajW(void*m, const float*p) {
     return best;
 }
 
-// MergeMesh 0x5532A8: ta sama petla wpisana w srodek funkcji; ebp siatka, esp+18 punkt
 static void*__fastcall hkVert(void*m, void*, float*p) {
     if (!F(m, 0x38, int) || F(m, 0x4C, void*) || F(m, 0x50, void*) || F(m, 0x54, void*))
         return T_<void*>(0x5511C0, m, p);
@@ -58,8 +57,8 @@ static void*__fastcall hkVert(void*m, void*, float*p) {
     return i >= 0 ? F(m, 0x40, void**)[i] : T_<void*>(0x551060, m, p);
 }
 
-static int(__cdecl*szukajWsk)(void*, const float*) = szukajW;
 // MergeMesh 0x553450: numer wierzcholka w siatce zrodlowej po wskazniku; esi siatka, edi wierzcholek
+static int(__cdecl*szukajWsk)(void*, const float*) = szukajW;
 __attribute__((naked))static void hkMerge() {
     __asm__ volatile(
         "leal 0x18(%%esp),%%eax\n pushl %%eax\n pushl %%ebp\n call *%0\n addl $8,%%esp\n testl %%eax,%%eax\n js 1f\n movl %%eax,%%ecx\n movl 0x40(%%ebp),%%ebx\n leal (%%ebx,%%ecx,4),%%ebx\n movl (%%ebx),%%edi\n movl 0x38(%%ebp),%%edx\n movl $0x55346E,%%eax\n jmp *%%eax\n1: movl $0x553303,%%eax\n jmp *%%eax\n"::"m"(szukajWsk));
@@ -93,8 +92,8 @@ static int __cdecl ktoryW(void*m, void*v) {
     return li();
 }
 
-static int(__cdecl*ktoryWsk)(void*, void*) = ktoryW;
 // DeletePoly 0x551A0E: usuwane sa prawie zawsze najnowsze wielokaty, wiec szukanie od konca; esi siatka, ebx/[esp+10] wielokat
+static int(__cdecl*ktoryWsk)(void*, void*) = ktoryW;
 __attribute__((naked))static void hkKtory() {
     __asm__ volatile(
         "pushl %%edx\n pushl %%edi\n pushl %%esi\n call *%0\n addl $8,%%esp\n popl %%edx\n testl %%eax,%%eax\n js 1f\n movl $0x553490,%%ecx\n jmp *%%ecx\n1: movl $0x55349C,%%ecx\n jmp *%%ecx\n"::"m"(ktoryWsk));
@@ -122,13 +121,14 @@ static int __cdecl ktoryP(void*m, void*p) {
     return w;
 }
 
-static int(__cdecl*ktoryPwsk)(void*, void*) = ktoryP;
 /* silnik zle liczy kadr powiekszonych modeli i smugi (puste pudelko): pociski rysuj zawsze */
+static int(__cdecl*ktoryPwsk)(void*, void*) = ktoryP;
 __attribute__((naked))static void hkUsun() {
     __asm__ volatile(
         "pushl 0x10(%%esp)\n pushl %%esi\n call *%0\n addl $8,%%esp\n movl %%eax,%%edi\n testl %%eax,%%eax\n js 1f\n movl 0x44(%%esi),%%edx\n movl $0x551A32,%%ecx\n jmp *%%ecx\n1: movl $0x551A6B,%%ecx\n jmp *%%ecx\n"::"m"(ktoryPwsk));
 }
 
+/*T*/
 static int __fastcall hkKadT(void*c, void*, float*bb, int*ctx) {
     int st = ctx[0], r = T_<int>(0x536EF0, c, bb, ctx);
     void*v = ((void**)ctx)[1];
@@ -156,7 +156,6 @@ static int __fastcall hkKadT(void*c, void*, float*bb, int*ctx) {
     return r;
 }
 
-/*T*/
 static void __fastcall hkAlfT(void*v, void*, float d, float*al, float*x) {
     T_<>(0x5D5F60, v, d, al, x);
     static int l = 0;

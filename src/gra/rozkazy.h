@@ -2,7 +2,6 @@
 // Pola budowy, zaznaczanie i rozkazy
 // Kafelki w panelu, wybór jednostek, rozkazy, imiona bohaterów i szyk.
 // ==========================================================================
-
 static void slot(int i, float x0, float y0, int ic, const char*name, int ore, int wood, float prog, int qn, bool ok,
     bool ready, const char*desc, bool&l, bool&r) {
     name = TL(name);
@@ -101,6 +100,7 @@ static void wybor(float cx, float cy) {
 
 static int suwB = -1;
 static int suwA = -1, pauT = 0;  // pauT: opcje otwarte z menu pauzy
+// poziom, doswiadczenie i dwie zdolnosci bohatera
 static bool suwak(int id, float x, float y, float w, const char*n, int&v) {
     etyk(x, y, n, 22*K, 0xFFFFE8B0, 182*K);
     float bx = x+190*K, bw = w-270*K, h = 22*K, by = y+3*K;
@@ -119,6 +119,59 @@ static bool suwak(int id, float x, float y, float w, const char*n, int&v) {
     tile(tPos, gx-gz/2, by+h/2-gz/2, gz, gz, 0, 0, 1, 1, su ? 0xFFFFFFFF : 0xFFD8D0C0);
     textf(x+w, y, 22*K, 0xFFFFF0C8, 2, "%d", v);
     return k;
+}
+
+static void zdolSel(int nr, V p) {
+    bool byl = 0, maly = 0;
+    for (int r : sel) {
+        Unit*u = W.gu(r);
+        if (!u || u->own != me || u->type<HERO0) continue;
+        if (W.zdolOk(*u, nr)) zlecA(net::R_ZDOL, r, nr, 0, p), byl = 1;
+        else maly |= u->poz<(nr ? POZ2 : 1);
+    }
+    if (!byl)
+        say(maly ? (nr ? "Ta zdolność wymaga 5. poziomu bohatera" : "Ta zdolność wymaga 2. poziomu bohatera")
+            : "Ta zdolność jeszcze się odnawia", 0xFFFF8070);
+}
+
+static void poziomPanel(float x, float y, float w, const Unit&u) {
+    int m = pozM(u.type);
+    if (!(kosR(u.type)+kosD(u.type)) || u.zycie>0) return;
+    textf(x, y, 17*K, 0xFFFFE070, 0, "Poziom %d", u.poz+1);
+    float X = x+84*K, L = w-84*K;
+    int a = u.poz ? progX(u.type, u.poz-1) : 0, b = u.poz<m ? progX(u.type, u.poz) : 0;
+    rect(X, y+6*K, L, 9*K, 0xFF14100C);
+    rect(X, y+6*K, b ? L*std::max(0.f, std::min(1.f, (u.xp-a)/(float)std::max(1, b-a))) : L, 9*K, 0xFFD8A040);
+    frame(X, y+6*K, L, 9*K, 0xFF5C4B36);
+    if (over(x, y, w, 20*K)) {
+        char t[80];
+        if (b) sprintf(t, TL("Doświadczenie: %d z %d"), u.xp, b);
+        else strcpy(t, TL("Najwyższy poziom"));
+        tip1 = t;
+        sprintf(t, TL("+%d%% obrażeń i zdrowia"), int(pozB(u.type)*100*u.poz+.5f));
+        tip2 = t;
+        tipO = -1;
+    }
+    if (u.type<HERO0) return;
+    for (int nr = 0; nr<2; nr++) {
+        const ZDef&z = (nr ? ZD2 : ZD)[u.type-HERO0];
+        float s = 58*K, bx = x+nr*w/2, by = y+24*K, t = nr ? u.zd2T : u.zdT;
+        bool ma = u.poz >= (nr ? POZ2 : 1), o = over(bx, by, w/2-4*K, s), moj = u.own == me && !powt;
+        rect(bx+3*K, by+3*K, s-6*K, s-6*K, zdS == nr && moj ? 0xFF502410 : 0xA0000000);
+        tile(o && moj ? tSlotH : tSlot, bx, by, s, s, 0, 0, 1, 1, 0xFFFFFFFF);
+        icon(z.ik, bx+5*K, by+5*K, s-10*K, ma && t <= 0 ? 0xFFFFFFFF : 0xFF706C64);
+        if (ma && t>0) {
+            rect(bx+4*K, by+4*K, s-8*K, (s-8*K)*std::min(1.f, t/z.cd), 0xA0000000);
+            textf(bx+s/2, by+17*K, 21*K, 0xFFFFFFFF, 1, "%d", (int)ceilf(t/TV[tempoSel]));
+        }
+        text(bx+s+5*K, by+6*K, nr ? "[Y]" : "[R]", 19*K, ma ? 0xFFFFE070 : 0xFF807868);
+        if (!ma) textf(bx+s+5*K, by+30*K, 14*K, 0xFFFF9070, 0, "poz. %d", nr ? POZ2+1 : 2);
+        if (o) tip1 = TL(z.n), tip2 = TL(z.d), tipO = -1;
+        if (o && moj && ma && click(bx, by, w/2-4*K, s) && mode == 1) {
+            if (z.zas>0 && t <= 0) zdS = nr;
+            else zdolSel(nr, u.p);
+        }
+    }
 }
 
 static void panel() {
@@ -253,8 +306,7 @@ static void panel() {
             for (int h = 0; h<NHE; h++)
                 if (HF[h] == p.fac && HERO0+h != LEE && lider(HERO0+h) == (c == 1)) unit(HERO0+h);
         for (int k : {UP_RUNY, UP_URI, UP_MAGN}) ul(k);
-    }
-    // zaznaczenie: portret, nazwa, pasek zycia z gry; przy grupie portrety wedlug typu
+    }  // zaznaczenie: portret, nazwa, pasek zycia z gry; przy grupie portrety wedlug typu
     if (sel.empty() && y+(n+1)/2*109*K<VH-130*K) maska(x+w/2, VH-112*K, 150*K, 0xB0FFFFFF);
     float iy = y+(n+1)/2*109*K+4*K;
     if (!sel.empty()) {
@@ -380,6 +432,11 @@ static void panel() {
                         if (click(X0, Y, ms, H)) zlecA(net::R_ULEPSZ, sel[0]&0xFFF);
                     }
                 }
+                int pu = -1;
+                for (int q : sel)
+                    if (auto*uu = W.gu(q))
+                        if (uu->type != WORK && uu->own<W.np && (pu<0 || uu->poz>W.U[pu].poz)) pu = q&0xFFF;
+                if (pu >= 0 && !mine) poziomPanel(x+pd, iy+(bh ? 90 : 106)*K, ms, W.U[pu]);
                 if (bh) textf(X, iy+70*K, 14*K, 0xFFFFD860, 0, "Aura +%d%% at. +%d%% obr.", auraA(bh), auraO(bh));
                 else if (aa+ao)
                     textf(X, iy+(cnt>1 ? 87 : 70)*K, 14*K, 0xFFFFD860, 0, "+%d%% ataku, +%d%% obr.", aa/cnt, ao/cnt);
@@ -425,9 +482,7 @@ static void panel() {
                 int t = h.q[i].type;
                 if (pole(t == SATUR ? 199 : uic(p.fac, t), h.q[i].t/czasS(t), t == SATUR ? "Saturas i Lee"
                     : uname(p.fac, t))) {
-                    p.ore += kosR(t);
-                    p.wood += kosD(t);
-                    h.q.erase(h.q.begin()+i);
+                    zlecA(net::R_ODSZKOL, t, wy);
                     break;
                 }
             }
@@ -454,6 +509,7 @@ static void panel() {
     }
 }
 
+// zaznaczenie zawsze obejmuje cale wlasne oddzialy
 static int pick(int x, int y, bool any = 1, bool work = 1) {
     int best = 0;
     float bd = 34*K;
@@ -483,7 +539,6 @@ static int pick(int x, int y, bool any = 1, bool work = 1) {
     return 0;
 }
 
-// zaznaczenie zawsze obejmuje cale wlasne oddzialy
 static int treeAt(int x, int y) {
     V g = ground(x, y);
     int b = 0;
@@ -516,6 +571,7 @@ static void caleOddzialy() {
     }
 }
 
+// imie bohatera w ramce z tekstur gry; pasek koloru gracza, jasniejsza ramka gdy zaznaczony
 static void command(V g, int t, bool am) {
     if (auto*f = W.gb(t))
         if (flaga(f->type)) {
@@ -572,7 +628,7 @@ static void command(V g, int t, bool am) {
     zlec(q);
 }
 
-// imie bohatera w ramce z tekstur gry; pasek koloru gracza, jasniejsza ramka gdy zaznaczony
+// ramki imion: kolejne odsuwane w gore, az nie zachodza na wczesniejsze; przesuniecie wygladzone
 static void probaZb(float dt) {
     static float t = 0;
     static int e = 0;
@@ -599,7 +655,6 @@ static void probaZb(float dt) {
     }
 }
 
-// ramki imion: kolejne odsuwane w gore, az nie zachodza na wczesniejsze; przesuniecie wygladzone
 static void tab_imie(float cx, float y, const char*n, unsigned c, bool zazn) {
     float t = 16*K, w = tw(n, t)+22*K, h = 27*K, x = cx-w/2;
     rect(x+2*K, y+2*K, w-4*K, h-4*K, zazn ? 0xE8382410 : 0xD80E0B08);
@@ -612,6 +667,14 @@ static void tab_imie(float cx, float y, const char*n, unsigned c, bool zazn) {
 struct Imie{float x, y, w; int u; bool s;};
 static std::vector<Imie>IM;
 static float imO[4100];
+static const char*imieP(const Unit&u) {
+    static char b[60];
+    if (u.type<HERO0 || !u.poz) return imieU(u);
+    snprintf(b, 60, "%s %d", TL(imieU(u)), u.poz+1);
+    return b;
+}
+
+// szyk rozciagany prawym przyciskiem: znaczniki miejsc i strzalka frontu
 static void imiona() {
     static DWORD t0 = 0;
     DWORD t = GetTickCount();
@@ -622,7 +685,7 @@ static void imiona() {
     std::vector<float>Y;
     for (size_t i = 0; i<IM.size(); i++) {
         Imie&q = IM[i];
-        q.w = tw(imieU(W.U[q.u]), 16*K)+24*K;
+        q.w = tw(imieP(W.U[q.u]), 16*K)+24*K;
         float y = q.y;
         for (int p = 0; p<40; p++) {
             bool ok = 1;
@@ -641,14 +704,13 @@ static void imiona() {
         if (imO[q.u]>3*K) rect(q.x-1*K, q.y-imO[q.u]+26*K, 2*K, imO[q.u]+4*K, 0xC0D8B878);
     for (auto&q : IM) {
         Unit&u = W.U[q.u];
-        tab_imie(q.x, q.y-imO[q.u], imieU(u), PC[u.own], q.s);
+        tab_imie(q.x, q.y-imO[q.u], imieP(u), PC[u.own], q.s);
     }
 }
 
-// szyk rozciagany prawym przyciskiem: znaczniki miejsc i strzalka frontu
 struct Pas {
     float br = 0, bm = 0;
-    int hp = 0, mx = 0, n = 0, own = 0, a = 0, o = 0;
+    int hp = 0, mx = 0, n = 0, own = 0, a = 0, o = 0, poz = 0;
     bool s = 0, d = 0;
     float x = 0, y = 0;
 };

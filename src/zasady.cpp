@@ -442,6 +442,77 @@ int main() {
         }
         T(w.U[i].cel == w.uref(y) && w.U[y].hp<1000000 && w.U[x].hp == 1000000,
             "pojedynczy strzelec strzela do wskazanego celu");
+    }  // doswiadczenie: poziomy, premie i ataki obszarowe bohatera
+    {
+        start(0, 1);
+        for (auto&u : w.U) u.on = 0;
+        V p = srodek();
+        int h = w.addU(0, HERO0, p), hp = w.U[h].maxhp;
+        w.dosw(w.uref(h), 1);
+        T(w.U[h].poz == 0, "jeden punkt nie daje poziomu");
+        w.dosw(w.uref(h), 999999);
+        T(w.U[h].poz == 9 && abs(w.U[h].maxhp-hp*19/10)<9, "bohater: 10 poziomow, zdrowie %d -> %d", hp,
+            w.U[h].maxhp);
+        auto o = w.sklad(w.oddzial(0, INF, {p.x+2500, p.z}));
+        int m = w.U[o[1]].maxhp;
+        w.dosw(w.uref(o[3]), 999999);
+        bool wsz = 1;
+        for (int i : o) wsz &= w.U[i].poz == 4;
+        T(wsz && abs(w.U[o[1]].maxhp-m*132/100)<5, "oddzial: 5 poziomow razem, zdrowie %d -> %d", m, w.U[o[1]].maxhp);
+        for (int poz : {3, 4}) {
+            w.U[h].poz = poz;
+            int a = w.addU(1, GUARD, {p.x+150, p.z}), b = w.addU(1, GUARD, {p.x+290, p.z+60});
+            w.cios(w.uref(a), w.U[a].p, 50, HERO0, 0, w.uref(h), p);
+            T((w.U[b].hp<w.U[b].maxhp) == (poz == 4), "poziom %d: cios %s sasiada", poz+1, poz == 4 ? "rani"
+                : "nie rani");
+            w.U[a].on = w.U[b].on = 0;
+        }
+    }
+    // premie kampanii: tylko gracz 0 dostaje swoje, wrogowie swoje
+    {
+        int f0[8] = {0, 1};
+        auto od = [&]{w.init(0, f0, -1, 5, 1);};
+        auto tw = [&]{for (auto&b : w.B)if (b.on && b.type == HQ && !b.own)return b.maxhp; return 0;};
+        start(0, 1);
+        od();
+        int hp = w.U[w.addU(0, INF, srodek())].maxhp, ore = w.pl[0].ore, n = w.count(0, INF, 0);
+        int mh = tw(), hw = w.U[w.addU(1, INF, srodek())].maxhp;
+        w.moG[0][M_ZDROW] = 50, w.moG[0][M_STARTR] = 700, w.moG[0][M_PIECH] = 1, w.moG[0][M_GOL] = 1;
+        w.moG[0][M_POZ] = 3, w.moG[0][M_MUR] = 35, w.moG[1][M_ZDROW] = -20;
+        od();
+        int a = w.U[w.addU(0, INF, srodek())].maxhp, b = w.U[w.addU(1, INF, srodek())].maxhp;
+        T(abs(a-hp*3/2)<3 && abs(b-hw*8/10)<3, "premia zdrowia: %d, gracz %d, wrog %d", hp, a, b);
+        T(w.pl[0].ore == ore+700 && w.pl[1].ore == ore, "premia zapasu: %d i %d", w.pl[0].ore, w.pl[1].ore);
+        T(w.count(0, INF, 0)>n+8 && w.count(0, GOLEM, 0)>0, "premia: dodatkowe oddzialy na start");
+        T(tw()>mh, "premia murow: %d -> %d", mh, tw());
+        T(w.U[w.addU(0, HERO0, srodek())].poz == 3 && w.U[w.addU(1, HERO0+4, srodek())].poz == 0, "premia: bohater od 4. poziomu");
+        memset(w.moG, 0, sizeof w.moG);
+    }
+    // wszystkie zdolnosci: cos robia, odnawiaja sie i wymagaja poziomu
+    for (int k = 0; k<NHE*2; k++) {
+        start(0, 1);
+        for (auto&u : w.U) u.on = 0;
+        V p = srodek();
+        int h = w.addU(0, HERO0+k/2, p), n0 = 0, n1 = 0;
+        for (int i = 0; i<12; i++) {
+            int a = w.addU(0, GUARD, {p.x-300-(i%4)*110.f, p.z+(i/4-1)*110.f});
+            w.U[a].hp /= 3;
+            w.addU(1, GUARD, {p.x+300+(i%4)*60.f, p.z+(i/4-1)*110.f});
+        }
+        auto stan = [&] {
+            double q = 0;
+            for (auto&u : w.U)
+                if (u.on && u.type<HERO0) q += u.hp+u.sen*7+u.szal*11+u.trans*13+u.zim*17+u.own*1000+u.type*5;
+            return q;
+        };
+        bool za = w.zdolnosc(h, k%2, {p.x+420, p.z});
+        w.U[h].poz = k%2 ? 4 : 1;
+        double a = stan();
+        bool ok = w.zdolnosc(h, k%2, {p.x+420, p.z}), dr = w.zdolnosc(h, k%2, {p.x+420, p.z});
+        for (int i = 0; i<20; i++) w.tick(.025f);
+        w.E.clear();
+        for (auto&u : w.U) n0 += u.on && !u.own, n1 += u.on && u.own == 1;
+        T(!za && ok && !dr && stan() != a, "zdolnosc %s: swoich %d, wrogow %d", (k%2 ? ZD2 : ZD)[k/2].n, n0, n1);
     }
     printf("bledow: %d\n", zle);
     return zle;

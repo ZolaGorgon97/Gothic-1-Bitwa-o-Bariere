@@ -51,9 +51,53 @@ Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią 
 | **Władca Wieży** | na środku mapy stoi Wieża Xardasa, strzeżona przez golemy i demony. Pokonaj straż, zajmij wieżę wojskiem i utrzymaj ją przez 8 minut. Zniszczenie wrogów też wygrywa. |
 | **Obrona** | grasz sam przeciw 16 falom stworów, po dwie fale każdego rodzaju: kretoszczury, ścierwojady, gobliny, zębacze, pełzacze, pełzacze wojownicy, brzytwy i nieumarli orkowie. Ostatnią falę prowadzi Śniący. Pierwsza przychodzi po 150 sekundach. |
 
+## Kampania
+
+Prowadzisz wyprawę przez Kolonię: od placu wymiany do Miasta Orków. Na mapie z gry wybierasz drogę spośród 19
+miejsc. Każde to osobny mecz z podanym wrogiem, siłą i nagrodą.
+
+- Przed walką wybierasz jeden z trzech bonusów. Działa do końca wyprawy, a bonusy się sumują.
+- Za wygraną dostajesz rudę. W oknie "Ulepszenia" kupujesz za nią stałe ulepszenia, które zostają też na
+  następne wyprawy.
+- Jedną walkę możesz przegrać i powtórzyć. Druga porażka kończy wyprawę, chyba że masz ulepszenie "Medycy" albo
+  bonus "Druga szansa".
+- Im dalej i im więcej ukończonych wypraw, tym silniejsi wrogowie i większe nagrody.
+
+## Samouczek
+
+Wybierz "Samouczek" w menu głównym. Trzynaście krótkich kroków uczy budowania, walki, grup, bohaterów i mocy.
+Każdy krok możesz pominąć.
+
+## Zapis i wczytanie meczu
+
+- Zapis: `Esc`, a potem "Zapisz mecz". Gra zapisuje też sama co 5 min.
+- Wczytanie: "Wczytaj mecz" w menu głównym albo w menu pauzy.
+- W grze sieciowej zapis powstaje u wszystkich. Aby wrócić do meczu, zakładający klika w lobby "Wczytaj mecz z
+  zapisu", a pozostali dołączają jak zwykle. Za nieobecnych gra komputer.
+- Zapisy z innej wersji moda się nie wczytają.
+
+## Powtórki
+
+Każdy mecz dłuższy niż minuta zapisuje się sam. W menu "Powtórki" możesz go obejrzeć w tempie od 1x do 8x,
+wyłączyć mgłę i oglądać oczami dowolnego gracza.
+
+## Czat i sygnały
+
+W grze sieciowej `Enter` otwiera czat, a `Tab` przełącza między wszystkimi a sojusznikami. `Alt` + lewy przycisk
+stawia sojusznikom znak "Atak", a `Alt` + prawy przycisk "Obrona". `T` przenosi kamerę do ostatniego znaku.
+
+## Poziomy bohaterów i oddziałów
+
+- Bohaterowie zdobywają doświadczenie za pokonanych wrogów, do 10. poziomu. Każdy poziom daje +10% obrażeń i
+  zdrowia.
+- Od 2. poziomu bohater ma zdolność pod `R`. Na 5. poziomie jego ataki rażą obszar i dostaje drugą, potężną
+  zdolność pod `Y`.
+- Oddziały mają 5 poziomów, każdy daje +8% obrażeń i zdrowia.
+- Poziom widać przy jednostce i w panelu po prawej.
+
 ## Sojusze
 
-Na mapach dla co najmniej 3 graczy możesz przed meczem ustalić drużyny. W menu "Singleplayer" kliknij pole z numerem
+Na mapach dla co najmniej 3 graczy możesz przed meczem ustalić drużyny. W menu "Potyczka" kliknij pole z numerem
 przy sobie i przy komputerach: ten sam numer oznacza sojusz, a kreska samodzielną grę. Sojusznicy nie walczą
 ze sobą, widzą to samo na mapie, leczą się i bronią nawzajem, a wygrywają razem. Surowce i budowanie mają osobno.
 Gdy stracisz ostatnią twierdzę, przegrywasz, nawet jeśli sojusznik jeszcze walczy.
@@ -233,7 +277,7 @@ Edytor działa na komputerze, na którym [mod jest budowany z kodu](BUDOWANIE.md
 
 Mapa może być mała, średnia, duża albo ogromna. Prawy przycisk usuwa obiekty, a `Ctrl+Z` cofa zmianę.
 
-Mapa pojawi się w menu „Singleplayer”. W grze mieszczą się najwyżej 3 własne mapy.
+Mapa pojawi się w menu „Potyczka”. W grze mieszczą się najwyżej 3 własne mapy.
 
 ![Edytor map](zrzuty/pl/edytor.jpg)
 

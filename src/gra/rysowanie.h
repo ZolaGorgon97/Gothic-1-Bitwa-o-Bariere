@@ -2,7 +2,6 @@
 // Rysowanie na ekranie
 // Napisy, ikony, ramki, przyciski, kółka pod jednostkami i zasięgi.
 // ==========================================================================
-
 static float UZ = 0;
 static void*texF, *texI;
 struct V2{float x, y;};
@@ -42,6 +41,7 @@ static void icon(int n, float x, float y, float s, unsigned c = 0xFFFFFFFF) {
     tile(tx, x, y, s, s, (n%8*64+.5f)/512, (n/8*64+.5f)/512, (n%8*64+63.5f)/512, (n/8*64+63.5f)/512, c);
 }
 
+// jezyk napisow: kod jest po polsku, a przy rysowaniu napis jest podmieniany z tabeli (jezyki.txt)
 static int utf(const u8*&s) {
     int c = *s++;
     if (c >= 0xE0) {
@@ -53,7 +53,6 @@ static int utf(const u8*&s) {
     return c;
 }
 
-// jezyk napisow: kod jest po polsku, a przy rysowaniu napis jest podmieniany z tabeli (jezyki.txt)
 static const Gl*gl(int c) {
     static short ix[0x2100];
     static bool g0 = 0;
@@ -119,6 +118,7 @@ static void text(float x, float y, const char*t, float sz, unsigned c = 0xFFFFFF
     }
 }
 
+// rozmiar, przy ktorym napis miesci sie w m
 static void textf(float x, float y, float sz, unsigned c, int al, const char*f, ...) {
     char b[300];
     va_list v;
@@ -128,7 +128,6 @@ static void textf(float x, float y, float sz, unsigned c, int al, const char*f, 
     text(x, y, b, sz, c, al);
 }
 
-// rozmiar, przy ktorym napis miesci sie w m
 static float mies(const char*t, float z, float m) {
     float w = tw(t, z);
     return w>m ? z*m/w : z;
@@ -148,8 +147,7 @@ static void line(float x0, float y0, float x1, float y1, unsigned c) {
 static void*texR = 0;
 static float PW();  // obrecz lezaca na ziemi: paski z wlasna glebia, wiec zolnierz ja zaslania
 static const unsigned KOW = 0xFF90FF60;  // kolor Wielkiego Przyzwania
-static void*texK = 0;
-// dowolny wielokat na ekranie: funkcja silnika (DrawPolySimple), wczesniej przyciety do ekranu
+static void*texK = 0;  // dowolny wielokat na ekranie: funkcja silnika (DrawPolySimple), wczesniej przyciety do ekranu
 static void krag(V p, float R, unsigned c, int M = 5) {
     void*cm = F(ogame(), 0xC, void*);
     float l = len(ca.x, ca.z), fx = ca.x/l, fz = ca.z/l, X = OX()+p.x, sx[13], sy[13], sz[13];
@@ -222,6 +220,7 @@ static bool texOk(void*t) {
     return (F(t, 0x4C, BYTE)&3) == 3;
 }
 
+// zolnierze i budynki zaslaniaja krag
 struct Rzut {
     void*cm;
     float zn, zf;
@@ -243,15 +242,14 @@ struct Rzut {
     }
 };
 
-// zolnierze i budynki zaslaniaja krag
-struct Gleb{Gleb() {int z = 3; T_<>(0x719E60, rnd(), &z);}~Gleb() {int z = 0; T_<>(0x719E60, rnd(), &z);}};
 // kolory przygaszone do barwy starej kosci
+struct Gleb{Gleb() {int z = 3; T_<>(0x719E60, rnd(), &z);}~Gleb() {int z = 0; T_<>(0x719E60, rnd(), &z);}};
+// pieczec na ziemi: tarcza z wycinkow ulozona na terenie, obrocona o kat o
 static unsigned kosc(unsigned c) {
     auto m = [&](int s, int k) {int v = c>>s&255; return (unsigned)(v+(k-v)*22/100)<<s;};
     return (c&0xFF000000)|m(16, 0xE8)|m(8, 0xD0)|m(0, 0xA0);
 }
 
-// pieczec na ziemi: tarcza z wycinkow ulozona na terenie, obrocona o kat o
 // zasieg: pas z runami Gothica lezacy na ziemi, powoli sie obraca
 static void pieczec(V p, float R, void*t, unsigned c, float o) {
     if (R<40 || !texOk(t)) return;
@@ -279,8 +277,7 @@ static void pieczec(V p, float R, void*t, unsigned c, float o) {
         }
 }
 
-static void linRing(V p, float r, unsigned c);
-// male kregi: ciagla linia
+static void linRing(V p, float r, unsigned c);  // male kregi: ciagla linia
 static void ring(V p, float r, unsigned c, int = 20) {
     if (r<150 || !texOk(texRu)) {
         linRing(p, r, c);
@@ -314,6 +311,7 @@ static void ring(V p, float r, unsigned c, int = 20) {
     }
 }
 
+// ziemia frakcji na terenie: zawsze w tej samej kolejnosci, wiec nakladajace sie laty nie zamieniaja sie miejscami
 static void linRing(V p, float r, unsigned c) {
     float a, b, la = 0, lb_ = 0;
     bool ok = 0;
@@ -336,9 +334,7 @@ static void linRing(V p, float r, unsigned c) {
     }
 }
 
-// ziemia frakcji na terenie: zawsze w tej samej kolejnosci, wiec nakladajace sie laty nie zamieniaja sie miejscami
-static void*texG[9] = {};
-// kolko w kolorze gracza pod kazda widoczna jednostka
+static void*texG[9] = {};  // kolko w kolorze gracza pod kazda widoczna jednostka
 static void ziemia() {
     Rzut Q;
     Gleb g;
@@ -408,6 +404,7 @@ static bool rclick(float x, float y, float w, float h) {return over(x, y, w, h) 
 static void*tSlot, *tSlotH, *tSlotE, *tBack, *tBtn, *tBar, *tBarH, *tBarM, *tBarN, *tLogo, *tTyt[5];
 static const int IKFL = 101;  // ikony flag w RTS_ICO2 (za ikonami mocy)
 static const int IMAP = 164, IKOP = 163;  // miniatury map za 36 obrazkami budynkow, ostatni to kopiec rudy
+// ramka z tekstury gry rozciagana w 9 czesciach: b - ramka zrodla (0..0.5), d - ramka na ekranie
 static int bic(int f, int b, int var = 0) {
     if (b == FLA) return IKFL+f;
     if (b == SUP) return IKOP;
@@ -421,7 +418,6 @@ static int bic(int f, int b, int var = 0) {
     return 128+f*9+k;
 }
 
-// ramka z tekstury gry rozciagana w 9 czesciach: b - ramka zrodla (0..0.5), d - ramka na ekranie
 static int uic(int f, int t) {
     return t == SZKIEL ? 87 : t == ZOMBI ? 88 : t == WAZ ? 106 : t == KRWIO ? 107 : dziki(t) ? 80+t-WILK : t == DEMON
         ? 27 : t == KATA ? 192+std::min(f, 2) : t == TROLL ? 195 : t == ELITA ? 196 : t == GOBL ? 208 : t == ORKN
@@ -450,8 +446,8 @@ static void board(float x, float y, float w, float h) {
     nine(tBack, x, y, w, h, .105f, 26*K);
 }
 
-static void*tGlow, *tStart, *tMask, *tPos;
-// pozycja menu jak w Gothicu: sam napis, a pod wskazanym poswiata
+static void*tGlow, *tStart, *tMask, *tPos;  // pozycja menu jak w Gothicu: sam napis, a pod wskazanym poswiata
+// ozdobny naglowek: napis miedzy cienkimi kreskami
 static bool button(float x, float y, float w, float h, const char*t, bool on = 0) {
     bool o = over(x, y, w, h);
     float e = h*.62f;
@@ -472,7 +468,6 @@ static bool button(float x, float y, float w, float h, const char*t, bool on = 0
     return click(x, y, w, h);
 }
 
-// ozdobny naglowek: napis miedzy cienkimi kreskami
 static bool pozycja(float cx, float y, const char*t, float z, int id = 0) {
     static int ost = 0;
     float w = std::max(tw(t, z)+120*K, 300*K), h = z*1.5f;
@@ -541,7 +536,7 @@ static void minimap(float x, float y, float s) {
                 bool kon = X >= x0+w;
                 float m = (X+h/2-s/2)/k, v = (s-yy)/k;
                 V mp{(v+m)/2, (v-m)/2};
-                int f = kon ? -2 : cfgSpec ? 2 : W.fogAt(mp);
+                int f = kon ? -2 : cfgSpec || powM ? 2 : W.fogAt(mp);
                 if (f>0) {
                     int t = W.terP(mp);
                     if (t == 1 || t == 4) f += t == 1 ? 2 : 8;
@@ -578,6 +573,13 @@ static void minimap(float x, float y, float s) {
         }
     for (auto&u : W.U)
         if (u.on && widU(u)) P(u.p, 3*K, PC[u.own]);
+    for (auto&z : znV) {
+        V2 q = MP(z.p);
+        float r = (8+14*(z.t-floorf(z.t)))*K;
+        unsigned c = z.typ == net::W_ATAK ? 0xFFFF5038 : 0xFF60B8FF;
+        rect(q.x-4*K, q.y-4*K, 8*K, 8*K, c);
+        frame(q.x-r, q.y-r, 2*r, 2*r, c, 2*K);
+    }
     V a = plaski(0, 0), b = plaski(int(VW-PW()), 0), c = plaski(int(VW-PW()), VH), d = plaski(0, VH);
     auto cl = [&](V p) {V2 q = MP(p); return V2{std::max(x, std::min(x+s, q.x)), std::max(y, std::min(y+s, q.y))};};
     V2 q[4] = {cl(a), cl(b), cl(c), cl(d)};
@@ -585,11 +587,15 @@ static void minimap(float x, float y, float s) {
     float mu = (mx-x-s/2)/k, mv = (y+s-my)/k;
     V p{(mv+mu)/2, (mv-mu)/2};
     if (over(x, y, s, s) && mode == 1 && p.x >= 0 && p.z >= 0 && p.x <= W.S && p.z <= W.S) {
-        if (lb && !drag) {
+        bool alt = keyD[VK_MENU] && S.mecz;
+        if (alt) {
+            if (lb && !plb) sygnal(p, net::W_ATAK);
+            if (rb && !prb) sygnal(p, net::W_OBRONA);
+        } else if (lb && !drag) {
             SCX = p.x;
             SCZ = p.z;
         }
-        if (rb && !prb) {
+        if (rb && !prb && !alt) {
             std::vector<int>v;
             for (int r : sel)
                 if (W.gu(r) && W.gu(r)->own == me) v.push_back(r);

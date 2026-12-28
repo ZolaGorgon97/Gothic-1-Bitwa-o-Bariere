@@ -2,10 +2,10 @@
 // Animacje i komunikaty
 // Strzelanie i czary z animacji Gothica, komunikaty na ekranie.
 // ==========================================================================
-
 // strzal z animacji Gothica: przymierzenie, wypuszczenie strzaly, siegniecie po nastepna i naciagniecie, celowanie
 struct Strz{int f = 0, gen = -1; float t = 0;};
 static Strz stz[4100];
+// czar z animacji Gothica: skupianie mocy w dloniach, wyrzut, opuszczenie rak; leczenie osobnym gestem
 static void celuj(void*n, const char*p, float y) {
     char b[32];
     sprintf(b, "S_%sAIM", p);
@@ -15,7 +15,6 @@ static void celuj(void*n, const char*p, float y) {
     if (id >= 0) T_<>(0x565330, model(n), id, .5f, y);
 }
 
-// czar z animacji Gothica: skupianie mocy w dloniach, wyrzut, opuszczenie rak; leczenie osobnym gestem
 static void strzal(void*n, int pre, Strz&s, bool nowy, float dt, float y = .5f) {
     if (!model(n)) return;
     const char*p = PRE[pre];

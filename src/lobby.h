@@ -1,6 +1,7 @@
 // lobby: wspolny ekran dla gry z komputerem i gry sieciowej
 static std::string mpAdr;
 static bool mpWcz = 0;
+// wybor z trzech: rzad przyciskow
 static const char*powodT(int p) {
     static const char*T[] = {"", "Inna wersja moda: zainstalujcie tę samą", "W tej grze nie ma wolnego miejsca",
         "Ten mecz już trwa", "Brak połączenia. Sprawdź adres i zaporę Windows.",
@@ -9,7 +10,6 @@ static const char*powodT(int p) {
     return T[p >= 0 && p<9 ? p : 0];
 }
 
-// wybor z trzech: rzad przyciskow
 static void sekcja(float x, float y, float w, float h, const char*t) {
     rect(x, y, w, h, 0x90000000);
     frame(x, y, w, h, 0x70A08858, 1.5f*K);
@@ -19,6 +19,7 @@ static void sekcja(float x, float y, float w, float h, const char*t) {
     text(x+18*K+l/2, y-11*K, t, z, 0xFFE8C890, 1);
 }
 
+// zakladanie gry i dolaczanie po adresie
 static bool wyborR(float x, float y, float w, const char*const*t, int n, int&v, bool ed) {
     float b = (w-(n-1)*8*K)/n;
     bool zm = 0;
@@ -27,8 +28,11 @@ static bool wyborR(float x, float y, float w, const char*const*t, int n, int&v, 
     return zm;
 }
 
-// zakladanie gry i dolaczanie po adresie
 static void lobby(bool siec) {
+    if (siec && S.zZap) {
+        lobbyZapisu();
+        return;
+    }
     float K0 = K;
     K *= std::min(1.f, VW/(1440*K));
     struct KP{float v; ~KP() {K = v;}}kp{K0};
@@ -66,9 +70,8 @@ static void lobby(bool siec) {
     int diff = gosc ? S.lb.diff : diffSel, tempo = gosc ? S.lb.tempo : tempoSel;
     float cx = VW*.5f, w = 1360*K, h = 806*K, x = cx-w/2, y = VH*.5f-h/2+16*K;
     board(x, y, w, h);
-    maska(cx, y-44*K, 150*K);
-    // --- lewa strona: mapa i zasady
-    naglowek(cx, y+30*K, w-120*K, siec ? "Multiplayer" : "Singleplayer", 38*K, 0xFFFFE0A0);
+    maska(cx, y-44*K, 150*K);  // --- lewa strona: mapa i zasady
+    naglowek(cx, y+30*K, w-120*K, siec ? "Multiplayer" : "Potyczka", 38*K, 0xFFFFE0A0);
     float lx = x+44*K, lw = 500*K, ly = y+104*K;
     sekcja(lx, ly, lw, 392*K, "Mapa");
     {
@@ -114,8 +117,8 @@ static void lobby(bool siec) {
     float pw = (lw-20*K)/2;
     sekcja(lx, ly, pw, 74*K, "Poziom trudności");
     sekcja(lx+pw+20*K, ly, pw, 74*K, "Tempo gry");
-    if (button(lx+14*K, ly+20*K, pw-28*K, 44*K, D[diff]) && ed) diffSel = (diffSel+1)%3;
     // --- prawa strona: gracze i frakcja
+    if (button(lx+14*K, ly+20*K, pw-28*K, 44*K, D[diff]) && ed) diffSel = (diffSel+1)%3;
     if (button(lx+pw+34*K, ly+20*K, pw-28*K, 44*K, TT[tempo]) && ed) tempoSel = (tempoSel+1)%3;
     float rx = lx+lw+28*K, rw = x+w-44*K-rx, ry = y+104*K;
     bool jedna = 0;
@@ -226,7 +229,7 @@ static void lobby(bool siec) {
             return;
         }
         if (!gosc) {
-            if (mozna && (pozycja(cx+330*K, dy-4*K, "Rozpocznij", 36*K, 6) || hit(VK_RETURN))) {
+            if (mozna && (pozycja(cx+330*K, dy-4*K, "Rozpocznij", 36*K, 6))) {
                 mpWyslij();
                 S.start(GetTickCount()|1);
                 return;
@@ -296,7 +299,12 @@ static void mpMenu() {
     sekcja(lx, ly, lw, 120*K, "Załóż grę");
     text(lx+20*K, ly+26*K, "Znajomy dołączy, wpisując Twój adres IP.",
         mies("Znajomy dołączy, wpisując Twój adres IP.", 20*K, lw-40*K), 0xFFC8B890);
-    if (button(lx+lw/2-140*K, ly+60*K, 280*K, 48*K, "Załóż grę")) {
+    if (button(lx+lw/2+10*K, ly+60*K, 280*K, 48*K, "Wczytaj mecz z zapisu")) {
+        menuT = 8;
+        otworzPliki(2);
+        return;
+    }
+    if (button(lx+lw/2-290*K, ly+60*K, 280*K, 48*K, "Załóż grę")) {
         if (trybSel == 2) trybSel = 0;
         if (S.zaloz()) {
             mpWyslij();

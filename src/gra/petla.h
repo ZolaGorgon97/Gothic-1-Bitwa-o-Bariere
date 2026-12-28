@@ -2,7 +2,6 @@
 // Pętla gry, sieć i sceny próbne
 // Krok gry w każdej klatce, łączność i sceny do testów.
 // ==========================================================================
-
 // siec: lacznosc w kazdej klatce, start meczu, a po zerwaniu polaczenia gra trwa dalej z komputerem
 static int siecBlad(int t) {
     if (t == net::R_STAW) say("Tu nie można budować", 0xFFFF8070);
@@ -11,20 +10,37 @@ static int siecBlad(int t) {
 }
 
 static void samDalej() {
+    PRZ = S.prz;
+    PRZ.siec = 0;
+    zapS = 0;
     for (int i = 0; i<W.np; i++)
-        if (i != me) W.pl[i].human = 0, W.recount(i);
+        if (i != me && W.pl[i].human) {
+            net::Roz r;
+            r.typ = net::R_ODSZEDL;
+            PRZ.zapisz(i, r);
+            net::wykonaj(W, i, r);
+        }
 }
 
 static void siecKrok(float dt) {
     S.blad = siecBlad;
+    S.zapisuj = zapiszMecz;
+    probyOkien();
+    S.znajdz = szukajZapisu;
+    if (TST) {
+        static int o = -1;
+        int q = S.rola*1000+S.laczy*100+(int)S.kl.size()*10+S.powod;
+        if (q != o) lg("siec: stan %d", o = q);
+    }
+    wiadomosci(dt);
     if (S.rola == net::NIC && menuT == 5 && mode == 0) menuT = 4;
     if (S.rola == net::NIC) return;
     bool gral = S.mecz;
     if (TST && cfgWalka == 61 && !S.mecz && mode == 0 && S.ludzi()>1) {
         static float t = 0;
         if ((t += dt)>6) {
-            mpWyslij();
-            S.start(12345);
+            if (!S.zZap) mpWyslij();
+            if (!S.zZap || S.zapisGotowy()) S.start(12345);
         }
     }
     if (TST && (cfgWalka == 61 || cfgWalka == 62) && S.mecz && mode == 1) {
@@ -40,6 +56,10 @@ static void siecKrok(float dt) {
         if (t <= 0 && !getenv("WYGR")) {
             t = 1.1f;
             e++;
+            if (e == 4) S.powiedz(net::W_CZAT, S.slot ? "Cześć, zaraz przyślę wojsko" : "Hej, budujemy koszary?");
+            if (e == 6) S.powiedz(net::W_SOJ, "To widzi tylko sojusznik");
+            if (e == 8) sygnal({W.pl[me].start.x*.75f+W.S*.125f, W.pl[me].start.z*.75f+W.S*.125f}, S.slot ? net::W_ATAK : net::W_OBRONA);
+            if (e == 14 && !S.slot) zlecA(net::R_ZAPIS);
             static const int BU[6] = {KOP, DOM, LES, KOS, DOM, MAG};
             int g = W.gotowa(me);
             if (g >= 0) {
@@ -66,7 +86,9 @@ static void siecKrok(float dt) {
     if (S.nowyStart) {
         S.nowyStart = 0;
         startGame(1);
-        say(S.rola == net::GOSPODARZ ? "Mecz się zaczyna" : "Mecz się zaczyna");
+        if (S.mecz && S.zZap) widokO(S.zp.widok);
+        say("Mecz się zaczyna");
+        say("Enter: czat, Alt + klik: sygnał dla sojuszników", 0xFF90D0FF);
         return;
     }
     for (int i : S.odeszli) {
@@ -631,16 +653,29 @@ static void frameStep() {
     }
     siecKrok(dt);
     if (mode == 1 || (mode == 2 && S.mecz)) {
-        float r = stopP || S.mecz ? 0 : dt*cfgSpeed*TV[tempoSel];
-        while (r>0) {
-            float s = std::min(r, .05f);
-            W.tick(s);
-            r -= s;
+        // stale kroki, takie same jak w sieci: dzieki nim powtorka policzy dokladnie ten sam mecz
+        bool kon = 0;
+        if (!stopP && !S.mecz) {
+            net::Rowno rowne;
+            DWORD t0 = GetTickCount();
+            zapS += dt*cfgSpeed*(powt ? TV[PRZ.tempo]*powS : TV[tempoSel]);
+            while (zapS >= net::DT && !kon && (powt || !W.over)) {
+                zapS -= net::DT;
+                if (powt) kon = !krokPowtorki();
+                else {
+                    net::krokSwiata(W, PRZ);
+                    if (PRZ.krok%net::Sesja::AUTOZ == 0) zapiszMecz(1);
+                }
+                if (GetTickCount()-t0>60) zapS = std::min(zapS, net::DT);  // komputer nie nadaza: gra zwalnia
+            }
+            if (powt && powS>4 && W.E.size()>200) W.E.resize(200);
         }
         events();
         sel.erase(std::remove_if(sel.begin(), sel.end(), [](int r) {return !W.gu(r) && !W.gb(r);}), sel.end());
         statProbka(0);
-        if (W.over || (!W.pl[me].alive && !cfgSpec)) {
+        if (powt ? kon : W.over || (!W.pl[me].alive && !cfgSpec)) {
+            zapiszPowtorke();
+            kampKoniec(W.winner >= 0 && !W.wr(W.winner, me) && W.pl[me].alive);
             mode = 3;
             statProbka(1);
         }

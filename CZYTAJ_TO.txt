@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 4.2
+Wersja 4.3
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
@@ -34,8 +34,46 @@ Obrona                   grasz sam przeciw 16 falom stworów, po dwie fale każd
                          ścierwojady, gobliny, zębacze, pełzacze, pełzacze wojownicy, brzytwy i nieumarli
                          orkowie. Ostatnią falę prowadzi Śniący. Pierwsza przychodzi po 150 sekundach.
 
+KAMPANIA
+Prowadzisz wyprawę przez Kolonię: od placu wymiany do Miasta Orków. Na mapie z gry wybierasz drogę
+spośród 19 miejsc. Każde to osobny mecz z podanym wrogiem, siłą i nagrodą.
+- Przed walką wybierasz jeden z trzech bonusów. Działa do końca wyprawy, a bonusy się sumują.
+- Za wygraną dostajesz rudę. W oknie "Ulepszenia" kupujesz za nią stałe ulepszenia, które zostają
+  też na następne wyprawy.
+- Jedną walkę możesz przegrać i powtórzyć. Druga porażka kończy wyprawę, chyba że masz ulepszenie
+  "Medycy" albo bonus "Druga szansa".
+- Im dalej i im więcej ukończonych wypraw, tym silniejsi wrogowie i większe nagrody.
+
+SAMOUCZEK
+Wybierz "Samouczek" w menu głównym. Trzynaście krótkich kroków uczy budowania, walki, grup,
+bohaterów i mocy. Każdy krok możesz pominąć.
+
+ZAPIS I WCZYTANIE MECZU
+- Zapis: Esc, a potem "Zapisz mecz". Gra zapisuje też sama co 5 min.
+- Wczytanie: "Wczytaj mecz" w menu głównym albo w menu pauzy.
+- W grze sieciowej zapis powstaje u wszystkich. Aby wrócić do meczu, zakładający klika w lobby
+  "Wczytaj mecz z zapisu", a pozostali dołączają jak zwykle. Za nieobecnych gra komputer.
+- Zapisy z innej wersji moda się nie wczytają.
+
+POWTÓRKI
+Każdy mecz dłuższy niż minuta zapisuje się sam. W menu "Powtórki" możesz go obejrzeć w tempie od 1x
+do 8x, wyłączyć mgłę i oglądać oczami dowolnego gracza.
+
+CZAT I SYGNAŁY
+W grze sieciowej Enter otwiera czat, a Tab przełącza między wszystkimi a sojusznikami. Alt + lewy
+przycisk stawia sojusznikom znak "Atak", a Alt + prawy przycisk "Obrona". T przenosi kamerę do
+ostatniego znaku.
+
+POZIOMY BOHATERÓW I ODDZIAŁÓW
+- Bohaterowie zdobywają doświadczenie za pokonanych wrogów, do 10. poziomu. Każdy poziom daje +10%
+  obrażeń i zdrowia.
+- Od 2. poziomu bohater ma zdolność pod R. Na 5. poziomie jego ataki rażą obszar i dostaje drugą,
+  potężną zdolność pod Y.
+- Oddziały mają 5 poziomów, każdy daje +8% obrażeń i zdrowia.
+- Poziom widać przy jednostce i w panelu po prawej.
+
 SOJUSZE
-Na mapach dla co najmniej 3 graczy możesz przed meczem ustalić drużyny. W menu "Singleplayer" kliknij pole z numerem
+Na mapach dla co najmniej 3 graczy możesz przed meczem ustalić drużyny. W menu "Potyczka" kliknij pole z numerem
 przy sobie i przy komputerach: ten sam numer oznacza sojusz, a kreska samodzielną grę. Sojusznicy nie walczą
 ze sobą, widzą to samo na mapie, leczą się i bronią nawzajem, a wygrywają razem. Surowce i budowanie mają osobno.
 Gdy stracisz ostatnią twierdzę, przegrywasz, nawet jeśli sojusznik jeszcze walczy.
@@ -77,7 +115,8 @@ WALKA
 - Oddziały w zwarciu napierają na siebie, a silniejszy spycha słabszy do tyłu.
 - Śniący na przemian przejmuje wojsko i ciska głową burzę ognia. Moc Deszcz ognia obejmuje trzy razy większy obszar.
 - Wojownika otoczonego przez trzech wrogów nie da się zepchnąć.
-- Wybuchy z Gothica pokazują zasięg ataku obszarowego. Kółko pod jednostką ma kolor jej gracza.
+- Wybuchy z Gothica pokazują zasięg ataku obszarowego.
+- Każdy strzelec w oddziale celuje w innego wroga; dzielą się celem, gdy wrogów jest za mało. Kółko pod jednostką ma kolor jej gracza.
 
 MIESZKAŃCY I STRAŻNICY
 Wokół każdego domu, chaty i jurty kręci się od 3 do 6 wojowników. Bronią okolicy, ale nie można im wydawać
@@ -193,7 +232,7 @@ Edytor działa na komputerze, na którym mod jest budowany z kodu. Samej paczce 
 3. Zajrzyj na listę "Sprawdzenie" i popraw uwagi.
 4. Kliknij "Zbuduj mapę". Gra zamknie się na około pół minuty i włączy się sama.
 Mapa może być mała, średnia, duża albo ogromna i mieć od 2 do 8 baz. Prawy przycisk usuwa obiekty, a Ctrl+Z cofa zmianę.
-Mapa pojawi się w menu "Singleplayer". W grze mieszczą się najwyżej 3 własne mapy.
+Mapa pojawi się w menu "Potyczka". W grze mieszczą się najwyżej 3 własne mapy.
 
 BUDYNKI
 Kliknięcie budynku otwiera jego zakładkę: koszary - Wojsko, wieża magów - Magia,
@@ -263,7 +302,7 @@ ZASADY
 - Drogi łączą kwatery ze środkiem mapy i ze złożami. Są ozdobą, nie przyspieszają marszu.
 - Drzewo ma 150 drewna. Wyczerpane przewraca się i zwalnia miejsce pod budowę.
   Drzewa niszczy też magia.
-- W menu "Singleplayer" wybierasz mapę (dla 2 do 8 graczy), frakcję, wrogów, trudność i tempo gry.
+- W menu "Potyczka" wybierasz mapę (dla 2 do 8 graczy), frakcję, wrogów, trudność i tempo gry.
 
 OBRAZ
 "Wielkość panelu" w Opcjach zmienia rozmiar panelu z budynkami i ikon.

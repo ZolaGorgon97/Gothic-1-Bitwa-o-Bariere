@@ -2,7 +2,9 @@
 import zenkit,re
 from zenkit.daedalus.base import DaedalusInstance as DI, DaedalusInstanceType as DT
 D='D:/Steam/steamapps/common/Gothic/_work/DATA/scripts/_compiled/GOTHIC.DAT'
-S=open('E:/Claude/gothic-rts/src/plugin.cpp',encoding='utf8').read()
+import glob
+S=''.join(open(f,encoding='utf-8').read() for f in ['E:/Claude/gothic-rts/src/plugin.cpp']+sorted(glob.glob('E:/Claude/gothic-rts/src/gra/*.h')))
+S=re.sub(r'\s*([{},;=])\s*',r'\1',S) # tabele jednostek sa w src/gra, zapis ze spacjami
 i=S.index('static const ND NI'); _f=lambda a:re.findall(r'\{"(\w+)",\d,(?:"(\w+)"|0)\}',S[a:S.index('};',a)]); L=_f(i)[:36]+_f(S.index('ND NH[')) # 4x9 jednostek, potem bohaterowie
 JED=[L[k*9:k*9+9] for k in range(4)]; BOH=L[36:44]
 DZIKIE='WOLF SCAVENGER MOLERAT WARAN SNAPPER LURKER SHADOWBEAST'.split(); NIEUM=['SKELETON','ZOMBIE']; NOWE='TROLL SLEEPER GUR_1200_YBERION KDW_600_SATURAS SLD_700_LEE TPL_1402_GORNATOTH TPL_1439_GORNADRAK GREENGOBBOCLUB UNDEADORCWARRIOR MINECRAWLER MINECRAWLERWARRIOR RAZOR'.split(); WODNE=['SWAMPSHARK','BLOODFLY']

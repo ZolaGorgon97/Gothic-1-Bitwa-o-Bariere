@@ -2,9 +2,9 @@
 // Mgła, ziemia frakcji i teren pod budynkami
 // Podesty, wyrównanie terenu i ustawienia przed meczem.
 // ==========================================================================
-
-static float FV[MAXG][MAXG], FC[MAXG][MAXG];
 // budynek na pochylosci stoi na ziemnym podescie rownym najwyzszemu miejscu pod nim
+static float FV[MAXG][MAXG], FC[MAXG][MAXG];
+// ziemia frakcji to plaska plansza: na nierownym gruncie mniejsza i podniesiona ponad najwyzszy punkt, razem z
 static void fogKrok(float dt) {
     static float t = 0;
     t -= dt;
@@ -30,8 +30,8 @@ static void fogKrok(float dt) {
         for (int x = 0; x<W.G; x++) FV[z][x] += (FC[z][x]-FV[z][x])*k;
 }
 
-// ziemia frakcji to plaska plansza: na nierownym gruncie mniejsza i podniesiona ponad najwyzszy punkt, razem z
 // twierdza
+// Wyrownanie terenu pod budynkiem: wezly siatki swiata (co 400) schodza sie plynnie do jednej wysokosci, trawa zostaje
 static float grunt(V p, float R) {
     float m = 0;
     for (float z = -R; z <= R; z += 100)
@@ -40,7 +40,6 @@ static float grunt(V p, float R) {
     return m;
 }
 
-// Wyrownanie terenu pod budynkiem: wezly siatki swiata (co 400) schodza sie plynnie do jednej wysokosci, trawa zostaje
 static float gndSc(V p) {
     for (float q : {1.f, .8f, .65f})
         if (grunt(p, 2730.f*q) <= 30) return q;

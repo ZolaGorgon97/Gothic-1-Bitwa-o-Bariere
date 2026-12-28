@@ -2,26 +2,55 @@
 // Start meczu
 // Sprzątanie po poprzednim meczu i ustawienie wszystkiego na mapie.
 // ==========================================================================
-
-static void startGame(bool siec = 0) {
-    if (!siec && jednaDruzyna()) return;
+static void scenaStart(bool nowy);
+static std::string przN;  // plik powtorki tego meczu
+// widok meczu: nowego, wczytanego z zapisu albo powtorki
+static void startGame(bool siec = 0, bool nauka = 0, const net::Przebieg*got = 0) {
+    if (!siec && !nauka && !got && jednaDruzyna()) return;
+    zapiszPowtorke();
     clearScene();
     if (TST && (cfgWalka == 51 || cfgWalka == 50))
         for (int i = 0; i<GRM; i++) teamSel[i] = 1+i/2;
-    for (int i = 0; i<GRM; i++)
-        W.tm[i] = trybSel != 2 && i<MP[mapSel] && teamSel[i]<druzyn(MP[mapSel]) ? teamSel[i] : 0;
-    W.tryb = trybSel;
-    W.ludzie = 0;
-    stNowy = 1;
-    int f[GRM] = {facSel};
-    for (int i = 1; i<GRM; i++) f[i] = enemySel[i-1];
     me = 0;
+    powt = powM = 0;
+    zapS = 0;
     if (siec) {
-        S.swiat(W);
+        if (!S.swiat(W)) {
+            mode = 0;
+            menuT = 4;
+            return;
+        }
         me = S.slot;
         if (TST) wygrTest(W);
-    } else W.init(mapSel, f, cfgSpec ? -1 : 0, GetTickCount()|1, diffSel);
-    for (int i = 0; i<GRM; i++) kolG[i] = siec ? S.lb.s[i].kol : kolSel[i], PC[i] = PAL[kolG[i]];
+    } else if (got) {
+        PRZ = *got;
+        net::swiatOd(W, PRZ);
+    } else {
+        net::Przebieg p;
+        p.mapa = net::mapaH(mapSel);
+        p.seed = GetTickCount()|1;
+        p.tryb = trybSel;
+        p.diff = diffSel;
+        p.tempo = tempoSel;
+        p.ludzie = !cfgSpec;
+        p.nauka = nauka;
+        for (int i = 0; i<GRM; i++) {
+            p.fac[i] = nauka ? i%4 : i ? enemySel[i-1] : facSel;
+            p.team[i] = !nauka && i<MP[mapSel] && teamSel[i]<druzyn(MP[mapSel]) ? teamSel[i] : 0;
+            p.kol[i] = kolSel[i];
+        }
+        PRZ = p;
+        net::swiatOd(W, PRZ);
+    }
+    scenaStart(!(siec && S.zZap));
+}
+
+static void scenaStart(bool nowy) {
+    stNowy = 1;
+    przN = "";
+    zdS = -1;
+    znV.clear();
+    for (int i = 0; i<GRM; i++) kolG[i] = prz().kol[i]%net::NKOL, PC[i] = PAL[kolG[i]];
     SCX = W.pl[me].start.x;
     SCZ = W.pl[me].start.z;
     zoom = 2600;
@@ -65,6 +94,13 @@ static void startGame(bool siec = 0) {
             gnd.push_back(vob("RTS_GROBLA.3DS", OX()+g.x, -wys(OX()+g.x, g.z), g.z, atan2f(g.x-c.x, g.z-c.z)));
     }
     for (auto&o : W.O) ov.push_back(vob("RTS_ORE.3DS", OX()+o.p.x, -5, o.p.z, o.p.x));
+    if (!nowy) {
+        fogKrok(9);
+        mode = 1;
+        tab = 0;
+        placing = 0;
+        return;
+    }
     if (cfgWalka == 9) {
         Player&p = W.pl[0];
         p.bJob = LES;
@@ -473,6 +509,7 @@ static void startGame(bool siec = 0) {
     mode = 1;
     tab = 0;
     placing = 0;
+    if (W.nauka) return;
     say(W.tryb == 2 ? "Obroń się przed szesnastoma falami stworów!" : W.tryb
         ? "Zdobądź Wieżę Xardasa i utrzymaj ją przez 8 minut!" : "Zniszcz wszystkie kwatery główne wroga!");
     if (!cfgSpec) say("Kopacze sami wydobywają rudę. Drewno zbierają leśnicy z chaty leśniczego", 0xFFFFE070);
