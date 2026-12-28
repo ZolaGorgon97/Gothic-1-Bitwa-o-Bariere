@@ -10,13 +10,13 @@ Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych 
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
-**[Zobacz na YouTube, co nowego w wersji 4.2](https://youtu.be/SwIQYGADgIs)** (72 sekundy, po angielsku)
+**[Zobacz na YouTube, co nowego w wersji 4.5](https://youtu.be/MCSaOEln3p8)** (62 sekundy, po angielsku)
 
-[![Nowości wersji 4.2](zrzuty/film42.jpg)](https://youtu.be/SwIQYGADgIs)
+[![Nowości wersji 4.5](zrzuty/film45.jpg)](https://youtu.be/MCSaOEln3p8)
 
 **[Jak grać na multi przez Radmin VPN](https://youtu.be/etsJP4EvXdA)** (poradnik wideo, 75 sekund, po angielsku)
 
-[Co było nowego w wersji 4.0](https://youtu.be/uT4UxxdzKA8) (67 sekund)
+Starsze filmy: [wersja 4.2](https://youtu.be/SwIQYGADgIs) (72 sekundy, po angielsku) · [wersja 4.0](https://youtu.be/uT4UxxdzKA8) (67 sekund)
 
 **[Instalacja](#instalacja)** · **[Instrukcja gry](INSTRUKCJA.md)** · **[Lista zmian](../../releases)**
 
