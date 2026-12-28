@@ -1888,7 +1888,7 @@ struct World {
             if (t == GOLEM && !rodzG(U[u].wz)) U[u].hp = U[u].maxhp = U[u].maxhp*7/5;
             if (!k) {
                 f = u;
-                if (n>1 && t != GOLEM) dowodca(u), U[u].tren = t == BEAST;
+                if (n>1 && t != GOLEM) dowodca(u);
             }
         }
         return f;
@@ -1898,7 +1898,7 @@ struct World {
         u.dow = 1;
         u.hp += u.maxhp;
         u.maxhp *= 2;
-        if (u.own<0 || u.own >= np || u.type<INF || u.type>MAGE) return;
+        if (u.own<0 || u.own >= np || u.type<INF || u.type>MAGE || u.type == BEAST) return;  // stado prowadzi najwieksze zwierze, nie czlowiek
         int f = pl[u.own].fac;
         for (int k = 0; k<4 && DW[f][u.type-1][k].n; k++) {
             int id = 1+f*24+(u.type-1)*4+k;
@@ -2082,9 +2082,12 @@ struct World {
         return u.own >= 0 && u.own<np && pl[u.own].fac == 2 && u.type != WORK && u.zycie <= 0
             ? u.maxhp*BARP*pl[u.own].ulv : 0;
     }  // kto na kogo jest dobry: mnoznik obrazen (o: wlasciciel atakujacego)
+    static constexpr float ELK = 1.5f;
     float kontra(int t, int o, int c, bool bud) {
         bool he = !bud && c >= HERO0;
-        if (t == ELITA) return 1.4f;
+        // elity (magnaci i ich odpowiednicy oraz elitarna straz) sa dobre na wszystko oprocz bohaterow
+        if (t == ELITA) return he ? 1.f : ELK;
+        if (t == LORD) return he ? 1.f : !bud && (c == MAGE || c == GOLEM) ? 2.2f : bud ? 1.3f : ELK;
         if (t == HERO0) {
             bool ur = upMa(o, UP_URI);
             return he ? (ur ? 4.f : 2.5f) : ur ? 1.6f : 1;
@@ -2096,7 +2099,6 @@ struct World {
         if (t == BEAST) return c == ARCH ? 2.f : 1;
         if (t == ARCH) return c == GUARD ? 2.f : 1;
         if (t == GUARD) return c == INF ? 2.f : 1;
-        if (t == LORD) return c == MAGE || c == GOLEM ? 2.2f : 1;
         return 1;
     }  // promien ataku obszarowego; reszta celow dostaje polowe obrazen
     float obszar(int t, int o) {

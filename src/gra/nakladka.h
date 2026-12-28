@@ -78,7 +78,7 @@ static void overlay() {
             q.o += u.aO;
             if (u.dow || !q.d) {
                 float a2 = a, b2 = b;
-                proj(ox+u.p.x, u.dow ? 590.f : 300.f, u.p.z, a2, b2);
+                proj(ox+u.p.x, u.dow && u.type != BEAST ? 590.f : 300.f, u.p.z, a2, b2);
                 q.x = a2;
                 q.y = b2;
                 q.d = u.dow;

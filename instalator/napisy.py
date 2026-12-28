@@ -31,6 +31,9 @@ N=[
  ('ikony budynków i map', 'building and map icons', 'Symbole für Gebäude und Karten', 'значки зданий и карт', 'значки будівель і карт'),
  ('portrety', 'portraits', 'Porträts', 'портреты', 'портрети'),
  ('chodzący Śniący', 'the walking Sleeper', 'der laufende Schläfer', 'идущий Спящий', 'Сплячий, що ходить'),
+ ('przewodnicy stad', 'pack leaders', 'Rudelführer', 'вожаки стай', 'ватажки зграй'),
+ ('tło menu', 'menu background', 'Menühintergrund', 'фон меню', 'тло меню'),
+ ('ekran ładowania', 'loading screen', 'Ladebildschirm', 'экран загрузки', 'екран завантаження'),
  ('archiwum moda', 'mod archive', 'Archiv der Mod', 'архив мода', 'архів мода'),
 ]
 try: J=int(os.environ.get('BOB_JEZ','0'))

@@ -225,7 +225,7 @@ static void panel() {
         if (auto*q = W.gb(sel[0]))
             if (q->own == me) wy = sel[0]&0xFFF;  // zaznaczony wlasny budynek pracuje na wlasnej kolejce
     static const char*OU[] = {0, "Dobrzy na wilki i bestie", "Dobrzy na wojowników", "Dobre na łuczników",
-        "Dobrzy na zwiadowców", "Dobrzy na magów i golemy", "Ranią obszarowo i leczą oddziały",
+        "Dobrzy na zwiadowców", "Dobrzy na wszystko oprócz bohaterów", "Ranią obszarowo i leczą oddziały",
         "Kamienny, ognisty i lodowy: podpalają i spowalniają"};
     bool l, r;
     int n = 0;

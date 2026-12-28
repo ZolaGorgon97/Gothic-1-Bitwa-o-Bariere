@@ -326,7 +326,8 @@ static void opcjeBlok(float x, float&y, float w) {
 }
 
 static void tloMenu(unsigned cien) {
-    float w = std::max((float)VW, VH*4/3.f), h = w*.75f, x = (VW-w)/2, y = -(h-VH)*.38f;
+    // obraz 16:9 z tlo_menu.py zawsze wypelnia ekran, a na wezszym obcinaja sie boki
+    float w = std::max((float)VW, VH*16/9.f), h = w*9/16, x = (VW-w)/2, y = -(h-VH)*.35f;
     rect(0, 0, (float)VW, (float)VH, 0xFF000000);
     tile(tStart, x, y, w, h, 0, 0, 1, 1, 0xFFFFFFFF);
     if (cien) rect(0, 0, (float)VW, (float)VH, cien);

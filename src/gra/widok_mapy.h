@@ -175,15 +175,16 @@ static void syncScene(float dt) {
         }
         upW = zb;
         if (!v.npc && !wid) continue;
-        if (v.npc && v.fores != u.fores) {
+        if (v.npc && (v.fores != u.fores || v.prz != przew(u))) {
             rmVob(v.npc);
             rmVob(v.ban);
             v = UV();
         }
         if (!v.npc) {
             v.fores = u.fores;
+            v.prz = przew(u);
             v.zbr = zb;
-            v.npc = mkNpc(ufac(u), u.fores ? -1 : wygT(u), ox+u.p.x, u.p.z, u.dir, &v.pre, u.kto,
+            v.npc = mkNpc(ufac(u), u.fores ? -1 : wygT(u), ox+u.p.x, u.p.z, u.dir, &v.pre, przew(u) ? -1 : u.kto,
                 u.od || u.type == GOLEM ? u.wz : (int)i*3+u.gen);
             if (v.pre == 6 && ufac(u) == 3) v.pre = 8;
             v.gen = u.gen;
@@ -214,7 +215,7 @@ static void syncScene(float dt) {
             else off[i] = n>off[i] ? std::min(n, off[i]+20) : std::max(n, off[i]-2.5f);
         }  // baner na plecach dowodcy, kolysze sie w marszu
         setPos(v.npc, ox+v.p.x, off[i]-(wid ? 0 : 4000), v.p.z, v.dir);
-        if (u.dow) {
+        if (u.dow && !przew(u)) {
             if (!v.ban) {
                 char b[32];
                 sprintf(b, u.own<GRM ? "RTS_BAN%dK%d.3DS" : "RTS_BAN%d.3DS", ufac(u), u.own<GRM ? kolG[u.own] : 0);

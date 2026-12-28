@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 4.3
+Wersja 4.4
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
@@ -100,7 +100,7 @@ Zwiadowcy                wilki, psy i dzikie stwory
 Wilki i orcze psy        łucznicy
 Łucznicy                 wojownicy (strażnicy)
 Wojownicy (strażnicy)    zwiadowcy
-Magnaci i elity          magowie i golemy
+Magnaci i elity          wszystko oprócz bohaterów, najbardziej magowie i golemy
 Golemy, katapulty, trolle  budynki
 Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
 
@@ -198,6 +198,7 @@ Obóz na Bagnie ma największe oddziały: 22 nowicjuszy, 17 łuczników, 15 stra
 9 mistrzów straży i 9 guru. Pojedynczy wojownik jest za to o 14% słabszy.
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
+Stado wilków prowadzi większy szary wilk, a orkowe psy czarny pies. Nie noszą banera.
 Magowie, guru i szamani sami leczą: każdy co około 8 s najciężej rannego sojusznika w pobliżu.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
 Oddziały Nowego Obozu biją o 47% mocniej, ale mają o 33% mniej zdrowia.

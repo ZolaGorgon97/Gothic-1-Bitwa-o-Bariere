@@ -378,7 +378,7 @@ static const char*const JZ[][5]={
 {"Dobrzy na wojowników","Good against warriors","Gut gegen Krieger","Хороши против воинов","Добрі проти воїнів"},
 {"Dobre na łuczników","Good against archers","Gut gegen Bogenschützen","Хороши против лучников","Добрі проти лучників"},
 {"Dobrzy na zwiadowców","Good against scouts","Gut gegen Späher","Хороши против разведчиков","Добрі проти розвідників"},
-{"Dobrzy na magów i golemy","Good against mages and golems","Gut gegen Magier und Golems","Хороши против магов и големов","Добрі проти магів і големів"},
+{"Dobrzy na wszystko oprócz bohaterów","Good against everything but heroes","Gut gegen alles außer Helden","Хороши против всех, кроме героев","Добрі проти всіх, крім героїв"},
 {"Ranią obszarowo i leczą oddziały","Area damage, heal squads","Flächenschaden, heilen Trupps","Бьют по площади и лечат отряды","Б'ють по площі й лікують загони"},
 {"Kamienny, ognisty i lodowy: podpalają i spowalniają","Stone, fire and ice: they burn and slow","Stein, Feuer und Eis: verbrennen und verlangsamen","Каменный, огненный, ледяной: жгут и замедляют","Кам'яний, вогняний, крижаний: палять і сповільнюють"},
 {"Wymaga ulepszonego kopca rudy","Needs an upgraded ore mound","Benötigt verbesserten Erzhügel","Нужен улучшенный рудный курган","Потрібен покращений рудний курган"},
@@ -761,4 +761,5 @@ static const char*const JZ[][5]={
 {"Przez kilka sekund pali wskazane miejsce","Burns the chosen place for several seconds","Verbrennt den gewählten Ort mehrere Sekunden lang","Несколько секунд сжигает указанное место","Кілька секунд спалює вказане місце"},
 {"Wir ostrzy","Whirl of blades","Klingenwirbel","Вихрь клинков","Вихор клинків"},
 {"Przebudzenie","Awakening","Erwachen","Пробуждение","Пробудження"},
-{"Zima Adanosa","Winter of Adanos","Adanos' Winter","Зима Аданоса","Зима Аданоса"}};
+{"Zima Adanosa","Winter of Adanos","Adanos' Winter","Зима Аданоса","Зима Аданоса"},
+{"Wersja %s","Version %s","Version %s","Версия %s","Версія %s"}};

@@ -128,7 +128,7 @@ starts the match. 2 to 8 people can play; the computer takes empty slots. Defenc
 | **Wolves and orc dogs** | archers |
 | **Archers** | warriors (guards) |
 | **Warriors (guards)** | scouts |
-| **Ore barons and elites** | mages and golems |
+| **Ore barons and elites** | everything but heroes, most of all mages and golems |
 | **Golems, catapults, trolls** | buildings |
 
 Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
@@ -245,6 +245,7 @@ They are free but need time to recharge. If you lose your mage tower, they are l
 
 - Barracks and the mage tower train whole squads. Clicking one soldier selects the entire squad.
 - The leader with the banner has twice the health. When the leader falls, another soldier picks up the banner.
+  Wolf packs are led by a larger grey wolf and orc dogs by a black dog. They carry no banner.
 - Heroes strengthen the troops around them. The auras of several heroes add up.
 - Mages, gurus and shamans heal the wounded on their own. Their spells hit an area but do not hurt their own side.
 - A watchtower shoots at three enemies at once.

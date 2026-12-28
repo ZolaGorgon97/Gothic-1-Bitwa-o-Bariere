@@ -182,11 +182,22 @@ int main() {
         {BEAST, 0, ARCH, INF, 1.6f, "wilk: lucznik/zwiadowca"},
         {ARCH, 0, GUARD, INF, 1.6f, "lucznik: wojownik/zwiadowca"},
         {GUARD, 0, INF, ARCH, 1.6f, "wojownik: zwiadowca/lucznik"},
-        {LORD, 0, MAGE, INF, 1.7f, "elita: mag/zwiadowca"}, {GOMEZ, 0, HERO0, INF, 2.4f, "Gomez: bohater/zwiadowca"},
+        {LORD, 0, MAGE, HERO0, 1.8f, "elita: mag/bohater"},
+        {LORD, 0, INF, HERO0, 1.3f, "elita: zwiadowca/bohater"}, {LORD, 0, GUARD, HERO0, 1.3f, "elita: wojownik/bohater"},
+        {ELITA, 2, BEAST, HERO0, 1.3f, "elitarna straz: wilk/bohater"}, {GOMEZ, 0, HERO0, INF, 2.4f, "Gomez: bohater/zwiadowca"},
         {HERO0, 1, GOMEZ, INF, 2.f, "Bezimienny: bohater/zwiadowca"}};
     for (auto&k : K) {
         int x = cios(k.a, k.f, k.c), y = cios(k.a, k.f, k.d);
         T(x>y*k.m, "%s %d/%d", k.n, x, y);
+    }
+    {
+        start(3, 1);
+        int a = w.oddzial(0, BEAST, srodek()), n = 0, nk = 0;
+        T(a >= 0 && w.U[a].dow && !w.U[a].kto && !w.U[a].tren, "stado prowadzi wilk, nie czlowiek");
+        w.hurt(w.uref(a), 99999, 1, 0);
+        for (auto&u : w.U)
+            if (u.on && u.own == 0 && u.type == BEAST) n += u.dow, nk += u.kto != 0;
+        T(n == 1 && !nk, "po smierci przewodnika prowadzi nastepny: %d", n);
     }
     {
         int m[2];

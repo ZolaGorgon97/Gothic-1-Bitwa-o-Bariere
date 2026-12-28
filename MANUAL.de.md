@@ -133,7 +133,7 @@ Computer. Die Verteidigung gibt es online nicht.
 | **Wölfe und Orkhunde** | Bogenschützen |
 | **Bogenschützen** | Krieger (Gardisten) |
 | **Krieger (Gardisten)** | Späher |
-| **Erzbarone und Eliten** | Magier und Golems |
+| **Erzbarone und Eliten** | alles außer Helden, vor allem Magier und Golems |
 | **Golems, Katapulte, Trolle** | Gebäude |
 
 Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
@@ -252,6 +252,7 @@ Sie sind kostenlos, müssen sich aber aufladen. Verlierst du deinen Magierturm, 
 
 - Kaserne und Magierturm bilden ganze Trupps aus. Ein Klick auf einen Soldaten wählt den ganzen Trupp aus.
 - Der Anführer mit dem Banner hat doppelt so viel Leben. Fällt er, hebt ein anderer Soldat das Banner auf.
+  Wolfsrudel führt ein größerer grauer Wolf, Orkhunde ein schwarzer Hund. Sie tragen kein Banner.
 - Helden stärken die Truppen um sich herum. Die Auren mehrerer Helden addieren sich.
 - Magier, Gurus und Schamanen heilen Verwundete von selbst. Ihre Zauber treffen eine Fläche, verletzen aber keine
   Eigenen.

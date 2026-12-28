@@ -269,6 +269,18 @@ static void scenaStart(bool nowy) {
         for (auto&t : W.T)
             if (dist(t.p, c)<1900) t.wood = 0;
     }
+    if (cfgWalka == 83) {  // proba: stada wilkow i orkowych psow z czarnymi przewodnikami
+        V c = W.freeNear({W.S*.4f, W.S*.4f}, W.pl[0].start);
+        for (auto&t : W.T)
+            if (dist(t.p, c)<2500) t.wood = 0;
+        W.oddzial(0, BEAST, {c.x-450, c.z+200});
+        W.oddzial(1, BEAST, {c.x+450, c.z-200});
+        for (auto&u : W.U)
+            if (u.type == BEAST) u.hp = u.maxhp = 999999, u.sen = 99;
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = 1000;
+    }
     if (cfgWalka == 13) {
         V c = W.pl[0].start;
         int k = 0;
@@ -516,4 +528,5 @@ static void scenaStart(bool nowy) {
     lg("start mapa %d frakcja %d drzewa %zu", mapSel, facSel, W.T.size());
 }
 
-static int wygT(const Unit&u) {return u.tren ? INF : u.type;}  // dowodca bestii to treser
+static int wygT(const Unit&u) {return u.type;}
+static bool przew(const Unit&u) {return u.type == BEAST && u.dow;}  // wiekszy przewodnik stada

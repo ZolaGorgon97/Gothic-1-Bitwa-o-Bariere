@@ -67,12 +67,23 @@ static void menu() {
     }
     if (!menuT) {
         tloMenu(0);
-        float y = VH*.5f-122*K;
-        tile(tTyt[gJez], cx-385*K, y, 770*K, 192.5f*K, 0, 0, 1, 1, 0xFFFFFFFF);
-        y = VH*.5f+(ED ? 50 : 58)*K;
+        // logo i tytul u gory, zeby nie zaslanialy Sniacego
+        const float s = VH/1080.f;
+        // numer wersji z tego samego pliku, ktory czyta aktualizator
+        static std::string wer;
+        if (wer.empty()) {
+            char b[32] = "";
+            GetPrivateProfileStringA("INFO", "Version", "?", b, sizeof b, (SYS+"GothicRTS.ini").c_str());
+            wer = b;
+        }
+        textf(VW-14*s, VH-32*s, 21*s, 0xFFB8AC94, 2, "Wersja %s", wer.c_str());
+        tile(tLogo, cx-330*s, -4*s, 660*s, 165*s, 0, 0, 1, 1, 0xFFFFFFFF);
+        tile(tTyt[gJez], cx-285*s, 104*s, 570*s, 142.5f*s, 0, 0, 1, 1, 0xFFFFFFFF);
+        float y;
+        y = VH*.5f+(ED ? 81 : 86)*K;
         const float mz = (ED ? 30 : 32)*K;
         if (pozycja(cx, y, "Potyczka", mz, 1)) menuT = 2;
-        float od = (ED ? 44 : 48)*K;
+        float od = (ED ? 40 : 45)*K;
         y += od;
         if (pozycja(cx, y, "Kampania", mz, 18)) menuT = 9;
         y += od;

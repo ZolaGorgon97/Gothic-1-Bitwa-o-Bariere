@@ -18,8 +18,8 @@ static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kt
         while (c<16 && OM[fac][type][c]) c++;
         if (c>1 && inst(OM[fac][type][wz%c]) >= 0) d.n = OM[fac][type][wz%c];
     }
-    if (kto && inst(dowI(kto).i) >= 0) d.n = dowI(kto).i;
-    else if (kto) lg("BRAK DOWODCY %s", dowI(kto).i);
+    if (kto>0 && inst(dowI(kto).i) >= 0) d.n = dowI(kto).i;
+    else if (kto>0) lg("BRAK DOWODCY %s", dowI(kto).i);
     int i = inst(d.n);
     if (i<0) {
         lg("BRAK INSTANCJI %s", d.n);
@@ -64,9 +64,13 @@ static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kt
             lg("kilof: %p, w rece %p", it, T_<void*>(0x68F450, n, &r));
         }
     }  // kilof w rece
+    if (kto<0) {  // przewodnik stada: ten sam model z szara (wilk) albo czarna (pies) siercia (wariant V1 tekstury z archiwum moda)
+        ZS b(fac == 3 ? "Dog_Body" : "Wol_Body"), g("");
+        T_<>(0x694EF0, n, &b, 1, 0, &g, 0, 0, -1);
+    }
     if (d.wm) T_<>(0x695A60, n, d.wm);
     {
-        float k = usc(type)*(kto ? 1.1f : type >= HERO0 ? 1 : 1+((wz*37)%11-5)*(type == BEAST || fac == 3 ? .018f
+        float k = usc(type)*(kto<0 ? 1.4f : kto ? 1.1f : type >= HERO0 ? 1 : 1+((wz*37)%11-5)*(type == BEAST || fac == 3 ? .018f
             : .008f));
         V3 q{k, k, k};
         T_<>(0x68B230, n, &q);

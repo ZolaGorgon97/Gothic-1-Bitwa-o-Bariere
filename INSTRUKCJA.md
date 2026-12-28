@@ -130,7 +130,7 @@ ekranu. Pozostali wpisują go w polu "Dołącz do gry". Zakładający wybiera ma
 | **Wilki i orcze psy** | łucznicy |
 | **Łucznicy** | wojownicy (strażnicy) |
 | **Wojownicy (strażnicy)** | zwiadowcy |
-| **Magnaci i elity** | magowie i golemy |
+| **Magnaci i elity** | wszystko oprócz bohaterów, najbardziej magowie i golemy |
 | **Golemy, katapulty, trolle** | budynki |
 
 Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
@@ -246,6 +246,7 @@ Są darmowe, ale się odnawiają. Gdy stracisz wieżę magów, znów są zabloko
 
 - Koszary i wieża magów szkolą całe oddziały. Kliknięcie jednego żołnierza zaznacza cały oddział.
 - Dowódca z banerem ma dwa razy więcej zdrowia. Gdy padnie, baner podnosi inny żołnierz.
+  Stado wilków prowadzi większy szary wilk, a orkowe psy czarny pies. Nie noszą banera.
 - Bohaterowie wzmacniają wojsko wokół siebie. Aury kilku bohaterów się sumują.
 - Magowie, guru i szamani sami leczą rannych. Ich czary rażą obszar, ale nie ranią swoich.
 - Wieża strażnicza strzela do trzech wrogów naraz.

@@ -309,7 +309,7 @@ static void ui() {
                 {&tSlotE, "INV_SLOT_EQUIPPED.TGA"}, {&tBack, "STATUS_BACK.TGA"}, {&tBtn, "MENU_CHOICE_BACK.TGA"},
                 {&tBar, "BAR_BACK.TGA"}, {&tBarH, "BAR_HEALTH.TGA"}, {&tBarM, "BAR_MISC.TGA"},
                 {&tBarN, "BAR_MANA.TGA"}, {&tLogo, "MENU_GOTHIC.TGA"}, {&tGlow, "MENU_BUTTONBACK.TGA"},
-                {&tStart, "STARTSCREEN.TGA"}, {&tMask, "MENU_MASKE.TGA"}, {&tPos, "MENU_SLIDER_POS.TGA"},
+                {&tStart, "RTS_TLO.TGA"}, {&tMask, "MENU_MASKE.TGA"}, {&tPos, "MENU_SLIDER_POS.TGA"},
                 {&tMapa, "MAP_WORLD_ORC.TGA"}, {&tTyt[0], "RTS_TYT0.TGA"}, {&tTyt[1], "RTS_TYT1.TGA"}, {&tTyt[2], "RTS_TYT2.TGA"},
                 {&tTyt[3], "RTS_TYT3.TGA"}, {&tTyt[4], "RTS_TYT4.TGA"}, {&texB[0], "RTS_ICB0.TGA"},
                 {&texB[1], "RTS_ICB1.TGA"}, {&texB[2], "RTS_ICB2.TGA"}};

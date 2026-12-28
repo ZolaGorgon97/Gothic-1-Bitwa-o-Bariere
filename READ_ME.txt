@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 4.3
+Version 4.4
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -109,7 +109,7 @@ Scouts                   wolves, dogs and wild creatures
 Wolves and orc dogs      archers
 Archers                  warriors (guards)
 Warriors (guards)        scouts
-Ore barons and elites    mages and golems
+Ore barons and elites    everything but heroes, most of all mages and golems
 Golems, catapults, trolls  buildings
 Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
 
@@ -208,6 +208,7 @@ The Swamp Camp has the largest squads: 22 novices, 17 archers, 15 templars, 13 w
 9 templar masters and 9 gurus. A single warrior is 14% weaker, though.
 A squad stands and marches in even rows. A leader with the faction banner goes first, has twice
 the health and hits harder. When the leader falls, another soldier picks up the banner.
+Wolf packs are led by a larger grey wolf and orc dogs by a black dog. They carry no banner.
 Mages, gurus and shamans heal on their own: about every 8 s each heals the most badly wounded
 ally nearby.
 Near buildings and trees a squad looks for room for the whole formation and narrows if needed.

@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 4.3
+Version 4.4
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -113,7 +113,7 @@ Späher                   Wölfe, Hunde und wilde Kreaturen
 Wölfe und Orkhunde       Bogenschützen
 Bogenschützen            Krieger (Gardisten)
 Krieger (Gardisten)      Späher
-Erzbarone und Eliten     Magier und Golems
+Erzbarone und Eliten     alles außer Helden, vor allem Magier und Golems
 Golems, Katapulte, Trolle  Gebäude
 Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
 
@@ -213,6 +213,7 @@ Das Sumpflager hat die größten Trupps: 22 Novizen, 17 Bogenschützen, 15 Templ
 9 Templermeister und 9 Gurus. Der einzelne Krieger ist dafür 14% schwächer.
 Ein Trupp steht und marschiert in geraden Reihen. Vorn geht ein Anführer mit dem Banner der Fraktion:
 Er hat doppelt so viel Leben und schlägt härter zu. Fällt er, hebt ein anderer Soldat das Banner auf.
+Wolfsrudel führt ein größerer grauer Wolf, Orkhunde ein schwarzer Hund. Sie tragen kein Banner.
 Magier, Gurus und Schamanen heilen selbst: jeder etwa alle 8 s den am schwersten verletzten Verbündeten
 in der Nähe.
 An Gebäuden und Bäumen sucht ein Trupp Platz für die ganze Formation und wird bei Enge schmaler.

@@ -56,7 +56,7 @@ struct UV {
     V p{};
     float dir = 0;
     float sp = 0, hold = 0, lf = -1, run = 0;
-    bool fores = 0;
+    bool fores = 0, prz = 0;  // prz: model przewodnika stada
     float chk = 0, zle = 0;
     int cs = 0, krS = 0;
     float kr = 0;
