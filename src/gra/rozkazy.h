@@ -137,7 +137,7 @@ static void zdolSel(int nr, V p) {
 static void poziomPanel(float x, float y, float w, const Unit&u) {
     int m = pozM(u.type);
     if (!(kosR(u.type)+kosD(u.type)) || u.zycie>0) return;
-    textf(x, y, 17*K, 0xFFFFE070, 0, "Poziom %d", u.poz+1);
+    znakiPoz(x, y+1*K, 18*K, u.poz+1);
     float X = x+84*K, L = w-84*K;
     int a = u.poz ? progX(u.type, u.poz-1) : 0, b = u.poz<m ? progX(u.type, u.poz) : 0;
     rect(X, y+6*K, L, 9*K, 0xFF14100C);
@@ -148,6 +148,8 @@ static void poziomPanel(float x, float y, float w, const Unit&u) {
         if (b) sprintf(t, TL("Doświadczenie: %d z %d"), u.xp, b);
         else strcpy(t, TL("Najwyższy poziom"));
         tip1 = t;
+        sprintf(t, TL("Poziom %d"), u.poz+1);
+        tip1 = std::string(t)+". "+tip1;
         sprintf(t, TL("+%d%% obrażeń i zdrowia"), int(pozB(u.type)*100*u.poz+.5f));
         tip2 = t;
         tipO = -1;
@@ -316,7 +318,7 @@ static void panel() {
         float barS = 0, barM = 0;
         Bld*fb = sel.size() == 1 ? W.gb(sel[0]) : 0;
         if (fb && !flaga(fb->type)) fb = 0;
-        bool les = 0;
+        bool les = 0, gnz = 0;
         const char*nm = "";
         int odd = 0, odt = 0, aa = 0, ao = 0, bh = 0;
         std::vector<int>so;
@@ -336,8 +338,8 @@ static void panel() {
                 barS += u->bar;
                 barM += W.maxBar(*u);
                 cnt++;
-                nm = uname(ufac(*u), u->type);
-                one = uic(ufac(*u), u->type);
+                nm = u->zad == 5 ? "Wielki cieniostwór" : u->zad == 4 ? "Królowa pełzaczy" : u->zad == 3 ? "Wielki troll" : uname(ufac(*u), u->type);
+                one = u->zad == 4 ? uic(0, PELW) : uic(ufac(*u), u->type);
                 if (!u->od) add(one), odd++;
                 else if (std::find(so.begin(), so.end(), u->od) == so.end()) so.push_back(u->od), add(one), odd++;
                 odt = u->type;
@@ -348,8 +350,9 @@ static void panel() {
                 hp += b->hp;
                 mhp += b->maxhp;
                 cnt++;
-                nm = BN[W.pl[b->own].fac][b->type];
-                one = bic(b->own == NEU ? 4 : W.pl[b->own].fac, b->type, b->var);
+                nm = b->type == GNI ? GNN[W.L[b->var].typ-WILK] : BN[W.pl[b->own].fac][b->type];
+                gnz = b->type == GNI;
+                one = b->type == GNI ? uic(0, W.L[b->var].typ) : bic(b->own == NEU ? 4 : W.pl[b->own].fac, b->type, b->var);
                 add(one);
                 if (W.crewed(*b)) mine = s, les = b->type == LES;
             }
@@ -385,6 +388,7 @@ static void panel() {
                     textf(X, iy+53*K, 16*K, 0xFFC8C0B0, 0, mine ? (les ? "Leśnicy %d/%d" : "Kopacze %d/%d") : cnt>1
                         ? "W oddziale: %d" : "%d / %d", mine ? W.crew(mine) : cnt>1 ? cnt : hp,
                         mine ? W.cmax(*W.gb(mine)) : mhp);
+                if (gnz && cnt == 1) text(X, iy+70*K, "Zniszcz je dla rudy", 15*K, 0xFFFFD860);
                 if (cnt>1 && !mine)
                     for (int q : sel)
                         if (auto*uu = W.gu(q))
@@ -657,24 +661,20 @@ static void probaZb(float dt) {
     }
 }
 
-static void tab_imie(float cx, float y, const char*n, unsigned c, bool zazn) {
-    float t = 16*K, w = tw(n, t)+22*K, h = 27*K, x = cx-w/2;
+static void tab_imie(float cx, float y, const char*n, unsigned c, bool zazn, int poz = 0) {
+    float t = 16*K, zn = poz ? znakiPoz(-1, 0, 16*K, poz+1)+5*K : 0, w = tw(n, t)+22*K+zn, h = 27*K, x = cx-w/2;
     rect(x+2*K, y+2*K, w-4*K, h-4*K, zazn ? 0xE8382410 : 0xD80E0B08);
     rect(x+4*K, y+h-6*K, w-8*K, 2*K, (c&0xFFFFFF)|0xD0000000);
     nine(tBack, x, y, w, h, .105f, 7*K);
     if (zazn) frame(x, y, w, h, 0xFFFFD070);
-    text(cx, y+4*K, n, t, zazn ? 0xFFFFF0C0 : 0xFFF0DCA8, 1);
+    text(cx-zn/2, y+4*K, n, t, zazn ? 0xFFFFF0C0 : 0xFFF0DCA8, 1);
+    if (poz) znakiPoz(x+w-6*K-zn, y+5*K, 16*K, poz+1);
 }
 
 struct Imie{float x, y, w; int u; bool s;};
 static std::vector<Imie>IM;
 static float imO[4100];
-static const char*imieP(const Unit&u) {
-    static char b[60];
-    if (u.type<HERO0 || !u.poz) return imieU(u);
-    snprintf(b, 60, "%s %d", TL(imieU(u)), u.poz+1);
-    return b;
-}
+static int imieZ(const Unit&u) {return u.poz;}  // znaki poziomu przy imieniu; swiezy nie ma zadnych
 
 // szyk rozciagany prawym przyciskiem: znaczniki miejsc i strzalka frontu
 static void imiona() {
@@ -687,7 +687,7 @@ static void imiona() {
     std::vector<float>Y;
     for (size_t i = 0; i<IM.size(); i++) {
         Imie&q = IM[i];
-        q.w = tw(imieP(W.U[q.u]), 16*K)+24*K;
+        q.w = tw(imieU(W.U[q.u]), 16*K)+24*K+(imieZ(W.U[q.u]) ? znakiPoz(-1, 0, 16*K, imieZ(W.U[q.u])+1)+5*K : 0);
         float y = q.y;
         for (int p = 0; p<40; p++) {
             bool ok = 1;
@@ -706,14 +706,14 @@ static void imiona() {
         if (imO[q.u]>3*K) rect(q.x-1*K, q.y-imO[q.u]+26*K, 2*K, imO[q.u]+4*K, 0xC0D8B878);
     for (auto&q : IM) {
         Unit&u = W.U[q.u];
-        tab_imie(q.x, q.y-imO[q.u], imieP(u), PC[u.own], q.s);
+        tab_imie(q.x, q.y-imO[q.u], imieU(u), PC[u.own], q.s, imieZ(u));
     }
 }
 
 struct Pas {
     float br = 0, bm = 0;
     int hp = 0, mx = 0, n = 0, own = 0, a = 0, o = 0, poz = 0;
-    bool s = 0, d = 0;
+    bool s = 0, d = 0, im = 0;
     float x = 0, y = 0;
 };
 

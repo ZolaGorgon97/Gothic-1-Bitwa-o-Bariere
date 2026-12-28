@@ -142,5 +142,8 @@ static void probaZapisu();
 static void kampania();
 static void kampKoniec(bool win);
 static const char*wynikK();
+static void kampGosc();
+static void wrocKampania();
 static int kaWyn = 0;
 static void*tMapa;  // mapa Kolonii z gry
+static bool zadO = 0;  // otwarte okno zadan

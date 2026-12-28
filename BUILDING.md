@@ -35,6 +35,7 @@ This page is for people who know Python and the command line. To just play, use 
    python modele38.py
    python baner.py
    python sniacy.py
+   python gniazda.py
    ```
 4. Prepare icons and the font:
    ```
@@ -46,6 +47,8 @@ This page is for people who know Python and the command line. To just play, use 
    python tytul.py
    python ikony38.py
    python ui_frakcje.py
+   python poziomy.py
+   python znaki_kampanii.py
    python przewodnik.py
    python tlo_menu.py
    python tlo_ladowanie.py
@@ -64,8 +67,8 @@ parts of the game.
 
 `bash simtest.sh` plays 30 test matches without starting the game.
 
-The map editor is part of the game (`src/edytor.h`) and saves maps in the `mapy` folder. The "Build map" button runs
-`Zbuduj mapy.bat`, that is `edytor.py`. The "Map editor" item appears in the game menu only when the `EDK` folder from
-`src/edytor.h` contains `Zbuduj mapy.bat`. Starting the game with `-edytor` opens the editor right away.
+The map editor is part of the game (`src/edytor.h`). `install.py` and the installer copy its files to the `Edytor map RTS`
+folder in the game folder, with your maps in `mapy`. The "Build map" button runs `wlasne.py` from there; without that file
+the "Map editor" item is not in the menu. Starting the game with `-edytor` opens the editor right away.
 
 Script names, comments and messages in the code are in Polish.

@@ -34,6 +34,7 @@ zobacz [Instalacja](README.pl.md#instalacja).
    python modele38.py
    python baner.py
    python sniacy.py
+   python gniazda.py
    ```
 4. Przygotuj ikony i czcionkę:
    ```
@@ -45,6 +46,8 @@ zobacz [Instalacja](README.pl.md#instalacja).
    python tytul.py
    python ikony38.py
    python ui_frakcje.py
+   python poziomy.py
+   python znaki_kampanii.py
    python przewodnik.py
    python tlo_menu.py
    python tlo_ladowanie.py
@@ -61,5 +64,5 @@ Instalację cofa `python install.py usun`. Paczki z `paczka.py` nie rozpowszechn
 
 `bash simtest.sh` rozgrywa 30 meczów kontrolnych bez uruchamiania gry.
 
-Edytor map jest w samej grze (`src/edytor.h`) i zapisuje mapy w folderze `mapy`. Przycisk „Zbuduj mapę” uruchamia `Zbuduj mapy.bat`, czyli `edytor.py`.
-Pozycja „Edytor map” w menu gry pojawia się tylko wtedy, gdy w folderze `EDK` z `src/edytor.h` jest `Zbuduj mapy.bat`. Dopisek `-edytor` przy starcie gry otwiera go od razu.
+Edytor map jest w samej grze (`src/edytor.h`). Jego pliki `install.py` i instalator kopiują do folderu gry `Edytor map RTS`, a mapy leżą tam w `mapy`.
+Przycisk „Zbuduj mapę” uruchamia stamtąd `wlasne.py`. Bez tego pliku pozycji „Edytor map” nie ma w menu. Dopisek `-edytor` przy starcie gry otwiera go od razu.

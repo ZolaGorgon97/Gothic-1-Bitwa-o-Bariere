@@ -31,7 +31,8 @@ Zerstöre die Festungen aller Gegner. Du verlierst, wenn deine letzte Festung f�
 | Rechte Taste gehalten | Linie ziehen: die Truppen stellen sich daran auf (mit Strg: Angriffsmarsch) |
 | `F` + linke Maustaste | Angriffsmarsch |
 | `G` | Halt |
-| `Q` / `E` / `Tab` | Ganze Armee / alle Helden / nächster Trupp |
+| `Q` / `E` / `J` | Ganze Armee / alle Helden / nächster Trupp |
+| `Tab` | Haupt- und Nebenaufgaben |
 | `Strg`+`1`-`9`, dann `1`-`9` | Gruppe speichern und auswählen |
 | `Z` `X` `C` `V` | Reiter: Gebäude, Truppen, Magie, Helden |
 | `B` / `N` | Nächste Kaserne / nächster Magierturm |
@@ -50,12 +51,12 @@ Zerstöre die Festungen aller Gegner. Du verlierst, wenn deine letzte Festung f�
 |---|---|
 | **Vernichtung** | normale Partie: zerstöre die Festungen aller Gegner |
 | **Herr des Turms** | In der Kartenmitte steht der Turm des Xardas, bewacht von Golems und Dämonen. Besiege die Wachen, besetze den Turm mit Truppen und halte ihn 8 Minuten. Auch die Vernichtung aller Gegner bringt den Sieg. |
-| **Verteidigung** | Du spielst allein gegen 16 Wellen von Kreaturen, je zwei Wellen pro Art: Molerats, Scavenger, Goblins, Snapper, Minecrawler, Minecrawler-Krieger, Razor und untote Orks. Der Schläfer führt die letzte Welle. Die erste kommt nach 150 Sekunden. |
+| **Verteidigung** | Du spielst allein oder mit Freunden gegen 16 Wellen von Kreaturen, je zwei Wellen pro Art: Molerats, Scavenger, Goblins, Snapper, Minecrawler, Minecrawler-Krieger, Razor und untote Orks. Der Schläfer führt die letzte Welle. Die erste kommt nach 150 Sekunden. |
 
 ## Kampagne
 
 Du führst einen Feldzug durch die Kolonie, vom Austauschplatz bis zur Orkstadt. Auf der Karte aus dem Spiel
-wählst du deinen Weg durch 19 Orte. Jeder ist eine Partie mit angegebenem Gegner, Stärke und Belohnung.
+wählst du deinen Weg durch 20 Orte. Jeder ist eine Partie mit angegebenem Gegner, Stärke und Belohnung.
 
 - Vor einem Kampf wählst du einen von drei Boni. Er gilt für den ganzen Feldzug, und Boni addieren sich.
 - Siege bringen Erz. Im Fenster "Verbesserungen" kaufst du damit dauerhafte Verbesserungen, die auch für spätere
@@ -89,13 +90,53 @@ Im Netzwerkspiel öffnet `Enter` den Chat, `Tab` wechselt zwischen allen und Ver
 setzt für Verbündete das Zeichen "Angriff", `Alt` + rechte Taste "Verteidigung". `T` bringt die Kamera zum
 letzten Zeichen.
 
+## Aufgaben auf der Karte
+
+Tab öffnet das Aufgabenfenster: oben die Hauptaufgabe, darunter die Nebenaufgaben. Die erste Nebenaufgabe
+erscheint nach 4 Minuten.
+
+- Erzkonvoi: Besiege Wachen und Träger, bevor sie das andere Ende der Karte erreichen. Jeder Träger bringt 350
+  Erz.
+- Riesentroll: 1200 Erz und 500 Holz.
+- Königin der Minecrawler: Sie sitzt in einem Nest, das ein großer Schwarm verteidigt. 1800 Erz und 800 Holz.
+- Riesiger Schattenläufer: die gefährlichste Bestie der Kolonie, stärker als der Troll. 1600 Erz und 700 Holz.
+
+Die Belohnung bekommt, wer den letzten Schlag führt. Auch der Computer jagt.
+
+## Kreaturenbaue
+
+Wilde Kreaturen haben Baue: Wolfsbau, Nester von Scavengern, Waranen, Snappern, Lurkern und Sumpfhaien,
+Moleratbau, Blutfliegenstock und Schattenläuferhöhle.
+
+- Solange der Bau steht, kehren die Kreaturen zurück. Greife ihn mit der rechten Maustaste an.
+- Verliert er die Hälfte seiner Stärke, stürmen weitere Verteidiger heraus.
+- Die Zerstörung bringt 150 bis 800 Erz, und die Kreaturen kommen dort nie wieder.
+- Schattenläufer sind sehr stark: Greife sie nicht mit nur einem Trupp an.
+
+## Hilfe für den Schwächeren
+
+Hast du deutlich weniger Leute als dein stärkster Gegner, werden deine Trupps bis zu 50% schneller ausgebildet,
+und bis zu 35% des Erzes für Gefallene kommen zurück. Der Stärkere bekommt dann weniger Erfahrung. Die Hilfe
+endet, sobald die Kräfte ausgeglichen sind.
+
+## Kampagne zu zweit
+
+Klicke auf der Kampagnenkarte auf die Einladung für einen zweiten Spieler und gib ihm die angezeigte Adresse. Er
+wählt "Multiplayer", "Spiel beitreten" und seine Fraktion. Der Gastgeber wählt Orte und Boni, die für beide
+gelten. Nach der Schlacht kehren beide auf die gemeinsame Karte zurück und bekommen Erz für Verbesserungen.
+
+## Eigene Tastenkürzel
+
+Optionen, Schaltfläche für Tastenkürzel: Klicke auf eine Aktion und drücke eine neue Taste. Ist sie schon
+belegt, tauschen beide Aktionen die Taste.
+
 ## Stufen von Helden und Trupps
 
-- Helden sammeln Erfahrung für besiegte Feinde, bis Stufe 10. Jede Stufe gibt +10% Schaden und Leben.
+- Helden sammeln Erfahrung für besiegte Feinde, bis Stufe 10. Jede Stufe gibt +7% Schaden und Leben.
 - Ab Stufe 2 hat ein Held eine Fähigkeit auf `R`. Auf Stufe 5 treffen seine Angriffe eine Fläche, und er bekommt
   eine zweite, mächtige Fähigkeit auf `Y`.
 - Trupps haben 5 Stufen, jede gibt +8% Schaden und Leben.
-- Die Stufe steht neben der Einheit und rechts in der Leiste.
+- Zeichen neben dem Namen und rechts in der Leiste zeigen die Stufe: Eine Münze ist eine Stufe, ein Stern sind fünf.
 
 ## Bündnisse
 
@@ -117,9 +158,10 @@ die Art des Trupps, etwa einen Bogen bei Bogenschützen; die Zeichen der Lager s
 Wähle im Menü "Multiplayer". Eine Person klickt auf "Spiel erstellen" und gibt den Freunden die IP-Adresse,
 die unten auf dem Bildschirm steht. Die anderen tragen sie unter "Spiel beitreten" ein. Der Gastgeber wählt
 Karte, Modus und Teams und startet die Partie. 2 bis 8 Personen können spielen, freie Plätze übernimmt der
-Computer. Die Verteidigung gibt es online nicht.
+Computer. Auch die gemeinsame Verteidigung geht online: Die Wellen wachsen mit der Spielerzahl, und das Spiel
+endet erst, wenn alle Lager gefallen sind.
 
-- Alle brauchen dieselbe Mod-Version und die gewählte Karte. Eigene Karten müsst ihr euch vorher schicken.
+- Alle brauchen dieselbe Mod-Version. Eine eigene Karte des Gastgebers schickt das Spiel den anderen von selbst.
 - Über das Internet geht es am einfachsten mit einem Programm für ein gemeinsames Netzwerk, z. B. Radmin VPN:
   tretet einem Netzwerk bei und nehmt die Adresse daraus. Im Heimnetz genügt die normale Adresse des Computers.
 - Fragt Windows wegen der Firewall für GothicMod.exe, erlaube den Zugriff. Das Spiel nutzt TCP-Port 27610.
@@ -133,28 +175,31 @@ Computer. Die Verteidigung gibt es online nicht.
 |---|---|
 | **Späher** | Wölfe, Hunde und wilde Kreaturen |
 | **Wölfe und Orkhunde** | Bogenschützen |
-| **Bogenschützen** | Krieger (Gardisten) |
+| **Bogenschützen** | Krieger (Gardisten) und Eliten |
 | **Krieger (Gardisten)** | Späher |
-| **Erzbarone und Eliten** | alles außer Helden, vor allem Magier und Golems |
+| **Erzbarone und Eliten** | alles außer Helden, vor allem Magier und Golems; Bogenschützen sind das billige Mittel gegen sie |
 | **Golems, Katapulte, Trolle** | Gebäude |
 
 Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
 
 ## Kampf
 
-- Höchstens 3 Gegner kämpfen im Nahkampf gegen einen Soldaten. Die anderen warten im Kreis oder suchen ein
+- Höchstens 3 Gegner kämpfen im Nahkampf gegen einen Soldaten, 6 gegen einen Helden, Golem oder Troll. Die
+  anderen warten im Kreis oder suchen ein
   anderes Ziel. Für Schützen, Magier und schießende Kreaturen gilt das nicht.
 - Krieger schlagen in Serien aus zwei oder drei Hieben und umkreisen dazwischen den Gegner.
   Ein Treffer von der Seite macht 20% mehr Schaden, ein Treffer in den Rücken 50% mehr.
 - Soldaten parieren Hiebe mit der Waffe. Am besten können das Gomez, Lee, Elitewachen und Erzbarone.
-  Von der Seite gelingt es halb so oft, gegen Treffer in den Rücken nie.
+  Von der Seite gelingt es halb so oft, gegen Treffer in den Rücken nie. Je mehr Feinde ringsum, desto schwerer
+  gelingt es.
 - Der Dämon verletzt alle in einem großen Umkreis und setzt sie 4 Sekunden lang in Brand.
 - Trupps im Nahkampf drängen gegeneinander, und der stärkere schiebt den schwächeren zurück.
 - Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm. Die Macht Feuerregen
   deckt eine dreimal so große Fläche ab.
 - Ein von drei Feinden umstellter Kämpfer lässt sich nicht wegschieben.
 - Explosionen aus Gothic zeigen die Reichweite eines Flächenangriffs.
-- Jeder Schütze eines Trupps zielt auf einen anderen Feind; sind es zu wenige, teilen sie sich ein Ziel. Der Kreis unter einer Einheit hat die Farbe
+- Jeder Schütze eines Trupps zielt auf einen anderen Feind; sind es zu wenige, teilen sie sich ein Ziel. Der
+  Kreis unter einer Einheit hat die Farbe
   ihres Spielers.
 
 ## Bewohner und Wachen
@@ -174,7 +219,8 @@ Golems gehen zu dritt: Der steinerne hat 40% mehr Leben, der feurige verbrennt, 
 ## Katapult und Troll
 
 Das Katapult (Kaserne, 280 Erz und 260 Holz) schießt sehr weit und zerstört Gebäude, ist gegen Truppen aber
-schwach. Mit "Geschosse aus magischem Erz" (600 Erz, 250 Holz) trifft es auch Truppen. Orks haben stattdessen den versklavten Troll (Hauptquartier, 520 Erz und 220 Holz): zäh, gut
+schwach. Mit "Geschosse aus magischem Erz" (600 Erz, 250 Holz) trifft es auch Truppen. Orks haben stattdessen
+den versklavten Troll (Hauptquartier, 520 Erz und 220 Holz): zäh, gut
 gegen Gebäude und Truppen. Trollhiebe und Katapultgeschosse stoßen Gegner zurück.
 
 ## Anführer der Fraktionen
@@ -222,7 +268,7 @@ Am Wasser leben Lurker, Sumpfhaie und Blutfliegen.
 | Fraktion | Stufen | Was du bekommst |
 |---|---|---|
 | Altes Lager | 3 | Pro Stufe: 200 Erz und 130 Holz pro Minute, Ausbildung 6% schneller |
-| Neues Lager | 3 | Pro Stufe: Die ganze Armee verursacht 15% mehr Schaden |
+| Neues Lager | 3 | Pro Stufe: Die ganze Armee verursacht 12% mehr Schaden |
 | Sumpflager | 3 | Pro Stufe: eine Barriere im Wert von 10% des Lebens. Sie erneuert sich nach 6 Sekunden ohne Treffer |
 | Orks | 1 | Neun Buddler in der Festung statt drei |
 
@@ -277,19 +323,18 @@ Minute abzulesen. Nach einem Sieg kannst du „Weiterspielen“ klicken und auf 
 
 ## Karteneditor
 
-Der Editor funktioniert auf einem Computer, auf dem [die Mod aus dem Quellcode gebaut wird](BUILDING.md) (Anleitung auf
-Englisch). Im Installationspaket ist er nicht enthalten.
+Der Editor wird zusammen mit der Mod installiert. Karten und ihre Dateien liegen im Spielordner unter „Edytor map RTS“.
 
 1. Wähle im Hauptmenü „Karteneditor“.
 2. Male Land, Wasser und Berge, setze dann Lager (2 bis 8), Erz, Posten, Wälder und Straßen. Eine Straße durch tiefes
    Wasser wird zur Brücke.
 3. Sieh dir die Liste „Prüfung“ an und behebe die Hinweise.
-4. Klicke auf „Karte bauen“. Das Spiel schließt sich für etwa eine halbe Minute und startet dann von selbst.
+4. Klicke auf „Karte bauen“. Das Spiel schließt sich für etwa eine Minute und startet dann von selbst.
 
 Eine Karte kann klein, mittel, groß oder riesig sein. Die rechte Maustaste entfernt Objekte, `Strg+Z` macht eine Änderung
 rückgängig.
 
-Die Karte erscheint im Menü „Gefecht“. Ins Spiel passen höchstens 3 eigene Karten.
+Die Karte erscheint im Menü „Gefecht“. Ins Spiel passen höchstens 6 eigene Karten.
 
 ![Karteneditor](zrzuty/edytor.jpg)
 

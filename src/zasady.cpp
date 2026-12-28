@@ -17,6 +17,8 @@ static void start(int a, int b, int tryb = 0, int m = 0) {
         if (o.t >= World::OZ_CHATA)
             for (int z = -2; z <= 2; z++)
                 for (int x = -2; x <= 2; x++) w.blk[int(o.p.z/CELL)+z][int(o.p.x/CELL)+x] = 0;
+    for (auto&b : w.B)
+        if (b.on && b.type == GNI) b.on = 0, w.mark(b.cx, b.cz, BD[GNI].size, 0);
     for (int i = 0; i<2; i++) {
         w.pl[i].human = 1;
         w.pl[i].ore = w.pl[i].wood = 50000;
@@ -462,7 +464,7 @@ int main() {
         w.dosw(w.uref(h), 1);
         T(w.U[h].poz == 0, "jeden punkt nie daje poziomu");
         w.dosw(w.uref(h), 999999);
-        T(w.U[h].poz == 9 && abs(w.U[h].maxhp-hp*19/10)<9, "bohater: 10 poziomow, zdrowie %d -> %d", hp,
+        T(w.U[h].poz == 9 && abs(w.U[h].maxhp-hp*163/100)<9, "bohater: 10 poziomow, zdrowie %d -> %d", hp,
             w.U[h].maxhp);
         auto o = w.sklad(w.oddzial(0, INF, {p.x+2500, p.z}));
         int m = w.U[o[1]].maxhp;
@@ -524,6 +526,93 @@ int main() {
         w.E.clear();
         for (auto&u : w.U) n0 += u.on && !u.own, n1 += u.on && u.own == 1;
         T(!za && ok && !dr && stan() != a, "zdolnosc %s: swoich %d, wrogow %d", (k%2 ? ZD2 : ZD)[k/2].n, n0, n1);
+    }
+    // wspolna obrona: dwoje ludzi, fale z wolnych miejsc albo z rogow; mecz trwa, dopoki zyje ktorys
+    for (int m : {0, 2, 3, 8}) {
+        int f[8] = {0, 3, 1, 2};
+        w.tryb = 2;
+        w.ludzie = 3;
+        for (int&t : w.tm) t = 0;
+        w.tm[0] = w.tm[1] = 1;
+        w.init(m, f, -1, 5);
+        float d = 1e9f;
+        for (auto&q : w.faP) d = std::min(d, std::min(dist(q, w.pl[0].start), dist(q, w.pl[1].start)));
+        T(w.np == 2 && w.pl[0].alive && w.pl[1].alive && !w.pl[2].alive && !w.faP.empty() && d>3000,
+            "obrona we dwoch, mapa %d: fal z %d miejsc, najblizej %.0f", m, (int)w.faP.size(), d);
+        w.falaT = .1f;
+        for (int i = 0; i<60; i++) w.tick(1/30.f);
+        T(w.falaZ == int(12*1.8f+.5f), "obrona we dwoch: pierwsza fala %d", w.falaZ);
+        for (auto&b : w.B)
+            if (b.on && b.own == 0 && b.type == HQ) w.hurt(w.bref(int(&b-&w.B[0])), 999999, NEU, 0);
+        T(!w.pl[0].alive && !w.over, "obrona we dwoch: po stracie jednego mecz trwa");
+        w.falaN = World::FALE;
+        for (auto&u : w.U)
+            if (u.fala) u.on = 0;
+        for (int i = 0; i<30; i++) w.tick(1/30.f);
+        T(w.over && w.winner == 1, "obrona we dwoch: wygrywa ten, kto przetrwal (%d)", w.winner);
+    }
+    w.tryb = w.ludzie = 0;
+    for (int&t : w.tm) t = 0;
+    // zadania na mapie
+    for (int m : {0, 1, 2, 3, 4, 5, 6, 7, 8}) {
+        for (int typ : {1, 2, 3, 4}) {
+            int f[8] = {0, 1, 2, 3, 0, 1, 2, 3};
+            w.init(m, f, -1, 11);
+            w.zadF = 0;
+            w.zadK = typ-1;
+            bool st = w.zadStart();
+            float d = 1e9f;
+            for (int i = 0; i<w.np; i++) d = std::min(d, dist(w.zadP, w.pl[i].start));
+            T(st && d >= 3000, "zadanie %d na mapie %d: rodzaj %d, najblizej %.0f", typ, m, w.zadT, d);
+            int ru = w.pl[0].ore, src = w.uref(w.addU(0, INF, w.zadP)), z = w.zadT, sz = 0;
+            for (size_t i = 0; i<w.U.size(); i++)
+                if (w.U[i].on && (w.U[i].zad == 1 || w.U[i].zad >= 3)) {
+                    sz += w.podatny(w.U[i]);
+                    w.hurt(w.uref((int)i), 999999, 0, src);
+                }
+            T(!w.zadT && !sz && w.pl[0].ore == ru+(z == 1 ? 4*World::KONR : w.zadR(z+1)),
+                "zadanie %d na mapie %d: nagroda %d", typ, m, w.pl[0].ore-ru);
+        }
+    }
+    {
+        int f[8] = {0, 1};
+        w.init(0, f, 0, 11);
+        for (auto&u : w.U)
+            if (u.type != WORK) u.on = 0;
+        w.nauka = 0;
+        w.zadF = w.zadK = 0;
+        w.zadStart();
+        V a = w.zadP;
+        float t = 0;
+        for (auto&u : w.U)
+            if (u.own != NEU) u.on = 0;
+        while (w.zadT && t<300) w.zadania(.025f), w.time += .025f, t += .025f, w.tick(.025f), [&]{for (auto&u : w.U)if (u.on && u.own != NEU && u.type != WORK)u.on = 0;}();
+        T(!w.zadT && dist(a, w.zadP)>5000, "konwoj przechodzi cala mape: %.0f po %.0f s", dist(a, w.zadP), t);
+    }
+    {  // legowiska: stwory wracaja, dopoki stoi; zniszczenie daje rude i konczy odradzanie
+        int f[8] = {0, 1};
+        w.tryb = 0;
+        w.init(0, f, 0, 77);
+        int g = -1, ile = 0;
+        for (size_t i = 0; i<w.B.size(); i++)
+            if (w.B[i].on && w.B[i].type == GNI) ile++, g = g<0 && !w.L[w.B[i].var].jas ? (int)i : g;
+        T(ile >= 6 && g >= 0, "legowisk na mapie: %d", ile);
+        int l = w.B[g].var;
+        auto zyje = [&] {int n = 0; for (auto&u : w.U) n += u.on && u.own == NEU && u.mine == l; return n;};
+        for (int i = 0; i<2; i++) w.pl[i].human = 1;
+        for (auto&u : w.U) if (u.own == NEU && u.mine == l) u.on = 0;
+        idz(150);
+        T(zyje() == 1, "stwor wrocil do legowiska: %d", zyje());
+        int r = w.pl[0].ore;
+        w.hurt(w.bref(g), w.B[g].maxhp*6/10, 0, 0);
+        idz(.2f);
+        T(zyje() == 4, "obroncy wypadaja z gniazda: %d", zyje());
+        r = w.pl[0].ore;
+        w.hurt(w.bref(g), 99999, 0, 0);
+        T(!w.B[g].on && w.pl[0].ore-r == GNO[w.L[l].typ-WILK], "nagroda za legowisko: %d", w.pl[0].ore-r);
+        for (auto&u : w.U) if (u.own == NEU && u.mine == l) u.on = 0;
+        idz(320);
+        T(!zyje(), "po zniszczeniu nikt nie wraca: %d", zyje());
     }
     printf("bledow: %d\n", zle);
     return zle;

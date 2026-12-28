@@ -8,7 +8,7 @@ static V samKam{};
 static float samZ = 0;
 static bool samZm = 0;
 struct KrokS{const char*n, *a, *b;};
-static const KrokS SAM[] = {{"Kamera", "Przesuń widok klawiszami W, S, A, D albo strzałkami",
+static const KrokS SAM[] = {{"Kamera", "Przesuń widok klawiszami %s, %s, %s, %s albo strzałkami",
     "i przybliż obraz kółkiem myszy"}, {"Pierwszy dom", "W zakładce Budynki kliknij Dom, a gdy będzie gotowy,",
     "kliknij go jeszcze raz i postaw obok twierdzy"}, {"Drewno", "Postaw chatę leśniczego blisko drzew:",
     "leśnicy sami zaczną zwozić drewno"}, {"Koszary", "Postaw koszary. Rudę zbierają w tym czasie",
@@ -21,9 +21,9 @@ static const KrokS SAM[] = {{"Kamera", "Przesuń widok klawiszami W, S, A, D alb
     {"Posterunek", "Wyślij wojsko pod najbliższą flagę i przejmij ją.",
     "Wokół własnego posterunku też można budować"}, {"Bohater", "W zakładce Bohaterowie wezwij bohatera.",
     "Za pokonanych wrogów dostaje doświadczenie, do 10. poziomu"},
-    {"Zdolność bohatera", "Bohater ma już 5. poziom. Zaznacz go", "i użyj jego zdolności klawiszem R albo Y"},
-    {"Moce", "Postaw wieżę magów, a potem wybierz moc", "z paska po lewej albo klawiszem F1"},
-    {"Zwycięstwo", "Klawisz Q zaznacza całe wojsko.", "Zniszcz twierdzę wroga, aby skończyć samouczek"}};
+    {"Zdolność bohatera", "Bohater ma już 5. poziom. Zaznacz go", "i użyj jego zdolności klawiszem %s albo %s"},
+    {"Moce", "Postaw wieżę magów, a potem wybierz moc", "z paska po lewej albo klawiszem %s"},
+    {"Zwycięstwo", "Klawisz %s zaznacza całe wojsko.", "Zniszcz twierdzę wroga, aby skończyć samouczek"}};
 
 static const int SAMN = sizeof SAM/sizeof*SAM;
 static void samPocz() {
@@ -107,8 +107,10 @@ static void samouczek() {
     board(x, y, w, h);
     textf(x+26*K, y+16*K, 17*K, 0xFFA89878, 0, "Krok %d z %d", samK+1, SAMN);
     text(x+w/2, y+12*K, s.n, 25*K, 0xFFFFE8A8, 1);
-    text(x+w/2, y+48*K, s.a, mies(s.a, 21*K, w-50*K), 0xFFE8DCC0, 1);
-    text(x+w/2, y+76*K, s.b, mies(s.b, 21*K, w-50*K), 0xFFE8DCC0, 1);
+    std::string ta = samK ? skTekst(s.a, {SK_WOJSKO}) : skTekst(s.a, {SK_GORA, SK_DOL, SK_LEWO, SK_PRAWO});
+    std::string tb = samK == 10 ? skTekst(s.b, {SK_ZD1, SK_ZD2}) : skTekst(s.b, {SK_M1});
+    text(x+w/2, y+48*K, ta.c_str(), mies(ta.c_str(), 21*K, w-50*K), 0xFFE8DCC0, 1);
+    text(x+w/2, y+76*K, tb.c_str(), mies(tb.c_str(), 21*K, w-50*K), 0xFFE8DCC0, 1);
     if (samK+1<SAMN && button(x+w-150*K, y+10*K, 128*K, 30*K, "Pomiń krok")) samNast();
 }
 

@@ -3,6 +3,19 @@
 // Tworzenie postaci z wyposażeniem, zapis opcji, wybór i kopiowanie muzyki.
 // ==========================================================================
 static const char*imieU(const Unit&u) {return u.type >= HERO0 ? HN[u.type-HERO0] : dowI(u.kto).n;}
+// oddzial nosi tylko bron, ktorej uzywa: wojownik bez luku na plecach, strzelec bez miecza, mag i kopacz bez obu
+static void zdejmijZbedna(void*n, int wm) {
+    for (int dal = 0; dal<2; dal++) {
+        if (dal ? wm == 5 || wm == 6 || wm == 8 : wm == 3 || wm == 4) continue;
+        for (int k = 0; k<3; k++) {
+            void*it = T_<void*>(dal ? 0x694690 : 0x694580, n);
+            if (!it) break;
+            T_<>(0x68FBC0, n, it);
+            T_<void*>(0x6A5260, n, it, 1);
+        }
+    }
+}
+
 static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kto = 0, int wz = 0) {
     ND d = type == HARP ? HARPN : type<0 ? NL[fac] : type == SZKIEL || type == ZOMBI ? NU[type-SZKIEL] : dziki(type)
         ? NW[type-WILK] : type >= HERO0 ? NH[type-HERO0] : type >= KATA ? NX[type-KATA] : NI[fac][type];
@@ -20,6 +33,7 @@ static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kt
     }
     if (kto>0 && inst(dowI(kto).i) >= 0) d.n = dowI(kto).i;
     else if (kto>0) lg("BRAK DOWODCY %s", dowI(kto).i);
+    if (kto == -2) d.n = "MINECRAWLERQUEEN";
     int i = inst(d.n);
     if (i<0) {
         lg("BRAK INSTANCJI %s", d.n);
@@ -35,6 +49,7 @@ static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kt
         void*it = T_<void*>(0x6A5230, n, &s, 1);
         if (it) T_<>(0x697080, n, it);
     }
+    zdejmijZbedna(n, d.wm);
     if (d.wm >= 3 && d.wm <= 6) {
         void*it = type == HERO0 && upW&2 ? 0 : T_<void*>(d.wm<5 ? 0x694580 : 0x694690, n);
         if (!it && d.w) {
@@ -49,6 +64,9 @@ static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kt
             *wm = mf&0x100000 ? 6 : mf&0x80000 ? 5 : d.wm;
             d.wm = *wm;
         }  /* luk albo kusza, zaleznie od tego, co postac ma */
+        if (it && d.wm<5 && fac != 3) {
+            *wm = d.wm = F(it, 0x138, int)&(1<<16|1<<17) ? 4 : 3;
+        }  /* styl walki do prawdziwej broni: jednoreczna w stylu dwurecznym nie trafiala do reki */
     }
     if (type == WORK && !d.wm && inst("ITMWPICKAXE") >= 0) {
         ZS s("ITMWPICKAXE");
@@ -64,13 +82,19 @@ static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kt
             lg("kilof: %p, w rece %p", it, T_<void*>(0x68F450, n, &r));
         }
     }  // kilof w rece
-    if (kto<0) {  // przewodnik stada: ten sam model z szara (wilk) albo czarna (pies) siercia (wariant V1 tekstury z archiwum moda)
+    if (kto<0 && type == BEAST) {  // przewodnik stada: ten sam model z szara (wilk) albo czarna (pies) siercia (wariant V1 tekstury z archiwum moda)
         ZS b(fac == 3 ? "Dog_Body" : "Wol_Body"), g("");
         T_<>(0x694EF0, n, &b, 1, 0, &g, 0, 0, -1);
     }
     if (d.wm) T_<>(0x695A60, n, d.wm);
+    if (d.wm == 3 || d.wm == 4) {  // druga sztuka tej samej broni zostawala w pochwie (szkielet)
+        for (const char*q : {"ZS_SWORD", "ZS_LONGSWORD"}) {
+            ZS r(q);
+            if (T_<void*>(0x68F450, n, &r)) T_<void*>(0x6A5E80, n, &r, 1);
+        }
+    }
     {
-        float k = usc(type)*(kto<0 ? 1.4f : kto ? 1.1f : type >= HERO0 ? 1 : 1+((wz*37)%11-5)*(type == BEAST || fac == 3 ? .018f
+        float k = usc(type)*(kto == -3 ? 1.8f : kto<0 ? 1.4f : kto ? 1.1f : type >= HERO0 ? 1 : 1+((wz*37)%11-5)*(type == BEAST || fac == 3 ? .018f
             : .008f));
         V3 q{k, k, k};
         T_<>(0x68B230, n, &q);
@@ -82,6 +106,28 @@ static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kt
     T_<>(0x5D7250, n, 0);
     if (!F(n, 0xA8, void*)) T_<void*>(0x5F6340, world(), n);
     return n;
+}
+
+// proba: co kazda postac z odmian trzyma w rece i co nosi, z calej tabeli OM (tylko w tescie, walka=98)
+static void przegladBroni() {
+    for (int f = 0; f<4; f++)
+        for (int t = 0; t<HERO0; t++)
+            for (int k = 0; k<17; k++) {
+                if (k && !OM[f][t][k]) break;
+                int wm = 0;
+                void*n = mkNpc(f, t, OX()+3000, 3000, 0, &wm, 0, k);
+                if (!n) continue;
+                const char*SL[5] = {"ZS_RIGHTHAND", "ZS_LEFTHAND", "ZS_SWORD", "ZS_LONGSWORD", "ZS_BOW"};
+                char b[300];
+                int w = 0;
+                for (int q = 0; q<6; q++) {
+                    ZS r(q<5 ? SL[q] : "ZS_CROSSBOW");
+                    void*v = T_<void*>(0x68F450, n, &r);
+                    w += sprintf(b+w, "%s=%s ", q<5 ? SL[q]+3 : "CROSSBOW", v ? F(v, 0x104+8, const char*) : "-");
+                }
+                lg("BRON f%d t%d k%d wm%d %s| %s", f, t, k, wm, OM[f][t][k] ? OM[f][t][k] : NI[f][t].n, b);
+                rmVob(n);
+            }
 }
 
 static const char*PRE[9] = {"", "FIST", "1H", "1H", "2H", "BOW", "CBOW", "MAG", "CBOW"};  // 8: kusza orka

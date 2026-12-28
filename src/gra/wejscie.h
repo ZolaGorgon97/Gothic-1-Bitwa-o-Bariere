@@ -90,21 +90,21 @@ static void nastOddz() {
 }
 
 static void skroty() {
-    static const int Z[4] = {'Z', 'X', 'C', 'V'};
     for (int i = 0; i<4; i++)
-        if (hit(Z[i])) tab = i;
+        if (sk(SK_Z1+i)) tab = i;
+    if (sk(SK_ZADANIA) && !keyD[VK_MENU]) zadO = !zadO;
     if (cfgSpec || powt) return;
-    if (hit('E')) {
+    if (sk(SK_BOH)) {
         sel.clear();
         for (size_t i = 0; i<W.U.size(); i++)
             if (W.U[i].on && W.U[i].own == me && W.U[i].type >= HERO0) sel.push_back(W.uref((int)i));
         if (sel.empty()) say("Nie masz jeszcze bohatera", 0xFFFF8070);
-        else if (dwa('E')) kamDoSel();
+        else if (dwa(KLW[SK_BOH])) kamDoSel();
     }
-    if (hit('B')) nastBud(KOS);
-    if (hit('N')) nastBud(MAG);
-    if (hit(VK_TAB) && !keyD[VK_MENU]) nastOddz();
-    if (hit('T') && atkB) {
+    if (sk(SK_KOSZ)) nastBud(KOS);
+    if (sk(SK_WIEZA)) nastBud(MAG);
+    if (sk(SK_ODDZ) && !keyD[VK_MENU]) nastOddz();
+    if (sk(SK_ATAK) && atkB) {
         SCX = atkP.x;
         SCZ = atkP.z;
     }
@@ -122,11 +122,16 @@ static void input(float dt) {
         lb = 0;
         for (int i = 0; s && *s && t>0; i++) {
             float a = 0, b = 0;
-            sscanf(s, "%f,%f", &a, &b);
+            int kl = 0;  // trzecia liczba: klawisz
+            sscanf(s, "%f,%f,%d", &a, &b, &kl);
             if (i == n) {
                 mx = int(a*VW);
                 my = int(b*VH);
-                lb = t-n*.6f>.3f;
+                lb = t-n*.6f>.3f && !kl;
+                memcpy(keyP, keyD, 256);
+                memset(keyD, 0, 256);
+                if (kl) keyD[kl] = t-n*.6f>.3f;
+                if (kl) skLapie();
             }
             s = strchr(s, ';');
             if (s) s++;
@@ -169,13 +174,18 @@ static void input(float dt) {
         placing = amoveMode = 0;
         return;
     }
+    if (skLapie()) {
+        memcpy(keyP, keyD, 256);
+        wheel = 0;
+        return;
+    }
     if (czatKlawisze()) {
         memcpy(keyP, keyD, 256);
         wheel = 0;
         drag = 0;
         return;
     }
-    if (hit('M') && !(mode == 0 && ePis) && !linO) {
+    if (sk(SK_MUZ) && !(mode == 0 && ePis) && !linO) {
         if (linC) linStop(), musOn = 1;
         else musOn = !musOn;
         if (mode) say(musOn ? "Muzyka włączona" : "Muzyka wyłączona");
@@ -187,9 +197,11 @@ static void input(float dt) {
     }
     if (hit(VK_ESCAPE)) {
         if (placing || amoveMode || mocS >= 0 || zdS >= 0) placing = amoveMode = 0, mocS = zdS = -1;
+        else if (mode == 1 && zadO) zadO = 0;
         else if (mode == 1) mode = 2;
         else if (mode == 2 && (linO || plO)) ;
         else if (mode == 2 && wybL) wybL = 0;
+        else if (mode == 2 && pauT && skrO) skrO = 0;
         else if (mode == 2 && pauT) pauT = 0, suwA = -1;
         else if (mode == 2) mode = 1;
     }
@@ -198,7 +210,7 @@ static void input(float dt) {
         drag = fDrag = 0;
         return;
     }
-    if (hit('P') && !S.mecz) stopP = !stopP;
+    if (sk(SK_PAUZA) && !S.mecz) stopP = !stopP;
     if (hit(VK_PRIOR) || hit(VK_ADD)) wheel += 120;
     if (hit(VK_NEXT) || hit(VK_SUBTRACT)) wheel -= 120;
     zoom = std::max(1300.f, std::min(4400.f, zoom*powf(.88f, wheel/120.f)));
@@ -207,10 +219,10 @@ static void input(float dt) {
     bool e = f && !drag && !fDrag && gKraw && gWe;
     int mr = gOkn ? std::max(4, VH/75) : 2;
     float jx = 0, jz = 0;
-    if (keyD[VK_LEFT] || keyD['A'] || (e && mx <= mr)) jx -= s;
-    if (keyD[VK_RIGHT] || keyD['D'] || (e && mx >= VW-mr)) jx += s;
-    if (keyD[VK_UP] || keyD['W'] || (e && my <= mr)) jz += s*1.3f;
-    if (keyD[VK_DOWN] || keyD['S'] || (e && my >= VH-mr)) jz -= s*1.3f;
+    if (keyD[VK_LEFT] || keyD[KLW[SK_LEWO]] || (e && mx <= mr)) jx -= s;
+    if (keyD[VK_RIGHT] || keyD[KLW[SK_PRAWO]] || (e && mx >= VW-mr)) jx += s;
+    if (keyD[VK_UP] || keyD[KLW[SK_GORA]] || (e && my <= mr)) jz += s*1.3f;
+    if (keyD[VK_DOWN] || keyD[KLW[SK_DOL]] || (e && my >= VH-mr)) jz -= s*1.3f;
     SCX += (jx+jz)*.7071f;
     SCZ += (jz-jx)*.7071f;
     SCX = std::max(300.f, std::min(W.S-300.f, SCX));
@@ -226,7 +238,7 @@ static void input(float dt) {
                 if (dwa('0'+i)) kamDoSel();
             }
         }
-    if (hit('U') && !cfgSpec) {
+    if (sk(SK_ULEPSZ) && !cfgSpec) {
         int i = -1;
         if (sel.size() == 1)
             if (auto*b = W.gb(sel[0]))
@@ -235,34 +247,34 @@ static void input(float dt) {
         if (i<0) say("Nie masz chaty do ulepszenia", 0xFFFF8070);
         else zlecA(net::R_ULEPSZ, i);
     }
-    if (hit('F') && !sel.empty()) amoveMode = 1;
-    if (hit('G')) {
+    if (sk(SK_WALKA) && !sel.empty()) amoveMode = 1;
+    if (sk(SK_STOJ)) {
         net::Roz q;
         q.typ = net::R_STOP;
         q.u = sel;
         zlec(q);
     }
-    if (hit('H') || hit(VK_SPACE))
+    if (sk(SK_TWIER) || hit(VK_SPACE))
         for (auto&b : W.B)
             if (b.on && b.own == me && b.type == HQ) {
                 SCX = b.p.x;
                 SCZ = b.p.z;
             }
-    if (hit('Q')) {
+    if (sk(SK_WOJSKO)) {
         sel.clear();
         for (size_t i = 0; i<W.U.size(); i++)
             if (W.U[i].on && W.U[i].own == me && !W.U[i].dom && W.U[i].type != WORK) sel.push_back(W.uref((int)i));
-        if (dwa('Q')) kamDoSel();
+        if (dwa(KLW[SK_WOJSKO])) kamDoSel();
     }
     skroty();
     if (!cfgSpec)
         for (int i = 0; i<mocIle(); i++)
-            if (hit(VK_F1+i)) wybierzMoc(mocN(i));
-    if (hit('R')) zdolSel(0, ground(mx, my));
-    if (hit('Y')) zdolSel(1, ground(mx, my));
+            if (i<6 && sk(SK_M1+i)) wybierzMoc(mocN(i));
+    if (sk(SK_ZD1)) zdolSel(0, ground(mx, my));
+    if (sk(SK_ZD2)) zdolSel(1, ground(mx, my));
     if (placing || amoveMode) mocS = -1;
     if (placing || amoveMode || mocS >= 0 || sel.empty()) zdS = -1;
-    bool ip = mx >= VW-PW() || (!powt && nadMoc()) || nadOdt() || nadPowt() || nadSam();
+    bool ip = mx >= VW-PW() || (!powt && nadMoc()) || nadOdt() || nadZad() || nadPowt() || nadSam();
     if (fDrag && !f) fDrag = 0;
     if (ip && !drag && !fDrag) return;
     if (placing) return;

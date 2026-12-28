@@ -89,7 +89,7 @@ Ulepszenie gotowe: +20 do limitu populacji | Upgrade ready: +20 population limit
 Budynek gotowy:~ | Building ready:~ | Gebäude fertig:~ | Здание готово:~ | Будівля готова:~
 Za mało surowców | Not enough resources | Zu wenig Rohstoffe | Не хватает ресурсов | Бракує ресурсів
 Limit populacji - zbuduj dom | Population limit - build a house | Bevölkerungslimit - baue ein Haus | Лимит населения - постройте дом | Ліміт населення - збудуйте дім
-Jesteśmy atakowani! (T - pokaż) | We are under attack! (T - show) | Wir werden angegriffen! (T - zeigen) | Нас атакуют! (T - показать) | Нас атакують! (T - показати)
+Jesteśmy atakowani! (%s - pokaż) | We are under attack! (%s - show) | Wir werden angegriffen! (%s - zeigen) | Нас атакуют! (%s - показать) | Нас атакують! (%s - показати)
 ~- Twoja kwatera padła | ~- your headquarters has fallen | ~- Dein Hauptquartier ist gefallen | ~- ваш штаб пал | ~- ваш штаб упав
 ~- wyeliminowani! | ~- eliminated! | ~- ausgeschaltet! | ~- уничтожены! | ~- знищені!
 ~dołącza do walki | ~joins the fight | ~zieht in den Kampf | ~вступает в бой | ~вступає в бій
@@ -135,7 +135,7 @@ Muzyka z linku się urwała | Music from the link stopped | Die Musik vom Link i
 Przeglądarka | Browser | Browser | Браузер | Браузер
 Graj | Play | Abspielen | Играть | Грати
 Zatrzymaj:~ | Stop:~ | Stopp:~ | Остановить:~ | Зупинити:~
-Muzykę gry włączysz z powrotem klawiszem M. | Press M to turn game music back on. | Mit M schaltest Du die Spielmusik wieder ein. | Клавиша M снова включит музыку игры. | Клавіша M знову ввімкне музику гри.
+Muzykę gry włączysz z powrotem klawiszem %s. | Press %s to turn game music back on. | Mit %s schaltest Du die Spielmusik wieder ein. | Клавиша %s снова включит музыку игры. | Клавіша %s знову ввімкне музику гри.
 Wklej | Paste | Einfügen | Вставить | Вставити
 Anuluj | Cancel | Abbrechen | Отмена | Скасувати
 Utwór | Track | Titel | Трек | Трек
@@ -184,7 +184,7 @@ Minuta %d:%02d | Minute %d:%02d | Minute %d:%02d | Минута %d:%02d | Хви
 Koniec meczu | End of match | Spielende | Конец матча | Кінець матчу
 Ty, %s: %d | You, %s: %d | Du, %s: %d | Вы, %s: %d | Ви, %s: %d
 Pauza | Paused | Pause | Пауза | Пауза
-P wznawia grę | P resumes the game | P setzt das Spiel fort | P - продолжить игру | P - продовжити гру
+%s wznawia grę | %s resumes the game | %s setzt das Spiel fort | %s - продолжить игру | %s - продовжити гру
 Zwycięstwo | Victory | Sieg | Победа | Перемога
 Porażka | Defeat | Niederlage | Поражение | Поразка
 Czas %d:%02d   Zabici %d   Straty %d | Time %d:%02d   Kills %d   Losses %d | Zeit %d:%02d   Besiegte %d   Verluste %d | Время %d:%02d   Убитые %d   Потери %d | Час %d:%02d   Убиті %d   Втрати %d
@@ -508,7 +508,7 @@ Bohater ma już 5. poziom. Zaznacz go | Your hero is now level 5. Select him | D
 Bohaterowie zaczynają o poziom wyżej | Heroes start one level higher | Helden starten eine Stufe höher | Герои начинают на уровень выше | Герої починають на рівень вище
 Bractwo Śniącego broni świątyni | The Brotherhood defends its temple | Die Bruderschaft verteidigt ihren Tempel | Братство Спящего защищает храм | Братство Сплячого захищає храм
 Brakuje mapy, na której grano ten mecz | The map of this match is missing | Die Karte dieser Partie fehlt | Нет карты, на которой шёл этот матч | Немає мапи, на якій грали цей матч
-Brońcie tego miejsca! (T - pokaż) | Defend this place! (T - show) | Verteidigt diesen Ort! (T - zeigen) | Защищайте это место! (T - показать) | Захищайте це місце! (T - показати)
+Brońcie tego miejsca! (%s - pokaż) | Defend this place! (%s - show) | Verteidigt diesen Ort! (%s - zeigen) | Защищайте это место! (%s - показать) | Захищайте це місце! (%s - показати)
 Budynki powstają | Buildings are raised | Gebäude entstehen | Здания строятся | Будівлі зводяться
 Całe wojsko i bohaterowie | All troops and heroes | Alle Truppen und Helden | Всё войско и герои | Усе військо та герої
 Całe wojsko powoli | All troops slowly | Alle Truppen heilen | Всё войско медленно | Усе військо поволі
@@ -531,7 +531,7 @@ Jedna przegrana więcej na wyprawę | One more defeat allowed per expedition | E
 Kamienni strażnicy | Stone guardians | Steinerne Wächter | Каменные стражи | Кам'яні вартові
 Kamienny Krąg | Stone Circle | Steinkreis | Каменный круг | Кам'яне коло
 Każdy bohater zaczyna | Every hero starts | Jeder Held startet | Каждый герой начинает | Кожен герой починає
-Klawisz Q zaznacza całe wojsko. | The Q key selects your whole army. | Die Taste Q wählt die ganze Armee aus. | Клавиша Q выделяет всё войско. | Клавіша Q виділяє все військо.
+Klawisz %s zaznacza całe wojsko. | The %s key selects your whole army. | Die Taste %s wählt die ganze Armee aus. | Клавиша %s выделяет всё войско. | Клавіша %s виділяє все військо.
 Kliknij koszary i zamów oddział w zakładce Wojsko. | Click the barracks and order a squad in the Army tab. | Klicke die Kaserne an und bestelle einen Trupp im Reiter Armee. | Нажмите на казарму и закажите отряд во вкладке войска. | Натисніть на казарму та замовте загін у вкладці війська.
 Koniec powtórki | End of replay | Ende der Aufzeichnung | Конец повтора | Кінець повтору
 Koniec wyprawy: +%d rudy, ulepszenia zostają | Expedition over: +%d ore, your upgrades remain | Feldzug vorbei: +%d Erz, Verbesserungen bleiben | Поход окончен: +%d руды, улучшения остаются | Похід закінчено: +%d руди, поліпшення залишаються
@@ -583,7 +583,7 @@ Powtórki | Replays | Aufzeichnungen | Повторы | Повтори
 Prawym przyciskiem ustawisz punkt zbiórki | The right mouse button sets the rally point | Mit der rechten Maustaste setzt du den Sammelpunkt | Правой кнопкой задаётся точка сбора | Правою кнопкою задається точка збору
 Przed każdą walką wybierasz bonus, a za rudę z wygranych kupujesz ulepszenia. | Before every battle you choose a bonus, and ore from victories buys upgrades. | Vor jedem Kampf wählst du einen Bonus, mit Erz aus Siegen kaufst du Verbesserungen. | Перед каждым боем вы берёте бонус, а за руду с побед покупаете улучшения. | Перед кожним боєм ви берете бонус, а за руду з перемог купуєте поліпшення.
 Przejdź przez Kolonię od placu wymiany aż do Miasta Orków. | Cross the Colony from the exchange place to the Orc City. | Durchquere die Kolonie vom Austauschplatz bis zur Orkstadt. | Пройдите Колонию от места обмена до Города орков. | Пройдіть Колонію від місця обміну до Міста орків.
-Przesuń widok klawiszami W, S, A, D albo strzałkami | Move the view with W, S, A, D or the arrow keys | Bewege die Ansicht mit W, S, A, D oder den Pfeiltasten | Двигайте вид клавишами W, S, A, D или стрелками | Рухайте вид клавішами W, S, A, D або стрілками
+Przesuń widok klawiszami %s, %s, %s, %s albo strzałkami | Move the view with %s, %s, %s, %s or the arrow keys | Bewege die Ansicht mit %s, %s, %s, %s oder den Pfeiltasten | Двигайте вид клавишами %s, %s, %s, %s или стрелками | Рухайте вид клавішами %s, %s, %s, %s або стрілками
 Przyzywa 8 szkieletów i 4 zombie na 45 sekund | Summons 8 skeletons and 4 zombies for 45 seconds | Beschwört 8 Skelette und 4 Zombies für 45 Sekunden | Призывает 8 скелетов и 4 зомби на 45 секунд | Прикликає 8 скелетів і 4 зомбі на 45 секунд
 Przyzywa oddział magnatów na 60 sekund | Summons a squad of barons for 60 seconds | Ruft einen Trupp Erzbarone für 60 Sekunden | Призывает отряд баронов на 60 секунд | Прикликає загін баронів на 60 секунд
 Przyzywa oddział strażników na 45 sekund | Summons a squad of guards for 45 seconds | Ruft einen Trupp Gardisten für 45 Sekunden | Призывает отряд стражников на 45 секунд | Прикликає загін вартових на 45 секунд
@@ -609,7 +609,7 @@ Ta zdolność wymaga 2. poziomu bohatera | This ability needs hero level 2 | Die
 Ta zdolność wymaga 5. poziomu bohatera | This ability needs hero level 5 | Diese Fähigkeit braucht Heldenstufe 5 | Для этой способности нужен 5 уровень героя | Для цієї здібності потрібен 5 рівень героя
 Tab: zmień odbiorców | Tab: change recipients | Tab: Empfänger wechseln | Tab: сменить получателей | Tab: змінити отримувачів
 Trzęsienie ziemi rani wrogów i kruszy budynki | An earthquake that wounds enemies and crushes buildings | Ein Erdbeben verletzt Feinde und zerbricht Gebäude | Землетрясение ранит врагов и крушит здания | Землетрус ранить ворогів і трощить будівлі
-Tu atakujemy! (T - pokaż) | We attack here! (T - show) | Hier greifen wir an! (T - zeigen) | Атакуем здесь! (T - показать) | Атакуємо тут! (T - показати)
+Tu atakujemy! (%s - pokaż) | We attack here! (%s - show) | Hier greifen wir an! (%s - zeigen) | Атакуем здесь! (%s - показать) | Атакуємо тут! (%s - показати)
 Tu jesteś | You are here | Du bist hier | Вы здесь | Ви тут
 Tu zaczyna każdy skazaniec | Every convict starts here | Hier beginnt jeder Sträfling | Здесь начинает каждый каторжник | Тут починає кожен каторжник
 Twoje budynki mają | Your buildings have | Deine Gebäude haben | У ваших зданий | У ваших будівель
@@ -650,7 +650,7 @@ ataki obszarowe i nowa zdolność [Y]:~ | area attacks and a new ability [Y]:~ |
 golemów | of golems | Golems | големов | големів
 i przeciągnij, aby ustawić szereg | and drag to set the line | und ziehe, um die Reihe aufzustellen | и тяните, чтобы выстроить шеренгу | і тягніть, щоб вишикувати шеренгу
 i przybliż obraz kółkiem myszy | and zoom in with the mouse wheel | und zoome mit dem Mausrad heran | и приблизьте вид колесом мыши | і наблизьте вид коліщатком миші
-i użyj jego zdolności klawiszem R albo Y | and use his ability with the R or Y key | und nutze seine Fähigkeit mit der Taste R oder Y | и примените способность клавишей R или Y | і застосуйте здібність клавішею R або Y
+i użyj jego zdolności klawiszem %s albo %s | and use his ability with the %s or %s key | und nutze seine Fähigkeit mit der Taste %s oder %s | и примените способность клавишей %s или %s | і застосуйте здібність клавішею %s або %s
 i wyślij go gdzieś prawym przyciskiem myszy | and send it somewhere with the right mouse button | und schicke ihn mit der rechten Maustaste irgendwohin | и отправьте его куда-нибудь правой кнопкой мыши | і надішліть його кудись правою кнопкою миші
 kliknij go jeszcze raz i postaw obok twierdzy | click it again and place it near the stronghold | klicke es erneut an und setze es neben die Festung | нажмите ещё раз и поставьте его возле крепости | натисніть ще раз і поставте його біля фортеці
 kopacze z kopalni, więc postaw też kopalnię przy rudzie | by diggers from a mine, so build a mine next to ore too | Buddler der Mine, baue also auch eine Mine am Erz | рудокопы из шахты, поэтому поставьте и шахту у руды | рудокопи з шахти, тож поставте й шахту біля руди
@@ -760,7 +760,7 @@ Szyk | Formation | Formation | Строй | Стрій
 Grupy | Groups | Gruppen | Группы | Групи
 Bohater | Hero | Held | Герой | Герой
 Moce | Powers | Mächte | Силы | Сили
-z paska po lewej albo klawiszem F1 | from the bar on the left or with F1 | aus der Leiste links oder mit F1 | на панели слева или клавишей F1 | на панелі зліва або клавішею F1
+z paska po lewej albo klawiszem %s | from the bar on the left or with %s | aus der Leiste links oder mit %s | на панели слева или клавишей %s | на панелі зліва або клавішею %s
 Krok %d z %d | Step %d of %d | Schritt %d von %d | Шаг %d из %d | Крок %d з %d
 Wielka kula ognia | Great fireball | Großer Feuerball | Большой огненный шар | Велика вогняна куля
 Okrzyk Gorna | Gorn's war cry | Gorns Kampfschrei | Клич Горна | Клич Горна
@@ -775,3 +775,97 @@ Wir ostrzy | Whirl of blades | Klingenwirbel | Вихрь клинков | Ви�
 Przebudzenie | Awakening | Erwachen | Пробуждение | Пробудження
 Zima Adanosa | Winter of Adanos | Adanos' Winter | Зима Аданоса | Зима Аданоса
 Wersja %s | Version %s | Version %s | Версия %s | Версія %s
+## wlasne skroty klawiszowe
+Skróty klawiszowe | Keyboard shortcuts | Tastenbelegung | Горячие клавиши | Гарячі клавіші
+Naciśnij nowy klawisz. Esc anuluje. | Press a new key. Esc cancels. | Drücke eine neue Taste. Esc bricht ab. | Нажмите новую клавишу. Esc отменяет. | Натисніть нову клавішу. Esc скасовує.
+Kliknij czynność, aby zmienić klawisz. | Click an action to change its key. | Klicke auf eine Aktion, um die Taste zu ändern. | Нажмите на действие, чтобы сменить клавишу. | Натисніть дію, щоб змінити клавішу.
+Ten klawisz ma stałe zadanie. Wybierz inny. | This key has a fixed job. Choose another one. | Diese Taste ist fest belegt. Wähle eine andere. | Эта клавиша занята игрой. Выберите другую. | Ця клавіша зайнята грою. Виберіть іншу.
+Zamieniono klawisze z: | Keys swapped with: | Tasten getauscht mit: | Клавиши поменялись с: | Клавіші помінялися з:
+Przywróć domyślne | Restore defaults | Standard wiederherstellen | По умолчанию | За замовчуванням
+Mysz | Mouse | Maus | Мышь | Миша
+Kamera w górę | Camera up | Kamera nach oben | Камера вверх | Камера вгору
+Kamera w dół | Camera down | Kamera nach unten | Камера вниз | Камера вниз
+Kamera w lewo | Camera left | Kamera nach links | Камера влево | Камера вліво
+Kamera w prawo | Camera right | Kamera nach rechts | Камера вправо | Камера вправо
+Zakładka Budynki | Buildings tab | Reiter Gebäude | Вкладка Здания | Вкладка Будівлі
+Zakładka Wojsko | Army tab | Reiter Armee | Вкладка Войско | Вкладка Військо
+Zakładka Magia | Magic tab | Reiter Magie | Вкладка Магия | Вкладка Магія
+Zakładka Bohaterowie | Heroes tab | Reiter Helden | Вкладка Герои | Вкладка Герої
+Zaznacz całe wojsko | Select whole army | Ganze Armee wählen | Выделить всё войско | Виділити все військо
+Zaznacz bohaterów | Select heroes | Helden wählen | Выделить героев | Виділити героїв
+Następny oddział | Next squad | Nächster Trupp | Следующий отряд | Наступний загін
+Następne koszary | Next barracks | Nächste Kaserne | Следующие казармы | Наступні казарми
+Następna wieża magów | Next mage tower | Nächster Magierturm | Следующая башня магов | Наступна вежа магів
+Pokaż twierdzę | Show stronghold | Festung zeigen | Показать крепость | Показати фортецю
+Idź i walcz | Move and fight | Vorrücken und kämpfen | Идти и сражаться | Іти й битися
+Zatrzymaj oddział | Stop squad | Trupp anhalten | Остановить отряд | Зупинити загін
+Pierwsza zdolność | First ability | Erste Fähigkeit | Первая способность | Перша здібність
+Druga zdolność | Second ability | Zweite Fähigkeit | Вторая способность | Друга здібність
+Ulepsz budynek | Upgrade building | Gebäude ausbauen | Улучшить здание | Поліпшити будівлю
+Pokaż miejsce ataku | Show attacked place | Angriffsort zeigen | Показать место атаки | Показати місце атаки
+Zatrzymaj czas | Freeze time | Zeit anhalten | Остановить время | Зупинити час
+Moc 1 | Power 1 | Macht 1 | Сила 1 | Сила 1
+Moc 2 | Power 2 | Macht 2 | Сила 2 | Сила 2
+Moc 3 | Power 3 | Macht 3 | Сила 3 | Сила 3
+Moc 4 | Power 4 | Macht 4 | Сила 4 | Сила 4
+Moc 5 | Power 5 | Macht 5 | Сила 5 | Сила 5
+Moc 6 | Power 6 | Macht 6 | Сила 6 | Сила 6
+## mapy od innych graczy
+Nie masz tej mapy. Poczekaj na inną. | You do not have this map. Wait for another one. | Du hast diese Karte nicht. Warte auf eine andere. | У вас нет этой карты. Дождитесь другой. | У вас немає цієї карти. Зачекайте на іншу.
+Nie masz tej mapy ani edytora map. | You have neither this map nor the map editor. | Du hast weder diese Karte noch den Karteneditor. | У вас нет ни этой карты, ни редактора карт. | У вас немає ні цієї карти, ні редактора карт.
+Nie masz tej mapy. Zbuduj ją (około minuty) i dołącz jeszcze raz. | You do not have this map. Build it (about a minute) and join again. | Du hast diese Karte nicht. Baue sie (etwa eine Minute) und tritt erneut bei. | У вас нет этой карты. Постройте её (около минуты) и войдите снова. | У вас немає цієї карти. Збудуйте її (близько хвилини) і приєднайтеся знову.
+Nie udało się zapisać tej mapy. | This map could not be saved. | Diese Karte konnte nicht gespeichert werden. | Не удалось сохранить эту карту. | Не вдалося зберегти цю карту.
+Brak wolnego miejsca. Wyczyść jedną mapę w edytorze. | No free slot. Clear one map in the editor. | Kein freier Platz. Leere eine Karte im Editor. | Нет свободного места. Очистите одну карту в редакторе. | Немає вільного місця. Очистьте одну карту в редакторі.
+## zadania na mapie
+Konwój z rudą | Ore convoy | Erzkonvoi | Конвой с рудой | Конвой із рудою
+Wielki troll | Great troll | Riesentroll | Огромный тролль | Велетенський троль
+Pokonaj tragarzy: %d x %d rudy | Defeat the carriers: %d x %d ore | Besiege die Träger: %d x %d Erz | Победите носильщиков: %d x %d руды | Здолайте носіїв: %d x %d руди
+Ruda z konwoju: +%d | Ore from the convoy: +%d | Erz aus dem Konvoi: +%d | Руда из конвоя: +%d | Руда з конвою: +%d
+Konwój uszedł z rudą | The convoy got away with the ore | Der Konvoi ist mit dem Erz entkommen | Конвой ушёл с рудой | Конвой утік із рудою
+Wielki troll pokonany: +%d rudy, +%d drewna | Great troll defeated: +%d ore, +%d wood | Riesentroll besiegt: +%d Erz, +%d Holz | Огромный тролль побеждён: +%d руды, +%d дерева | Велетенського троля здолано: +%d руди, +%d дерева
+Wielkiego trolla pokonał: %s | The great troll was defeated by: %s | Den Riesentroll besiegte: %s | Огромного тролля победил: %s | Велетенського троля здолав: %s
+Zadania | Objectives | Aufgaben | Задания | Завдання
+Główne | Main | Hauptziel | Главное | Головне
+Opcjonalne | Optional | Optional | Дополнительные | Додаткові
+Odparte fale: %d z %d | Waves beaten: %d of %d | Abgewehrte Wellen: %d von %d | Отбито волн: %d из %d | Відбито хвиль: %d з %d
+Niczyja | Nobody | Niemand | Никто | Ніхто
+Pozostało twierdz: %d | Strongholds left: %d | Verbleibende Festungen: %d | Осталось крепостей: %d | Залишилося фортець: %d
+Nagroda: %d rudy i %d drewna | Reward: %d ore and %d wood | Belohnung: %d Erz und %d Holz | Награда: %d руды и %d дерева | Нагорода: %d руди і %d дерева
+W tym meczu nie ma zadań opcjonalnych | This match has no optional objectives | In diesem Spiel gibt es keine optionalen Aufgaben | В этом матче нет дополнительных заданий | У цьому матчі немає додаткових завдань
+Następne zadanie za %d:%02d | Next objective in %d:%02d | Nächste Aufgabe in %d:%02d | Следующее задание через %d:%02d | Наступне завдання через %d:%02d
+Kliknij zadanie, aby zobaczyć miejsce | Click an objective to see the place | Klicke auf eine Aufgabe, um den Ort zu sehen | Нажмите на задание, чтобы увидеть место | Натисніть завдання, щоб побачити місце
+Nowe zadanie: konwój z rudą (%s - zadania) | New objective: ore convoy (%s - objectives) | Neue Aufgabe: Erzkonvoi (%s - Aufgaben) | Новое задание: конвой с рудой (%s - задания) | Нове завдання: конвой із рудою (%s - завдання)
+Nowe zadanie: wielki troll (%s - zadania) | New objective: great troll (%s - objectives) | Neue Aufgabe: Riesentroll (%s - Aufgaben) | Новое задание: огромный тролль (%s - задания) | Нове завдання: велетенський троль (%s - завдання)
+## obrona i kampania we dwoch
+Wspólna obrona | Joint defence | Gemeinsame Verteidigung | Совместная оборона | Спільна оборона
+Zaproś gracza | Invite a player | Spieler einladen | Пригласить игрока | Запросити гравця
+Graj samemu | Play alone | Allein spielen | Играть одному | Грати самому
+Drugi gracz: | Second player: | Zweiter Spieler: | Второй игрок: | Другий гравець:
+Kampania we dwóch | Campaign for two | Kampagne zu zweit | Кампания вдвоём | Кампанія удвох
+Zakładający grę wybiera miejsce i bonusy. Premie działają na Was obu. | The host picks places and bonuses. They work for both of you. | Der Gastgeber wählt Orte und Boni. Sie gelten für euch beide. | Создатель игры выбирает места и бонусы. Они действуют на вас обоих. | Засновник гри вибирає місця й бонуси. Вони діють на вас обох.
+Wspólne zwycięstwo: +%d rudy na Twoje ulepszenia | Shared victory: +%d ore for your upgrades | Gemeinsamer Sieg: +%d Erz für Deine Verbesserungen | Общая победа: +%d руды на ваши улучшения | Спільна перемога: +%d руди на ваші поліпшення
+Wspólna porażka: +%d rudy na Twoje ulepszenia | Shared defeat: +%d ore for your upgrades | Gemeinsame Niederlage: +%d Erz für Deine Verbesserungen | Общее поражение: +%d руды на ваши улучшения | Спільна поразка: +%d руди на ваші поліпшення
+Twoja twierdza padła, ale sojusznik walczy dalej | Your stronghold has fallen, but your ally fights on | Deine Festung ist gefallen, aber Dein Verbündeter kämpft weiter | Ваша крепость пала, но союзник сражается дальше | Ваша фортеця впала, але союзник б'ється далі
+Królowa pełzaczy | Minecrawler queen | Minecrawler-Königin | Королева ползунов | Королева повзунів
+Nowe zadanie: królowa pełzaczy (%s - zadania) | New objective: minecrawler queen (%s - objectives) | Neue Aufgabe: Minecrawler-Königin (%s - Aufgaben) | Новое задание: королева ползунов (%s - задания) | Нове завдання: королева повзунів (%s - завдання)
+Królowa pełzaczy pokonana: +%d rudy, +%d drewna | Minecrawler queen defeated: +%d ore, +%d wood | Minecrawler-Königin besiegt: +%d Erz, +%d Holz | Королева ползунов побеждена: +%d руды, +%d дерева | Королеву повзунів здолано: +%d руди, +%d дерева
+Królową pełzaczy pokonał: %s | The minecrawler queen was defeated by: %s | Die Minecrawler-Königin besiegte: %s | Королеву ползунов победил: %s | Королеву повзунів здолав: %s
+Wielki cieniostwór | Great shadowbeast | Riesiger Schattenläufer | Огромный мракорис | Велетенський тіньозвір
+Nowe zadanie: wielki cieniostwór (%s - zadania) | New objective: great shadowbeast (%s - objectives) | Neue Aufgabe: Riesiger Schattenläufer (%s - Aufgaben) | Новое задание: огромный мракорис (%s - задания) | Нове завдання: велетенський тіньозвір (%s - завдання)
+Wielki cieniostwór pokonany: +%d rudy, +%d drewna | Great shadowbeast defeated: +%d ore, +%d wood | Riesiger Schattenläufer besiegt: +%d Erz, +%d Holz | Огромный мракорис побеждён: +%d руды, +%d дерева | Велетенського тіньозвіра здолано: +%d руди, +%d дерева
+Wielkiego cieniostwora pokonał: %s | The great shadowbeast was defeated by: %s | Den riesigen Schattenläufer besiegte: %s | Огромного мракориса победил: %s | Велетенського тіньозвіра здолав: %s
+Stara Cytadela | Old Citadel | Alte Zitadelle | Старая цитадель | Стара цитадель
+Bractwo zajęło wieżę we mgle | The Brotherhood has taken the tower in the fog | Die Bruderschaft hält den Turm im Nebel | Братство заняло башню в тумане | Братство зайняло вежу в тумані
+Legowisko | Lair | Bau | Логово | Лігво
+Zniszcz je, a stwory przestaną tu wracać | Destroy it and the creatures stop coming back | Zerstöre ihn, dann kehren die Kreaturen nicht zurück | Уничтожьте его, и твари перестанут возвращаться | Знищте його, і тварюки перестануть повертатися
+Zniszcz je dla rudy | Destroy it for ore | Zerstören bringt Erz | Уничтожьте ради руды | Знищте заради руди
+%s - zniszczone: +%d rudy | %s destroyed: +%d ore | %s zerstört: +%d Erz | %s - уничтожено: +%d руды | %s - знищено: +%d руди
+Wilcza nora | Wolf Den | Wolfsbau | Волчья нора | Вовча нора
+Gniazdo ścierwojadów | Scavenger Nest | Scavengernest | Гнездо падальщиков | Гніздо падальників
+Nora kretoszczurów | Molerat Burrow | Moleratbau | Нора кротокрысов | Нора кротощурів
+Gniazdo jaszczurów | Lizard Nest | Warannest | Гнездо ящеров | Гніздо ящерів
+Gniazdo zębaczy | Snapper Nest | Snappernest | Гнездо глорхов | Гніздо зубарів
+Gniazdo topielców | Lurker Nest | Lurkernest | Гнездо шныгов | Гніздо топляків
+Legowisko cieniostwora | Shadowbeast Lair | Schattenläuferhöhle | Логово мракориса | Лігво тіньозвіра
+Gniazdo węży błotnych | Swampshark Nest | Sumpfhainest | Гнездо болотожоров | Гніздо болотяних зміїв
+Ul krwiopijców | Bloodfly Hive | Blutfliegenstock | Улей кровяных шершней | Вулик кровопивців

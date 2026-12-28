@@ -28,7 +28,19 @@ static bool wyborR(float x, float y, float w, const char*const*t, int n, int&v, 
     return zm;
 }
 
+static void wyslijWybor(int dr) {
+    net::Zap z;
+    z.b(facSel);
+    z.b(dr);
+    z.b(mojK);
+    S.g.wyslij(net::M_WYBOR, z.s);
+}
+
 static void lobby(bool siec) {
+    if (siec && S.rola == net::GOSC && S.kampM) {
+        kampGosc();
+        return;
+    }
     if (siec && S.zZap) {
         lobbyZapisu();
         return;
@@ -44,9 +56,8 @@ static void lobby(bool siec) {
         trybSel = S.lb.tryb;
     }
     np = MP[mapa];
-    if (siec && trybSel == 2) trybSel = 0;
     int ja = gosc ? S.slot : 0;
-    if (palS >= np || (gosc && palS >= 0 && palS != ja) || trybSel == 2) palS = -1;
+    if (palS >= np || (gosc && palS >= 0 && palS != ja) || (trybSel == 2 && !siec)) palS = -1;
     static float palX = 0, palY = 0;
     static_assert(sizeof PAL/4 == net::NKOL, "kolory");
     auto kolor = [&](int i) {return siec ? (int)S.lb.s[i].kol : kolSel[i];};
@@ -77,13 +88,23 @@ static void lobby(bool siec) {
     {
         float z = (NMAP>7 ? 226 : 286)*K, mx0 = lx+18*K, my0 = ly+26*K;
         rect(mx0, my0, z, z, 0xFF060504);
-        icon(IMAP+mapa, mx0+8*K, my0+8*K, z-16*K);
+        bool obca = gosc && net::mapaZ(S.lb.mapa)<0;  // wlasna mapa zakladajacego, ktorej tu jeszcze nie ma
+        static std::string oN;
+        static unsigned oH = 0;
+        if (obca && oH != S.mapaOdH) {
+            EdM m;
+            oH = S.mapaOdH;
+            oN = eZTekstu(S.mapaOd, m) ? m.naz.substr(0, 40) : "";
+        }
+        const char*nm = !obca ? MN[mapa] : oN.empty() || S.mapaOdH != S.lb.mapa ? "?" : oN.c_str();
+        if (obca) text(mx0+z/2, my0+z/2-50*K, "?", 100*K, 0xFFA89878, 1);
+        else icon(IM_(mapa), mx0+8*K, my0+8*K, z-16*K);
         nine(tSlot, mx0, my0, z, z, .3f, 34*K);
         float tx = mx0+z+18*K, tw0 = lx+lw-14*K-tx;
-        float s = mies(MN[mapa], 30*K, tw0);
-        text(tx, my0+4*K, MN[mapa], s, 0xFFFFE8A8);
-        textf(tx, my0+42*K, 20*K, 0xFFD0C0A0, 0, "%d graczy", np);
-        {
+        float s = mies(nm, 30*K, tw0);
+        text(tx, my0+4*K, nm, s, 0xFFFFE8A8);
+        if (!obca) textf(tx, my0+42*K, 20*K, 0xFFD0C0A0, 0, "%d graczy", np);
+        if (!obca) {
             int a = MS[mapa];
             const char*r = a <= 20000 ? "Mała mapa" : a <= 26000 ? "Średnia mapa" : a <= 36000 ? "Duża mapa"
                 : "Ogromna mapa";
@@ -97,9 +118,9 @@ static void lobby(bool siec) {
         float q = std::min(56*K, (lw-36*K)/NK-6*K), gx = lx+18*K, g0 = my0+z+(NMAP>7 ? 10 : 8)*K;
         for (int i = 0; i<NMAP; i++) {
             float X = gx+i%NK*(q+6*K), gy = g0+i/NK*(q+5*K);
-            bool on = i == mapa, o = ed && over(X, gy, q, q);
+            bool on = i == mapa && !obca, o = ed && over(X, gy, q, q);
             rect(X, gy, q, q, 0xFF060504);
-            icon(IMAP+i, X+3*K, gy+3*K, q-6*K, on || o ? 0xFFFFFFFF : 0xFF908C84);
+            icon(IM_(i), X+3*K, gy+3*K, q-6*K, on || o ? 0xFFFFFFFF : 0xFF908C84);
             frame(X, gy, q, q, on ? 0xFFFFC850 : o ? 0xFFD0B070 : 0xFF504838, on ? 3*K : 1.5f*K);
             if (ed && click(X, gy, q, q) && !(siec && MP[i]<S.ludzi())) mapSel = mapa = i;
         }
@@ -111,7 +132,7 @@ static void lobby(bool siec) {
         "Odeprzyj szesnaście fal stworów"}, *D[3] = {"Łatwy", "Normalny", "Trudny"},
         *TT[3] = {"Wolne", "Normalne", "Szybkie"};
     sekcja(lx, ly, lw, 106*K, "Tryb gry");
-    wyborR(lx+14*K, ly+22*K, lw-28*K, TG, siec ? 2 : 3, trybSel, ed);
+    wyborR(lx+14*K, ly+22*K, lw-28*K, TG, 3, trybSel, ed);
     text(lx+lw/2, ly+74*K, OG[trybSel], mies(OG[trybSel], 19*K, lw-30*K), 0xFFC8B890, 1);
     ly += 130*K;
     float pw = (lw-20*K)/2;
@@ -123,11 +144,36 @@ static void lobby(bool siec) {
     float rx = lx+lw+28*K, rw = x+w-44*K-rx, ry = y+104*K;
     bool jedna = 0;
     if (trybSel == 2) {
-        sekcja(rx, ry, rw, 318*K, "Fale stworów");
+        sekcja(rx, ry, rw, 318*K, siec ? "Wspólna obrona" : "Fale stworów");
         static const int FT[9] = {KRETO, SCIER, GOBL, ZEB, PELZ, PELW, BRZY, ORKN, SNI};
         float q = 118*K, g = (rw-40*K-5*q)/4;
+        if (siec) {  // obok fal takze gracze, ktorzy bronia sie razem
+            q = 56*K;
+            g = (rw-40*K-9*q)/8;
+            for (int i = 0; i<np && i<8; i++) {
+                bool czl = gosc ? S.lb.s[i].czlowiek : i<S.ludzi(), to = i == ja;
+                float W0 = (rw-38*K)/2, X = rx+14*K+i%2*(W0+10*K), Y = ry+104*K+i/2*50*K;
+                rect(X, Y, W0, 46*K, to ? 0xD0301A0E : 0xC0100C09);
+                frame(X, Y, W0, 46*K, to ? 0xFFC08838 : 0xFF40382C, 1.2f*K);
+                if (!czl) {
+                    text(X+W0/2, Y+14*K, "wolne miejsce", 17*K, 0xFF908468, 1);
+                    continue;
+                }
+                rect(X+3*K, Y+4*K, 24*K, 38*K, PAL[kolor(i)]);
+                if (to) {
+                    frame(X+2*K, Y+3*K, 26*K, 40*K, over(X, Y, 30*K, 46*K) ? 0xFFFFE8A8 : 0xFF6A5A40, 1.5f*K);
+                    if (click(X, Y, 30*K, 46*K)) palS = i, palX = X+34*K, palY = std::min(Y, y+h-pH-40*K), plb = 1;
+                }
+                int fr = i == ja ? facSel : S.lb.s[i].fac;
+                icon(IKFL+fr, X+34*K, Y+4*K, 38*K);
+                char t[90], e[60];
+                sprintf(e, TL("Gracz %d"), i+1);
+                sprintf(t, "%s: %s", to ? TL("Ty") : e, TL(FN[fr]));
+                text(X+80*K, Y+12*K, t, mies(t, 20*K, W0-90*K), to ? 0xFFFFE8A8 : 0xFFB8E0FF);
+            }
+        }
         for (int i = 0; i<9; i++) {
-            int r = i/5, k = i%5;
+            int r = siec ? 0 : i/5, k = siec ? i : i%5;
             float X = rx+20*K+k*(q+g)+(r ? (q+g)/2 : 0), Y = ry+30*K+r*(q+18*K);
             rect(X, Y, q, q, 0xFF0A0806);
             icon(uic(3, FT[i]), X+6*K, Y+6*K, q-12*K);
@@ -220,6 +266,25 @@ static void lobby(bool siec) {
             sprintf(b, TL("Gracz %d nie ma tej mapy: wybierz inną"), bm+1);
             a = b;
         }
+        bool brakM = gosc && net::mapaZ(S.lb.mapa)<0, maM = brakM && S.mapaOdH == S.lb.mapa && !S.mapaOd.empty();
+        if (brakM) {
+            bm = 1;
+            a = TL(!maM ? "Nie masz tej mapy. Poczekaj na inną." : !jestEd() ? "Nie masz tej mapy ani edytora map."
+                : "Nie masz tej mapy. Zbuduj ją (około minuty) i dołącz jeszcze raz.");
+        }
+        static const char*mKom = 0;
+        if (!brakM) mKom = 0;
+        if (mKom) a = TL(mKom);
+        if (maM && jestEd() && pozycja(cx+330*K, dy-4*K, "Zbuduj mapę", 30*K, 6)) {
+            int w = ePrzyjmij(S.mapaOd);
+            lg("mapa od zakladajacego: %d", w);
+            if (w == 1 && eBuduj()) {
+                S.koniec();
+                F(G(void*, 0x85E9E4), 0x14, int) = 1;
+                return;
+            }
+            mKom = w ? "Nie udało się zapisać tej mapy." : "Brak wolnego miejsca. Wyczyść jedną mapę w edytorze.";
+        }
         text(rx+rw/2, ry+226*K, a.c_str(), mies(a.c_str(), 21*K, rw), bm>0 ? 0xFFFF8070 : 0xFF90D0FF, 1);
         bool mozna = !gosc && S.ludzi()>1 && bm<0 && !jedna;
         if (!gosc && S.ludzi()<2) text(cx+330*K, dy+44*K, "Czekam, aż ktoś dołączy", 18*K, 0xFFA89878, 1);
@@ -245,11 +310,7 @@ static void lobby(bool siec) {
                     of = facSel;
                     ot = teamSel[0];
                     ok = mojK;
-                    net::Zap z;
-                    z.b(facSel);
-                    z.b(np<3 ? 0 : teamSel[0]%druzyn(np));
-                    z.b(mojK);
-                    S.g.wyslij(net::M_WYBOR, z.s);
+                    wyslijWybor(np<3 ? 0 : teamSel[0]%druzyn(np));
                 }
             }
         }
@@ -305,7 +366,6 @@ static void mpMenu() {
         return;
     }
     if (button(lx+lw/2-290*K, ly+60*K, 280*K, 48*K, "Załóż grę")) {
-        if (trybSel == 2) trybSel = 0;
         if (S.zaloz()) {
             mpWyslij();
             menuT = 5;

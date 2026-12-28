@@ -15,7 +15,7 @@ for f in('palab.ttf','georgiab.ttf'):
 os.makedirs(W+'/build/k',exist_ok=True); os.makedirs(W+'/out',exist_ok=True); os.makedirs(W+'/src',exist_ok=True)
 if shutil.disk_usage(CEL).free<1.5e9: koniec(NAP('Za mało miejsca na dysku z plikami tymczasowymi. Potrzeba 1,5 GB.'))
 class MS(ctypes.Structure): _fields_=[('n',ctypes.c_ulong),('o',ctypes.c_ulong)]+[(c,ctypes.c_ulonglong) for c in'abcdefg']
-ms=MS(); ms.n=ctypes.sizeof(MS); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(ms)); N=max(1,min(7,(os.cpu_count() or 2)-1,int(ms.b/1.6e9)))
+ms=MS(); ms.n=ctypes.sizeof(MS); ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(ms)); N=max(1,min(7,(os.cpu_count() or 2)-1,int(ms.b/.8e9)))
 q=lambda p:p.replace('\\','/').replace("'","\\'"); g,w=q(krotka(GRA)),q(W)
 if not g.isascii(): # dysk bez krotkich nazw: kopia potrzebnych archiwow, sciezka wzgledna
     g='gra'; os.makedirs(W+'/gra/Data'); os.makedirs(W+'/gra/_work/DATA/scripts/_compiled'); shutil.copy(GRA+'/_work/DATA/scripts/_compiled/GOTHIC.DAT',W+'/gra/_work/DATA/scripts/_compiled/')
@@ -28,9 +28,14 @@ for f in os.listdir(TU+'/skrypty'):
     s=re.sub(r'(Pool|Executor)\((\d+)\)',lambda m:'%s(%d)'%(m[1],min(int(m[2]),N)),s).replace('Pool(min(4,','Pool(min(%d,'%min(4,N))
     open(W+'/'+f,'w',encoding='utf-8').write(s)
 # krok: (skrypt, od czego zalezy, opis)
-K=[('wyt','','mapa Gothica'),('orkobj','','miasto orków'),('voby','','obiekty świata'),('beben','','bębny'),('art','','kursory i znaki'),('mapa','','układ map'),
-   ('bud','wyt orkobj voby beben','budynki'),('teren','wyt','ziemia obozów'),('modele38','bud teren','katapulty i wieża'),('baner','wyt art','banery'),('zbiorka','bud teren baner','posterunki'),('swiat','mapa wyt teren','świat, woda i Bariera (najdłuższy krok)'),
-   ('czcionka','art','czcionka'),('tytul','czcionka wyt','tytuł w menu'),('ikony','bud art zbiorka','ikony'),('ikonbud','ikony swiat','ikony budynków i map'),('ikonpost','ikonbud','portrety'),('ikony38','ikonpost modele38','nowe ikony'),('sniacy','','chodzący Śniący'),('przewodnik','teren ikony','przewodnicy stad'),('ui_frakcje','teren','interfejsy frakcji'),('tlo_menu','teren ikony','tło menu'),('tlo_ladowanie','baner tlo_menu','ekran ładowania'),('pack','ikonpost ikony38 modele38 swiat tytul zbiorka baner sniacy przewodnik ui_frakcje tlo_ladowanie','archiwum moda')]
+K=[ # od tych, na ktore najdluzej czeka reszta
+   ('mapa', '', 'układ map'),('wyt', '', 'mapa Gothica'),('art', '', 'kursory i znaki'),('baner', 'wyt art', 'banery'),
+   ('orkobj', '', 'miasto orków'),('voby', '', 'obiekty świata'),('beben', '', 'bębny'),('bud', 'wyt orkobj voby beben', 'budynki'),
+   ('teren', 'wyt', 'ziemia obozów'),('swiat', 'mapa wyt teren', 'świat, woda i Bariera (najdłuższy krok)'),('zbiorka', 'bud teren baner', 'posterunki'),('ikony', 'bud art zbiorka', 'ikony'),
+   ('ikonbud', 'ikony swiat', 'ikony budynków i map'),('ikonpost', 'ikonbud', 'portrety'),
+   ('modele38', 'bud teren', 'katapulty i wieża'),('ikony38', 'ikonpost modele38', 'nowe ikony'),('obrazy', 'wyt', 'tło menu'),('sniacy', '', 'chodzący Śniący'),
+   ('przewodnik', 'teren', 'przewodnicy stad'),('ui_frakcje', 'teren', 'interfejsy frakcji'),('znaki_kampanii', 'teren', 'znaki kampanii'),('gniazda', 'bud teren', 'legowiska stworów'),
+   ('poziomy', 'bud teren', 'znaki poziomów'),('czcionka', 'art', 'czcionka'),('pack', 'ikonpost ikony38 modele38 swiat obrazy zbiorka baner sniacy przewodnik ui_frakcje znaki_kampanii gniazda poziomy czcionka', 'archiwum moda')]
 env={k:v for k,v in os.environ.items() if not k.startswith('PYTHON')}; env.update(PYTHONIOENCODING='utf-8',OPENBLAS_NUM_THREADS='1'); ZR=set(); IDA={}; LOG=open(CEL+'/skladanie.log','w',encoding='utf-8')
 print(NAP('Składam moda z plików Twojego Gothica. Potrwa to kilka minut, nie zamykaj okna.'),flush=True)
 def stop():
@@ -38,7 +43,7 @@ def stop():
 try:
     while len(ZR)<len(K):
         for n,d,o in K:
-            if n not in ZR and n not in IDA and set(d.split())<=ZR and len(IDA)<max(1,min(3,N)):
+            if n not in ZR and n not in IDA and set(d.split())<=ZR and len(IDA)<max(1,min(5,N)):
                 f=open(CEL+'/%s.log'%n,'w',encoding='utf-8'); IDA[n]=(subprocess.Popen([sys.executable,'-E','-s',n+'.py'],cwd=W,stdout=f,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,env=env),time.time())
         if not IDA: koniec(NAP('Złożony mod jest niepełny, brakuje: %s')%', '.join(n for n,d,o in K if n not in ZR)) # nic nie pracuje i nic nie moze ruszyc
         time.sleep(.1)
@@ -56,6 +61,13 @@ b=open(W+'/out/GothicRTS.mod','rb').read(); n=struct.unpack_from('<I',b,272)[0];
 if br: koniec(NAP('Złożony mod jest niepełny, brakuje: %s')%', '.join(br[:8]))
 for d in('Data','system','Muzyka RTS'): os.makedirs(PL+'/'+d,exist_ok=True)
 shutil.move(W+'/out/GothicRTS.mod',PL+'/Data/GothicRTS.mod'); shutil.copy(TU+'/gotowe/GothicRTS.dll',PL+'/system/GothicRTS.flt'); subprocess.run([sys.executable,'-E','-s','ikona.py',PL+'/system/GothicRTS.ico'],cwd=W,env=env,check=True); shutil.copy(TU+'/gotowe/Jak dodac muzyke.txt',PL+'/Muzyka RTS/Jak dodac muzyke.txt')
+# edytor map: Python, skrypty i swiat bez map gracza. Mapy, ktore gracz juz narysowal, od razu dochodza do nowej wersji moda.
+E=PL+'/Edytor map RTS'; os.makedirs(E+'/skrypty'); os.makedirs(E+'/dane'); shutil.copytree(TU+'/python',E+'/python',ignore=shutil.ignore_patterns('__pycache__'))
+for f in('mapa.py','swiat.py','teren.py','gen.py'): shutil.copy(TU+'/skrypty/'+f,E+'/skrypty/')
+shutil.copy(TU+'/skrypty/czesci_ed.py',E+'/skrypty/czesci.py'); shutil.copy(TU+'/skrypty/wlasne.py',E); shutil.copy(W+'/out/RTSWORLD.3DS',E+'/dane/'); MG=os.path.join(GRA,'Edytor map RTS','mapy')
+if os.path.isdir(MG) and any(re.match(r'mapa\d\.json$',f) for f in os.listdir(MG)):
+    r=subprocess.run([sys.executable,'-E','-s',E+'/wlasne.py','bezgry','MOD='+PL+'/Data/GothicRTS.mod','GRA='+GRA,'MAPY='+MG,'JEZ='+os.environ.get('BOB_JEZ','0')],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL); LOG.write('mapy gracza: kod %d\n%s\n'%(r.returncode,r.stdout.decode('utf-8','replace'))); shutil.rmtree(E+'/praca',ignore_errors=True)
+    if os.path.exists(E+'/budowa.log'): os.remove(E+'/budowa.log')
 def ust(t,sek,k,v): # zmienia wpis w ini albo go dodaje
     t,i=re.subn(r'(?mi)^%s=[^\r\n]*'%re.escape(k),lambda m:'%s=%s'%(k,v),t)
     if i: return t

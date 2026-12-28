@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 4.5
+Wersja 4.6
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
@@ -30,13 +30,13 @@ TRYBY GRY
 Zniszcz wroga            zwykły mecz: zniszcz twierdze wszystkich wrogów
 Władca Wieży             na środku mapy stoi Wieża Xardasa, strzeżona przez golemy i demony. Pokonaj straż,
                          zajmij wieżę wojskiem i utrzymaj ją przez 8 minut. Zniszczenie wrogów też wygrywa.
-Obrona                   grasz sam przeciw 16 falom stworów, po dwie fale każdego rodzaju: kretoszczury,
+Obrona                   grasz sam albo ze znajomymi przeciw 16 falom stworów, po dwie fale każdego rodzaju: kretoszczury,
                          ścierwojady, gobliny, zębacze, pełzacze, pełzacze wojownicy, brzytwy i nieumarli
                          orkowie. Ostatnią falę prowadzi Śniący. Pierwsza przychodzi po 150 sekundach.
 
 KAMPANIA
 Prowadzisz wyprawę przez Kolonię: od placu wymiany do Miasta Orków. Na mapie z gry wybierasz drogę
-spośród 19 miejsc. Każde to osobny mecz z podanym wrogiem, siłą i nagrodą.
+spośród 20 miejsc. Każde to osobny mecz z podanym wrogiem, siłą i nagrodą.
 - Przed walką wybierasz jeden z trzech bonusów. Działa do końca wyprawy, a bonusy się sumują.
 - Za wygraną dostajesz rudę. W oknie "Ulepszenia" kupujesz za nią stałe ulepszenia, które zostają
   też na następne wyprawy.
@@ -64,13 +64,44 @@ W grze sieciowej Enter otwiera czat, a Tab przełącza między wszystkimi a soju
 przycisk stawia sojusznikom znak "Atak", a Alt + prawy przycisk "Obrona". T przenosi kamerę do
 ostatniego znaku.
 
+ZADANIA NA MAPIE
+Klawisz Tab otwiera okno zadań: u góry zadanie główne, niżej dodatkowe. Pierwsze dodatkowe pojawia się
+po 4 minutach.
+- Konwój z rudą: pokonaj strażników i tragarzy, zanim dojdą na drugi koniec mapy. Każdy tragarz to 350
+  rudy.
+- Wielki troll: 1200 rudy i 500 drewna.
+- Królowa pełzaczy: siedzi w gnieździe, którego broni wielka gromada pełzaczy. 1800 rudy i 800 drewna.
+- Wielki cieniostwór: najgroźniejsza bestia w Kolonii, silniejsza od trolla. 1600 rudy i 700 drewna.
+Nagrodę dostaje ten, kto zada ostatni cios. Komputer też poluje.
+
+LEGOWISKA STWORÓW
+Dzikie stwory mają swoje legowiska: wilczą norę, gniazda ścierwojadów, jaszczurów, zębaczy, topielców i
+węży błotnych, norę kretoszczurów, ul krwiopijców i legowisko cieniostwora.
+- Dopóki legowisko stoi, stwory do niego wracają. Zaatakuj je prawym przyciskiem.
+- Gdy straci połowę wytrzymałości, wypadają z niego kolejni obrońcy.
+- Za zniszczenie dostajesz od 150 do 800 rudy, a stwory już się tam nie pojawią.
+- Cieniostwory są bardzo silne: nie idź na nie jednym oddziałem.
+
+POMOC DLA SŁABSZEGO
+Gdy masz wyraźnie mniej ludzi niż najsilniejszy wróg, Twoje oddziały szkolą się nawet o połowę szybciej,
+a za poległych wraca do 35% rudy. Silniejszy dostaje wtedy mniej doświadczenia. Pomoc znika, gdy siły
+się wyrównają.
+
+KAMPANIA WE DWÓCH
+Na mapie kampanii kliknij „Zaproś gracza” i podaj znajomemu adres z ekranu. Znajomy wybiera
+„Multiplayer”, „Dołącz do gry” i swoją frakcję. Zakładający wybiera miejsca i bonusy, które działają na
+obu. Po meczu obaj wracają na wspólną mapę i dostają rudę na ulepszenia.
+
+WŁASNE SKRÓTY KLAWISZOWE
+Opcje, przycisk skrótów klawiszowych: kliknij czynność i naciśnij nowy klawisz. Klawisz zajęty przez
+inną czynność zamienia się miejscami.
+
 POZIOMY BOHATERÓW I ODDZIAŁÓW
-- Bohaterowie zdobywają doświadczenie za pokonanych wrogów, do 10. poziomu. Każdy poziom daje +10%
-  obrażeń i zdrowia.
+- Bohaterowie zdobywają doświadczenie za pokonanych wrogów, do 10. poziomu. Każdy poziom daje +7% obrażeń i zdrowia.
 - Od 2. poziomu bohater ma zdolność pod R. Na 5. poziomie jego ataki rażą obszar i dostaje drugą,
   potężną zdolność pod Y.
 - Oddziały mają 5 poziomów, każdy daje +8% obrażeń i zdrowia.
-- Poziom widać przy jednostce i w panelu po prawej.
+- Poziom pokazują znaki przy imieniu i w panelu po prawej: moneta to jeden poziom, gwiazda to pięć.
 
 SOJUSZE
 Na mapach dla co najmniej 3 graczy możesz przed meczem ustalić drużyny. W menu "Potyczka" kliknij pole z numerem
@@ -86,8 +117,9 @@ sieciowej każdy wybiera swoją, a kolory komputerów ustawia zakładający. Bar
 GRA ZE ZNAJOMYMI (MULTIPLAYER)
 W menu wybierz "Multiplayer". Jedna osoba klika "Załóż grę" i podaje znajomym adres IP, który widzi na dole
 ekranu. Pozostali wpisują go w polu "Dołącz do gry". Zakładający wybiera mapę, tryb i drużyny i klika
-"Rozpocznij". Gra od 2 do 8 osób, a wolne miejsca zajmuje komputer. Trybu Obrona nie ma w grze sieciowej.
-- Wszyscy muszą mieć tę samą wersję moda i wybraną mapę. Własne mapy trzeba sobie wcześniej przesłać.
+"Rozpocznij". Gra od 2 do 8 osób, a wolne miejsca zajmuje komputer. Działa też wspólna Obrona: fale rosną
+z liczbą graczy, a grę kończy dopiero upadek wszystkich obozów.
+- Wszyscy muszą mieć tę samą wersję moda. Własną mapę zakładającego gra sama wysyła pozostałym.
 - Przez internet najprościej użyć programu tworzącego wspólną sieć, np. Radmin VPN: wejdźcie do jednej sieci
   i podajcie adres z tego programu. W jednej sieci domowej wystarczy zwykły adres komputera.
 - Gdy Windows zapyta o zaporę dla GothicMod.exe, zezwól na dostęp. Gra używa portu TCP 27610.
@@ -98,25 +130,28 @@ ekranu. Pozostali wpisują go w polu "Dołącz do gry". Zakładający wybiera ma
 KTO JEST DOBRY NA KOGO
 Zwiadowcy                wilki, psy i dzikie stwory
 Wilki i orcze psy        łucznicy
-Łucznicy                 wojownicy (strażnicy)
+Łucznicy                 wojownicy (strażnicy) i elity
 Wojownicy (strażnicy)    zwiadowcy
-Magnaci i elity          wszystko oprócz bohaterów, najbardziej magowie i golemy
+Magnaci i elity          wszystko oprócz bohaterów, najbardziej magowie i golemy; tania kontra na nie to łucznicy
 Golemy, katapulty, trolle  budynki
 Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
 
 WALKA
-- Jednego żołnierza atakuje wręcz najwyżej 3 wrogów. Pozostali czekają w kręgu albo szukają innego celu.
+- Jednego żołnierza atakuje wręcz najwyżej 3 wrogów, a bohatera, golema czy trolla 6. Pozostali czekają w
+  kręgu albo szukają innego celu.
   Strzelców, magów i stworów strzelających z daleka to nie ogranicza.
 - Wojownicy biją seriami po dwa lub trzy ciosy, a między nimi krążą wokół przeciwnika.
   Cios w bok zadaje o 20% więcej obrażeń, a w plecy o 50% więcej.
 - Żołnierze blokują ciosy bronią. Najlepiej robią to Gomez, Lee, elitarni strażnicy i magnaci.
-  Z boku blok udaje się o połowę rzadziej, a ciosu w plecy nie da się zablokować.
+  Z boku blok udaje się o połowę rzadziej, a ciosu w plecy nie da się zablokować. Im więcej wrogów wokół,
+  tym trudniej blokować.
 - Demon rani wszystkich na dużym obszarze i podpala ich na 4 sekundy.
 - Oddziały w zwarciu napierają na siebie, a silniejszy spycha słabszy do tyłu.
 - Śniący na przemian przejmuje wojsko i ciska głową burzę ognia. Moc Deszcz ognia obejmuje trzy razy większy obszar.
 - Wojownika otoczonego przez trzech wrogów nie da się zepchnąć.
 - Wybuchy z Gothica pokazują zasięg ataku obszarowego.
-- Każdy strzelec w oddziale celuje w innego wroga; dzielą się celem, gdy wrogów jest za mało. Kółko pod jednostką ma kolor jej gracza.
+- Każdy strzelec w oddziale celuje w innego wroga; dzielą się celem, gdy wrogów jest za mało. Kółko pod
+  jednostką ma kolor jej gracza.
 
 MIESZKAŃCY I STRAŻNICY
 Wokół każdego domu, chaty i jurty kręci się od 3 do 6 wojowników. Bronią okolicy, ale nie można im wydawać
@@ -172,7 +207,8 @@ M                        muzyka włącz/wyłącz
 G                        stój
 Q                        cała armia (dwa razy szybko: kamera do armii)
 E                        wszyscy bohaterowie (dwa razy szybko: kamera do nich)
-Tab                      następny oddział
+J                        następny oddział
+Tab                      zadania główne i dodatkowe
 Ctrl+1..9 / 1..9         zapisz / wybierz grupę (dwa razy szybko: kamera do grupy)
 Z / X / C / V            zakładki: Budynki / Wojsko / Magia / Bohaterowie
 B / N                    następne koszary / następna wieża magów (u orków kwatera)
@@ -193,15 +229,15 @@ Koszary i wieża magów szkolą całe oddziały. Liczba przy nazwie mówi, ilu i
 piechota 15, łucznicy 12, straż 10, bestie 9, magnaci i magowie 6. Bohater jest sam.
 Golemy chodzą po trzy: kamienny ma o 40% więcej zdrowia, ognisty podpala, a lodowy spowalnia wrogów.
 Orków jest mniej: 9 zwiadowców, 7 kuszników, 6 wojowników, 5 psów, 4 elitarnych i 4 szamanów.
-Za to każdy z nich jest 1,7 razy silniejszy i ma o 40% więcej zdrowia.
+Za to każdy z nich jest prawie 2 razy silniejszy i ma o 45% więcej zdrowia.
 Obóz na Bagnie ma największe oddziały: 22 nowicjuszy, 17 łuczników, 15 strażników, 13 wilków,
-9 mistrzów straży i 9 guru. Pojedynczy wojownik jest za to o 14% słabszy.
+9 mistrzów straży i 9 guru. Pojedynczy wojownik jest za to o 13% słabszy.
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
 Stado wilków prowadzi większy szary wilk, a orkowe psy czarny pies. Nie noszą banera.
 Magowie, guru i szamani sami leczą: każdy co około 8 s najciężej rannego sojusznika w pobliżu.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
-Oddziały Nowego Obozu biją o 47% mocniej, ale mają o 33% mniej zdrowia.
+Oddziały Nowego Obozu biją o 24% mocniej, ale mają o 33% mniej zdrowia. Oddziały Starego Obozu biją o 20% mocniej.
 Kliknięcie jednego żołnierza zaznacza cały oddział. Kilka oddziałów ustawia się w linii,
 łucznicy i magowie za piechotą. Pasek nad banerem pokazuje zdrowie całego oddziału.
 
@@ -226,14 +262,14 @@ przejść: szukaj mostów albo obejścia. Na wodzie i na górach nie można budo
 Przy wodzie żyją topielce, węże błotne i krwiopijcy.
 
 EDYTOR MAP
-Edytor działa na komputerze, na którym mod jest budowany z kodu. Samej paczce z modem nie towarzyszy.
+Edytor instaluje się razem z modem. Mapy i ich pliki są w folderze gry „Edytor map RTS”.
 1. W menu głównym gry wybierz "Edytor map".
 2. Namaluj ląd, wodę i góry, a potem ustaw bazy (2-8), rudę, posterunki, lasy i drogi.
    Droga przez głęboką wodę dostanie most.
 3. Zajrzyj na listę "Sprawdzenie" i popraw uwagi.
-4. Kliknij "Zbuduj mapę". Gra zamknie się na około pół minuty i włączy się sama.
+4. Kliknij "Zbuduj mapę". Gra zamknie się na około minutę i włączy się sama.
 Mapa może być mała, średnia, duża albo ogromna i mieć od 2 do 8 baz. Prawy przycisk usuwa obiekty, a Ctrl+Z cofa zmianę.
-Mapa pojawi się w menu "Potyczka". W grze mieszczą się najwyżej 3 własne mapy.
+Mapa pojawi się w menu "Potyczka". W grze mieści się najwyżej 6 własnych map.
 
 BUDYNKI
 Kliknięcie budynku otwiera jego zakładkę: koszary - Wojsko, wieża magów - Magia,
@@ -241,7 +277,7 @@ kwatera - Bohaterowie (u orków Wojsko), pozostałe - Budynki.
 Chatę można ulepszyć (przycisk pod nią albo klawisz U) za 100 rudy i 200 drewna.
 Ulepszona daje 30 do limitu populacji zamiast 10.
 Twierdzę też można ulepszyć: zaznacz ją i kliknij przycisk albo naciśnij U.
-- Nowy Obóz (3 poziomy): każdy daje całemu wojsku +15% obrażeń.
+- Nowy Obóz (3 poziomy): każdy daje całemu wojsku +12% obrażeń.
 - Stary Obóz (3 poziomy): król przysyła co minutę 200 rudy i 130 drewna za każdy poziom,
   a wojsko szkoli się o 6% szybciej za każdy poziom.
 - Obóz na Bagnie (3 poziomy): każdy daje wojownikom i bohaterom barierę wartą 10% ich zdrowia.
@@ -298,8 +334,7 @@ ZASADY
   Nowicjusz i Ork zwiadowca.
 - Dzikie stwory atakują każdego, kto podejdzie za blisko: wilki, ścierwojady, kretoszczury,
   jaszczury, zębacze, topielce i cieniostwory. Które spotkasz, zależy od mapy.
-- Jaskinie wypuszczają nowego wilka co 90 sekund, najwyżej 4 naraz. Budynek postawiony
-  obok jaskini to zatrzymuje.
+- Wilcza nora wypuszcza nowego wilka co 90 sekund, najwyżej 4 naraz. Zatrzymuje to budynek obok albo zniszczenie nory.
 - Drogi łączą kwatery ze środkiem mapy i ze złożami. Są ozdobą, nie przyspieszają marszu.
 - Drzewo ma 150 drewna. Wyczerpane przewraca się i zwalnia miejsce pod budowę.
   Drzewa niszczy też magia.

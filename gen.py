@@ -171,3 +171,11 @@ def trees():
         b.write('RTS_TREE%d'%k)
 if __name__=='__main__':
     print('swiat',world()); flags()
+def maks(im,k): # to samo co ImageFilter.MaxFilter(k), ale czas nie rosnie z kwadratem k
+    import numpy as np; from PIL import Image
+    a=np.asarray(im); r=k//2
+    for os in(0,1):
+        b=np.pad(a,[(r,r) if q==os else (0,0) for q in range(a.ndim)],mode='edge'); w=1; C=lambda b,s,e:b[s:e] if os==0 else b[:,s:e]
+        while w<k: s=min(w,k-w); n=b.shape[os]; b=np.maximum(C(b,0,n-s),C(b,s,n)); w+=s
+        a=b
+    return Image.fromarray(a,im.mode)

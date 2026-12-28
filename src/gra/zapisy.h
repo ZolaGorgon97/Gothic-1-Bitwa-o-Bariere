@@ -92,6 +92,22 @@ static void doMenu() {
     zapS = 0;
 }
 
+// po walce kampanii: we dwoch polaczenie zostaje i obaj widza znowu wspolna wyprawe
+static void wrocKampania() {
+    if (!S.mecz || !S.kampM) {
+        doMenu();
+        menuT = 9;
+        return;
+    }
+    zapiszPowtorke();
+    clearScene();
+    powt = powM = 0;
+    mode = 0;
+    zapS = 0;
+    menuT = S.rola == net::GOSC ? 5 : 9;
+    S.powrot();
+}
+
 static const char*bladP(int k) {
     return k == net::PL_WERSJA ? "Ten plik pochodzi z innej wersji moda" : k == net::PL_MAPA
         ? "Brakuje mapy, na której grano ten mecz" : "Plik jest uszkodzony";
@@ -291,7 +307,7 @@ static bool oknoPlikow(float cx, float cy) {
             text(X+20*K, Y+18*K, bladP(q.stan), 21*K, 0xFFFF9070);
         } else {
             int m = net::mapaZ(q.p.mapa);
-            icon(IMAP+m, X+7*K, Y+6*K, 50*K);
+            icon(IM_(m), X+7*K, Y+6*K, 50*K);
             icon(IKFL+q.p.fac[q.p.ja], X+64*K, Y+12*K, 38*K);
             text(X+112*K, Y+7*K, MN[m], 23*K, 0xFFFFE8B0);
             std::string op = std::string(TL(q.p.siec ? "Multiplayer" : "Potyczka"))+", "+TL(TG[q.p.tryb]);
@@ -352,7 +368,7 @@ static void lobbyZapisu() {
     board(x, y, w, h);
     maska(cx, y-52*K, 150*K);
     naglowek(cx, y+30*K, w-120*K, "Mecz z zapisu", 38*K, 0xFFFFE0A0);
-    icon(IMAP+m, x+50*K, y+100*K, 150*K);
+    icon(IM_(m), x+50*K, y+100*K, 150*K);
     text(x+220*K, y+108*K, MN[m], 30*K, 0xFFFFE8A8);
     char c[16];
     czasT(c, p.krok);
@@ -416,7 +432,7 @@ static void wiadomosci(float dt) {
             pfx("MFX_TELEPORT_CAST", w.p, 60, 2);
             snd(a ? "ORC_HAPPY" : "LEVELUP", {0, 0}, .5f, 1);
             if (w.kto != me) {
-                say((kt+": "+TL(a ? "Tu atakujemy! (T - pokaż)" : "Brońcie tego miejsca! (T - pokaż)")).c_str(), c);
+                say((kt+": "+skTekst(a ? "Tu atakujemy! (%s - pokaż)" : "Brońcie tego miejsca! (%s - pokaż)", {SK_ATAK})).c_str(), c);
                 atkP = w.p;
                 atkB = 1;
             }

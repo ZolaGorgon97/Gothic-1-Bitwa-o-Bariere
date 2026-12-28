@@ -24,6 +24,10 @@ static void samDalej() {
 
 static void siecKrok(float dt) {
     S.blad = siecBlad;
+    S.mapaTekst = [](net::u32 h) {
+        int m = net::mapaZ(h);
+        return m>=GOT ? WLJ[m] : std::string();
+    };
     S.zapisuj = zapiszMecz;
     probyOkien();
     S.znajdz = szukajZapisu;
@@ -33,6 +37,19 @@ static void siecKrok(float dt) {
         if (q != o) lg("siec: stan %d", o = q);
     }
     wiadomosci(dt);
+    if (TST && cfgWalka == 66 && mode == 0 && S.rola == net::NIC) {  // proba: kampania we dwoch, zakladajacy
+        static bool raz = 0;
+        if (!raz) {
+            raz = 1;
+            kampWczyt();
+            KA = Kamp();
+            nowaWyprawa(0);
+            for (int i = 0; i<NKM; i++)
+                if (dostepne(i)) kaZ = i;
+            menuT = 9;
+            if (S.zaloz()) S.kampM = 1;
+        }
+    }
     if (S.rola == net::NIC && menuT == 5 && mode == 0) menuT = 4;
     if (S.rola == net::NIC) return;
     bool gral = S.mecz;
@@ -43,7 +60,15 @@ static void siecKrok(float dt) {
             if (!S.zZap || S.zapisGotowy()) S.start(12345);
         }
     }
-    if (TST && (cfgWalka == 61 || cfgWalka == 62) && S.mecz && mode == 1) {
+    if (TST && cfgWalka == 66 && !S.mecz && mode == 0 && S.ludzi()>1) {
+        static float t = 0;
+        if ((t += dt)>8) t = 0, KA.cel = KA.cel<0 ? kaZ : KA.cel, kampMecz(KA.cel);
+    }
+    if (TST && (cfgWalka == 62 || cfgWalka == 66) && S.mecz && S.kampM && mode == 3) {
+        static float t = 0;
+        if ((t += dt)>6) t = 0, wrocKampania();
+    }
+    if (TST && (cfgWalka == 61 || cfgWalka == 62 || cfgWalka == 66) && S.mecz && mode == 1) {
         static float t = 0, l = 0;
         static int e = 0;
         t -= dt;
@@ -673,9 +698,17 @@ static void frameStep() {
         events();
         sel.erase(std::remove_if(sel.begin(), sel.end(), [](int r) {return !W.gu(r) && !W.gb(r);}), sel.end());
         statProbka(0);
-        if (powt ? kon : W.over || (!W.pl[me].alive && !cfgSpec)) {
+        bool soj = 0;  // sojusznik zyje: mecz ogladamy do konca
+        for (int i = 0; i<W.np; i++) soj |= i != me && W.pl[i].alive && W.tm[me] && !W.wr(i, me);
+        static bool padl = 0;
+        if (W.pl[me].alive || W.time<1) padl = 0;
+        else if (soj && !padl && !W.over && !powt) {
+            padl = 1;
+            say("Twoja twierdza padła, ale sojusznik walczy dalej", 0xFFFF8070);
+        }
+        if (powt ? kon : W.over || (!W.pl[me].alive && !soj && !cfgSpec)) {
             zapiszPowtorke();
-            kampKoniec(W.winner >= 0 && !W.wr(W.winner, me) && W.pl[me].alive);
+            kampKoniec(W.winner >= 0 && !W.wr(W.winner, me));
             mode = 3;
             statProbka(1);
         }

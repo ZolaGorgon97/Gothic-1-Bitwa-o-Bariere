@@ -80,7 +80,7 @@ static void swiatOd(World&W, const Przebieg&p) {
     memset((void*)&W, 0, sizeof W);
     new((void*)&W)World;
     int m = std::max(0, mapaZ(p.mapa));
-    for (int i = 0; i<GRM; i++) W.tm[i] = MP[m]>2 && i<MP[m] && p.tryb != 2 ? p.team[i] : 0;
+    for (int i = 0; i<GRM; i++) W.tm[i] = p.tryb == 2 ? p.ludzie>>i&1 : MP[m]>2 && i<MP[m] ? p.team[i] : 0;
     W.tryb = p.tryb;
     W.nauka = p.nauka;
     memcpy(W.moG, p.mo, sizeof W.moG);

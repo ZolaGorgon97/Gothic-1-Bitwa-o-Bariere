@@ -1,6 +1,11 @@
-// Edytor map: ekran w menu glownym. Mapy leza w folderze z kodem moda (mapy/mapa1-3.json); bez niego edytora nie ma
-// w menu.
-static const char*EDK = "E:\\Claude\\gothic-rts\\";
+// Edytor map: ekran w menu glownym. Mapy leza w folderze gry "Edytor map RTS" (mapy/mapa1-6.json); bez niego edytora
+// nie ma w menu.
+static std::string EDK;  // ustawia DllMain
+static const int WLM = 6;  // tyle wlasnych map miesci sie w grze
+static bool jestEd() {
+    static const bool j = GetFileAttributesA((EDK+"wlasne.py").c_str()) != INVALID_FILE_ATTRIBUTES;
+    return j;
+}
 struct EdP{float x, z, r;};
 // o: bazy, ruda, posterunki, lasy
 struct EdM {
@@ -19,7 +24,7 @@ static int eSl = 0, eN = 0, eP = 5, eUs = 0;
 static bool eSy = 0, eBr = 0, ePis = 0, eMal = 0, eSpr = 1, eGot = 0;
 static std::vector<EdP>eTor;
 static std::vector<std::string>eUw;
-static std::string eNaz[3], eKom;
+static std::string eNaz[WLM], eKom;
 static DWORD eKl = 0;
 static float eD(EdP a, EdP b) {return len(a.x-b.x, a.z-b.z);}
 static EdM eNowa(int S = 20000) {
@@ -32,9 +37,7 @@ static EdM eNowa(int S = 20000) {
 }
 
 static std::string ePlik(int i) {
-    char b[200];
-    sprintf(b, "%smapy\\mapa%d.json", EDK, i+1);
-    return b;
+    return EDK+"mapy\\mapa"+std::to_string(i+1)+".json";
 }
 
 static std::string eCzyt(const std::string&p) {
@@ -88,8 +91,7 @@ static std::vector<std::vector<EdP>>eLista(const std::string&s, const char*k) {
     return w;
 }
 
-static bool eWczyt(int i, EdM&m) {
-    std::string s = eCzyt(ePlik(i));
+static bool eZTekstu(const std::string&s, EdM&m) {
     if (s.empty()) return 0;
     EdM n;
     n.naz = ePole(s, "nazwa");
@@ -111,11 +113,12 @@ static bool eWczyt(int i, EdM&m) {
     return 1;
 }
 
+static bool eWczyt(int i, EdM&m) {return eZTekstu(eCzyt(ePlik(i)), m);}
 static void eSprawdz();
 static bool eZapisz() {
     if (!eBr) return 1;
     eSprawdz();
-    CreateDirectoryA((std::string(EDK)+"mapy").c_str(), 0);
+    CreateDirectoryA((EDK+"mapy").c_str(), 0);
     FILE*f = fopen(ePlik(eSl).c_str(), "wb");
     if (!f) {
         eKom = "Nie udało się zapisać mapy.";
@@ -163,7 +166,7 @@ static void eOtworz(int i) {
 }
 
 static void eStart() {
-    for (int i = 0; i<3; i++) {
+    for (int i = 0; i<WLM; i++) {
         EdM m;
         eNaz[i] = eWczyt(i, m) ? m.naz : "";
     }
@@ -409,17 +412,43 @@ static void eKlaw() {
 
 // zwraca: 0 zostan, 1 wroc do menu, 2 zamknij gre (trwa budowanie)
 static bool eBuduj() {
-    std::string c = std::string("cmd.exe /c \"")+EDK+"Zbuduj mapy.bat\"";
+    std::string c = "\""+EDK+"python\\python.exe\" -E -s \""+EDK+"wlasne.py\" JEZ="+std::to_string(gJez);
     STARTUPINFOA a{};
     a.cb = sizeof a;
     PROCESS_INFORMATION q{};
-    bool ok = CreateProcessA(0, &c[0], 0, 0, 0, CREATE_NEW_CONSOLE, 0, EDK, &a, &q);
+    bool ok = CreateProcessA(0, &c[0], 0, 0, 0, CREATE_NEW_CONSOLE, 0, EDK.c_str(), &a, &q);
     lg("edytor: budowanie %d", ok);
     if (ok) {
         CloseHandle(q.hThread);
         CloseHandle(q.hProcess);
     } else eKom = "Nie udało się uruchomić budowania.";
     return ok;
+}
+
+// mapa od zakladajacego gre: trafia na wolne miejsce w edytorze, a sprawdzenie i ponowny zapis usuwaja z niej wszystko poza mapa
+static int ePrzyjmij(const std::string&s) {  // 1 zapisana, 0 brak wolnego miejsca, -1 zla
+    EdM m;
+    if (s.size()>120000 || !eZTekstu(s, m)) return -1;
+    std::string n;
+    for (char c : m.naz)
+        if ((u8)c>=32 && c != '"' && c != '\\' && n.size()<40) n += c;
+    m.naz = n;
+    for (int k = 0; k<4; k++)
+        if (m.o[k].size()>128) return -1;
+    if (m.dr.size()>200) return -1;
+    for (auto&l : m.dr)
+        if (l.size()>400) return -1;
+    int w = -1;
+    for (int i = WLM; i--;) {
+        std::string t = eCzyt(ePlik(i));
+        if (t == s) return 1;  // juz jest, brakuje tylko budowania
+        if (t.empty()) w = i;
+    }
+    if (w<0) return 0;
+    eM = m;
+    eSl = w;
+    eBr = 1;
+    return eZapisz() && eGot ? 1 : -1;
 }
 
 static int edytor() {
@@ -560,11 +589,13 @@ static int edytor() {
         float x = VW-pp-mg+20*K, w = pp-40*K, y = mg+26*K;
         text(x, y, "Twoje mapy", 19*K, 0xFFC8B48C);
         y += 26*K;
-        for (int i = 0; i<3; i++) {
+        for (int i = 0; i<WLM; i++) {
             std::string n = i == eSl ? eM.naz : eNaz[i];
             if (n.empty()) n = "(pusta)";
-            if (button(x, y, w, 38*K, skroc(n, w-60*K, 20*K).c_str(), eSl == i) && i != eSl && eZapisz()) eOtworz(i);
-            y += 41*K;
+            float q = w/2-3*K;
+            if (button(x+i%2*(q+6*K), y, q, 38*K, skroc(n, q-26*K, 19*K).c_str(), eSl == i) && i != eSl && eZapisz())
+                eOtworz(i);
+            if (i%2) y += 41*K;
         }
         y += 6*K;
         text(x, y, "Nazwa", 19*K, 0xFFC8B48C);
@@ -601,11 +632,10 @@ static int edytor() {
         if (button(x, y, w, 38*K, eUs ? "Na pewno wyczyścić?" : "Wyczyść mapę", eUs)) {
             if (!eUs) eUs = 1;
             else {
-                std::string d = std::string(EDK)+"mapy\\usuniete";
+                std::string d = EDK+"mapy\\usuniete";
                 CreateDirectoryA(d.c_str(), 0);
-                char b[260];
-                sprintf(b, "%s\\mapa%d_%u.json", d.c_str(), eSl+1, (unsigned)::time(0));
-                MoveFileA(ePlik(eSl).c_str(), b);
+                d += "\\mapa"+std::to_string(eSl+1)+"_"+std::to_string((unsigned)::time(0))+".json";
+                MoveFileA(ePlik(eSl).c_str(), d.c_str());
                 eNaz[eSl] = "";
                 eOtworz(eSl);
             }

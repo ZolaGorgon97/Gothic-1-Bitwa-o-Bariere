@@ -93,9 +93,9 @@ def raster(S,k): # -> glebia, numer trojkata, wspolrzedne barycentryczne (z popr
     prz=np.array([tex(t)[0][...,3].min()<100 for t in S.T]) if len(S.T)<1 else None; uq,inv=np.unique(S.T.astype(str),return_inverse=True); dz=np.array([tex(t)[0][...,3].min()<100 for t in uq])[inv]
     gr=[2**i for i in range(1,13)]; pop=0
     for g in gr:
-        I=np.where(ok&(w>pop)&(w<=g))[0]; pop=g; por=max(1,int(3e6//(g*g)))
+        I=np.where(ok&(w>pop)&(w<=g))[0]; pop=g; por=max(1,int(4e5//(g*g)))
         for c in range(0,len(I),por):
-            i=I[c:c+por]; gx,gy=np.meshgrid(np.arange(g),np.arange(g)); px=(x0[i][:,None]+gx.ravel()); py=(y0[i][:,None]+gy.ravel()); a,b=X[i],Y[i]; qq=q[i][:,None]; fx=px+.5-a[:,2:3]; fy=py+.5-b[:,2:3]
+            i=I[c:c+por]; gx,gy=np.meshgrid(np.arange(min(g,(x1-x0)[i].max()+1)),np.arange(min(g,(y1-y0)[i].max()+1))); px=(x0[i][:,None]+gx.ravel()); py=(y0[i][:,None]+gy.ravel()); a,b=X[i],Y[i]; qq=q[i][:,None]; fx=px+.5-a[:,2:3]; fy=py+.5-b[:,2:3]
             l0=((b[:,1]-b[:,2])[:,None]*fx+(a[:,2]-a[:,1])[:,None]*fy)/qq; l1=((b[:,2]-b[:,0])[:,None]*fx+(a[:,0]-a[:,2])[:,None]*fy)/qq; l2=1-l0-l1
             m=(l0>=-1e-4)&(l1>=-1e-4)&(l2>=-1e-4)&(px<W)&(py<H); r,s=np.nonzero(m)
             if not len(r): continue
@@ -116,11 +116,11 @@ def powierzchnia(S,k,zb,tid,ba): # punkt, normalna, kolor i polysk dla zakrytych
     n[f]-=1.02*(n[f]*v[f]).sum(1,keepdims=True)*v[f]
     # poziom tekstury z pola trojkata na ekranie
     X,Y,Z=k.rzut(S.P); pe=np.abs((X[:,1]-X[:,0])*(Y[:,2]-Y[:,0])-(X[:,2]-X[:,0])*(Y[:,1]-Y[:,0]))+1e-6; e=S.UV; pu=np.abs((e[:,1,0]-e[:,0,0])*(e[:,2,1]-e[:,0,1])-(e[:,2,0]-e[:,0,0])*(e[:,1,1]-e[:,0,1]))
-    uq,inv=np.unique(S.T.astype(str),return_inverse=True); kol=np.zeros((len(I),3)); it=inv[t]
+    uq,inv=np.unique(S.T.astype(str),return_inverse=True); kol=np.zeros((len(I),3),np.float32); it=inv[t]
     for x in np.unique(it):
         y=np.where(it==x)[0]; L=tex(uq[x]); h,w=L[0].shape[:2]; l=np.clip(np.round(.5*np.log2(np.maximum(pu[t[y]]*h*w/pe[t[y]],1))-.35),0,len(L)-1).astype(int)
         for q in np.unique(l): z=y[l==q]; kol[z]=probka(L[q],uv[z,0],uv[z,1])[:,:3]
-    return I,pt,n,v,(kol/255)**2.2
+    kol/=255; kol**=2.2; return I,pt.astype(np.float32),n.astype(np.float32),v.astype(np.float32),kol.astype(np.float32)
 def cien(S,sl,pt,n,W=None,prom=1.5): # 0..1, 9 probek
     zb,_,_=raster(S,sl); zb=zb.reshape(sl.H,sl.W); X,Y,Z=sl.rzut(pt+n*6); s=0; bias=9/sl.s*1.2+4
     for a in(-prom,0,prom):

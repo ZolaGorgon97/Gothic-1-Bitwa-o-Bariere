@@ -178,8 +178,8 @@ static float kosc(void*n, const char**kto = 0) {
 }
 
 static float usc(int t) {
-    return t == HARP ? 1.5f : t == GOBL ? 1.5f : t == TROLL ? .95f : t == SNI ? .85f : t == GOLEM || t == DEMON
-        || t == CIEN || t == WAZ ? 1.15f : 1.4f;
+    return t == HARP ? 1.5f : t == GOBL ? 1.5f : t == TROLL ? .95f : t == SNI ? .85f : t == CIEN ? 1.5f : t == GOLEM || t == DEMON
+        || t == WAZ ? 1.15f : 1.4f;
 }
 
 static const ND NL[4] = {{"STT_336_CAVALORN", 0, 0}, {"ORG_855_WOLF", 0, 0}, {"NOV_1330_BAALPARVEZ", 0, 0},

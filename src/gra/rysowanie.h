@@ -22,8 +22,23 @@ static void frame(float x, float y, float w, float h, unsigned c, float t = 1) {
     rect(x+w-t, y, t, h, c);
 }
 
-static void*texI2, *texI3, *texB[3];
+static void*texI2, *texI3, *texB[4], *texKa, *texPo;
+// poziom jako znaki z Gothica: gwiazda = 5 poziomow, moneta = 1; oddaje szerokosc, x<0 tylko mierzy
+static float znakiPoz(float x, float y, float s, int poziom) {
+    float w = 0;
+    for (int k = 0; k<poziom/5; k++, w += s*1.12f)
+        if (x >= 0) tile(texPo, x+w, y-s*.1f, s*1.2f, s*1.2f, .502f, .01f, .998f, .99f, 0xFFFFFFFF);
+    for (int k = 0; k<poziom%5; k++, w += s*.8f)
+        if (x >= 0) tile(texPo, x+w, y, s, s, .002f, .01f, .498f, .99f, 0xFFFFFFFF);
+    return w+s*.2f;
+}
+
 static void icon(int n, float x, float y, float s, unsigned c = 0xFFFFFFFF) {
+    if (n >= 900) {  // znaki kampanii: 900 + miejsce, 919 + frakcja
+        n -= 900;
+        tile(texKa, x, y, s, s, (n%8*128+1.f)/1024, (n/8*128+1.f)/512, (n%8*128+127.f)/1024, (n/8*128+127.f)/512, c);
+        return;
+    }
     if (n >= 192) {
         n -= 192;
         tile(texI3, x, y, s, s, (n%8*64+.5f)/512, (n/8*64+.5f)/512, (n%8*64+63.5f)/512, (n/8*64+63.5f)/512, c);
@@ -378,6 +393,7 @@ static void ziemia() {
         }
 }
 
+static int uiZad();
 static float kolR(const Unit&u) {
     return u.type == SNI ? 430.f : u.type == KATA || u.type == TROLL ? 205.f : duzy(u.type) ? 125.f : u.type >= HERO0
         ? 115.f : u.od || u.dom ? 72.f : 95.f;
@@ -403,6 +419,7 @@ static bool over(float x, float y, float w, float h) {return mx >= x && mx<x+w &
 static bool rclick(float x, float y, float w, float h) {return over(x, y, w, h) && rb && !prb;}
 static void*tSlot, *tSlotH, *tSlotE, *tBack, *tBtn, *tBar, *tBarH, *tBarM, *tBarN, *tLogo, *tTyt[5];
 static const int IKFL = 101;  // ikony flag w RTS_ICO2 (za ikonami mocy)
+static int IM_(int m) {return m<GOT ? 164+m : 176+m-GOT;}  // mapy gracza maja wlasna plansze
 static const int IMAP = 164, IKOP = 163;  // miniatury map za 36 obrazkami budynkow, ostatni to kopiec rudy
 // ramka z tekstury gry rozciagana w 9 czesciach: b - ramka zrodla (0..0.5), d - ramka na ekranie
 static int bic(int f, int b, int var = 0) {
@@ -426,6 +443,8 @@ static int uic(int f, int t) {
 }
 
 // Interfejs frakcji: ramka, wnetrze, pola i przyciski z materialow Gothica (ui_frakcje.py). Orkowie, menu i edytor: oryginal.
+static int uiZad() {return W.zadT == 1 ? uic(0, WORK) : W.zadT == 2 ? uic(3, TROLL) : W.zadT == 3 ? uic(0, PELW) : uic(0, CIEN);}
+
 static void*tZnk[3];  // okragle znaki obozow
 static void*uiT[4][6];  // R ramka, P wnetrze, S pole, H wskazane, E wybrane, B przycisk
 static int uiF = 3;
@@ -600,8 +619,6 @@ static void minimap(float x, float y, float s) {
             if (odkryte(r[i])) P(r[i], 2.5f*K, 0xFF7A6844);
     for (auto&t : W.T)
         if (t.wood>0 && odkryte(t.p)) P(t.p, 2.5f*K, 0xFF1A2C14);
-    for (auto&l : W.L)
-        if (l.jas && odkryte(W.jaskinia(l))) P(W.jaskinia(l), 8*K, 0xFF6E6A62);
     for (auto&o : W.O)
         if (odkryte(o.p)) P(o.p, 7*K, 0xFF50B0FF);
     for (size_t i = 0; i<W.B.size(); i++)
@@ -613,10 +630,17 @@ static void minimap(float x, float y, float s) {
                 rect(q.x-1.5f*K, q.y-13*K, 3*K, 14*K, 0xFF100C08);
                 rect(q.x, q.y-14*K, 11*K, 8*K, 0xFF100C08);
                 rect(q.x+1*K, q.y-13*K, 9*K, 6*K, PC[o]);
-            } else P(W.B[i].p, W.B[i].type == HQ ? 11*K : 7*K, PC[W.B[i].own]);
+            } else if (W.B[i].type == GNI) P(W.B[i].p, 9*K, 0xFF14100C), P(W.B[i].p, 6*K, 0xFFC08A50);
+            else P(W.B[i].p, W.B[i].type == HQ ? 11*K : 7*K, PC[W.B[i].own]);
         }
     for (auto&u : W.U)
         if (u.on && widU(u)) P(u.p, 3*K, PC[u.own]);
+    if (W.zadT && !cfgSpec) {  // zadanie widac na mapie takze przez mgle
+        V2 q = MP(W.zadP);
+        float r = (12+2*sinf(GetTickCount()*.005f))*K;
+        frame(q.x-r-2*K, q.y-r-2*K, 2*r+4*K, 2*r+4*K, 0xFFFFC040, 2*K);
+        icon(uiZad(), q.x-r, q.y-r, 2*r);
+    }
     for (auto&z : znV) {
         V2 q = MP(z.p);
         float r = (8+14*(z.t-floorf(z.t)))*K;

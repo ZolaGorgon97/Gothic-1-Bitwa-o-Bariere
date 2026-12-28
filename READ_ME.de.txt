@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 4.5
+Version 4.6
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -38,13 +38,13 @@ Vernichtung              normale Partie: zerstöre die Festungen aller Gegner
 Herr des Turms           In der Kartenmitte steht der Turm des Xardas, bewacht von Golems und Dämonen. Besiege
                          die Wachen, besetze den Turm mit Truppen und halte ihn 8 Minuten. Auch die
                          Vernichtung aller Gegner bringt den Sieg.
-Verteidigung             Du spielst allein gegen 16 Wellen von Kreaturen, je zwei Wellen pro Art: Molerats,
+Verteidigung             Du spielst allein oder mit Freunden gegen 16 Wellen von Kreaturen, je zwei Wellen pro Art: Molerats,
                          Scavenger, Goblins, Snapper, Minecrawler, Minecrawler-Krieger, Razor und untote
                          Orks. Der Schläfer führt die letzte Welle. Die erste kommt nach 150 Sekunden.
 
 KAMPAGNE
 Du führst einen Feldzug durch die Kolonie, vom Austauschplatz bis zur Orkstadt. Auf der Karte aus
-dem Spiel wählst du deinen Weg durch 19 Orte. Jeder ist eine Partie mit angegebenem Gegner, Stärke
+dem Spiel wählst du deinen Weg durch 20 Orte. Jeder ist eine Partie mit angegebenem Gegner, Stärke
 und Belohnung.
 - Vor einem Kampf wählst du einen von drei Boni. Er gilt für den ganzen Feldzug, und Boni addieren
   sich.
@@ -75,13 +75,47 @@ Im Netzwerkspiel öffnet Enter den Chat, Tab wechselt zwischen allen und Verbün
 Taste setzt für Verbündete das Zeichen "Angriff", Alt + rechte Taste "Verteidigung". T bringt die
 Kamera zum letzten Zeichen.
 
+AUFGABEN AUF DER KARTE
+Tab öffnet das Aufgabenfenster: oben die Hauptaufgabe, darunter die Nebenaufgaben. Die erste
+Nebenaufgabe erscheint nach 4 Minuten.
+- Erzkonvoi: Besiege Wachen und Träger, bevor sie das andere Ende der Karte erreichen. Jeder Träger
+  bringt 350 Erz.
+- Riesentroll: 1200 Erz und 500 Holz.
+- Königin der Minecrawler: Sie sitzt in einem Nest, das ein großer Schwarm verteidigt. 1800 Erz und 800
+  Holz.
+- Riesiger Schattenläufer: die gefährlichste Bestie der Kolonie, stärker als der Troll. 1600 Erz und 700
+  Holz.
+Die Belohnung bekommt, wer den letzten Schlag führt. Auch der Computer jagt.
+
+KREATURENBAUE
+Wilde Kreaturen haben Baue: Wolfsbau, Nester von Scavengern, Waranen, Snappern, Lurkern und Sumpfhaien,
+Moleratbau, Blutfliegenstock und Schattenläuferhöhle.
+- Solange der Bau steht, kehren die Kreaturen zurück. Greife ihn mit der rechten Maustaste an.
+- Verliert er die Hälfte seiner Stärke, stürmen weitere Verteidiger heraus.
+- Die Zerstörung bringt 150 bis 800 Erz, und die Kreaturen kommen dort nie wieder.
+- Schattenläufer sind sehr stark: Greife sie nicht mit nur einem Trupp an.
+
+HILFE FÜR DEN SCHWÄCHEREN
+Hast du deutlich weniger Leute als dein stärkster Gegner, werden deine Trupps bis zu 50% schneller
+ausgebildet, und bis zu 35% des Erzes für Gefallene kommen zurück. Der Stärkere bekommt dann weniger
+Erfahrung. Die Hilfe endet, sobald die Kräfte ausgeglichen sind.
+
+KAMPAGNE ZU ZWEIT
+Klicke auf der Kampagnenkarte auf die Einladung für einen zweiten Spieler und gib ihm die angezeigte
+Adresse. Er wählt "Multiplayer", "Spiel beitreten" und seine Fraktion. Der Gastgeber wählt Orte und
+Boni, die für beide gelten. Nach der Schlacht kehren beide auf die gemeinsame Karte zurück und bekommen
+Erz für Verbesserungen.
+
+EIGENE TASTENKÜRZEL
+Optionen, Schaltfläche für Tastenkürzel: Klicke auf eine Aktion und drücke eine neue Taste. Ist sie
+schon belegt, tauschen beide Aktionen die Taste.
+
 STUFEN VON HELDEN UND TRUPPS
-- Helden sammeln Erfahrung für besiegte Feinde, bis Stufe 10. Jede Stufe gibt +10% Schaden und
-  Leben.
+- Helden sammeln Erfahrung für besiegte Feinde, bis Stufe 10. Jede Stufe gibt +7% Schaden und Leben.
 - Ab Stufe 2 hat ein Held eine Fähigkeit auf R. Auf Stufe 5 treffen seine Angriffe eine Fläche, und
   er bekommt eine zweite, mächtige Fähigkeit auf Y.
 - Trupps haben 5 Stufen, jede gibt +8% Schaden und Leben.
-- Die Stufe steht neben der Einheit und rechts in der Leiste.
+- Zeichen neben dem Namen und rechts in der Leiste zeigen die Stufe: Eine Münze ist eine Stufe, ein Stern sind fünf.
 
 BÜNDNISSE
 Auf Karten ab 3 Spielern kannst du vor der Partie Teams festlegen. Klicke im Menü "Gefecht" auf das
@@ -99,8 +133,9 @@ MIT FREUNDEN SPIELEN (MULTIPLAYER)
 Wähle im Menü "Multiplayer". Eine Person klickt auf "Spiel erstellen" und gibt den Freunden die IP-Adresse,
 die unten auf dem Bildschirm steht. Die anderen tragen sie unter "Spiel beitreten" ein. Der Gastgeber wählt
 Karte, Modus und Teams und startet die Partie. 2 bis 8 Personen können spielen, freie Plätze übernimmt der
-Computer. Die Verteidigung gibt es online nicht.
-- Alle brauchen dieselbe Mod-Version und die gewählte Karte. Eigene Karten müsst ihr euch vorher schicken.
+Computer. Auch die gemeinsame Verteidigung geht online: Die Wellen wachsen mit der Spielerzahl, und das
+Spiel endet erst, wenn alle Lager gefallen sind.
+- Alle brauchen dieselbe Mod-Version. Eine eigene Karte des Gastgebers schickt das Spiel den anderen von selbst.
 - Über das Internet geht es am einfachsten mit einem Programm für ein gemeinsames Netzwerk, z. B. Radmin VPN:
   tretet einem Netzwerk bei und nehmt die Adresse daraus. Im Heimnetz genügt die normale Adresse des Computers.
 - Fragt Windows wegen der Firewall für GothicMod.exe, erlaube den Zugriff. Das Spiel nutzt TCP-Port 27610.
@@ -111,26 +146,29 @@ Computer. Die Verteidigung gibt es online nicht.
 WER IST GUT GEGEN WEN
 Späher                   Wölfe, Hunde und wilde Kreaturen
 Wölfe und Orkhunde       Bogenschützen
-Bogenschützen            Krieger (Gardisten)
+Bogenschützen            Krieger (Gardisten) und Eliten
 Krieger (Gardisten)      Späher
-Erzbarone und Eliten     alles außer Helden, vor allem Magier und Golems
+Erzbarone und Eliten     alles außer Helden, vor allem Magier und Golems; Bogenschützen sind das billige Mittel gegen sie
 Golems, Katapulte, Trolle  Gebäude
 Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
 
 KAMPF
-- Höchstens 3 Gegner kämpfen im Nahkampf gegen einen Soldaten. Die anderen warten im Kreis oder suchen ein
+- Höchstens 3 Gegner kämpfen im Nahkampf gegen einen Soldaten, 6 gegen einen Helden, Golem oder Troll. Die
+  anderen warten im Kreis oder suchen ein
   anderes Ziel. Für Schützen, Magier und schießende Kreaturen gilt das nicht.
 - Krieger schlagen in Serien aus zwei oder drei Hieben und umkreisen dazwischen den Gegner.
   Ein Treffer von der Seite macht 20% mehr Schaden, ein Treffer in den Rücken 50% mehr.
 - Soldaten parieren Hiebe mit der Waffe. Am besten können das Gomez, Lee, Elitewachen und Erzbarone.
-  Von der Seite gelingt es halb so oft, gegen Treffer in den Rücken nie.
+  Von der Seite gelingt es halb so oft, gegen Treffer in den Rücken nie. Je mehr Feinde ringsum, desto
+  schwerer gelingt es.
 - Der Dämon verletzt alle in einem großen Umkreis und setzt sie 4 Sekunden lang in Brand.
 - Trupps im Nahkampf drängen gegeneinander, und der stärkere schiebt den schwächeren zurück.
 - Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm. Die Macht Feuerregen
   deckt eine dreimal so große Fläche ab.
 - Ein von drei Feinden umstellter Kämpfer lässt sich nicht wegschieben.
 - Explosionen aus Gothic zeigen die Reichweite eines Flächenangriffs.
-- Jeder Schütze eines Trupps zielt auf einen anderen Feind; sind es zu wenige, teilen sie sich ein Ziel. Der Kreis unter einer Einheit hat die Farbe
+- Jeder Schütze eines Trupps zielt auf einen anderen Feind; sind es zu wenige, teilen sie sich ein Ziel.
+  Der Kreis unter einer Einheit hat die Farbe
   ihres Spielers.
 
 BEWOHNER UND WACHEN
@@ -143,7 +181,8 @@ Den Schläfer umgeben Minecrawler, die von selbst patrouillieren und ihn verteid
 
 KATAPULT UND TROLL
 Das Katapult (Kaserne, 280 Erz und 260 Holz) schießt sehr weit und zerstört Gebäude, ist gegen Truppen aber
-schwach. Mit "Geschosse aus magischem Erz" (600 Erz, 250 Holz) trifft es auch Truppen. Orks haben stattdessen den versklavten Troll (Hauptquartier, 520 Erz und 220 Holz): zäh, gut
+schwach. Mit "Geschosse aus magischem Erz" (600 Erz, 250 Holz) trifft es auch Truppen. Orks haben
+stattdessen den versklavten Troll (Hauptquartier, 520 Erz und 220 Holz): zäh, gut
 gegen Gebäude und Truppen. Trollhiebe und Katapultgeschosse stoßen Gegner zurück.
 
 ANFÜHRER DER FRAKTIONEN
@@ -187,7 +226,8 @@ M                        Musik an/aus
 G                        Halt
 Q                        ganze Armee (zweimal schnell: Kamera zur Armee)
 E                        alle Helden (zweimal schnell: Kamera zu ihnen)
-Tab                      nächster Trupp
+J                        nächster Trupp
+Tab                      Haupt- und Nebenaufgaben
 Strg+1..9 / 1..9         Gruppe speichern / auswählen (zweimal schnell: Kamera zur Gruppe)
 Z / X / C / V            Reiter: Gebäude / Truppen / Magie / Helden
 B / N                    nächste Kaserne / nächster Magierturm (bei Orks das Hauptquartier)
@@ -208,16 +248,17 @@ Kaserne und Magierturm bilden ganze Trupps aus. Die Zahl beim Namen ist ihre Gr�
 Infanterie 15, Bogenschützen 12, Garde 10, Bestien 9, Erzbarone und Magier 6. Helden sind allein.
 Golems gehen zu dritt: Der steinerne hat 40% mehr Leben, der feurige verbrennt, der eisige verlangsamt Gegner.
 Orks sind weniger: 9 Späher, 7 Armbrustschützen, 6 Krieger, 5 Hunde, 4 Elite-Orks und 4 Schamanen.
-Dafür ist jeder von ihnen 1,7-mal stärker und hat 40% mehr Leben.
+Dafür ist jeder von ihnen fast doppelt so stark und hat 45% mehr Leben.
 Das Sumpflager hat die größten Trupps: 22 Novizen, 17 Bogenschützen, 15 Templer, 13 Wölfe,
-9 Templermeister und 9 Gurus. Der einzelne Krieger ist dafür 14% schwächer.
+9 Templermeister und 9 Gurus. Der einzelne Krieger ist dafür 13% schwächer.
 Ein Trupp steht und marschiert in geraden Reihen. Vorn geht ein Anführer mit dem Banner der Fraktion:
 Er hat doppelt so viel Leben und schlägt härter zu. Fällt er, hebt ein anderer Soldat das Banner auf.
 Wolfsrudel führt ein größerer grauer Wolf, Orkhunde ein schwarzer Hund. Sie tragen kein Banner.
 Magier, Gurus und Schamanen heilen selbst: jeder etwa alle 8 s den am schwersten verletzten Verbündeten
 in der Nähe.
 An Gebäuden und Bäumen sucht ein Trupp Platz für die ganze Formation und wird bei Enge schmaler.
-Trupps des Neuen Lagers schlagen 47% härter zu, haben aber 33% weniger Leben.
+Trupps des Neuen Lagers schlagen 24% härter zu, haben aber 33% weniger Leben. Trupps des Alten Lagers
+schlagen 20% härter zu.
 Ein Klick auf einen Soldaten wählt den ganzen Trupp aus. Mehrere Trupps stellen sich in einer Linie auf,
 Bogenschützen und Magier hinter der Infanterie. Der Balken über dem Banner zeigt das Leben des Trupps.
 
@@ -243,15 +284,14 @@ passierbar: Suche Brücken oder einen Umweg. Auf Wasser und Bergen kann man nich
 Am Wasser leben Lurker, Sumpfhaie und Blutfliegen.
 
 KARTENEDITOR
-Der Editor funktioniert auf einem Computer, auf dem die Mod aus dem Quellcode gebaut wird. In diesem
-Paket ist er nicht enthalten.
+Der Editor wird zusammen mit der Mod installiert. Karten und ihre Dateien liegen im Spielordner unter „Edytor map RTS“.
 1. Wähle im Hauptmenü "Karteneditor".
 2. Male Land, Wasser und Berge, setze dann Lager (2-8), Erz, Posten, Wälder und Straßen.
    Eine Straße durch tiefes Wasser wird zur Brücke.
 3. Sieh dir die Liste "Prüfung" an und behebe die Hinweise.
-4. Klicke auf "Karte bauen". Das Spiel schließt sich etwa eine halbe Minute und startet dann von selbst.
+4. Klicke auf "Karte bauen". Das Spiel schließt sich etwa eine Minute und startet dann von selbst.
 Eine Karte kann klein, mittel, groß oder riesig sein. Die rechte Maustaste entfernt Objekte, Strg+Z macht eine
-Änderung rückgängig. Die Karte erscheint im Menü "Gefecht". Es passen höchstens 3 eigene Karten.
+Änderung rückgängig. Die Karte erscheint im Menü "Gefecht". Es passen höchstens 6 eigene Karten.
 
 GEBÄUDE
 Ein Klick auf ein Gebäude öffnet seinen Reiter: Kaserne - Truppen, Magierturm - Magie,
@@ -259,7 +299,7 @@ Hauptquartier - Helden (bei Orks Truppen), die übrigen - Gebäude.
 Ein Haus lässt sich für 100 Erz und 200 Holz ausbauen (Knopf darunter oder Taste U).
 Ausgebaut erhöht es das Bevölkerungslimit um 30 statt um 10.
 Auch die Festung lässt sich ausbauen: auswählen und den Knopf klicken oder U drücken.
-- Neues Lager (3 Stufen): jede gibt der ganzen Armee +15% Schaden.
+- Neues Lager (3 Stufen): jede gibt der ganzen Armee +12% Schaden.
 - Altes Lager (3 Stufen): Der König schickt jede Minute 200 Erz und 130 Holz pro Stufe,
   und Truppen werden pro Stufe 6% schneller ausgebildet.
 - Sumpflager (3 Stufen): jede gibt Kriegern und Helden eine Barriere im Wert von 10% ihres Lebens.
@@ -318,8 +358,8 @@ REGELN
   Novize und Ork-Späher.
 - Wilde Kreaturen greifen jeden an, der zu nahe kommt: Wölfe, Scavenger, Molerats, Warane, Snapper,
   Lurker und Schattenläufer. Welche du triffst, hängt von der Karte ab.
-- Höhlen lassen alle 90 Sekunden einen neuen Wolf heraus, höchstens 4 gleichzeitig. Ein Gebäude neben
-  der Höhle verhindert das.
+- Ein Wolfsbau lässt alle 90 Sekunden einen neuen Wolf heraus, höchstens 4 gleichzeitig. Ein Gebäude
+  daneben oder die Zerstörung des Baus verhindert das.
 - Straßen verbinden die Hauptquartiere mit der Kartenmitte und dem Erz. Sie sind Dekoration und
   beschleunigen den Marsch nicht.
 - Ein Baum enthält 150 Holz. Ist er aufgebraucht, fällt er um und macht Platz zum Bauen.

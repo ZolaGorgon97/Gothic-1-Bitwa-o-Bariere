@@ -1,7 +1,7 @@
 # Podtytul moda w stylu logo Gothic (grube kamienne wersaliki, jasna faza, ciemny srodek) -> out/RTS_TYT0-4; bez grafiki z AI
 import sys,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
-import teren
+import teren,gen
 NAP=['BITWA O BARIERĘ','BATTLE FOR THE BARRIER','KAMPF UM DIE BARRIERE','БИТВА ЗА БАРЬЕР',"БИТВА ЗА БАР’ЄР"]
 F1=ImageFont.truetype('C:/Windows/Fonts/palab.ttf',330); F2=ImageFont.truetype('C:/Windows/Fonts/palab.ttf',272)
 def maska(n):
@@ -11,7 +11,7 @@ def maska(n):
         F=F1 if po else F2; po=0; L.append((c,F,x)); x+=F.getlength(c)+17
     im=Image.new('L',(int(x)+60,470)); d=ImageDraw.Draw(im)
     for c,F,q in L: d.text((q,330),c,font=F,fill=255,anchor='ls')
-    im=im.filter(ImageFilter.MaxFilter(13)); a=im
+    im=gen.maks(im,13); a=im
     for _ in range(3): a=a.filter(ImageFilter.MaxFilter(3))
     return ImageChops.lighter(im,ImageChops.darker(a,im.filter(ImageFilter.GaussianBlur(3)).point(lambda v:255 if v>70 else 0)))
 def szum(h,w,r,K,w0=.72):
@@ -19,12 +19,10 @@ def szum(h,w,r,K,w0=.72):
     for k in K: z+=a*np.asarray(Image.fromarray((r.random((h//k+3,w//k+3))*255).astype(np.uint8)).resize((w,h),Image.BICUBIC))/255; a*=w0
     return (z-z.mean())/z.std()
 def odl(ins,R): # odleglosc od krawedzi, dokladnie do R
-    h,w=ins.shape; d=np.full((h,w),R+1.); o=np.pad(~ins,R,constant_values=True)
-    for dy in range(-R,R+1):
-        for dx in range(-R,R+1):
-            e=(dx*dx+dy*dy)**.5
-            if e<=R: d[o[R+dy:R+dy+h,R+dx:R+dx+w]&(d>e)]=e
-    return np.where(ins,d,0)
+    h,w=ins.shape; B=(R+1)**2; o=np.pad(~ins,R,constant_values=True); v=np.full((h,w+2*R),B); d=np.full((h,w),B) # najpierw w pionie, potem w poziomie
+    for y in range(-R,R+1): v[o[R+y:R+y+h]]=np.minimum(v[o[R+y:R+y+h]],y*y)
+    for x in range(-R,R+1): d=np.minimum(d,v[:,R+x:R+x+w]+x*x)
+    return np.where(ins,np.where(d<=R*R,d,B)**.5,0)
 def zrob(i,n):
     r=np.random.default_rng(7+i); m=maska(n); a=np.asarray(m)/255.; h,w=a.shape; g=szum(h,w,r,(40,20,10,5)); s=szum(h,w,r,(7,3,2),.9)
     wyr=np.clip(szum(h,w,r,(26,13,6))-1.75,0,1)*13; a=np.where(odl(a>.5,14)>wyr,a,0) # drobne wyszczerbienia brzegu
@@ -38,5 +36,5 @@ def zrob(i,n):
 if __name__=='__main__':
     pod=Image.new('RGBA',(1024,1280),(24,30,26,255))
     for i,n in enumerate(NAP):
-        q=zrob(i,n); k=min(1024/q.width,256/q.height); q=q.resize((round(q.width*k),round(q.height*k)),Image.LANCZOS); o=Image.new('RGBA',(1024,256)); o.paste(q,((1024-q.width)//2,(256-q.height)//2)); teren.zapisz(o,'RTS_TYT%d'%i); pod.alpha_composite(o,(0,i*256)); print(i,q.size)
+        q=zrob(i,n); k=min(1024/q.width,256/q.height); q=q.resize((round(q.width*k),round(q.height*k)),Image.LANCZOS); o=Image.new('RGBA',(1024,256)); o.paste(q,((1024-q.width)//2,(256-q.height)//2)); o.save('out/tyt%d.png'%i); teren.zapisz(o,'RTS_TYT%d'%i); pod.alpha_composite(o,(0,i*256)); print(i,q.size)
     pod.convert('RGB').save('out/b.png')

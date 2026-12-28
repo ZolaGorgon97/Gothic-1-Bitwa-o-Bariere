@@ -75,11 +75,6 @@ static void scenaStart(bool nowy) {
             sprintf(n, "RTS_MOST%d_%d.3DS", W.map, k);
             gnd.push_back(vob(n, x, -wys(x, c.z), c.z, 0));
         }
-        for (auto&l : W.L)
-            if (l.jas) {
-                V c = W.jaskinia(l);
-                gnd.push_back(vob("RTS_JASK.3DS", OX()+c.x, 0, c.z, 0));
-            }
     }
     conO = 0;
     mocS = -1;
@@ -317,6 +312,7 @@ static void scenaStart(bool nowy) {
         zoom = 3000;
         for (int i = 0; i<9; i++) W.addU(NEU, SCIER, {c.x-1500+i*60, c.z-3300});
     }
+    if (cfgWalka == 98) przegladBroni();
     if ((cfgWalka >= 71 && cfgWalka <= 79) || cfgWalka == 99) {
         V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
         SCX = c.x;
@@ -514,6 +510,50 @@ static void scenaStart(bool nowy) {
                 W.U[i].dir = -2.3f+k*.3f;
             }
         }
+    }
+    if (cfgWalka >= 99 && cfgWalka <= 102) {  // zadania: 99 konwoj, 100 troll, 101 krolowa pelzaczy, 102 cieniostwor
+        W.zadF = 0;
+        W.zadK = cfgWalka-99;
+        W.zadStart();
+        SCX = W.zadP.x;
+        SCZ = W.zadP.z;
+        zoom = 2300;
+        zadO = getenv("ZADO") != 0;
+        V q = W.freeNear({SCX-900, SCZ-900}, {SCX, SCZ});
+        for (int i = 0; i<4; i++) W.oddzial(0, i%2 ? ARCH : GUARD, {q.x+i*350.f, q.z-i*350.f});
+    }
+    if (cfgWalka == 103) {  // legowisko: GNT rodzaj stwora (0 wilki), GNA=1 oddzialy atakuja
+        int t = getenv("GNT") ? atoi(getenv("GNT")) : 1;
+        for (auto&l : W.L)
+            if (Bld*b = W.gb(l.gn)) {
+                if (l.jas != (t == 0)) continue;
+                l.typ = WILK+t;
+                for (auto&u : W.U)
+                    if (u.on && u.own == NEU && u.mine == b->var) u.on = 0;
+                for (int k = 0; k<3; k++) W.stwor(b->var);
+                b->hp = b->maxhp = GNH[t];
+                SCX = b->p.x;
+                SCZ = b->p.z;
+                zoom = 1900;
+                V q = W.freeNear({SCX-1100, SCZ-900}, {SCX, SCZ});
+                for (int i = 0; i<3; i++) {
+                    int u = W.oddzial(0, i%2 ? ARCH : GUARD, {q.x+i*350.f, q.z-i*350.f});
+                    if (getenv("GNA")) W.rozkaz(W.sklad(u), ATTACK, b->p, l.gn);
+                }
+                sel = {l.gn};
+                if (getenv("GNP")) {  // bohaterowie i oddzialy z kolejnymi poziomami
+                    int p = 0;
+                    for (int h : {0, 5, 6, 7}) {
+                        int i = W.addU(0, HERO0+h, {q.x-900+p*420.f, q.z-900+p*420.f});
+                        W.U[i].poz = p == 0 ? 9 : p == 1 ? 6 : p == 2 ? 4 : 2;
+                        if (!p) sel = {W.uref(i)};
+                        p++;
+                    }
+                    p = 1;
+                    for (auto&u : W.U) if (u.on && !u.own && u.dow) u.poz = p++;
+                }
+                break;
+            }
     }
     if (cfgWalka == 40) {
         for (auto&o : W.OZ)

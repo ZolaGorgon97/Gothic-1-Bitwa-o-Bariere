@@ -31,7 +31,8 @@ Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią 
 | Prawy przytrzymany | Przeciągnij linię: wojsko ustawi się wzdłuż niej w szyku (z Ctrl: marsz z atakiem) |
 | `F` + lewy przycisk | Marsz z atakiem |
 | `G` | Stój |
-| `Q` / `E` / `Tab` | Cała armia / wszyscy bohaterowie / następny oddział |
+| `Q` / `E` / `J` | Cała armia / wszyscy bohaterowie / następny oddział |
+| `Tab` | Zadania główne i dodatkowe |
 | `Ctrl`+`1`-`9`, potem `1`-`9` | Zapisanie i wybór grupy |
 | `Z` `X` `C` `V` | Zakładki: Budynki, Wojsko, Magia, Bohaterowie |
 | `B` / `N` | Następne koszary / następna wieża magów |
@@ -50,11 +51,11 @@ Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią 
 |---|---|
 | **Zniszcz wroga** | zwykły mecz: zniszcz twierdze wszystkich wrogów |
 | **Władca Wieży** | na środku mapy stoi Wieża Xardasa, strzeżona przez golemy i demony. Pokonaj straż, zajmij wieżę wojskiem i utrzymaj ją przez 8 minut. Zniszczenie wrogów też wygrywa. |
-| **Obrona** | grasz sam przeciw 16 falom stworów, po dwie fale każdego rodzaju: kretoszczury, ścierwojady, gobliny, zębacze, pełzacze, pełzacze wojownicy, brzytwy i nieumarli orkowie. Ostatnią falę prowadzi Śniący. Pierwsza przychodzi po 150 sekundach. |
+| **Obrona** | grasz sam albo ze znajomymi przeciw 16 falom stworów, po dwie fale każdego rodzaju: kretoszczury, ścierwojady, gobliny, zębacze, pełzacze, pełzacze wojownicy, brzytwy i nieumarli orkowie. Ostatnią falę prowadzi Śniący. Pierwsza przychodzi po 150 sekundach. |
 
 ## Kampania
 
-Prowadzisz wyprawę przez Kolonię: od placu wymiany do Miasta Orków. Na mapie z gry wybierasz drogę spośród 19
+Prowadzisz wyprawę przez Kolonię: od placu wymiany do Miasta Orków. Na mapie z gry wybierasz drogę spośród 20
 miejsc. Każde to osobny mecz z podanym wrogiem, siłą i nagrodą.
 
 - Przed walką wybierasz jeden z trzech bonusów. Działa do końca wyprawy, a bonusy się sumują.
@@ -87,14 +88,51 @@ wyłączyć mgłę i oglądać oczami dowolnego gracza.
 W grze sieciowej `Enter` otwiera czat, a `Tab` przełącza między wszystkimi a sojusznikami. `Alt` + lewy przycisk
 stawia sojusznikom znak "Atak", a `Alt` + prawy przycisk "Obrona". `T` przenosi kamerę do ostatniego znaku.
 
+## Zadania na mapie
+
+Klawisz Tab otwiera okno zadań: u góry zadanie główne, niżej dodatkowe. Pierwsze dodatkowe pojawia się po 4
+minutach.
+
+- Konwój z rudą: pokonaj strażników i tragarzy, zanim dojdą na drugi koniec mapy. Każdy tragarz to 350 rudy.
+- Wielki troll: 1200 rudy i 500 drewna.
+- Królowa pełzaczy: siedzi w gnieździe, którego broni wielka gromada pełzaczy. 1800 rudy i 800 drewna.
+- Wielki cieniostwór: najgroźniejsza bestia w Kolonii, silniejsza od trolla. 1600 rudy i 700 drewna.
+
+Nagrodę dostaje ten, kto zada ostatni cios. Komputer też poluje.
+
+## Legowiska stworów
+
+Dzikie stwory mają swoje legowiska: wilczą norę, gniazda ścierwojadów, jaszczurów, zębaczy, topielców i węży
+błotnych, norę kretoszczurów, ul krwiopijców i legowisko cieniostwora.
+
+- Dopóki legowisko stoi, stwory do niego wracają. Zaatakuj je prawym przyciskiem.
+- Gdy straci połowę wytrzymałości, wypadają z niego kolejni obrońcy.
+- Za zniszczenie dostajesz od 150 do 800 rudy, a stwory już się tam nie pojawią.
+- Cieniostwory są bardzo silne: nie idź na nie jednym oddziałem.
+
+## Pomoc dla słabszego
+
+Gdy masz wyraźnie mniej ludzi niż najsilniejszy wróg, Twoje oddziały szkolą się nawet o połowę szybciej, a za
+poległych wraca do 35% rudy. Silniejszy dostaje wtedy mniej doświadczenia. Pomoc znika, gdy siły się wyrównają.
+
+## Kampania we dwóch
+
+Na mapie kampanii kliknij „Zaproś gracza” i podaj znajomemu adres z ekranu. Znajomy wybiera „Multiplayer”,
+„Dołącz do gry” i swoją frakcję. Zakładający wybiera miejsca i bonusy, które działają na obu. Po meczu obaj
+wracają na wspólną mapę i dostają rudę na ulepszenia.
+
+## Własne skróty klawiszowe
+
+Opcje, przycisk skrótów klawiszowych: kliknij czynność i naciśnij nowy klawisz. Klawisz zajęty przez inną
+czynność zamienia się miejscami.
+
 ## Poziomy bohaterów i oddziałów
 
-- Bohaterowie zdobywają doświadczenie za pokonanych wrogów, do 10. poziomu. Każdy poziom daje +10% obrażeń i
-  zdrowia.
+- Bohaterowie zdobywają doświadczenie za pokonanych wrogów, do 10. poziomu. Każdy poziom daje +7% obrażeń i zdrowia.
 - Od 2. poziomu bohater ma zdolność pod `R`. Na 5. poziomie jego ataki rażą obszar i dostaje drugą, potężną
   zdolność pod `Y`.
 - Oddziały mają 5 poziomów, każdy daje +8% obrażeń i zdrowia.
-- Poziom widać przy jednostce i w panelu po prawej.
+- Poziom pokazują znaki przy imieniu i w panelu po prawej: moneta to jeden poziom, gwiazda to pięć.
 
 ## Sojusze
 
@@ -114,9 +152,10 @@ u łuczników, a znaki obozów są na flagach posterunków.
 
 W menu wybierz "Multiplayer". Jedna osoba klika "Załóż grę" i podaje znajomym adres IP, który widzi na dole
 ekranu. Pozostali wpisują go w polu "Dołącz do gry". Zakładający wybiera mapę, tryb i drużyny i klika
-"Rozpocznij". Gra od 2 do 8 osób, a wolne miejsca zajmuje komputer. Trybu Obrona nie ma w grze sieciowej.
+"Rozpocznij". Gra od 2 do 8 osób, a wolne miejsca zajmuje komputer. Działa też wspólna Obrona: fale rosną z
+liczbą graczy, a grę kończy dopiero upadek wszystkich obozów.
 
-- Wszyscy muszą mieć tę samą wersję moda i wybraną mapę. Własne mapy trzeba sobie wcześniej przesłać.
+- Wszyscy muszą mieć tę samą wersję moda. Własną mapę zakładającego gra sama wysyła pozostałym.
 - Przez internet najprościej użyć programu tworzącego wspólną sieć, np. Radmin VPN: wejdźcie do jednej sieci
   i podajcie adres z tego programu. W jednej sieci domowej wystarczy zwykły adres komputera.
 - Gdy Windows zapyta o zaporę dla GothicMod.exe, zezwól na dostęp. Gra używa portu TCP 27610.
@@ -130,27 +169,30 @@ ekranu. Pozostali wpisują go w polu "Dołącz do gry". Zakładający wybiera ma
 |---|---|
 | **Zwiadowcy** | wilki, psy i dzikie stwory |
 | **Wilki i orcze psy** | łucznicy |
-| **Łucznicy** | wojownicy (strażnicy) |
+| **Łucznicy** | wojownicy (strażnicy) i elity |
 | **Wojownicy (strażnicy)** | zwiadowcy |
-| **Magnaci i elity** | wszystko oprócz bohaterów, najbardziej magowie i golemy |
+| **Magnaci i elity** | wszystko oprócz bohaterów, najbardziej magowie i golemy; tania kontra na nie to łucznicy |
 | **Golemy, katapulty, trolle** | budynki |
 
 Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
 
 ## Walka
 
-- Jednego żołnierza atakuje wręcz najwyżej 3 wrogów. Pozostali czekają w kręgu albo szukają innego celu.
+- Jednego żołnierza atakuje wręcz najwyżej 3 wrogów, a bohatera, golema czy trolla 6. Pozostali czekają w kręgu
+  albo szukają innego celu.
   Strzelców, magów i stworów strzelających z daleka to nie ogranicza.
 - Wojownicy biją seriami po dwa lub trzy ciosy, a między nimi krążą wokół przeciwnika.
   Cios w bok zadaje o 20% więcej obrażeń, a w plecy o 50% więcej.
 - Żołnierze blokują ciosy bronią. Najlepiej robią to Gomez, Lee, elitarni strażnicy i magnaci.
-  Z boku blok udaje się o połowę rzadziej, a ciosu w plecy nie da się zablokować.
+  Z boku blok udaje się o połowę rzadziej, a ciosu w plecy nie da się zablokować. Im więcej wrogów wokół, tym
+  trudniej blokować.
 - Demon rani wszystkich na dużym obszarze i podpala ich na 4 sekundy.
 - Oddziały w zwarciu napierają na siebie, a silniejszy spycha słabszy do tyłu.
 - Śniący na przemian przejmuje wojsko i ciska głową burzę ognia. Moc Deszcz ognia obejmuje trzy razy większy obszar.
 - Wojownika otoczonego przez trzech wrogów nie da się zepchnąć.
 - Wybuchy z Gothica pokazują zasięg ataku obszarowego.
-- Każdy strzelec w oddziale celuje w innego wroga; dzielą się celem, gdy wrogów jest za mało. Kółko pod jednostką ma kolor jej gracza.
+- Każdy strzelec w oddziale celuje w innego wroga; dzielą się celem, gdy wrogów jest za mało. Kółko pod
+  jednostką ma kolor jej gracza.
 
 ## Mieszkańcy i strażnicy
 
@@ -217,7 +259,7 @@ Przy wodzie żyją topielce, węże błotne i krwiopijcy.
 | Frakcja | Poziomy | Co daje |
 |---|---|---|
 | Stary Obóz | 3 | Za każdy: 200 rudy i 130 drewna na minutę, szkolenie szybsze o 6% |
-| Nowy Obóz | 3 | Za każdy: całe wojsko zadaje o 15% więcej obrażeń |
+| Nowy Obóz | 3 | Za każdy: całe wojsko zadaje o 12% więcej obrażeń |
 | Obóz na Bagnie | 3 | Za każdy: bariera warta 10% zdrowia. Odnawia się po 6 sekundach bez ciosów |
 | Orkowie | 1 | Dziewięciu kopaczy w twierdzy zamiast trzech |
 
@@ -270,17 +312,17 @@ minuty. Po wygranej możesz kliknąć „Graj dalej” i zostać na mapie.
 
 ## Edytor map
 
-Edytor działa na komputerze, na którym [mod jest budowany z kodu](BUDOWANIE.md). Nie ma go w paczce z modem.
+Edytor instaluje się razem z modem. Mapy i ich pliki są w folderze gry „Edytor map RTS”.
 
 1. W menu głównym gry wybierz „Edytor map”.
 2. Namaluj ląd, wodę i góry, a potem ustaw bazy (od 2 do 8), rudę, posterunki, lasy i drogi.
    Droga przez głęboką wodę dostanie most.
 3. Zajrzyj na listę „Sprawdzenie” i popraw uwagi.
-4. Kliknij „Zbuduj mapę”. Gra zamknie się na około pół minuty i włączy się sama.
+4. Kliknij „Zbuduj mapę”. Gra zamknie się na około minutę i włączy się sama.
 
 Mapa może być mała, średnia, duża albo ogromna. Prawy przycisk usuwa obiekty, a `Ctrl+Z` cofa zmianę.
 
-Mapa pojawi się w menu „Potyczka”. W grze mieszczą się najwyżej 3 własne mapy.
+Mapa pojawi się w menu „Potyczka”. W grze mieści się najwyżej 6 własnych map.
 
 ![Edytor map](zrzuty/pl/edytor.jpg)
 

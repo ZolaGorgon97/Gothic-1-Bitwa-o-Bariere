@@ -1,7 +1,6 @@
 # Tlo menu glownego: Sniacy na swoim oltarzu (prawdziwa sala z ORCTEMPEL.ZEN), a za nim i po bokach armia orkow, pelzaczy i demonow.
 # Wszystko powstaje z modeli, animacji i tekstur gry uzytkownika. Wynik: out/tlo_menu.png (16:9)
 import sys,time,math,numpy as np
-from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageFilter
 from scena import *
 import wyglad
@@ -58,7 +57,7 @@ def obraz(W,H,ziarno=7):
     zywe=polacz([sn]+L); nS=len(S.P); C=polacz([S,zywe]); k=Kamera(OKO,CEL,FOV,W,H); s=przytnij(C,k); zb,ti,ba=raster(s,k); I,p,n,v,kol=powierzchnia(s,k,zb,ti,ba); print('widok %.1fs'%(time.time()-t0)); z=zb[I]
     nis=S.P[...,1].max(1)<-3100; rzuc=polacz([Siatka(S.P[nis],S.UV[nis],S.T[nis],S.N[nis]),zywe]); fl=rzuc.P.reshape(-1,3); ob=(abs(rzuc.P[:,0,0]-SR[0])<4200)&(rzuc.P[:,0,2]<49000)&(rzuc.P[:,0,2]>41500); rzuc=Siatka(rzuc.P[ob],rzuc.UV[ob],rzuc.T[ob],rzuc.N[ob])
     M=int(W*1.6); K1=np.array([.45,-.62,.64]); K2=np.array([0,-.42,-.9]); K1/=np.linalg.norm(K1); K2/=np.linalg.norm(K2)
-    with ThreadPoolExecutor(2) as ex: c1,c2=ex.map(lambda d:cien(rzuc,Slonce(d,rzuc.P,M),p,n),(K1,K2))
+    c1,c2=(cien(rzuc,Slonce(d,rzuc.P,M),p,n).astype(np.float32) for d in(K1,K2)) # po kolei, zeby nie zajmowac dwa razy tyle pamieci
     print('cienie %.1fs'%(time.time()-t0)); E=np.zeros((len(I),3)); amb=.5+.5*n[:,1]
     E+=np.array([.011,.021,.016])*(.5+amb)[:,None]
     E+=(np.clip(-(n@K1),0,1)*c1)[:,None]*np.array([.17,.105,.05])*np.exp(-np.clip(z-1200,0,9e9)/4200)[:,None]
@@ -91,4 +90,4 @@ def wykoncz(im,Z,k,W2,H2):
     l=o@np.array([.3,.59,.11]); o=l[...,None]*np.array([.98,1.02,.86])*.20+o*.80; o=np.clip(o,0,1)**1.12*.88; o=o*(1+(1-np.clip(l*2.4,0,1))[...,None]*np.array([-.22,.16,.10]))+(np.clip(1-abs(y/H-.36)/.36,0,1)*np.clip(1-l*2.5,0,1))[...,None]*np.array([.004,.022,.013]); o*=(1-.80*np.clip((y/H-.70)/.30,0,1)**1.3)[...,None]
     return Image.fromarray((np.clip(o,0,1)*255).astype(np.uint8)).resize((W2,H2),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.0,45,2))
 if __name__=='__main__':
-    w=int(sys.argv[1]) if len(sys.argv)>1 else 2560; t=time.time(); im,Z,k=obraz(w,w*9//16); a=wykoncz(im,Z,k,min(w,1920),min(w,1920)*9//16); a.save(O+'tlo_menu.png'); import teren; w<1920 or teren.zapisz(a.resize((2048,1024),Image.LANCZOS).convert('RGBA'),'RTS_TLO'); print('razem %.1fs'%(time.time()-t))
+    w=int(sys.argv[1]) if len(sys.argv)>1 else 2048; t=time.time(); im,Z,k=obraz(w,w*9//16); a=wykoncz(im,Z,k,min(w,1920),min(w,1920)*9//16); a.save(O+'tlo_menu.png'); import teren; w<1920 or teren.zapisz(a.resize((2048,1024),Image.LANCZOS).convert('RGBA'),'RTS_TLO'); print('razem %.1fs'%(time.time()-t))

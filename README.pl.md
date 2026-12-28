@@ -6,7 +6,7 @@ Nieoficjalny, fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczyw
 rudę, budujesz bazę, prowadzisz oddziały z dowódcami i bohaterami, a na końcu burzysz twierdze wrogów.
 Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych Barierą.
 
-**Aktualna wersja: 4.5** · [co nowego](../../releases/tag/v4.5)
+**Aktualna wersja: 4.6** · [co nowego](../../releases/tag/v4.6)
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
@@ -28,20 +28,21 @@ Starsze filmy: [wersja 4.2](https://youtu.be/SwIQYGADgIs) (72 sekundy, po angiel
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
 i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-1. Pobierz **[Bitwa-o-Bariere-4.5-instalator.exe](../../releases/download/v4.5/Bitwa-o-Bariere-4.5-instalator.exe)** (33 MB).
+1. Pobierz **[Bitwa-o-Bariere-4.6-instalator.exe](../../releases/download/v4.6/Bitwa-o-Bariere-4.6-instalator.exe)** (36 MB).
 2. Uruchom go. Plik nie ma płatnego podpisu cyfrowego, więc Windows może ostrzec przed nieznanym wydawcą. Wybierz wtedy „Więcej informacji” i „Uruchom mimo to”.
 3. Sprawdź folder Gothica 1. Instalator sam znajduje wersję ze Steama, a w oknie możesz wybrać język.
-4. Kliknij **Zainstaluj** i poczekaj. Mod powstaje z plików Twojej własnej gry, co trwa kilka minut.
+4. Kliknij **Zainstaluj** i poczekaj. Mod powstaje z plików Twojej własnej gry, co trwa od jednej do kilku minut.
 5. Uruchom grę skrótem **Bitwa o Bariere** na pulpicie.
 
 **Aktualizacja:** mod (od wersji 4.1) dodaje na pulpicie skrót **Bitwa o Bariere - aktualizacja**. Sprawdza on na GitHubie, czy jest
 nowsza wersja, i instaluje ją, gdy się zgodzisz. Jeśli masz wersję 4.0 lub starszą, pobierz aktualizator:
-**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.5/Aktualizuj-Bitwa-o-Bariere.exe)**.
+**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.6/Aktualizuj-Bitwa-o-Bariere.exe)**.
 
 Okno instalatora i gra same wybierają język Windows. Żeby usunąć moda, uruchom ponownie instalator i kliknij **Usuń mod**. Zwykły Gothic i jego zapisy zostają bez zmian.
 
-**Dlaczego to trwa?** W instalatorze nie ma plików Gothica, bo nie wolno ich rozpowszechniać. Modele, tekstury
-i czcionkę bierze on z Twojej własnej gry i składa z nich moda na Twoim komputerze. Potrzebuje do tego 1,5 GB
+**Dlaczego to trwa?** W instalatorze nie ma plików Gothica, bo nie wolno ich rozpowszechniać. Poza dwoma gotowymi
+obrazami scen (tłem menu i ekranem ładowania) modele, tekstury i czcionkę bierze on z Twojej własnej gry i składa
+z nich moda na Twoim komputerze. Potrzebuje do tego 1,5 GB
 wolnego miejsca na dysku systemowym, tylko na czas instalacji. Zwykłego Gothica uruchom wcześniej choć raz.
 
 „Code → Download ZIP” i „Source code (zip)” przy wydaniach to **sam kod: nie da się z niego zainstalować moda**.
@@ -61,13 +62,15 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 - **Pięć języków napisów:** polski, angielski, niemiecki, rosyjski i ukraiński. Tłumaczenia można poprawić w pliku
   [jezyki.txt](jezyki.txt)
 - **Kampania roguelike:** wyprawa przez Kolonię od placu wymiany do Miasta Orków, z wyborem drogi, bonusami przed każdą
-  walką i stałymi ulepszeniami za rudę ([jak to działa](INSTRUKCJA.md#kampania))
+  walką i stałymi ulepszeniami za rudę, samemu albo we dwóch ([jak to działa](INSTRUKCJA.md#kampania))
 - **Zapisy, powtórki i samouczek:** także zapisy meczów multiplayer oraz powtórki w tempie do 8x
 - **Doświadczenie:** bohaterowie dochodzą do 10. poziomu i mają po dwie zdolności, a oddziały do 5. poziomu
 - **Dwa rodzaje robotników:** kopacze wydobywają rudę, a leśnicy sadzą i ścinają drzewa
 - **Budowa bazy:** domy, kopalnie, koszary, wieże magów, chaty leśniczego i wieże strażnicze
 - **Multiplayer:** od 2 do 8 osób po adresie IP, a wolne miejsca zajmuje komputer ([jak grać razem](INSTRUKCJA.md#gra-ze-znajomymi-multiplayer))
-- **Trzy tryby gry:** zniszcz wroga, utrzymaj Wieżę Xardasa przez 8 minut albo przetrwaj 16 fal stworów
+- **Trzy tryby gry:** zniszcz wroga, utrzymaj Wieżę Xardasa przez 8 minut albo przetrwaj 16 fal stworów, sam lub razem ze znajomymi
+- **Zadania na mapie (Tab):** konwój z rudą, wielki troll, królowa pełzaczy i wielki cieniostwór
+- **Własne skróty klawiszowe** w Opcjach
 - **Sojusze i 14 kolorów graczy:** ustawiasz je przed meczem
 - **Oddziały w szyku:** ustawiasz je myszą, a każdy prowadzi dowódca ze sztandarem w kolorze gracza
 - **Walka wręcz jak w Gothicu:** serie dwóch lub trzech ciosów, bloki, ciosy z boku i w plecy, oddziały spychające się nawzajem
@@ -77,8 +80,8 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 - **Moce:** deszcz ognia, przyzwanie demona, armia nieumarłych i moce własne każdej frakcji
 - **Superbroń:** Kopiec rudy co 4 minuty daje wielki wybuch magicznej rudy. Komputer też jej używa
 - **Posterunki:** przejmujesz flagi, budujesz wokół nich i zamieniasz je w kolejne twierdze
-- **Żywy świat:** mgła wojny, rzeki z mostami, jaskinie z wilkami, dzikie stwory i harpie na niebie
-- **Edytor map:** rysujesz własną mapę i grasz na niej ([jak to działa](INSTRUKCJA.md#edytor-map)). Działa tylko wtedy, gdy [budujesz moda z kodu](BUDOWANIE.md), w instalatorze go nie ma
+- **Żywy świat:** mgła wojny, rzeki z mostami, dzikie stwory, których legowiska niszczysz dla rudy, i harpie na niebie
+- **Edytor map:** rysujesz własną mapę i grasz na niej ([jak to działa](INSTRUKCJA.md#edytor-map)). Jest w instalatorze, a w grze sieciowej mapa sama wysyła się do pozostałych graczy
 - **Muzyka z internetu:** film z YouTube gra w małym odtwarzaczu obok minimapy, a plik mp3 albo radio w tle
 - **Okno albo pełny ekran:** do wyboru w Opcjach, razem z rozdzielczością
 - **Po meczu:** wykresy armii, surowców, zabitych i budynków, a po wygranej możesz grać dalej

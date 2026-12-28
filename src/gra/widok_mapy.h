@@ -191,7 +191,7 @@ static void syncScene(float dt) {
             v.fores = u.fores;
             v.prz = przew(u);
             v.zbr = zb;
-            v.npc = mkNpc(ufac(u), u.fores ? -1 : wygT(u), ox+u.p.x, u.p.z, u.dir, &v.pre, przew(u) ? -1 : u.kto,
+            v.npc = mkNpc(ufac(u), u.fores ? -1 : wygT(u), ox+u.p.x, u.p.z, u.dir, &v.pre, u.zad == 4 ? -2 : przew(u) || u.zad == 3 ? -1 : u.zad == 5 ? -3 : u.kto,
                 u.od || u.type == GOLEM ? u.wz : (int)i*3+u.gen);
             if (v.pre == 6 && ufac(u) == 3) v.pre = 8;
             v.gen = u.gen;
@@ -458,13 +458,18 @@ static void syncScene(float dt) {
             v.seen = 1;
         }
         if (!v.v) {
-            static const char*N[] = {"HQ", "DOM", "KOP", "KOS", "MAG", "LES", "WIE", "FLA", "SUP", "XAR"},
+            static const char*N[] = {"HQ", "DOM", "KOP", "KOS", "MAG", "LES", "WIE", "FLA", "SUP", "XAR", "GN"},
                 *OD[3] = {"", "B", "C"};
             char n[40];
             sprintf(n, "RTS_%s%s%d.3DS", N[b.type], b.type == DOM ? OD[b.var%3] : "", W.pl[b.own].fac);
             if (b.type == FLA) strcpy(n, "RTS_FLA.3DS");
             if (b.type == XAR) strcpy(n, "RTS_XAR.3DS");
             if (b.type == SUP) strcpy(n, "RTS_SUP0.3DS");
+            if (b.type == GNI) {
+                int t = W.L[b.var].typ-WILK;
+                if (t) sprintf(n, "RTS_GN%d.3DS", t);
+                else strcpy(n, "RTS_JASK.3DS");
+            }
             wyrownaj(b);
             v.h = podest(b);
             v.v = vob(n, ox+b.p.x, v.h, b.p.z, 0);
@@ -478,7 +483,7 @@ static void syncScene(float dt) {
                 for (auto&g : ZI) jest |= g.hq && dist(g.p, b.p)<80 && g.f == W.pl[b.own].fac;
                 if (!jest) ZI.push_back({b.p, W.pl[b.own].fac, 1, 2730*gndSc(b.p), 0});
                 gndH.push_back({b.p, v.h});
-            } else if (b.type != FLA) {
+            } else if (b.type != FLA && b.type != GNI) {
                 bool X = b.type == XAR;
                 int f = X ? 4 : W.pl[b.own].fac;
                 bool jest = 0;

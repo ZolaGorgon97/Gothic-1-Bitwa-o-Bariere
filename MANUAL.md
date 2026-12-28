@@ -31,7 +31,8 @@ Destroy the fortresses of all your enemies. You lose when your last fortress fal
 | Right button held | Draw a line: the troops form up along it (with Ctrl: attack march) |
 | `F` + left button | Attack move |
 | `G` | Stop |
-| `Q` / `E` / `Tab` | Whole army / all heroes / next squad |
+| `Q` / `E` / `J` | Whole army / all heroes / next squad |
+| `Tab` | Main and optional objectives |
 | `Ctrl`+`1`-`9`, then `1`-`9` | Save and select a group |
 | `Z` `X` `C` `V` | Tabs: Buildings, Army, Magic, Heroes |
 | `B` / `N` | Next barracks / next mage tower |
@@ -50,12 +51,12 @@ Destroy the fortresses of all your enemies. You lose when your last fortress fal
 |---|---|
 | **Destroy enemy** | a normal match: destroy the strongholds of all enemies |
 | **Lord of the Tower** | Xardas' Tower stands in the middle of the map, guarded by golems and demons. Beat the guards, take the tower with troops and hold it for 8 minutes. Destroying all enemies wins too. |
-| **Defence** | you play alone against 16 waves of creatures, two waves of each kind: molerats, scavengers, goblins, snappers, minecrawlers, minecrawler warriors, razors and undead orcs. The Sleeper leads the last wave. The first one comes after 150 seconds. |
+| **Defence** | you play alone or with friends against 16 waves of creatures, two waves of each kind: molerats, scavengers, goblins, snappers, minecrawlers, minecrawler warriors, razors and undead orcs. The Sleeper leads the last wave. The first one comes after 150 seconds. |
 
 ## Campaign
 
 You lead an expedition across the Colony, from the exchange place to the Orc City. On the map from the game you
-choose your road among 19 places. Each is a match with a given enemy, strength and reward.
+choose your road among 20 places. Each is a match with a given enemy, strength and reward.
 
 - Before a battle you choose one of three bonuses. It lasts for the whole expedition, and bonuses add up.
 - Victories bring ore. In the "Upgrades" window it buys permanent upgrades that also stay for later expeditions.
@@ -86,13 +87,53 @@ turn off the fog and see it through the eyes of any player.
 In a network game `Enter` opens the chat and `Tab` switches between everyone and allies. `Alt` + left button
 places an "Attack" mark for your allies, `Alt` + right button "Defence". `T` moves the camera to the last mark.
 
+## Objectives on the map
+
+Tab opens the objectives window: the main objective on top, optional ones below. The first optional one appears
+after 4 minutes.
+
+- Ore convoy: beat the guards and carriers before they reach the other end of the map. Each carrier is worth 350
+  ore.
+- Great troll: 1200 ore and 500 wood.
+- Crawler queen: she sits in a nest defended by a large swarm of crawlers. 1800 ore and 800 wood.
+- Great shadowbeast: the most dangerous beast in the Colony, stronger than the troll. 1600 ore and 700 wood.
+
+The reward goes to whoever strikes the last blow. The computer hunts too.
+
+## Creature lairs
+
+Wild creatures have lairs: a wolf den, nests of scavengers, lizards, snappers, lurkers and swampsharks, a
+molerat burrow, a bloodfly hive and a shadowbeast lair.
+
+- As long as a lair stands, its creatures keep coming back. Attack it with the right button.
+- When it loses half its strength, more defenders rush out.
+- Destroying it brings 150 to 800 ore, and the creatures never return there.
+- Shadowbeasts are very strong: do not go after one with a single squad.
+
+## Help for the weaker side
+
+When you have clearly fewer people than your strongest enemy, your squads train up to 50% faster and up to 35%
+of the ore for the fallen comes back. The stronger side then gains less experience. The help fades as the forces
+even out.
+
+## Campaign for two
+
+On the campaign map click "Invite a player" and give your friend the address shown there. The friend chooses
+"Multiplayer", "Join a game" and a faction. The host picks places and bonuses, which work for both. After a
+battle both return to the shared map and get ore for upgrades.
+
+## Your own keyboard shortcuts
+
+Options, the keyboard shortcuts button: click an action and press a new key. If another action uses that key,
+the two swap.
+
 ## Hero and squad levels
 
-- Heroes gain experience for beaten enemies, up to level 10. Every level gives +10% damage and health.
+- Heroes gain experience for beaten enemies, up to level 10. Every level gives +7% damage and health.
 - From level 2 a hero has an ability on `R`. At level 5 his attacks hit an area and he gets a second, mighty
   ability on `Y`.
 - Squads have 5 levels, each giving +8% damage and health.
-- The level is shown next to the unit and in the panel on the right.
+- Marks next to the name and in the panel on the right show the level: a coin is one level, a star is five.
 
 ## Alliances
 
@@ -112,9 +153,10 @@ as a bow for archers; the camp signs are on the outpost flags.
 
 Choose "Multiplayer" in the menu. One person clicks "Host a game" and gives friends the IP address shown at the
 bottom of the screen. The others type it under "Join a game". The host picks the map, mode and teams and
-starts the match. 2 to 8 people can play; the computer takes empty slots. Defence is not available online.
+starts the match. 2 to 8 people can play; the computer takes empty slots. Defence can be played together: waves
+grow with the number of players, and the game ends only when every camp has fallen.
 
-- Everyone needs the same mod version and the chosen map. Send your own maps to each other first.
+- Everyone needs the same mod version. The game sends the host's own map to the others by itself.
 - Over the internet the easiest way is a program that makes a shared network, such as Radmin VPN: join one
   network and use the address from that program. At home the computer's normal address is enough.
 - If Windows asks about the firewall for GothicMod.exe, allow access. The game uses TCP port 27610.
@@ -128,28 +170,31 @@ starts the match. 2 to 8 people can play; the computer takes empty slots. Defenc
 |---|---|
 | **Scouts** | wolves, dogs and wild creatures |
 | **Wolves and orc dogs** | archers |
-| **Archers** | warriors (guards) |
+| **Archers** | warriors (guards) and elites |
 | **Warriors (guards)** | scouts |
-| **Ore barons and elites** | everything but heroes, most of all mages and golems |
+| **Ore barons and elites** | everything but heroes, most of all mages and golems; archers are a cheap answer to them |
 | **Golems, catapults, trolls** | buildings |
 
 Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
 
 ## Combat
 
-- At most 3 enemies can fight one soldier hand to hand. The others wait around them or look for another target.
+- At most 3 enemies can fight one soldier hand to hand, but 6 can surround a hero, golem or troll. The others
+  wait around them or look for another target.
   This does not limit archers, mages and creatures that shoot.
 - Warriors strike in series of two or three blows and circle their opponent in between.
   A hit from the side deals 20% more damage, a hit from behind 50% more.
 - Soldiers parry blows with their weapons. Gomez, Lee, elite guards and ore barons are the best at it.
-  Parrying works half as often from the side and never against a hit from behind.
+  Parrying works half as often from the side and never against a hit from behind. The more enemies around, the
+  harder it is to parry.
 - The demon hurts everyone in a large area and sets them on fire for 4 seconds.
 - Squads in melee push against each other, and the stronger one drives the weaker one back.
 - The Sleeper takes turns taking over troops and hurling a firestorm with his head. The Rain of Fire power covers
   three times the area.
 - A fighter surrounded by three enemies cannot be pushed.
 - Gothic's own explosions show the reach of an area attack.
-- Every shooter in a squad aims at a different enemy; they share one when there are too few. The circle under a unit has its player's colour.
+- Every shooter in a squad aims at a different enemy; they share one when there are too few. The circle under a
+  unit has its player's colour.
 
 ## Residents and guards
 
@@ -216,7 +261,7 @@ Lurkers, swampsharks and bloodflies live near water.
 | Faction | Levels | What you get |
 |---|---|---|
 | Old Camp | 3 | Per level: 200 ore and 130 wood a minute, training 6% faster |
-| New Camp | 3 | Per level: the whole army deals 15% more damage |
+| New Camp | 3 | Per level: the whole army deals 12% more damage |
 | Swamp Camp | 3 | Per level: a barrier worth 10% of health. It regenerates after 6 seconds without a hit |
 | Orcs | 1 | Nine diggers in the fortress instead of three |
 
@@ -269,17 +314,17 @@ minute. After a victory you can click "Keep playing" and stay on the map.
 
 ## Map editor
 
-The editor works on a computer where [the mod is built from source](BUILDING.md). The installer does not include it.
+The editor is installed together with the mod. Maps and their files are in the "Edytor map RTS" folder in the game folder.
 
 1. Choose "Map editor" in the main menu.
 2. Paint land, water and mountains, then place bases (2 to 8), ore, outposts, forests and roads. A road across deep
    water becomes a bridge.
 3. Look at the "Check" list and fix what it reports.
-4. Click "Build map". The game closes for about half a minute and starts again by itself.
+4. Click "Build map". The game closes for about a minute and starts again by itself.
 
 A map can be small, medium, large or huge. The right button removes objects, `Ctrl+Z` undoes a change.
 
-The map appears in the "Skirmish" menu. The game holds at most 3 maps of your own.
+The map appears in the "Skirmish" menu. The game holds at most 6 maps of your own.
 
 ![Map editor](zrzuty/edytor.jpg)
 

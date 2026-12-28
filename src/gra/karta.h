@@ -9,7 +9,7 @@ static bool karta(float x, float y, float w, float h, int ic, const char*t, bool
     nine(tSlot, x, y, w, h, .3f, 30*K, on ? 0xFFFFFFFF : 0xFFB0ACA4);
     float z = std::min(w-12*K, h-32*K);
     icon(ic, x+(w-z)/2, y+6*K, z, on || o ? 0xFFFFFFFF : 0xFFC4C0B8);
-    if (ban >= 0) icon(ban, x+w-50*K, y+5*K, 44*K);
+    if (ban >= 0) icon(ban, x+w-63*K, y+3*K, 72*K);  // flaga frakcji
     if (on) frame(x+2*K, y+2*K, w-4*K, h-4*K, 0xFFC08838, 2*K);
     float s = 20*K;
     while (tw(t, s)>w-16*K && s>11*K) s *= .96f;

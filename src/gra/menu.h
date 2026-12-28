@@ -20,8 +20,7 @@ static void menu() {
                     1, teamSel[2] = teamSel[3] = 2, palS = getenv("PALETA") ? atoi(getenv("PALETA")) : -1;
             std::string c = GetCommandLineA();
             for (auto&z : c) z = (char)tolower((u8)z);
-            if (c.find("-edytor") != std::string::npos
-                && GetFileAttributesA((std::string(EDK)+"Zbuduj mapy.bat").c_str()) != INVALID_FILE_ATTRIBUTES) {
+            if (c.find("-edytor") != std::string::npos && jestEd()) {
                 menuT = 3;
                 eStart();
             }
@@ -34,8 +33,7 @@ static void menu() {
             lg("menu %d enter %d esc %d", o, (int)hit(VK_RETURN), (int)hit(VK_ESCAPE));
         }
     }
-    static const bool ED =
-        GetFileAttributesA((std::string(EDK)+"Zbuduj mapy.bat").c_str()) != INVALID_FILE_ATTRIBUTES;
+    static const bool ED = jestEd();
     float cx = VW*.5f;
     auto KON = [&]{F(G(void*, 0x85E9E4), 0x14, int) = 1;};
     if (linO) {
@@ -116,6 +114,12 @@ static void menu() {
     }
     tloMenu(0xA8000000);
     if (menuT == 1) {
+        if (skrO) {
+            bool c = skC >= 0;
+            skEkran(cx, VH*.5f);
+            if (!c && hit(VK_ESCAPE)) skrO = 0;
+            return;
+        }
         if (hit(VK_ESCAPE) && resT <= 0) menuT = 0;
         float w = 640*K, x = cx-w/2, y = VH*.5f-372*K;
         board(x-50*K, y-20*K, w+100*K, 744*K);
@@ -123,7 +127,8 @@ static void menu() {
         naglowek(cx, y+18*K, w, "Opcje", 38*K);
         y += 78*K;
         opcjeBlok(x, y, w);
-        if (pozycja(cx, VH*.5f+286*K, "Wróć", 30*K, 4)) {
+        if (pozycja(cx+170*K, VH*.5f+286*K, "Skróty klawiszowe", 30*K, 60)) skrO = 1;
+        if (pozycja(cx-210*K, VH*.5f+286*K, "Wróć", 30*K, 4)) {
             menuT = 0;
             suwA = -1;
         }
@@ -233,7 +238,7 @@ static void moce() {
             rect(x+4*K, y+4*K, z-8*K, (z-8*K)*f, 0xA0000000);
             textf(x+z/2, y+26*K, 26*K, 0xFFFFFFFF, 1, "%d", (int)ceilf(p.pcd[k]/TV[tempoSel]));
         } else frame(x+2*K, y+2*K, z-4*K, z-4*K, 0xFFD8A040);
-        textf(x+7*K, y+5*K, 15*K, 0xFFFFE070, 0, "F%d", i+1);
+        if (i<6) text(x+7*K, y+5*K, skNaz(KLW[SK_M1+i]).c_str(), 15*K, 0xFFFFE070);
         if (o) nad = i;
         if (o && click(x, y, z, z) && mode == 1) wybierzMoc(k);
     }

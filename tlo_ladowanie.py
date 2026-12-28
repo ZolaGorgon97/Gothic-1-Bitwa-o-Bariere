@@ -1,7 +1,6 @@
 # Ekran ladowania: starcie Starego Obozu (z lewej) z Nowym Obozem (z prawej), w oddali zamek i wielka glowa Sniacego.
 # Modele, animacje, tekstury, zamek i glowa pochodza z gry uzytkownika. Wynik: out/tlo_ladowanie.png i out/LOADING-C.TEX
 import sys,time,math,zlib,numpy as np
-from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageFilter
 from scena import *
 from tlo_menu import rozmyj
@@ -84,7 +83,7 @@ def obraz(W,H):
     t0=time.time(); rn=np.random.default_rng(11); wyglad.NOWE=['SLD_700_LEE']; R=wyglad.wczytaj(); tlo=[pole(),zamek().ustaw((-7200,330,15500),-5.76,1.0)]; L=armie(R,rn); zyw=polacz(L+[choragwie()]); C=polacz(tlo+[zyw]); print('scena %.1fs, trojkatow %d'%(time.time()-t0,len(C.P)))
     k=Kamera(OKO,CEL,FOV,W,H); s=przytnij(C,k); zb,ti,ba=raster(s,k); I,p,n,v,kol=powierzchnia(s,k,zb,ti,ba); z=zb[I]; print('widok %.1fs'%(time.time()-t0))
     K1=np.array([.5,-.60,.62]); K2=np.array([0,-.30,-.95]); K1/=np.linalg.norm(K1); K2/=np.linalg.norm(K2); rz=polacz(L); M=int(W*1.6)
-    with ThreadPoolExecutor(2) as ex: c1,c2=ex.map(lambda d:cien(rz,Slonce(d,rz.P,M),p,n),(K1,K2))
+    c1,c2=(cien(rz,Slonce(d,rz.P,M),p,n).astype(np.float32) for d in(K1,K2)) # po kolei, zeby nie zajmowac dwa razy tyle pamieci
     E=np.array([.013,.022,.017])*(1+.5*n[:,1])[:,None]; E=E+(np.clip(-(n@K1),0,1)*c1)[:,None]*np.array([.20,.125,.06])*np.exp(-z/4500)[:,None]
     tyl=np.clip(-(n@K2),0,1)*c2; br=np.clip(1+(n*v).sum(1),0,1)**2.5*c2; hv=-(K2+v); hv/=np.linalg.norm(hv,axis=1,keepdims=True); bl=np.clip((n*hv).sum(1),0,1)**20*c2; sr=np.exp(-(p[:,0]/(700+.35*np.clip(p[:,2],0,None)))**2)*.75+.25
     E+=(tyl*.75+br*1.1)[:,None]*np.array([1.30,.52,.16])*.62*sr[:,None]
@@ -113,6 +112,6 @@ def wykoncz(im,W2,H2):
     l=o@np.array([.3,.59,.11]); o=l[...,None]*np.array([.98,1.02,.86])*.20+o*.80; o=np.clip(o,0,1)**1.12*.92; o=o*(1+(1-np.clip(l*2.4,0,1))[...,None]*np.array([-.18,.13,.08])); o*=(1-.75*np.clip((y/H-.80)/.20,0,1)**1.3)[...,None]
     return Image.fromarray((np.clip(o,0,1)*255).astype(np.uint8)).resize((W2,H2),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.0,45,2))
 if __name__=='__main__':
-    w=int(sys.argv[1]) if len(sys.argv)>1 else 2560; t=time.time(); a=wykoncz(obraz(w,w*9//16),min(w,1920),min(w,1920)*9//16); a.save(O+'tlo_ladowanie.png')
+    w=int(sys.argv[1]) if len(sys.argv)>1 else 2048; t=time.time(); a=wykoncz(obraz(w,w*9//16),min(w,1920),min(w,1920)*9//16); a.save(O+'tlo_ladowanie.png')
     if w>=1920: import teren; teren.zapisz(a.resize((2048,1024),Image.LANCZOS).convert('RGBA'),'LOADING')
     print('razem %.1fs'%(time.time()-t))

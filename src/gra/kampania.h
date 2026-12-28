@@ -6,59 +6,63 @@
 // miejsca na oryginalnej mapie swiata (punkty tekstury 512x512): mapa, tryb, frakcje wrogow, czy razem, trudnosc 0-8
 struct Miejsce_{const char*n, *o; float x, y; int mapa, tryb, wr, f[3]; bool razem; int tr;};
 static const Miejsce_ KM_[] = {
-    {"Plac wymiany", "Tu zaczyna każdy skazaniec", 142, 142, 0, 0, 1, {0}, 0, 0},
-    {"Opuszczona kopalnia", "Najemnicy pilnują starych sztolni", 178, 146, 1, 0, 1, {1}, 0, 1},
-    {"Most na rzece", "Strażnicy blokują przejście", 168, 207, 0, 0, 1, {0}, 0, 1},
-    {"Leśna droga", "W lesie czają się szkodnicy", 204, 193, 1, 0, 1, {1}, 0, 2},
+    {"Plac wymiany", "Tu zaczyna każdy skazaniec", 275, 113, 0, 0, 1, {0}, 0, 0},
+    {"Opuszczona kopalnia", "Najemnicy pilnują starych sztolni", 266, 152, 1, 0, 1, {1}, 0, 1},
+    {"Most na rzece", "Strażnicy blokują przejście", 168, 207, 0, 0, 1, {0}, 0, 2},
+    {"Leśna droga", "W lesie czają się szkodnicy", 204, 193, 1, 0, 1, {1}, 0, 1},
     {"Brama Starego Obozu", "Za mostem czeka Stary Obóz", 228, 224, 1, 0, 1, {0}, 0, 2},
     {"Stary Obóz", "Dwa oddziały magnatów bronią zamku", 255, 262, 2, 0, 2, {0, 0}, 1, 4},
-    {"Stara Kopalnia", "Najbogatsze złoże rudy w Kolonii", 275, 113, 0, 0, 1, {0}, 0, 3},
-    {"Kanion Trolli", "Orkowie zeszli z gór", 318, 148, 1, 0, 1, {3}, 0, 4},
-    {"Ruiny klasztoru", "O ruiny walczą dwie strony", 343, 203, 2, 0, 2, {2, 3}, 0, 5},
+    {"Stara Kopalnia", "Najbogatsze złoże rudy w Kolonii", 178, 146, 0, 0, 1, {0}, 0, 3},
+    {"Kanion Trolli", "Orkowie zeszli z gór", 208, 146, 1, 0, 1, {3}, 0, 2},
+    {"Ruiny klasztoru", "O ruiny walczą dwie strony", 343, 203, 2, 0, 2, {2, 3}, 0, 3},
     {"Obóz na Bagnie", "Bractwo Śniącego broni świątyni", 405, 295, 2, 0, 2, {2, 2}, 1, 5},
-    {"Nowy Obóz", "Lee i magowie wody trzymają tamę", 110, 208, 2, 0, 2, {1, 1}, 1, 3},
+    {"Nowy Obóz", "Lee i magowie wody trzymają tamę", 104, 238, 2, 0, 2, {1, 1}, 1, 4},
     {"Wolna Kopalnia", "Najemnicy nie oddadzą swojej rudy", 125, 322, 1, 0, 1, {1}, 0, 4},
-    {"Kamienny Krąg", "Kto utrzyma wieżę, wygra", 200, 288, 3, 1, 3, {1, 2, 0}, 0, 5},
-    {"Górska Forteca", "Orkowie zajęli stare mury", 338, 328, 1, 0, 1, {3}, 0, 6},
-    {"Cmentarzysko Orków", "Przetrwaj wszystkie fale", 318, 392, 5, 2, 0, {3}, 0, 6},
-    {"Zatopiona Wieża", "Kto utrzyma wieżę, wygra", 274, 378, 3, 1, 3, {3, 2, 0}, 0, 7},
-    {"Wieża Mgieł", "Dwie armie na jednym szlaku", 265, 340, 2, 0, 2, {2, 0}, 0, 6},
-    {"Wieża Xardasa", "Orkowie oblegają wieżę nekromanty", 178, 350, 3, 1, 3, {3, 3, 1}, 0, 7},
-    {"Miasto Orków", "Ostatnia bitwa o Barierę", 225, 390, 2, 0, 2, {3, 3}, 1, 8}};
-static const int NKM = sizeof KM_/sizeof*KM_, KMEL = NKM-1;
+    {"Kamienny Krąg", "Kto utrzyma wieżę, wygra", 160, 312, 3, 1, 3, {1, 2, 0}, 0, 5},
+    {"Górska Forteca", "Orkowie zajęli stare mury", 318, 392, 1, 0, 1, {3}, 0, 6},
+    {"Cmentarzysko Orków", "Przetrwaj wszystkie fale", 359, 350, 5, 2, 0, {3}, 0, 6},
+    {"Zatopiona Wieża", "Kto utrzyma wieżę, wygra", 274, 374, 3, 1, 3, {3, 2, 0}, 0, 7},
+    {"Wieża Mgieł", "Bractwo zajęło wieżę we mgle", 343, 238, 1, 0, 1, {2}, 0, 4},
+    {"Wieża Xardasa", "Orkowie oblegają wieżę nekromanty", 225, 388, 3, 1, 3, {3, 3, 1}, 0, 7},
+    {"Miasto Orków", "Ostatnia bitwa o Barierę", 178, 350, 2, 0, 2, {3, 3}, 1, 8},
+    {"Stara Cytadela", "Dwie armie na jednym szlaku", 265, 338, 2, 0, 2, {2, 0}, 0, 6}};
+static const int IKZ = 900;  // znaki miejsc i frakcji (znaki_kampanii.py)
+static const int NKM = sizeof KM_/sizeof*KM_, KMEL = 18;  // ostatnie miejsce: Miasto Orkow
 
 // drogi: skad, dokad i punkty posrednie wzdluz sciezek narysowanych na mapie
 struct Droga_{int a, b; std::vector<V2>p;};
 static const std::vector<Droga_>&drogiK() {
     static const std::vector<Droga_>D = {
-        {0, 1, {{157, 157}, {170, 163}, {179, 160}}},
-        {0, 2, {{157, 158}, {162, 172}, {172, 181}, {171, 195}}},
-        {1, 3, {{183, 160}, {181, 177}, {190, 188}}},
-        {2, 10, {{166, 222}, {162, 238}, {146, 235}, {138, 225}, {136, 210}, {126, 202}, {120, 212}}},
+        {0, 1, {{266, 130}, {270, 143}}},
+        {1, 3, {{262, 166}, {265, 188}, {252, 202}, {229, 206}, {221, 197}}},
+        {1, 4, {{262, 166}, {265, 188}, {252, 202}, {229, 206}}},
+        {3, 7, {{206, 172}}},
+        {3, 2, {{190, 188}, {181, 177}, {172, 181}, {171, 195}}},
+        {7, 6, {{193, 152}}},
+        {6, 2, {{166, 158}, {172, 180}, {171, 195}}},
+        {2, 10, {{166, 222}, {162, 238}, {146, 235}, {138, 225}, {136, 210}, {126, 202}, {120, 212}, {119, 222}}},
         {2, 4, {{185, 211}, {203, 224}}},
-        {3, 4, {{221, 197}, {227, 208}}},
-        {3, 6, {{221, 197}, {229, 206}, {252, 202}, {265, 188}, {262, 166}, {267, 148}, {267, 130}}},
         {4, 5, {{235, 232}, {240, 246}}},
+        {4, 8, {{240, 230}, {285, 229}, {310, 225}, {318, 210}, {325, 206}}},
         {5, 9, {{270, 283}, {284, 268}, {300, 255}, {312, 246}, {317, 262}, {324, 290}, {336, 296}, {366, 282},
             {390, 288}}},
-        {5, 16, {{270, 284}, {276, 311}, {252, 321}}},
-        {6, 7, {{290, 105}, {307, 118}}},
-        {7, 8, {{314, 172}, {311, 197}, {325, 206}}},
+        {5, 19, {{270, 284}, {276, 311}, {252, 321}}},
+        {8, 16, {{330, 220}}},
         {8, 9, {{326, 226}, {317, 258}, {324, 290}, {336, 296}, {366, 282}, {390, 288}}},
-        {9, 13, {{375, 300}, {345, 304}, {331, 314}}},
-        {10, 11, {{99, 221}, {88, 229}, {89, 248}, {98, 268}, {107, 292}, {118, 299}}},
-        {10, 12, {{120, 212}, {126, 202}, {136, 210}, {138, 225}, {146, 235}, {135, 243}, {135, 278}, {146, 290},
-            {150, 308}, {163, 306}, {172, 289}, {186, 288}}},
-        {11, 12, {{140, 318}, {156, 317}, {165, 304}, {172, 289}, {186, 288}}},
-        {12, 16, {{217, 300}, {221, 328}, {242, 331}}},
-        {12, 17, {{217, 300}, {221, 328}, {208, 343}, {194, 341}}},
-        {13, 14, {{336, 350}, {327, 374}}},
-        {14, 15, {{300, 391}, {284, 387}}},
-        {14, 16, {{310, 374}, {297, 364}, {283, 353}}},
-        {15, 18, {{258, 392}, {251, 398}, {238, 405}}},
-        {16, 17, {{243, 331}, {221, 328}, {208, 343}, {194, 341}}},
-        {16, 18, {{247, 340}, {238, 358}, {244, 384}, {240, 402}}},
-        {17, 18, {{194, 341}, {210, 354}, {224, 368}}}};
+        {16, 9, {{330, 236}, {317, 258}, {324, 290}, {336, 296}, {366, 282}, {390, 288}}},
+        {9, 14, {{375, 300}, {345, 304}, {331, 314}, {338, 328}, {350, 329}}},
+        {10, 11, {{89, 248}, {98, 268}, {107, 292}, {118, 299}}},
+        {10, 12, {{119, 222}, {120, 212}, {126, 202}, {136, 210}, {138, 225}, {146, 235}, {135, 243}, {135, 278},
+            {146, 290}, {150, 306}}},
+        {11, 12, {{140, 320}}},
+        {12, 19, {{165, 304}, {172, 290}, {181, 309}, {199, 314}, {219, 305}, {221, 328}, {242, 331}}},
+        {14, 13, {{350, 329}, {338, 328}, {336, 350}, {327, 374}}},
+        {13, 15, {{300, 391}, {284, 387}}},
+        {13, 19, {{310, 374}, {297, 364}, {283, 353}}},
+        {15, 17, {{258, 392}, {251, 398}, {238, 400}}},
+        {19, 17, {{247, 340}, {238, 358}, {244, 384}}},
+        {19, 18, {{243, 331}, {221, 328}, {208, 343}, {194, 341}}},
+        {17, 18, {{224, 368}, {210, 354}, {194, 343}}}};
     return D;
 }
 
@@ -191,8 +195,52 @@ static void nowaWyprawa(int f) {
     kampZapis();
 }
 
+// --- wyprawa we dwoch: zakladajacy prowadzi swoja wyprawe, gosc walczy obok niego
+static bool kaWsp() {return S.rola == net::GOSPODARZ && S.kampM;}
+static int wrogowK(const Miejsce_&q) {return kaWsp() || S.rola == net::GOSC ? std::min(q.wr, 2) : q.wr;}
+static int mapaK(const Miejsce_&q) {  // dwoje ludzi potrzebuje mapy z dodatkowym miejscem
+    int n = 2+wrogowK(q);
+    return q.tryb == 2 || MP[q.mapa] == n ? q.mapa : n == 3 ? 2 : 3;
+}
+static int silaK(int tr) {return tr*5-10+KA.ukon*8-premK(-2)+(kaWsp() ? 15 : 0);}
+static void premieK(int tr, int mo[2][NMO]) {
+    for (int k = 0; k<NMO; k++) mo[0][k] = premK(k), mo[1][k] = 0;
+    mo[1][M_SILA] = mo[1][M_ZDROW] = std::max(-60, silaK(tr));
+    mo[1][M_RUDA] = mo[1][M_DREW] = std::max(0, tr*5+KA.ukon*8+(kaWsp() ? 25 : 0));
+}
+
+static void kampUstaw(int m) {
+    const Miejsce_&q = KM_[m];
+    net::Lobby o = S.lb;
+    int om = S.kampM, os = S.kampS, mo[2][NMO];
+    S.kampM = m+1;
+    S.kampS = KA.seed;
+    premieK(q.tr, mo);
+    bool zm = om != S.kampM || os != S.kampS || memcmp(mo, S.mo, sizeof mo);
+    memcpy(S.mo, mo, sizeof mo);
+    S.lb.mapa = net::mapaH(mapaK(q));
+    S.lb.tryb = q.tryb;
+    S.lb.diff = q.tr<2 ? 0 : q.tr<6 ? 1 : 2;
+    S.lb.tempo = tempoSel;
+    for (int i = 1; i<GRM; i++) {
+        S.kfac[i] = q.f[std::max(0, i-2)%std::max(1, wrogowK(q))];
+        S.kteam[i] = q.razem ? 2 : 0;
+        S.kkol[i] = kolSel[i];
+    }
+    S.uloz(KA.frac, 1, kolSel[0]);
+    if (zm || memcmp(&o, &S.lb, sizeof o)) S.rozeslij();
+}
+
 static void kampMecz(int m) {
     const Miejsce_&q = KM_[m];
+    if (kaWsp()) {
+        if (S.ludzi()<2) return;
+        kampUstaw(m);
+        kaWyn = 0;
+        lg("kampania we dwoch: miejsce %d, mapa %d", m, mapaK(q));
+        S.start(GetTickCount()|1);
+        return;
+    }
     net::Przebieg p;
     p.mapa = net::mapaH(q.mapa);
     p.seed = GetTickCount()|1;
@@ -206,20 +254,26 @@ static void kampMecz(int m) {
         p.team[i] = i && q.razem ? 2 : 0;
         p.kol[i] = kolSel[i];
     }
-    for (int k = 0; k<NMO; k++) p.mo[0][k] = premK(k);
-    int s = q.tr*5-10+KA.ukon*8-premK(-2);
-    p.mo[1][M_SILA] = p.mo[1][M_ZDROW] = std::max(-60, s);
-    p.mo[1][M_RUDA] = p.mo[1][M_DREW] = std::max(0, q.tr*5+KA.ukon*8);
+    premieK(q.tr, p.mo);
     kaWyn = 0;
-    lg("kampania: miejsce %d, walka %d, sila wroga %d", m, KA.walk, s);
+    lg("kampania: miejsce %d, walka %d, sila wroga %d", m, KA.walk, silaK(q.tr));
     startGame(0, 0, &p);
 }
 
 // koniec meczu: raz na walke; zapis wczytany po fakcie juz nic nie zmienia
 static void kampKoniec(bool win) {
-    const net::Przebieg&p = PRZ;
+    const net::Przebieg&p = prz();
     kaWyn = 0;
-    if (powt || S.mecz || !p.kampM || !KA.jest || p.kampS != KA.seed || KA.cel != p.kampM-1) return;
+    if (!powt && S.mecz && S.rola == net::GOSC && p.kampM>0 && p.kampM <= NKM) {  // gosc zbiera rude na wlasne ulepszenia
+        kampWczyt();
+        kaNagr = win ? 120+45*KM_[p.kampM-1].tr : 30;
+        KA.ruda = std::min(999999, KA.ruda+kaNagr);
+        kaWyn = win ? 5 : 6;
+        kampZapis();
+        lg("kampania we dwoch: gosc, wynik %d, ruda %d", kaWyn, KA.ruda);
+        return;
+    }
+    if (powt || !p.kampM || !KA.jest || p.kampS != KA.seed || KA.cel != p.kampM-1) return;
     int m = KA.cel;
     KA.cel = -1;
     KA.walk++;
@@ -242,8 +296,9 @@ static void kampKoniec(bool win) {
 
 static const char*wynikK() {
     static char b[200];
-    static const char*T[5] = {"", "Szlak otwarty: +%d rudy", "Porażka: +%d rudy, możesz spróbować jeszcze raz",
-        "Bariera pada! Wyprawa ukończona: +%d rudy", "Koniec wyprawy: +%d rudy, ulepszenia zostają"};
+    static const char*T[7] = {"", "Szlak otwarty: +%d rudy", "Porażka: +%d rudy, możesz spróbować jeszcze raz",
+        "Bariera pada! Wyprawa ukończona: +%d rudy", "Koniec wyprawy: +%d rudy, ulepszenia zostają",
+        "Wspólne zwycięstwo: +%d rudy na Twoje ulepszenia", "Wspólna porażka: +%d rudy na Twoje ulepszenia"};
     sprintf(b, TL(T[kaWyn]), kaNagr);
     return b;
 }
@@ -336,8 +391,15 @@ static void kampania() {
         return;
     }
     if (hit(VK_ESCAPE)) {
+        if (kaWsp()) S.koniec();
         menuT = 0;
         return;
+    }
+    if (kaWsp() && KA.jest) {
+        int m = KA.cel >= 0 ? KA.cel : kaZ;
+        for (int i = 0; i<NKM && (m<0 || !dostepne(m)); i++)
+            if (dostepne(i)) m = i;
+        kampUstaw(std::max(0, m));
     }
     if (!KA.jest) {
         float w = 1000*K, h = 700*K, x = cx-w/2, y = cy-h/2+16*K;
@@ -350,11 +412,14 @@ static void kampania() {
         text(cx, y+124*K, t, mies(t, 21*K, w-80*K), 0xFFC0B090, 1);
         static int f = 0;
         for (int i = 0; i<4; i++)
-            if (karta(x+50*K+i*228*K, y+180*K, 214*K, 250*K, bic(i, HQ), FN[i], f == i, IKFL+i)) f = i;
-        if (kaWyn >= 3) text(cx, y+452*K, wynikK(), 25*K, kaWyn == 3 ? 0xFF90FF90 : 0xFFFF9070, 1);
+            if (karta(x+50*K+i*228*K, y+180*K, 214*K, 250*K, bic(i, HQ), FN[i], f == i, IKZ+19+i)) f = i;
+        if (kaWyn == 3 || kaWyn == 4) text(cx, y+452*K, wynikK(), 25*K, kaWyn == 3 ? 0xFF90FF90 : 0xFFFF9070, 1);
         textf(cx, y+492*K, 20*K, 0xFFC8B890, 1, "Ruda: %d   Wyprawy: %d   Ukończone: %d", KA.ruda, KA.wypraw, KA.ukon);
         float Y = y+h-92*K;
-        if (pozycja(cx-310*K, Y, "Wróć", 32*K, 53)) menuT = 0;
+        if (pozycja(cx-310*K, Y, "Wróć", 32*K, 53)) {
+            if (kaWsp()) S.koniec();
+            menuT = 0;
+        }
         if (pozycja(cx, Y, "Ulepszenia", 32*K, 54)) kaSklep = 1;
         if (pozycja(cx+310*K, Y-3*K, "Nowa wyprawa", 36*K, 55)) kaWyn = 0, nowaWyprawa(f);
         return;
@@ -386,8 +451,7 @@ static void kampania() {
         if (dos) s += 6*K*pul;
         if (over(p.x-s/2, p.y-s/2, s, s)) nad = i;
         if (dos || i == kaZ) tile(tGlow, p.x-s*1.5f, p.y-s, s*3, s*2, 0, 0, 1, 1, 0xFFFFFFFF);
-        rect(p.x-s/2+2*K, p.y-s/2+2*K, s-4*K, s-4*K, by ? 0xF03A2A10 : dos ? 0xF0501C10 : 0xD0100C08);
-        icon(IKFL+(by ? KA.frac : KM_[i].f[0]), p.x-s*.4f, p.y-s*.4f, s*.8f, by || dos ? 0xFFFFFFFF : 0xFF8C8478);
+        icon(IKZ+(i<19 ? i : i+4), p.x-s/2, p.y-s/2, s, by ? 0xFFFFE0A0 : dos ? 0xFFFFFFFF : 0xFFD8D0C4);
         frame(p.x-s/2, p.y-s/2, s, s, i == kaZ ? 0xFFFFF0C0 : dos ? 0xFFFFB040 : by ? 0xFFC09030 : 0xFF504030, 2*K);
         if (i == KA.gdzie) text(p.x, p.y-s/2-22*K, "Tu jesteś", 17*K, 0xFFFFFFFF, 1);
     }
@@ -414,17 +478,18 @@ static void kampania() {
         float Y = y+124*K;
         text(mx0, Y, q.n, mies(q.n, 32*K, w-60*K), 0xFFFFF0C0, 1);
         text(mx0, Y+40*K, q.o, mies(q.o, 20*K, w-50*K), 0xFFC8B890, 1);
-        icon(IMAP+q.mapa, x+32*K, Y+78*K, 116*K);
+        icon(IM_(mapaK(q)), x+32*K, Y+78*K, 116*K);
         static const char*TG[3] = {"Zniszcz wroga", "Władca Wieży", "Obrona"};
-        text(x+166*K, Y+82*K, MN[q.mapa], 22*K, 0xFFE8D8B0);
+        text(x+166*K, Y+82*K, MN[mapaK(q)], 22*K, 0xFFE8D8B0);
         text(x+166*K, Y+110*K, TG[q.tryb], 20*K, 0xFFC8B890);
-        for (int i = 0; i<std::max(1, q.wr); i++) icon(IKFL+q.f[i], x+166*K+i*42*K, Y+138*K, 38*K);
-        if (q.razem) text(x+172*K+q.wr*42*K, Y+148*K, "w sojuszu", 18*K, 0xFFFF9070);
-        int s = q.tr*5-10+KA.ukon*8-premK(-2);
+        for (int i = 0; i<std::max(1, wrogowK(q)); i++) icon(IKZ+19+q.f[i], x+166*K+i*42*K, Y+138*K, 38*K);
+        if (q.razem) text(x+172*K+wrogowK(q)*42*K, Y+148*K, "w sojuszu", 18*K, 0xFFFF9070);
+        int s = silaK(q.tr);
         textf(x+32*K, Y+206*K, 20*K, 0xFFD8C8A0, 0, "Siła wrogów: %+d%%", std::max(-60, s));
         textf(x+w-32*K, Y+206*K, 20*K, 0xFFA8B8FF, 2, "Nagroda: %d rudy", nagroda(kaZ));
         bool by = KA.byl>>kaZ&1, dos = dostepne(kaZ);
-        if (dos) {
+        if (dos && kaWsp() && S.ludzi()<2) text(mx0, Y+258*K, "Czekam, aż ktoś dołączy", 21*K, 0xFF90D0FF, 1);
+        else if (dos) {
             if (pozycja(mx0, Y+246*K, "Walcz", 38*K, 56) || hit(VK_RETURN)) {
                 if (KA.cel == kaZ) kampMecz(kaZ);
                 else kaKarty = 1;
@@ -454,12 +519,61 @@ static void kampania() {
     if (!n) text(x+32*K, Y+6*K, "Pierwszy wybierzesz przed walką", 18*K, 0xFFA09080);
     if (kaWyn) text(mx0, y+h-236*K, wynikK(), mies(wynikK(), 21*K, w-50*K), kaWyn == 1 ? 0xFF90FF90 : 0xFFFF9070, 1);
     Y = y+h-196*K;
-    if (pozycja(mx0, Y, "Ulepszenia", 30*K, 57)) kaSklep = 1;
+    if (pozycja(mx0-w*.24f, Y, "Ulepszenia", 28*K, 57)) kaSklep = 1;
+    if (pozycja(mx0+w*.22f, Y, kaWsp() ? "Graj samemu" : "Zaproś gracza", 28*K, 62)) {
+        if (kaWsp()) S.koniec();
+        else if (S.zaloz()) S.kampM = 1;
+    }
+    if (kaWsp()) {
+        static std::vector<std::string>ad;
+        static DWORD at = 0;
+        if (!at || GetTickCount()-at>5000) at = GetTickCount(), ad = net::adresy();
+        std::string a;
+        if (S.ludzi()>1) a = std::string(TL("Drugi gracz:"))+" "+TL(FN[S.lb.s[1].fac]);
+        else {
+            a = std::string(TL("Twój adres:"))+" ";
+            for (size_t i = 0; i<ad.size() && i<2; i++) a += (i ? ",  " : "")+ad[i];
+        }
+        text(mx0, Y-68*K, a.c_str(), mies(a.c_str(), 20*K, w-50*K), S.ludzi()>1 ? 0xFF90FF90 : 0xFF90D0FF, 1);
+    } else if (S.powod == net::P_PORT) text(mx0, Y-68*K, powodT(S.powod), mies(powodT(S.powod), 18*K, w-50*K), 0xFFFF8070, 1);
     static DWORD pew = 0;
     bool pe = pew && GetTickCount()-pew<4000;
     if (pozycja(mx0, Y+54*K, pe ? "Na pewno?" : "Porzuć wyprawę", 26*K, 58)) {
         if (pe) KA.jest = 0, KA.cel = -1, kaWyn = 0, pew = 0, kampZapis();
         else pew = GetTickCount();
     }
-    if (pozycja(mx0, Y+106*K, "Wróć", 30*K, 59)) menuT = 0;
+    if (pozycja(mx0, Y+106*K, "Wróć", 30*K, 59)) {
+        if (kaWsp()) S.koniec();
+        menuT = 0;
+    }
+}
+
+// ekran goscia: miejsce wybrane przez zakladajacego i wybor wlasnej frakcji
+static void kampGosc() {
+    float cx = VW*.5f, cy = VH*.5f, w = 1000*K, h = 760*K, x = cx-w/2, y = cy-h/2+16*K;
+    board(x, y, w, h);
+    maska(cx, y-58*K, 160*K);
+    naglowek(cx, y+30*K, w-120*K, "Kampania we dwóch", 42*K, 0xFFFFE0A0);
+    if (S.kampM>NKM) return;
+    const Miejsce_&q = KM_[S.kampM-1];
+    int m = net::mapaZ(S.lb.mapa);
+    text(cx, y+92*K, q.n, 32*K, 0xFFFFF0C0, 1);
+    text(cx, y+132*K, q.o, mies(q.o, 21*K, w-80*K), 0xFFC8B890, 1);
+    if (m >= 0) icon(IM_(m), x+300*K, y+170*K, 116*K);
+    static const char*TG[3] = {"Zniszcz wroga", "Władca Wieży", "Obrona"};
+    text(x+440*K, y+178*K, TG[q.tryb], 22*K, 0xFFE8D8B0);
+    for (int i = 0; i<std::max(1, wrogowK(q)); i++) icon(IKZ+19+q.f[i], x+440*K+i*46*K, y+214*K, 42*K);
+    text(cx, y+306*K, "Twoja frakcja", 22*K, 0xFFFFE0A0, 1);
+    for (int i = 0; i<4; i++)
+        if (karta(x+50*K+i*228*K, y+340*K, 214*K, 230*K, bic(i, HQ), FN[i], facSel == i, IKZ+19+i)) facSel = i;
+    static DWORD t = 0;
+    if (S.lb.s[S.slot&7].fac != facSel && GetTickCount()-t>400) t = GetTickCount(), wyslijWybor(1);
+    if (kaWyn >= 5) text(cx, y+592*K, wynikK(), 23*K, kaWyn == 5 ? 0xFF90FF90 : 0xFFFF9070, 1);
+    text(cx, y+628*K, "Zakładający grę wybiera miejsce i bonusy. Premie działają na Was obu.",
+        mies("Zakładający grę wybiera miejsce i bonusy. Premie działają na Was obu.", 20*K, w-80*K), 0xFF90D0FF, 1);
+    if (pozycja(cx, y+h-82*K, "Rozłącz", 32*K, 5) || hit(VK_ESCAPE)) {
+        S.koniec();
+        kaWyn = 0;
+        menuT = 4;
+    }
 }

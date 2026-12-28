@@ -226,7 +226,8 @@ static void linOkno(float cx, float cy) {
         text(x+12*K, y+9*K, (t+((GetTickCount()/400&1) ? "_" : "")).c_str(), 20*K, 0xFFFFF0C0);
     }
     y += 50*K;
-    text(cx, y, linP ? "Łączę..." : linK.empty() ? "Muzykę gry włączysz z powrotem klawiszem M." : linK.c_str(), 18*K,
+    std::string muz = skTekst("Muzykę gry włączysz z powrotem klawiszem %s.", {SK_MUZ});
+    text(cx, y, linP ? "Łączę..." : linK.empty() ? muz.c_str() : linK.c_str(), 18*K,
         linK.empty() ? 0xFFA89880 : 0xFFFFB48A, 1);
     y += 42*K;
     float b = (w-24*K)/3;

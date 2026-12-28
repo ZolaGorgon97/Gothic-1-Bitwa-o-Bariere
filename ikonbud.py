@@ -79,14 +79,8 @@ def obraz(n):
     x=np.linspace(-1,1,256); vx,vy=np.meshgrid(x,x); ma=Image.fromarray(np.uint8(czy*255)).resize((256,256),Image.BOX); mb=np.asarray(ma.filter(ImageFilter.GaussianBlur(4)))/255.
     win=np.clip(1.28-(np.abs(vx)**3.2+np.abs(vy)**3.2)*.75,0,1)[...,None]; win=np.maximum(win,mb[...,None]*.92); a=a*win
     b=np.clip(np.asarray(A).astype(float),0,255); return Image.fromarray(np.dstack([b,win[...,0]*255]).astype(np.uint8),'RGBA')
-def mapka(m): # miniatura mapy ze sklejonych tekstur ziemi, obrocona jak na minimapie
-    import zenkit; q=Image.new('RGB',(320,320))
-    for a in range(5):
-        for b in range(5):
-            t=zenkit.Texture.load(open(O+f'RTS_M{m}_{a}{b}-C.TEX','rb').read()); l=max(0,int(math.log2(t.width))-6); w=max(1,t.width>>l); q.paste(Image.frombytes('RGBA',(w,w),bytes(t.mipmap_rgba(l))).convert('RGB').resize((64,64)),(a*64,(4-b)*64))
-    r=q.convert('RGBA').rotate(45,Image.BICUBIC,expand=True).resize((250,250),Image.LANCZOS); a=np.asarray(r).astype(float); a[...,:3]=np.clip(a[...,:3]*1.45,0,255); o=Image.new('RGBA',(256,256)); o.paste(Image.fromarray(a.astype(np.uint8)),(3,3)); return o
 def main():
-    from swiat import zapisz1
+    from swiat import zapisz1,mapka
     L=[n for n in LISTA if not sys.argv[1:] or n in sys.argv[1:]]
     from mapa import D as MP; C=O+'../build/ikb_%d.png'
     if L==[] and sys.argv[1:]==['mapy'] and os.path.exists(C%(len(LISTA)-1)): L=LISTA; R=[Image.open(C%i).convert('RGBA') for i in range(len(LISTA))] # same miniatury map, budynki z poprzedniego razu

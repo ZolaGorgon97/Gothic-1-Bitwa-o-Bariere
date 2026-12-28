@@ -119,6 +119,28 @@ int main(int c, char**v) {
         }
         for (int i = 0; i<w.np; i++)
             if (w.pl[i].ore<0 || w.pl[i].wood<0) bad++;
+        {  // kto prowadzi i z czego sklada sie wojsko
+            static int kr = 0;
+            static const float KR[4] = {360, 600, 840, 1080};
+            if (kr<4 && w.time>KR[kr]) {
+                float a[8] = {};
+                int typ[8] = {};
+                for (auto&u : w.U)
+                    if (u.on && u.own >= 0 && u.own<w.np && u.type != sim::WORK && u.zycie <= 0) {
+                        float q = u.type<sim::HERO0 ? (sim::kosR(u.type)+sim::kosD(u.type))/float(sim::ileF(w.pl[u.own].fac, u.type)) : 600;
+                        a[u.own] += q;
+                        typ[u.type >= sim::HERO0 ? 7 : u.type<7 ? u.type-1 : 6] += int(q);
+                    }
+                int l = 0;
+                for (int i = 1; i<w.np; i++) if (a[i]>a[l]) l = i;
+                float r = 0;
+                for (int i = 0; i<w.np; i++) if (i != l) r = std::max(r, a[i]);
+                printf("LIDER %.0f %d %.2f sklad", KR[kr], l, a[l]/std::max(1.f, r));
+                for (int q : typ) printf(" %d", q);
+                puts("");
+                kr++;
+            }
+        }
         if (w.time>next) {
             next += 240;
             printf("t=%4.0f", w.time);

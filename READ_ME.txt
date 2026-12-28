@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 4.5
+Version 4.6
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -36,13 +36,13 @@ Destroy enemy            a normal match: destroy the strongholds of all enemies
 Lord of the Tower        Xardas' Tower stands in the middle of the map, guarded by golems and demons. Beat the
                          guards, take the tower with troops and hold it for 8 minutes. Destroying all enemies
                          wins too.
-Defence                  you play alone against 16 waves of creatures, two waves of each kind: molerats,
+Defence                  you play alone or with friends against 16 waves of creatures, two waves of each kind: molerats,
                          scavengers, goblins, snappers, minecrawlers, minecrawler warriors, razors and undead
                          orcs. The Sleeper leads the last wave. The first one comes after 150 seconds.
 
 CAMPAIGN
 You lead an expedition across the Colony, from the exchange place to the Orc City. On the map from
-the game you choose your road among 19 places. Each is a match with a given enemy, strength and
+the game you choose your road among 20 places. Each is a match with a given enemy, strength and
 reward.
 - Before a battle you choose one of three bonuses. It lasts for the whole expedition, and bonuses
   add up.
@@ -73,13 +73,45 @@ In a network game Enter opens the chat and Tab switches between everyone and all
 button places an "Attack" mark for your allies, Alt + right button "Defence". T moves the camera to
 the last mark.
 
+OBJECTIVES ON THE MAP
+Tab opens the objectives window: the main objective on top, optional ones below. The first optional one
+appears after 4 minutes.
+- Ore convoy: beat the guards and carriers before they reach the other end of the map. Each carrier is
+  worth 350 ore.
+- Great troll: 1200 ore and 500 wood.
+- Crawler queen: she sits in a nest defended by a large swarm of crawlers. 1800 ore and 800 wood.
+- Great shadowbeast: the most dangerous beast in the Colony, stronger than the troll. 1600 ore and 700
+  wood.
+The reward goes to whoever strikes the last blow. The computer hunts too.
+
+CREATURE LAIRS
+Wild creatures have lairs: a wolf den, nests of scavengers, lizards, snappers, lurkers and swampsharks,
+a molerat burrow, a bloodfly hive and a shadowbeast lair.
+- As long as a lair stands, its creatures keep coming back. Attack it with the right button.
+- When it loses half its strength, more defenders rush out.
+- Destroying it brings 150 to 800 ore, and the creatures never return there.
+- Shadowbeasts are very strong: do not go after one with a single squad.
+
+HELP FOR THE WEAKER SIDE
+When you have clearly fewer people than your strongest enemy, your squads train up to 50% faster and up
+to 35% of the ore for the fallen comes back. The stronger side then gains less experience. The help
+fades as the forces even out.
+
+CAMPAIGN FOR TWO
+On the campaign map click "Invite a player" and give your friend the address shown there. The friend
+chooses "Multiplayer", "Join a game" and a faction. The host picks places and bonuses, which work for
+both. After a battle both return to the shared map and get ore for upgrades.
+
+YOUR OWN KEYBOARD SHORTCUTS
+Options, the keyboard shortcuts button: click an action and press a new key. If another action uses that
+key, the two swap.
+
 HERO AND SQUAD LEVELS
-- Heroes gain experience for beaten enemies, up to level 10. Every level gives +10% damage and
-  health.
+- Heroes gain experience for beaten enemies, up to level 10. Every level gives +7% damage and health.
 - From level 2 a hero has an ability on R. At level 5 his attacks hit an area and he gets a second,
   mighty ability on Y.
 - Squads have 5 levels, each giving +8% damage and health.
-- The level is shown next to the unit and in the panel on the right.
+- Marks next to the name and in the panel on the right show the level: a coin is one level, a star is five.
 
 ALLIANCES
 On maps for 3 or more players you can set teams before the match. In the "Skirmish" menu click the number
@@ -95,8 +127,9 @@ on health bars and on the leaders' banners. The sign on the banner shows the fac
 PLAYING WITH FRIENDS (MULTIPLAYER)
 Choose "Multiplayer" in the menu. One person clicks "Host a game" and gives friends the IP address shown at the
 bottom of the screen. The others type it under "Join a game". The host picks the map, mode and teams and
-starts the match. 2 to 8 people can play; the computer takes empty slots. Defence is not available online.
-- Everyone needs the same mod version and the chosen map. Send your own maps to each other first.
+starts the match. 2 to 8 people can play; the computer takes empty slots. Defence can be played together:
+waves grow with the number of players, and the game ends only when every camp has fallen.
+- Everyone needs the same mod version. The game sends the host's own map to the others by itself.
 - Over the internet the easiest way is a program that makes a shared network, such as Radmin VPN: join one
   network and use the address from that program. At home the computer's normal address is enough.
 - If Windows asks about the firewall for GothicMod.exe, allow access. The game uses TCP port 27610.
@@ -107,26 +140,29 @@ starts the match. 2 to 8 people can play; the computer takes empty slots. Defenc
 WHO IS GOOD AGAINST WHOM
 Scouts                   wolves, dogs and wild creatures
 Wolves and orc dogs      archers
-Archers                  warriors (guards)
+Archers                  warriors (guards) and elites
 Warriors (guards)        scouts
-Ore barons and elites    everything but heroes, most of all mages and golems
+Ore barons and elites    everything but heroes, most of all mages and golems; archers are a cheap answer to them
 Golems, catapults, trolls  buildings
 Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
 
 COMBAT
-- At most 3 enemies can fight one soldier hand to hand. The others wait around them or look for another target.
+- At most 3 enemies can fight one soldier hand to hand, but 6 can surround a hero, golem or troll. The
+  others wait around them or look for another target.
   This does not limit archers, mages and creatures that shoot.
 - Warriors strike in series of two or three blows and circle their opponent in between.
   A hit from the side deals 20% more damage, a hit from behind 50% more.
 - Soldiers parry blows with their weapons. Gomez, Lee, elite guards and ore barons are the best at it.
-  Parrying works half as often from the side and never against a hit from behind.
+  Parrying works half as often from the side and never against a hit from behind. The more enemies around,
+  the harder it is to parry.
 - The demon hurts everyone in a large area and sets them on fire for 4 seconds.
 - Squads in melee push against each other, and the stronger one drives the weaker one back.
 - The Sleeper takes turns taking over troops and hurling a firestorm with his head. The Rain of Fire power covers
   three times the area.
 - A fighter surrounded by three enemies cannot be pushed.
 - Gothic's own explosions show the reach of an area attack.
-- Every shooter in a squad aims at a different enemy; they share one when there are too few. The circle under a unit has its player's colour.
+- Every shooter in a squad aims at a different enemy; they share one when there are too few. The circle
+  under a unit has its player's colour.
 
 RESIDENTS AND GUARDS
 3 to 6 warriors live around every house, hut and yurt. They defend the area, but you cannot give them orders
@@ -182,7 +218,8 @@ M                        music on/off
 G                        stop
 Q                        whole army (twice quickly: camera to the army)
 E                        all heroes (twice quickly: camera to them)
-Tab                      next squad
+J                        next squad
+Tab                      main and optional objectives
 Ctrl+1..9 / 1..9         save / select a group (twice quickly: camera to the group)
 Z / X / C / V            tabs: Buildings / Army / Magic / Heroes
 B / N                    next barracks / next mage tower (headquarters for orcs)
@@ -203,16 +240,16 @@ Barracks and the mage tower train whole squads. The number next to the name is t
 infantry 15, archers 12, guards 10, beasts 9, ore barons and mages 6. Heroes are alone.
 Golems walk in threes: the stone one has 40% more health, the fire one burns enemies, the ice one slows them.
 There are fewer orcs: 9 scouts, 7 crossbowmen, 6 warriors, 5 hounds, 4 elite orcs and 4 shamans.
-In return each of them is 1.7 times stronger and has 40% more health.
+In return each of them is almost twice as strong and has 45% more health.
 The Swamp Camp has the largest squads: 22 novices, 17 archers, 15 templars, 13 wolves,
-9 templar masters and 9 gurus. A single warrior is 14% weaker, though.
+9 templar masters and 9 gurus. A single warrior is 13% weaker, though.
 A squad stands and marches in even rows. A leader with the faction banner goes first, has twice
 the health and hits harder. When the leader falls, another soldier picks up the banner.
 Wolf packs are led by a larger grey wolf and orc dogs by a black dog. They carry no banner.
 Mages, gurus and shamans heal on their own: about every 8 s each heals the most badly wounded
 ally nearby.
 Near buildings and trees a squad looks for room for the whole formation and narrows if needed.
-New Camp squads hit 47% harder but have 33% less health.
+New Camp squads hit 24% harder but have 33% less health. Old Camp squads hit 20% harder.
 Clicking one soldier selects the whole squad. Several squads line up side by side, with archers
 and mages behind the infantry. The bar above the banner shows the health of the whole squad.
 
@@ -238,14 +275,14 @@ look for bridges or a way around. You cannot build on water or on mountains.
 Lurkers, swampsharks and bloodflies live near water.
 
 MAP EDITOR
-The editor works on a computer where the mod is built from source. The package does not include it.
+The editor is installed together with the mod. Maps and their files are in the "Edytor map RTS" folder in the game folder.
 1. Choose "Map editor" in the main menu.
 2. Paint land, water and mountains, then place bases (2-8), ore, outposts, forests and roads.
    A road across deep water becomes a bridge.
 3. Look at the "Check" list and fix what it reports.
-4. Click "Build map". The game closes for about half a minute and starts again by itself.
+4. Click "Build map". The game closes for about a minute and starts again by itself.
 A map can be small, medium, large or huge. The right button removes objects, Ctrl+Z undoes a change.
-The map appears in the "Skirmish" menu. The game holds at most 3 maps of your own.
+The map appears in the "Skirmish" menu. The game holds at most 6 maps of your own.
 
 BUILDINGS
 Clicking a building opens its tab: barracks - Army, mage tower - Magic,
@@ -253,7 +290,7 @@ headquarters - Heroes (Army for orcs), the others - Buildings.
 A house can be upgraded (the button below it or the U key) for 100 ore and 200 wood.
 An upgraded one adds 30 to the population limit instead of 10.
 A fortress can be upgraded too: select it and click the button or press U.
-- New Camp (3 levels): each gives the whole army +15% damage.
+- New Camp (3 levels): each gives the whole army +12% damage.
 - Old Camp (3 levels): every minute the king sends 200 ore and 130 wood per level,
   and troops train 6% faster per level.
 - Swamp Camp (3 levels): each gives warriors and heroes a barrier worth 10% of their health.
@@ -312,8 +349,8 @@ RULES
   Novice and Orc scout.
 - Wild creatures attack anyone who comes too close: wolves, scavengers, molerats, lizards,
   snappers, lurkers and shadowbeasts. Which ones you meet depends on the map.
-- Caves release a new wolf every 90 seconds, at most 4 at a time. A building placed next to a cave
-  stops this.
+- A wolf den releases a new wolf every 90 seconds, at most 4 at a time. A building next to it or
+  destroying the den stops this.
 - Roads connect the headquarters with the middle of the map and with the ore. They are decoration
   and do not speed up marching.
 - A tree holds 150 wood. When used up it falls over and makes room for building.

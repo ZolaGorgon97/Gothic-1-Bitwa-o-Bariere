@@ -51,7 +51,7 @@ static void overlay() {
     for (size_t i = 0; i<W.U.size(); i++) {
         Unit&u = W.U[i];
         if (!u.on || !widU(u)) continue;
-        if (!proj(ox+u.p.x, u.type == TROLL ? 430 : u.type == SNI ? 800 : duzy(u.type) ? 340 : 285, u.p.z, a, b)
+        if (!proj(ox+u.p.x, u.zad == 5 ? 720 : u.type == TROLL ? (u.zad ? 600 : 430) : u.type == SNI ? 800 : duzy(u.type) ? 340 : 285, u.p.z, a, b)
             || a<-40 || a>VW-PW() || b<-20 || b>VH+20)
             continue;
         bool s = 0;
@@ -82,7 +82,7 @@ static void overlay() {
                 q.x = a2;
                 q.y = b2;
                 q.d = u.dow;
-                if (u.dow && u.kto) IM.push_back({a2, b2-52*K, 0, (int)i, s});
+                if (u.dow && u.kto) IM.push_back({a2, b2-52*K, 0, (int)i, s}), q.im = 1;
             }
             continue;
         }
@@ -99,11 +99,7 @@ static void overlay() {
             float w = 80*K, h = 11.5f*K, X = q.x-w/2, Y = q.y-12*K;
             if (q.bm>0) pasek(X, Y-h*.86f, w, h*.85f, q.br/q.bm, tBarN);
             pasek(X, Y, w, h, q.hp/(float)std::max(1, q.mx), tBarH, PC[q.own], q.s);
-            for (int k = 0; k<q.poz; k++) {
-                float gx = X+3*K+k*10*K, gy = Y-(q.bm>0 ? h*.86f : 0)-8*K;
-                rect(gx-K, gy-K, 9*K, 8*K, 0xE0080604);
-                rect(gx, gy, 7*K, 6*K, 0xFFFFD040);
-            }
+            if (q.poz && !q.im) znakiPoz(X+1*K, Y-(q.bm>0 ? h*.86f : 0)-15*K, 14*K, q.poz+1);
             if (q.a+q.o>0 && q.own == me)
                 textf(q.x+w/2+5*K, Y-4*K, 15*K, 0xFFFFD860, 0, "+%d%% / +%d%%", q.a/q.n, q.o/q.n);
         }
@@ -450,7 +446,7 @@ static void events() {
             if (widac(e.p)) {
                 for (int k = 0; k<(e.a == TROLL ? 4 : 2); k++)
                     pfx("STOMPERDUST", {e.p.x+cosf(k*1.6f)*130, e.p.z+sinf(k*1.6f)*130}, 25, 1.3f);
-                if (e.a == TROLL) trzes = std::max(trzes, .12f), snd("TRO_ATTACK", e.p, .8f);
+                if (e.a == TROLL) trzes = std::max(trzes, .12f), snd(e.b == NEU && W.zadT == 3 ? "CRW_ATTACK" : e.b == NEU && W.zadT == 4 ? "SHA_ATTACK" : "TRO_ATTACK", e.p, .8f);
                 if (e.a != ELITA) snd("GOL_STEPBOOM", e.p, .5f);
             }
             break;
@@ -477,6 +473,46 @@ static void events() {
                 snd("MFX_FEAR_CAST", e.p, .6f, 1);
                 break;
             }
+        case EV_GNI:
+            if (e.b == me && !cfgSpec) {
+                char t[200];
+                snprintf(t, sizeof t, TL("%s - zniszczone: +%d rudy"), TL(GNN[e.a]), GNO[e.a]);
+                say(t, 0xFFFFE070);
+                snd("LEVELUP", e.p, .4f, 1);
+            }
+            break;
+        case EV_ZAD:
+            {
+                if (cfgSpec) break;
+                char t[200];
+                if (e.a<10) {
+                    say(skTekst(e.a == 1 ? "Nowe zadanie: konwój z rudą (%s - zadania)"
+                        : e.a == 2 ? "Nowe zadanie: wielki troll (%s - zadania)"
+                        : e.a == 3 ? "Nowe zadanie: królowa pełzaczy (%s - zadania)"
+                        : "Nowe zadanie: wielki cieniostwór (%s - zadania)", {SK_ZADANIA}).c_str(), 0xFFFFD070);
+                    snd("MFX_FEAR_CAST", e.p, .5f, 1);
+                    break;
+                }
+                if (e.a == 21) {
+                    if (e.b != me) break;
+                    sprintf(t, TL("Ruda z konwoju: +%d"), World::KONR);
+                    say(t, 0xFFFFE070);
+                    snd("LEVELUP", e.p, .5f, 1);
+                    break;
+                }
+                if (e.b == -2) say("Konwój uszedł z rudą", 0xFFC8B890);
+                else if (e.a >= 12 && e.b == me) {
+                    if (e.a == 12) sprintf(t, TL("Wielki troll pokonany: +%d rudy, +%d drewna"), World::POTR, World::POTD);
+                    else if (e.a == 14) sprintf(t, TL("Wielki cieniostwór pokonany: +%d rudy, +%d drewna"), World::CIER, World::CIED);
+                    else sprintf(t, TL("Królowa pełzaczy pokonana: +%d rudy, +%d drewna"), World::KROR, World::KROD);
+                    say(t, 0xFFFFE070);
+                    snd("LEVELUP", e.p, .8f, 1);
+                } else if (e.a >= 12 && e.b >= 0) {
+                    sprintf(t, TL(e.a == 12 ? "Wielkiego trolla pokonał: %s" : e.a == 14 ? "Wielkiego cieniostwora pokonał: %s" : "Królową pełzaczy pokonał: %s"), TL(FN[W.pl[e.b].fac]));
+                    say(t, 0xFFC8B890);
+                }
+                break;
+            }
         case EV_READY:
             if (e.a == me && !cfgSpec)
                 say((std::string(TL("Budynek gotowy: "))+TL(BN[W.pl[me].fac][e.b])).c_str(), 0xFF90FF90);
@@ -492,7 +528,7 @@ static void events() {
             if (e.a == me && atkMsg <= 0) {
                 atkMsg = 14;
                 snd("MFX_FEAR_CAST", e.p, .5f, 1);
-                say("Jesteśmy atakowani! (T - pokaż)", 0xFFFF6050);
+                say(skTekst("Jesteśmy atakowani! (%s - pokaż)", {SK_ATAK}).c_str(), 0xFFFF6050);
             }
             break;
         case EV_OUT:
@@ -566,7 +602,7 @@ static void events() {
                 int t = W.U[e.a].type, f = W.pl[e.b].fac;
                 static const char*WD[9] = {"WOL_DIE", "SCA_DIE", "MOL_DIE", "WAR_DIE", "SNA_DIE", "LUR_DIE",
                     "SHA_DIE", "SWA_DIE", "BLO_DIE"};
-                snd(t == TROLL ? "TRO_DIE" : t == SNI ? "SLE_HURT" : t == KATA ? "OW_WOOD_CRACKLE" : t == SZKIEL
+                snd(W.U[e.a].zad == 4 ? "CRW_DIE" : t == TROLL ? "TRO_DIE" : t == SNI ? "SLE_HURT" : t == KATA ? "OW_WOOD_CRACKLE" : t == SZKIEL
                     ? "SKE_DIE" : t == GOBL ? "GOB_DIE" : t == ORKN ? "ORC_DIE" : t == PELZ || t == PELW ? "CRW_DIE"
                     : t == BRZY ? "SNA_DIE" : t == ZOMBI ? "ZOM_DIE" : dziki(t) ? WD[t-WILK] : t == BEAST ? "WOL_DIE"
                     : t == GOLEM ? "GOL_DIE" : t == DEMON ? "DEM_DIE" : f == 3 ? "ORC_DIE" : smierc(glos(f, t).v),

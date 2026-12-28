@@ -57,7 +57,9 @@ static HWND hwnd() {return G(HWND, 0x86F4B8);}
 #include "odmiany.h"
 #include "woda.h"
 #include "mosty.h"
+#include "mapywl.h"
 #include "gra/opcje.h"
+#include "gra/skroty.h"
 #include "gra/animacje.h"
 #include "gra/efekty.h"
 #include "glosy.h"
@@ -69,6 +71,7 @@ static HWND hwnd() {return G(HWND, 0x86F4B8);}
 #include "gra/rozkazy.h"
 #include "gra/nakladka.h"
 #include "gra/okno.h"
+#include "gra/skroty_ekran.h"
 #include "gra/youtube.h"
 #include "gra/karta.h"
 #include "edytor.h"
@@ -144,6 +147,9 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD r, LPVOID) {
     TST = c.find("RTSTEST") != std::string::npos;
     oknoT = c.find("-ZWINDOW") != std::string::npos;
     opcjeCzytaj();
+    skCzytaj();
+    EDK = d.substr(0, d.size()-7)+"Edytor map RTS\\";
+    lg("mapy gracza: %d", mapyGracza(datMapy((d+"..\\Data\\GothicRTS.mod").c_str())));
     std::string cf = TST ? d+"GothicRTS.cfg" : d+"brak.cfg";
     cfgAuto = GetPrivateProfileIntA("TEST", "auto", 0, cf.c_str());
     cfgSpec = GetPrivateProfileIntA("TEST", "widz", 0, cf.c_str());

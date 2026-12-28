@@ -209,7 +209,7 @@ static int mapaZ(u32 h) {
 
 #include "zapis.h"
 enum{M_WITAJ = 1, M_ODMOWA, M_LOBBY, M_WYBOR, M_START, M_GOTOW, M_ROZ, M_TURA, M_STAN, M_ZYJE, M_ROZJAZD, M_CZAT,
-    M_ZAPIS};
+    M_ZAPIS, M_MAPA};
 struct Gniazdo {
     SOCKET s = INVALID_SOCKET;
     std::string we, wy;
@@ -295,7 +295,7 @@ struct Lobby{u32 mapa = 0; int tryb = 0, diff = 1, tempo = 1; Miejsce s[GRM];};
 struct Klient {
     Gniazdo g;
     bool witaj = 0, gotow = 0, rozjazd = 0;
-    std::vector<u32>mapy;
+    std::vector<u32>mapy, dane;  // dane: mapy, ktore juz do niego wyslalismy
     int slot = -1, fac = 0, team = 0, kol = 0, tura = 0;
     int zs = -1;  // zapis meczu: -1 nie wiadomo, 0 nie ma, 1+miejsce
     int wiN = 0;
@@ -340,6 +340,10 @@ struct Sesja {
     Przebieg prz;  // mecz od poczatku: ustawienia i rozkazy
     static const u32 AUTOZ = 12000;  // samoczynny zapis co 5 minut gry
     void(*zapisuj)(bool sam) = 0;
+    // kampania we dwoch: miejsce na mapie+1 (0 to zwykla gra), numer wyprawy i premie; ustala zakladajacy
+    int kampM = 0, kampS = 0, mo[2][NMO] = {};
+    bool poMeczu = 0;  // mecz sie skonczyl, a gracz oglada wynik
+    std::string ostLb;  // lobby przyslane, zanim gosc zamknal wynik
     bool zZap = 0;  // mecz z zapisu: kazdy komputer ma swoj plik tego samego meczu
     Plik zp;
     bool(*znajdz)(u32 seed, u32 krok, Plik&f) = 0;
@@ -364,6 +368,9 @@ struct Sesja {
         if (ls != INVALID_SOCKET) closesocket(ls);
         ls = INVALID_SOCKET;
         rola = NIC;
+        kampM = kampS = 0;
+        poMeczu = 0;
+        ostLb.clear();
         zZap = 0;
         zp = Plik();
         wi.clear();
@@ -459,7 +466,8 @@ struct Sesja {
         for (auto*k : kl)
             if (k->witaj && k->slot<GRM) k->kol = lb.s[k->slot].kol;  /* kazdy ma inny kolor */
         for (int i = 0; i<GRM; i++)
-            if (lb.s[i].team >= druzyn(np)) lb.s[i].team = 0;
+            if (kampM && lb.s[i].czlowiek) lb.s[i].team = 1;
+            else if (lb.s[i].team >= druzyn(np)) lb.s[i].team = 0;
     }
     std::string lobbyD(int sl) {
         Zap z;
@@ -472,17 +480,29 @@ struct Sesja {
         z.b(zZap);
         z.i(zZap ? zp.p.seed : 0);
         z.i(zZap ? zp.p.krok : 0);
+        z.b(kampM);
+        z.i(kampS);
+        if (kampM)
+            for (auto&a : mo)
+                for (int v : a) z.i(v);
         return z.s;
     }
     bool lobbyC(Odc&o) {
         slot = o.b()&7;
         lb.mapa = o.i();
-        lb.tryb = std::min(o.b(), 1);
+        lb.tryb = std::min(o.b(), 2);
         lb.diff = std::min(o.b(), 2);
         lb.tempo = std::min(o.b(), 2);
         for (auto&m : lb.s) m.czlowiek = o.b()&1, m.fac = o.b()&3, m.team = o.b()&7, m.kol = std::min(o.b(), NKOL-1);
         bool z = o.b() != 0;
         u32 sd = o.i(), kr = o.i();
+        kampM = o.b();
+        kampS = o.i();
+        memset(mo, 0, sizeof mo);
+        if (kampM)
+            for (auto&a : mo)
+                for (int&v : a)
+                    if ((v = o.i())<-90 || v>5000) o.zle = 1;
         if (o.zle) return 0;
         if (z && (!zZap || zp.p.seed != sd || zp.p.krok != kr)) {
             zp = Plik();
@@ -495,7 +515,23 @@ struct Sesja {
         zZap = z;
         return 1;
     }  // czy kazdy ma te mape; zwraca miejsce gracza bez mapy albo -1
-    void rozeslij() {for (auto*k : kl)if (k->witaj)k->g.wyslij(M_LOBBY, lobbyD(k->slot));}
+    std::string(*mapaTekst)(u32 h) = 0;  // zapis wlasnej mapy zakladajacego
+    std::string mapaOd;  // mapa przyslana przez zakladajacego
+    u32 mapaOdH = 0;
+    void rozeslij() {
+        for (auto*k : kl) {
+            if (!k->witaj) continue;
+            k->g.wyslij(M_LOBBY, lobbyD(k->slot));
+            auto ma = [&](std::vector<u32>&v) {return std::find(v.begin(), v.end(), lb.mapa) != v.end();};
+            if (!mapaTekst || ma(k->mapy) || ma(k->dane)) continue;
+            k->dane.push_back(lb.mapa);
+            std::string t = mapaTekst(lb.mapa);
+            if (t.empty() || t.size()>120000) continue;
+            Zap z;
+            z.i(lb.mapa);
+            k->g.wyslij(M_MAPA, z.s+t);
+        }
+    }
     int bezMapy() {
         for (auto*k : kl)
             if (k->witaj && std::find(k->mapy.begin(), k->mapy.end(), lb.mapa) == k->mapy.end()) return k->slot;
@@ -514,7 +550,7 @@ struct Sesja {
             if (k->witaj && k->slot<0) return 0;
         return zZap;
     }  // gospodarz rozdaje wiadomosc: do wszystkich albo tylko do sojusznikow nadawcy
-    bool sojusz(int a, int b) const {return a == b || (lb.s[a&7].team && lb.s[a&7].team == lb.s[b&7].team);}
+    bool sojusz(int a, int b) const {return a == b || lb.tryb == 2 || (lb.s[a&7].team && lb.s[a&7].team == lb.s[b&7].team);}
     void rozdaj(const Wiad&w, const Klient*od) {
         bool wsz = w.typ == W_CZAT;
         if (wsz || sojusz(w.kto, slot)) wi.push_back(w);
@@ -564,7 +600,20 @@ struct Sesja {
         nowyStart = 1;
         zero();
     }
+    // po walce kampanii obaj wracaja do wspolnej mapy bez laczenia sie od nowa
+    void powrot() {
+        zero();
+        mecz = nowyStart = czeka = poMeczu = 0;
+        powod = 0;
+        if (rola == GOSPODARZ) rozeslij();
+        else if (!ostLb.empty()) {
+            Odc o(ostLb);
+            lobbyC(o);
+        }
+        ostLb.clear();
+    }
     void zero() {
+        poMeczu = 0;
         tura = tik = wyslana = 0;
         zapas = 0;
         bufor = 1;
@@ -604,6 +653,9 @@ struct Sesja {
         p.siec = 1;
         p.ja = slot;
         p.ludzie = 0;
+        p.kampM = kampM;
+        p.kampS = kampS;
+        if (kampM) memcpy(p.mo, mo, sizeof mo);
         for (int i = 0; i<GRM; i++)
             p.fac[i] = lb.s[i].fac, p.team[i] = lb.s[i].team, p.kol[i] = lb.s[i].kol, p.ludzie |= lb.s[i].czlowiek<<i;
         prz = p;
@@ -699,7 +751,7 @@ struct Sesja {
             int mg = o.i(), h = o.i(), n = o.b();
             for (int i = 0; i<n && !o.zle; i++) k.mapy.push_back(o.i());
             int p = mg != 0x31424F42 || o.zle || h != (int)SIMH ? P_WERSJA : mecz ? P_TRWA
-                : ludzi() >= MP[std::max(0, mapaZ(lb.mapa))] ? P_PELNO : 0;
+                : ludzi() >= (kampM ? 2 : MP[std::max(0, mapaZ(lb.mapa))]) ? P_PELNO : 0;
             if (p) {
                 Zap z;
                 z.b(p);
@@ -754,7 +806,9 @@ struct Sesja {
             return;
         }
         if (t == M_LOBBY && !mecz) lobbyC(o);
-        if (t == M_START && !mecz) {
+        else if (t == M_LOBBY) ostLb = d;
+        if (t == M_MAPA && !mecz && d.size()>4 && d.size()<130000) mapaOdH = o.i(), mapaOd = d.substr(4);
+        if (t == M_START && (!mecz || kampM)) {
             seed = o.i();
             if (!lobbyC(o) || mapaZ(lb.mapa)<0) {
                 koniec(P_WERSJA);

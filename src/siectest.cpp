@@ -21,7 +21,29 @@ static bool bierz(const std::string&n, Plik&f) {
     return plikO(t, f) == PL_OK;
 }
 
-static int ktory = 0;
+static int ktory = 0, rund = 0;
+// KAMP=n: kampania we dwoch, miejsce n-1; po meczu obie strony wracaja do wspolnej mapy i graja jeszcze raz
+static void kampH(int gr) {
+    if (!getenv("KAMP")) {
+        S.uloz(1, 0);
+        return;
+    }
+    S.kampM = atoi(getenv("KAMP"));
+    S.kampS = 77;
+    S.mo[0][0] = 15;
+    S.mo[1][0] = 20;
+    S.kfac[2] = 3;
+    S.uloz(1, 1);
+}
+static std::string calyPlik(const char*n) {
+    std::string t;
+    if (FILE*h = fopen(n, "rb")) {
+        char b[4096];
+        for (size_t k; (k = fread(b, 1, sizeof b, h))>0;) t.append(b, k);
+        fclose(h);
+    }
+    return t;
+}
 int main(int c, char**v) {
     char ro = v[1][0];
     int mapa = atoi(v[2]), tryb = atoi(v[3]), gr = atoi(v[4]), z = atoi(v[5]), op = c>6 ? atoi(v[6]) : 0,
@@ -68,6 +90,7 @@ int main(int c, char**v) {
         S.lb.mapa = mapaH(mapa);
         S.lb.tryb = tryb;
         S.uloz(1, gr>2 ? 1 : 0);
+        if (getenv("MAPAT")) S.lb.mapa = 0x51234567, S.mapaTekst = [](u32) {return calyPlik(getenv("MAPAT"));};  // mapa, ktorej nikt inny nie ma
     } else {
         Sleep(300);
         S.dolacz("127.0.0.1:"+std::to_string(port));
@@ -87,9 +110,17 @@ int main(int c, char**v) {
             static Plik f;
             if (!S.zZap && bierz(plikN(ktory), f)) S.zapisLobby(&f);
             if (S.zapisGotowy()) S.start(1);
+        } else if (getenv("MAPAT")) {
+            static DWORD r = 0;
+            if (ro == 'h' && GetTickCount()-r>1000) r = GetTickCount(), S.rozeslij();
+            if (ro == 'j' && S.mapaOd.size()) {
+                printf("mapa odebrana: %d bajtow, zgodna %d, znacznik %08x\n", (int)S.mapaOd.size(), S.mapaOd == calyPlik(getenv("MAPAT")), S.mapaOdH);
+                return 0;
+            }
         } else if (ro == 'h' && !S.mecz && S.ludzi() == gr) {
-            S.uloz(1, 0);
-            S.start(z*7919+1);
+            kampH(gr);
+            if (getenv("KAMP") && GetTickCount()-t0<6000) S.rozeslij();
+            else S.start(z*7919+1+rund);
         }
         if (S.nowyStart) {
             S.nowyStart = 0;
@@ -218,7 +249,16 @@ int main(int c, char**v) {
         }
         if (W.over) {
             if (!ost) ost = GetTickCount();
-            if (GetTickCount()-ost>1500) break;
+            S.poMeczu = 1;
+            if (GetTickCount()-ost>(getenv("KAMP") ? ro == 'h' ? 4000u : 2000u : 1500u)) {
+                if (!getenv("KAMP") || ++rund >= 2) break;
+                printf("%c runda %d: wygral %d, premie %d i %d, odcisk %08x\n", ro, rund, W.winner, W.pl[1].mo[0], W.pl[2].mo[0], W.odcisk());
+                S.powrot();
+                W.over = 0;
+                st = 0;
+                ost = 0;
+                t0 = GetTickCount();
+            }
         }
         Sleep(op ? rand()%8 == 0 ? rand()%op : 1 : 1);
     }

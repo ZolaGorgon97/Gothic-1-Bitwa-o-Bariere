@@ -64,7 +64,7 @@ class _Rys: # reczny rysunek znaku na plotnie 1000x1000: a to farba, t to ciemny
 def _maluj(C,kol=None,obw=31): # sklada czesci (kolejna przykrywa poprzednia ciemna obwodka) i kladzie farbe
     A=np.zeros((1000,1000)); T=np.zeros((1000,1000)); ork=C[0].ork
     for c in C:
-        a=np.asarray(c.a).astype(float)/255; R=np.asarray(c.a.filter(ImageFilter.MaxFilter(obw))).astype(float)/255; T=np.maximum(T,R*(A>.5)); T=T*(1-a)+a*np.asarray(c.t).astype(float)/255; A=np.maximum(A,a)
+        a=np.asarray(c.a).astype(float)/255; R=np.asarray(gen.maks(c.a,obw)).astype(float)/255; T=np.maximum(T,R*(A>.5)); T=T*(1-a)+a*np.asarray(c.t).astype(float)/255; A=np.maximum(A,a)
     r=np.random.default_rng(5); sz=lambda nx,ny:np.asarray(Image.fromarray((r.random((ny,nx))*255).astype(np.uint8)).resize((1000,1000),Image.BICUBIC)).astype(float)/255
     g=sz(130,8) if ork else sz(70,70)*.6+sz(9,9)*.4; k=np.array(kol or ((226,208,170) if ork else (222,190,150)),float)*(.80+.30*g)[...,None]; T=T[...,None]
     return _utnij(Image.fromarray(np.dstack([k*(1-T)+np.array((26,18,13))*T,A*255]).clip(0,255).astype(np.uint8),'RGBA').filter(ImageFilter.GaussianBlur(1.5)))
@@ -128,7 +128,7 @@ def _neutralny(): # dawny znak orkow namalowany od nowa ta sama reka co orkowa c
     return _maluj([o])
 def na_panel(f,w=256): # sam znak obozu na dol panelu, bez kolka; ciemna obwodka oddziela go od tla
     z=_znak(f); m=min((w-20)/z.width,(w-20)/z.height); z=z.resize((round(z.width*m),round(z.height*m)),Image.LANCZOS); a=Image.new('L',(w,w)); p=((w-z.width)//2,(w-z.height)//2); a.paste(z.getchannel('A'),p)
-    c=a.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3)); q=Image.new('RGBA',(w,w),(14,9,7,255)); q.putalpha(c); q.alpha_composite(z,p); return q
+    c=gen.maks(a,9).filter(ImageFilter.GaussianBlur(3)); q=Image.new('RGBA',(w,w),(14,9,7,255)); q.putalpha(c); q.alpha_composite(z,p); return q
 def _znakj(j):
     if ('z',j) not in _mem: _mem['z',j]=_reczny(j)
     return _mem['z',j].copy()
@@ -162,8 +162,8 @@ def plotno(f,k=None,j=None): # znak miesci sie wewnatrz szwu; j: znak oddzialu z
     if 1:
         z=_znak(f) if j is None else _znakj(j); w=(86 if j is None and f<3 else 80 if j is None else 78)*S; h=round(z.height*w/z.width); g=128*S
         if h>g: w,h=round(w*g/h),g
-        z=z.resize((w,h),Image.LANCZOS); y=(102 if f==0 and j is None else 96)*S-h//2; m=Image.new('L',im.size); m.paste(z.getchannel('A'),(64*S-w//2,y)); k=ImageFilter.MaxFilter(4*S+1)
-        cien=m.filter(k).filter(ImageFilter.GaussianBlur(1.2*S)); im.paste((18,10,8),(0,0),cien); im.paste(z.convert('RGB'),(64*S-w//2,y),z.getchannel('A')); al.paste(255,(0,0),m.filter(k).point(lambda v:255*(v>90)))
+        z=z.resize((w,h),Image.LANCZOS); y=(102 if f==0 and j is None else 96)*S-h//2; m=Image.new('L',im.size); m.paste(z.getchannel('A'),(64*S-w//2,y)); k=gen.maks(m,4*S+1)
+        cien=k.filter(ImageFilter.GaussianBlur(1.2*S)); im.paste((18,10,8),(0,0),cien); im.paste(z.convert('RGB'),(64*S-w//2,y),z.getchannel('A')); al.paste(255,(0,0),k.point(lambda v:255*(v>90)))
     im=im.convert('RGBA'); im.putalpha(al); _mem[K]=im; return im.copy()
 if __name__=='__main__':
     for f in range(3): teren.zapisz(na_panel(f),'RTS_ZNK%d'%f)

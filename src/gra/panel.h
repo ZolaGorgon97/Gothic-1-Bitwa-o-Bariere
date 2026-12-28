@@ -237,8 +237,10 @@ static void falaHud() {
     }
 }
 
+static void zadOkno();
 static void wiezaHud() {
     falaHud();
+    zadOkno();
     if (W.tryb != 1 || W.xar<0 || W.wolna) return;
     Bld&b = W.B[W.xar];
     int st = W.straz();
@@ -262,6 +264,72 @@ static void wiezaHud() {
         textf(x+w-16*K, y+8*K, 22*K, b.sporny ? 0xFFA0A0A0 : mig ? 0xFFFF5040 : 0xFFFFF0C8, 2, "%d:%02d", s/60, s%60);
     }
     pasek(X, y+37*K, m, 16*K, b.own == NEU ? b.zaj : W.xarT/World::XHOLD, tBarM, b.own == NEU ? 0 : PC[b.own]);
+}
+
+// okno zadan pod klawiszem Tab: cel meczu i zadania opcjonalne; gra toczy sie dalej
+static float zadX() {return cfgSpec || powt ? 14*K : 108*K;}
+static const float ZADW = 494, ZADH = 404, ZADY = 150;
+static bool nadZad() {return zadO && mode == 1 && over(zadX(), ZADY*K, ZADW*K, ZADH*K);}
+
+// jedno zadanie: obrazek, nazwa, opis i pasek postepu; zwraca 1 po kliknieciu
+static bool zadPoz(float x, float y, float w, int ik, const char*n, const char*o, float pr, bool klik) {
+    bool nad = klik && over(x, y, w, 74*K);
+    rect(x, y, w, 74*K, nad ? 0xD0301A0E : 0xB0100C09);
+    frame(x, y, w, 74*K, nad ? 0xFFC08838 : 0xFF40382C, 1.2f*K);
+    icon(ik, x+8*K, y+9*K, 56*K);
+    float X = x+74*K, m = w-88*K;
+    etyk(X, y+9*K, n, 20*K, 0xFFFFE8B0, m);
+    etyk(X, y+(pr >= 0 ? 34 : 40)*K, o, 16*K, 0xFFD8D0C0, m);
+    if (pr >= 0) pasek(X, y+56*K, m, 11*K, std::min(1.f, pr), tBarH, 0);
+    return nad && lb && !plb;
+}
+
+static void zadOkno() {
+    if (!zadO || mode != 1) return;
+    float x = zadX(), y = ZADY*K, w = ZADW*K, X = x+34*K, m = w-68*K;
+    board(x, y, w, ZADH*K);
+    naglowek(x+w/2, y+28*K, m, "Zadania", 30*K);
+    if (button(x+w-66*K, y+26*K, 34*K, 32*K, "x")) zadO = 0;
+    char t[200];
+    float Y = y+76*K;
+    text(X, Y, "Główne", 20*K, 0xFFFFC860);
+    Y += 28*K;
+    if (W.tryb == 2) {
+        sprintf(t, TL("Odparte fale: %d z %d"), std::max(0, W.falaN-(W.falaZ>0)), (int)World::FALE);
+        zadPoz(X, Y, m, 198, "Odeprzyj szesnaście fal stworów", t, std::max(0, W.falaN-(W.falaZ>0))/(float)World::FALE, 0);
+    } else if (W.tryb == 1 && W.xar >= 0) {
+        Bld&b = W.B[W.xar];
+        sprintf(t, TL("Wieżę trzyma: %s"), TL(b.own == NEU ? "Niczyja" : b.own == me ? "Ty" : FN[W.pl[b.own].fac]));
+        if (zadPoz(X, Y, m, 206, "Zajmij Wieżę Xardasa i utrzymaj ją 8 minut", t, b.own == NEU ? 0 : W.xarT/World::XHOLD,
+            1)) SCX = b.p.x, SCZ = b.p.z;
+    } else {
+        int n = 0, f = -1;
+        for (auto&b : W.B)
+            if (b.on && b.type == HQ && W.wr(b.own, me)) n++, f = f<0 ? W.pl[b.own].fac : f;
+        sprintf(t, TL("Pozostało twierdz: %d"), n);
+        zadPoz(X, Y, m, bic(f<0 ? 3 : f, HQ), "Zniszcz twierdze wszystkich wrogów", t, -1, 0);
+    }
+    Y += 94*K;
+    text(X, Y, "Opcjonalne", 20*K, 0xFFFFC860);
+    Y += 28*K;
+    if (W.zadT == 1) {
+        sprintf(t, TL("Pokonaj tragarzy: %d x %d rudy"), W.zadN, World::KONR);
+        if (zadPoz(X, Y, m, uic(0, WORK), "Konwój z rudą", t, -1, 1)) SCX = W.zadP.x, SCZ = W.zadP.z;
+    } else if (W.zadT >= 2) {
+        float h = 0;
+        for (auto&u : W.U)
+            if (u.on && u.zad >= 3) h = u.hp/(float)u.maxhp;
+        sprintf(t, TL("Nagroda: %d rudy i %d drewna"), W.zadR(W.zadT+1), W.zadD(W.zadT+1));
+        if (zadPoz(X, Y, m, uiZad(), W.zadT == 4 ? "Wielki cieniostwór" : W.zadT == 3 ? "Królowa pełzaczy" : "Wielki troll", t, h, 1)) SCX = W.zadP.x, SCZ = W.zadP.z;
+    } else {
+        bool br = W.tryb == 2 || W.nauka || W.wolna || !W.zadOn;
+        int s = std::max(0, (int)ceilf(W.zadC/TV[tempoSel]));
+        if (br) strcpy(t, TL("W tym meczu nie ma zadań opcjonalnych"));
+        else sprintf(t, TL("Następne zadanie za %d:%02d"), s/60, s%60);
+        text(X+m/2, Y+24*K, t, mies(t, 18*K, m), 0xFFB8A888, 1);
+    }
+    Y += 90*K;
+    if (W.zadT) text(X+m/2, Y, "Kliknij zadanie, aby zobaczyć miejsce", 16*K, 0xFFA89878, 1);
 }
 
 static void ui() {
@@ -312,8 +380,10 @@ static void ui() {
                 {&tStart, "RTS_TLO.TGA"}, {&tMask, "MENU_MASKE.TGA"}, {&tPos, "MENU_SLIDER_POS.TGA"},
                 {&tMapa, "MAP_WORLD_ORC.TGA"}, {&tTyt[0], "RTS_TYT0.TGA"}, {&tTyt[1], "RTS_TYT1.TGA"}, {&tTyt[2], "RTS_TYT2.TGA"},
                 {&tTyt[3], "RTS_TYT3.TGA"}, {&tTyt[4], "RTS_TYT4.TGA"}, {&texB[0], "RTS_ICB0.TGA"},
-                {&texB[1], "RTS_ICB1.TGA"}, {&texB[2], "RTS_ICB2.TGA"}};
+                {&texB[1], "RTS_ICB1.TGA"}, {&texB[2], "RTS_ICB2.TGA"}, {&texB[3], "RTS_ICW.TGA"},
+                {&texKa, "RTS_KAMP.TGA"}, {&texPo, "RTS_POZ.TGA"}};
             for (auto&q : Q) {
+                if (q.t == &texB[3] && NMAP<=GOT) continue;
                 ZS n(q.n);
                 *q.t = C_<void*>(0x5C8AF0, &n, 0);
                 if (!*q.t) *q.t = texF;
@@ -379,7 +449,7 @@ static void ui() {
             float cx = (VW-PW())/2, w = 250*K, y = 54*K;
             board(cx-w/2, y, w, 74*K);
             text(cx, y+9*K, "Pauza", 30*K, 0xFFFFE0A0, 1);
-            text(cx, y+44*K, "P wznawia grę", 16*K, 0xFFC8C0B0, 1);
+            text(cx, y+44*K, skTekst("%s wznawia grę", {SK_PAUZA}).c_str(), 16*K, 0xFFC8C0B0, 1);
         }
         if (mode == 1) {
             if (TST && cfgSpec && sel.empty())
@@ -430,18 +500,19 @@ static void ui() {
             float w = std::min(900*K, VW-PW()-190*K), x = cx-w/2, y = cy-352*K;
             board(x-36*K, y-10*K, w+72*K, 740*K);
             maska(cx, y-64*K, 150*K);
-            bool win = !powt && W.winner >= 0 && !W.wr(W.winner, me) && W.pl[me].alive;
+            bool win = !powt && W.winner >= 0 && !W.wr(W.winner, me);
             naglowek(cx, y+18*K, w, powt ? "Koniec powtórki" : win && W.nauka ? "Samouczek ukończony" : win
                 ? "Zwycięstwo" : "Porażka", 44*K, win || powt ? 0xFFFFE070 : 0xFFFF7060);
             textf(cx, y+72*K, 20*K, 0xFFD8C8A0, 1, "Czas %d:%02d   Zabici %d   Straty %d", int(W.time)/60,
                 int(W.time)%60, W.pl[me].kills, W.pl[me].lost);
-            bool ka = !powt && !S.mecz && PRZ.kampM;
+            bool ka = !powt && prz().kampM;
+            S.poMeczu = S.mecz;
             wykres(x, y+106*K, w, (ka ? 480 : 520)*K);
             if (ka && kaWyn) text(cx, y+600*K, wynikK(), 25*K, kaWyn&1 ? 0xFF90FF90 : 0xFFFF9070, 1);
             y += 644*K;
             float q = w/(win ? 3 : 2);
             if (ka) {
-                if (pozycja(cx-w/4, y, "Mapa kampanii", 30*K, 7) || hit(VK_RETURN)) doMenu(), menuT = 9;
+                if (pozycja(cx-w/4, y, "Mapa kampanii", 30*K, 7) || hit(VK_RETURN)) wrocKampania();
                 else if (pozycja(cx+w/4, y, "Wyjdź z gry", 28*K, 8)) WYJ();
             } else if (win && pozycja(cx, y, "Menu główne", 28*K, 7) || !win && pozycja(cx-q/2, y, "Menu główne", 28*K, 7)) {
                 doMenu();
@@ -458,6 +529,7 @@ static void ui() {
             if (oknoPlikow(cx, cy)) plO = 0;
         } else if (mode == 2 && linO) linOkno(cx, cy);
         else if (mode == 2 && wybL) wybor(cx, cy);
+        else if (mode == 2 && pauT && skrO) skEkran(cx, cy);
         else if (mode == 2 && pauT) {
             float w = 640*K, x = cx-w/2, y = cy-372*K;
             board(x-50*K, y-20*K, w+100*K, 744*K);
@@ -465,7 +537,8 @@ static void ui() {
             naglowek(cx, y+18*K, w, "Opcje", 38*K);
             y += 78*K;
             opcjeBlok(x, y, w);
-            if (pozycja(cx, cy+286*K, "Wróć", 30*K, 4)) {
+            if (pozycja(cx+170*K, cy+286*K, "Skróty klawiszowe", 30*K, 60)) skrO = 1;
+            if (pozycja(cx-210*K, cy+286*K, "Wróć", 30*K, 4)) {
                 pauT = 0;
                 suwA = -1;
             }
@@ -498,7 +571,7 @@ static void ui() {
             y += 64*K;
             if (pozycja(cx, y, "Wyjdź z gry", 30*K, 12)) WYJ();
         }
-        if (mode != 2) pauT = plO = 0;
+        if (mode != 2) pauT = plO = skrO = 0, skC = -1;
         if (mode != 2) suwA = -1;
     }
     K = KB;
