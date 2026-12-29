@@ -139,6 +139,57 @@ static int znakOd(int f, int t) {
     return t == ARCH && f == 0 ? 2 : Z[f == 3][t];
 }
 
+// Sztandar na plecach dowodcy (kolysze sie w marszu) albo ladunek robotnika: worek rudy lub skrzynka z drewnem.
+static void naPlecach(size_t i, Unit&u, UV&v, float ox, bool wid) {
+    if (u.dow && !przew(u)) {
+        if (!v.ban) {
+            char b[32];
+            int zn = znakOd(ufac(u), u.type);
+            if (u.own<GRM && zn >= 0) sprintf(b, "RTS_BJ%dK%d.3DS", zn, kolG[u.own]);
+            else sprintf(b, "RTS_BAN%d.3DS", ufac(u));
+            v.ban = vob(b, ox+v.p.x, -4000, v.p.z, v.dir);
+        }
+        float kr = std::min(1.f, v.sp/300), y = wid ? -6+7*kr*sinf(GetTickCount()*.012f+i) : -4000;
+        setPos(v.ban, ox+v.p.x, y, v.p.z, v.dir+.05f*kr*sinf(GetTickCount()*.006f+i), 1.2f);
+    } else if (World::niesie(u)) {  // ladunek na plecach: worek rudy albo skrzynka z drewnem, modele z Gothica
+        if (!v.ban) v.ban = vob(u.ctype ? "DT_CRATE_V1.3DS" : "OC_SACK_V01.3DS", ox+v.p.x, -4000, v.p.z, v.dir);
+        bool ork = ufac(u) == 3;
+        float b = ork ? 42 : 27, y = wid ? (ork ? 168 : 150)+2.5f*sinf(GetTickCount()*.0136f+i) : -4000;
+        setPos(v.ban, ox+v.p.x-sinf(v.dir)*b, y, v.p.z-cosf(v.dir)*b, v.dir, (u.ctype ? .8f : .86f)*(ork ? 1.2f : 1));
+    } else if (v.ban) rmVob(v.ban);
+}
+
+// Spokojne stworzenia: skubia trawe, drapia sie, wesza, spia. sp: nic sie nie dzieje, w: rodzaj ruchu (0 stoi).
+static void zachowanie(Unit&u, UV&v, float dt, bool sp, int w) {
+    if (sp && w == 0 && v.an == 0 && dziki(u.type)) {
+        static const char*Z[9][4] = {{"R_SCRATCH", "R_HOWL", "T_STAND_2_EAT", "R_SCRATCH"},
+            {"T_STAND_2_EAT", "T_STAND_2_EAT", "T_STAND_2_EAT", "R_PICKFLY"},
+            {"T_DIG", "T_SNIFF", "R_SCRATCH", "T_DIG"}, {"T_STAND_2_EAT", "T_STAND_2_SLEEP", "T_PERCEPTION",
+            "T_STAND_2_EAT"}, {"R_CLEAN", "T_STAND_2_EAT", "R_HAPPY", "R_CLEAN"},
+            {"R_SCRATCHFLOOR", "R_SNIFF", "R_SCRATCH", "R_SNIFF"}, {"T_STAND_2_SLEEP", "R_SCRATCH2", "R_SNIFF",
+            "T_STAND_2_SLEEP"}, {"S_FISTWALK", "S_FISTWALK", "S_FISTWALK", "S_FISTWALK"}, {0, 0, 0, 0}};
+        v.zT -= dt;
+        if (v.zach) {
+            bool dl = strncmp(v.zach, "T_STAND_2", 9) == 0 || v.zach[0] == 'S';
+            if (v.zT <= 0 || (!dl && v.zT<5.6f && !isAni(v.npc, v.zach))) {
+                if (dl) ani(v.npc, strstr(v.zach, "EAT") ? "T_EAT_2_STAND" : "S_FISTRUN");
+                v.zach = 0;
+                v.chk = dl ? 1.f : 0;
+                v.zT = 1.f+(rand()%50)*.1f;
+            }
+        } else if (v.zT <= 0) {
+            v.zach = Z[u.type-WILK][rand()&3];
+            v.zT = v.zach ? 6.f+(rand()%50)*.1f+(u.type == WAZ ? 14 : 0) : 5;
+            if (v.zach) ani(v.npc, v.zach);
+        }
+    } else if (v.zach) {
+        v.zach = 0;
+        v.zT = 1.5f;
+        v.chk = 0;
+        if (w) animate(v, w, wygT(u), 1);
+    }
+}
+
 static void syncScene(float dt) {
     int ox = OX();
     ozdobyV(dt);
@@ -203,6 +254,7 @@ static void syncScene(float dt) {
             v.an = -1;
             if (!v.npc) continue;
         }
+        if (wid && World::szermierz(u.type)) szkolenie(v, World::styl(u), ufac(u) == 3);
         float k = 1-expf(-dt*11);
         V op = v.p;
         V cel = u.p;
@@ -214,6 +266,11 @@ static void syncScene(float dt) {
                 cel.x += sinf(u.dir)*o;
                 cel.z += cosf(u.dir)*o;
             }
+        }
+        if (u.atk>0 && !wilczy(u) && World::szermierz(u.type)) {  // wypad w przod przy ciosie
+            float o = 34*sinf(3.14159f*std::min(1.f, u.atk/.66f));
+            cel.x += sinf(u.dir)*o;
+            cel.z += cosf(u.dir)*o;
         }
         v.p.x += (cel.x-v.p.x)*k;
         v.p.z += (cel.z-v.p.z)*k;
@@ -235,41 +292,22 @@ static void syncScene(float dt) {
             else off[i] = n>off[i] ? std::min(n, off[i]+20) : std::max(n, off[i]-2.5f);
         }  // baner na plecach dowodcy, kolysze sie w marszu
         setPos(v.npc, ox+v.p.x, off[i]-(wid ? 0 : 4000), v.p.z, v.dir);
-        if (u.dow && !przew(u)) {
-            if (!v.ban) {
-                char b[32];
-                int zn = znakOd(ufac(u), u.type);
-                if (u.own<GRM && zn >= 0) sprintf(b, "RTS_BJ%dK%d.3DS", zn, kolG[u.own]);
-                else sprintf(b, "RTS_BAN%d.3DS", ufac(u));
-                v.ban = vob(b, ox+v.p.x, -4000, v.p.z, v.dir);
-            }
-            float kr = std::min(1.f, v.sp/300), y = wid ? -6+7*kr*sinf(GetTickCount()*.012f+i) : -4000;
-            setPos(v.ban, ox+v.p.x, y, v.p.z, v.dir+.05f*kr*sinf(GetTickCount()*.006f+i), 1.2f);
-        } else if (World::niesie(u)) {  // ladunek na plecach: worek rudy albo skrzynka z drewnem, modele z Gothica
-            if (!v.ban) v.ban = vob(u.ctype ? "DT_CRATE_V1.3DS" : "OC_SACK_V01.3DS", ox+v.p.x, -4000, v.p.z, v.dir);
-            bool ork = ufac(u) == 3;
-            float b = ork ? 42 : 27, y = wid ? (ork ? 168 : 150)+2.5f*sinf(GetTickCount()*.0136f+i) : -4000;
-            setPos(v.ban, ox+v.p.x-sinf(v.dir)*b, y, v.p.z-cosf(v.dir)*b, v.dir, (u.ctype ? .8f : .86f)*(ork ? 1.2f : 1));
-        } else if (v.ban) rmVob(v.ban);
+        naPlecach(i, u, v, ox, wid);
         bool sp = World::spokoj(u);
         bool work = (u.ord == GORE || u.ord == GWOOD || u.ord == PLANT) && u.atk>0 && !u.moving;
         bool mv;
-        if (STARE) {
-            if (u.moving) v.hold = .18f;
-            else v.hold -= dt;
-            mv = u.moving || (v.hold>0 && u.atk <= 0 && v.sp>60);
-        } else {
-            if (u.moving) v.hold = .4f;
-            else v.hold -= dt;
-            mv = v.an == 1 ? (v.sp>70 && v.hold>0 && (u.moving || u.atk <= 0)) : (u.moving && v.sp>100);
-        }  // bieg tylko przy faktycznym ruchu; zablokowany w tloku stoi
+        if (u.moving) v.hold = .4f;
+        else v.hold -= dt;
+        mv = v.an == 1 ? (v.sp>70 && v.hold>0 && (u.moving || u.atk <= 0)) : (u.moving && v.sp>100);
+  // bieg tylko przy faktycznym ruchu; zablokowany w tloku stoi
         if (sp) mv = u.moving || (v.an == 4 && v.sp>25 && v.hold>0);
         if (World::niesie(u)) mv = u.moving || (v.sp>25 && v.hold>0);
-        if (u.okr || u.blok>0) mv = 0;
+        if (u.okr || u.cof || u.blok>0) mv = 0;
         int w = mv ? (sp || u.type == WAZ || World::niesie(u) ? 4 : 1) : u.blok>0 ? 5 : (u.atk>0 ? (work ? 3 : 2) : 0);
         if (u.okr) v.kr = .15f, v.krS = u.okr;
         else v.kr -= dt;
         if (w == 0 && v.kr>0) w = v.krS>0 ? 6 : 7;
+        if (u.cof) w = 7+u.cof, v.kr = 0;
         v.cs = u.cios;
         bool re = w == 2 && u.atk>v.dt+.01f, wGryz = 0;
         if (i<4100 && wilczy(u)) {
@@ -298,7 +336,7 @@ static void syncScene(float dt) {
                 re = 1;
             }
         }
-        if (w>5 && v.an == w) {
+        if ((w == 6 || w == 7) && v.an == w) {
             static float c3[4100];
             if ((c3[i] -= dt) <= 0) {
                 c3[i] = .25f;
@@ -368,45 +406,23 @@ static void syncScene(float dt) {
             }
         } else {
             if (v.pre != 8 || w != 2) v.kf = -1;
-            animate(v, w, wygT(u), re && w != 0);
+            if (w == 2 && (v.pre == 3 || v.pre == 4) && World::szermierz(u.type)) {
+                if (re || v.an != 2) cios(v, u.cios, ufac(u) == 3);
+                v.an = 2;
+                v.run = 0;
+                v.lf = -1;
+            } else animate(v, w, wygT(u), re && w != 0);
             if (v.pre == 8 && w == 2) {
                 if (re || v.kf<0) v.kf = 0;
                 if (!v.kf && u.atk<.6f) v.kf = 1, ani(v.npc, "T_CBOWRELOAD");
             }
         }  // strzal, potem naciaganie kuszy
-        if (sp && w == 0 && v.an == 0 && dziki(u.type)) {
-            static const char*Z[9][4] = {{"R_SCRATCH", "R_HOWL", "T_STAND_2_EAT", "R_SCRATCH"},
-                {"T_STAND_2_EAT", "T_STAND_2_EAT", "T_STAND_2_EAT", "R_PICKFLY"},
-                {"T_DIG", "T_SNIFF", "R_SCRATCH", "T_DIG"}, {"T_STAND_2_EAT", "T_STAND_2_SLEEP", "T_PERCEPTION",
-                "T_STAND_2_EAT"}, {"R_CLEAN", "T_STAND_2_EAT", "R_HAPPY", "R_CLEAN"},
-                {"R_SCRATCHFLOOR", "R_SNIFF", "R_SCRATCH", "R_SNIFF"}, {"T_STAND_2_SLEEP", "R_SCRATCH2", "R_SNIFF",
-                "T_STAND_2_SLEEP"}, {"S_FISTWALK", "S_FISTWALK", "S_FISTWALK", "S_FISTWALK"}, {0, 0, 0, 0}};
-            v.zT -= dt;
-            if (v.zach) {
-                bool dl = strncmp(v.zach, "T_STAND_2", 9) == 0 || v.zach[0] == 'S';
-                if (v.zT <= 0 || (!dl && v.zT<5.6f && !isAni(v.npc, v.zach))) {
-                    if (dl) ani(v.npc, strstr(v.zach, "EAT") ? "T_EAT_2_STAND" : "S_FISTRUN");
-                    v.zach = 0;
-                    v.chk = dl ? 1.f : 0;
-                    v.zT = 1.f+(rand()%50)*.1f;
-                }
-            } else if (v.zT <= 0) {
-                v.zach = Z[u.type-WILK][rand()&3];
-                v.zT = v.zach ? 6.f+(rand()%50)*.1f+(u.type == WAZ ? 14 : 0) : 5;
-                if (v.zach) ani(v.npc, v.zach);
-            }
-        } else if (v.zach) {
-            v.zach = 0;
-            v.zT = 1.5f;
-            v.chk = 0;
-            if (w) animate(v, w, wygT(u), 1);
-        }
-        if (!STARE)
-            if (void*m = model(v.npc))
-                for (int c = 0, ile = std::min(6, F(m, 0x34, int)); c<ile; c++)
+        zachowanie(u, v, dt, sp, w);
+        if (void*m = model(v.npc))
+            for (int c = 0, ile = std::min(6, F(m, 0x34, int)); c<ile; c++)
                     if (void*a = F(m, 0x38+4*c, void*))
                         if (void*pr = F(a, 0, void*)) F(pr, 0xE0, u8) &= ~0x10;
-        if (w == 0 && !STARE && !v.zach && v.an<12 && !(i<4100 && stz[i].f) && (v.chk -= dt) <= 0) {
+        if (w == 0 && !v.zach && v.an<12 && !(i<4100 && stz[i].f) && (v.chk -= dt) <= 0) {
             v.chk = .2f;
             char b[32];
             anSt(b, v.pre);
@@ -429,7 +445,10 @@ static void syncScene(float dt) {
         if (void*m = model(v.npc)) {
             float ks = krok(ufac(u), wygT(u), v.pre)*usc(u.type), ts = w == 4
                 ? std::max(.5f, std::min(1.9f, v.sp/World::chod(u.type))) : sp ? 1.f : w == 1
-                ? std::max(.35f, std::min(2.2f, v.sp/ks)) : TV[tempoSel];
+                ? std::max(.35f, std::min(2.2f, v.sp/ks)) : w == 6 || w == 7
+                ? std::max(.5f, std::min(1.5f, v.sp/((ufac(u) == 3 ? 463 : 349)*usc(u.type)))) : w == 8
+                ? std::max(.6f, std::min(1.9f, v.sp/World::chod(u.type))) : w == 9 && v.pre == 4 && ufac(u) != 3
+                ? 1.6f*TV[tempoSel] : TV[tempoSel];
             F(m, 0x1D0, float) = u.stan == 1 && u.sen>0 ? .02f : ts;
             if (TST && w == 1) {
                 v.run += dt;
@@ -461,7 +480,7 @@ static void syncScene(float dt) {
             v.seen = 1;
         }
         if (!v.v) {
-            static const char*N[] = {"HQ", "DOM", "KOP", "KOS", "MAG", "LES", "WIE", "FLA", "SUP", "XAR", "GN"},
+            static const char*N[] = {"HQ", "DOM", "KOP", "KOS", "MAG", "LES", "WIE", "FLA", "SUP", "XAR", "GN", "KUZ"},
                 *OD[3] = {"", "B", "C"};
             char n[40];
             sprintf(n, "RTS_%s%s%d.3DS", N[b.type], b.type == DOM ? OD[b.var%3] : "", W.pl[b.own].fac);
@@ -481,6 +500,17 @@ static void syncScene(float dt) {
                     sprintf(n, "RTS_HQ%d%c.3DS", W.pl[b.own].fac, 66+k);
                     v.cz[k] = vob(n, ox+b.p.x, v.h, b.p.z, 0);
                 }  // jeden plik >1 MB wywala silnik, stad czesci
+            if (b.type == KUZ && widac(b.p)) {  // kowal kuje, gdy trwa ulepszenie
+                static DWORD mlot[NEU+1];
+                bool kuje = 0;
+                for (int k = UP_BRON; k<NUP; k++) kuje |= W.pl[b.own].upT[k] >= 0 && !W.pl[b.own].upM[k];
+                if (kuje && GetTickCount()-mlot[b.own]>1100) {
+                    mlot[b.own] = GetTickCount();
+                    V q{b.p.x-60, b.p.z-305};
+                    pfx("MFX_THUNDERBALL_COLLIDE_SPARKS", q, v.h+130, .5f);
+                    snd(rand()%2 ? "ANVILHIT01" : "ANVILHIT02", q, .5f);
+                }
+            }
             if (b.type == HQ) {
                 bool jest = 0;
                 for (auto&g : ZI) jest |= g.hq && dist(g.p, b.p)<80 && g.f == W.pl[b.own].fac;
@@ -807,7 +837,7 @@ static void syncFx(float dt) {
             if (q.id == p.id) j = &q;
         if (j) {
             j->seen = 1;
-            setPos(j->v, x, y, z, p.kind>1 ? dir+t*6 : p.kind ? dir : dir+1.5708f, p.kind == 3 ? .5f : p.kind == 2
+            setPos(j->v, x, y, z, p.kind>1 ? dir+t*6 : p.kind ? dir : dir+1.5708f, p.kind == 3 ? .5f : p.kind == 2 || p.kind == 5
                 ? .42f : p.kind ? 1 : belt(p) ? 5.5f : 2.2f);
             if (!p.kind) {
                 if (!widac({x-ox, z})) sladUsun(j->sl);

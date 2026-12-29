@@ -57,7 +57,7 @@ static void overlay() {
         bool s = 0;
         for (int r : sel) s |= r == W.uref((int)i);
         if (u.bar>0 && u.barT>BARC-.35f) krag(u.p, 80, 0xFF58B8FF, 3);
-        if (u.sen>0 || u.szal>0 || u.trans>0)
+        if (u.sen>0 || u.szal>0 || u.trans>0 || u.las>0)
             krag(u.p, 95, u.sen>0 ? (u.stan == 1 ? 0xFF70D0FF : 0xFFC0A0FF) : u.szal>0 ? 0xFFFF4030 : KOW, 3);
         if (u.zycie>0) {
             rect(a-15*K, b-5*K, 30*K, 3*K, 0xC0101010);
@@ -115,6 +115,7 @@ static void overlay() {
         }
     imiona();
     podgladSzyku();
+    podgladKolejki();
     for (size_t i = 0; i<W.B.size(); i++) {
         Bld&h = W.B[i];
         if (!h.on) continue;
@@ -490,6 +491,16 @@ static void events() {
                 snd("LEVELUP", e.p, .4f, 1);
             }
             break;
+        case EV_OSADA:
+            if (cfgSpec) break;
+            if (!e.a) {
+                if (e.b == me) say("Garnizon osady pokonany: wybierz nagrodę", 0xFFFFE070), snd("LEVELUP", e.p, .7f, 1);
+                else say((stronaN(e.b)+": "+TL("zdobyta osada")).c_str(), 0xFFC8B890);
+            } else if (e.b == me) {
+                say(e.a == 2 ? "Najemnicy dołączyli do Ciebie" : "Skrzynia rudy z osady jest Twoja", 0xFF90FF90);
+                say("Zajmij flagę osady: trzymana daje rudę i drewno", 0xFFFFE070);
+            }
+            break;
         case EV_ZAD:
             {
                 if (cfgSpec) break;
@@ -542,7 +553,7 @@ static void events() {
             break;
         case EV_OUT:
             {
-                std::string s = std::string(TL(FN[W.pl[e.a].fac]))+TL(e.a == me ? " - Twoja kwatera padła"
+                std::string s = stronaN(e.a)+TL(e.a == me ? " - Twoja kwatera padła"
                     : " - wyeliminowani!");
                 say(s.c_str(), PC[e.a]);
             }
@@ -624,16 +635,17 @@ static void events() {
             {
                 static const char*DZ[NPW] = {"MFX_FIRERAIN_INVEST", "MFX_SPAWN_CAST", "MFX_SPAWN_CAST",
                     "MFX_TELEPORT_CAST", "", "MFX_ICEWAVE_CAST", "MFX_HEAL_CAST", "MFX_SLEEP_CAST",
-                    "MFX_CONTROL_CAST", "ORC_HAPPY", "MFX_EARTHQUAKE", "MFX_SPAWN_CAST", "", "MFX_TELEPORT_CAST"};
+                    "MFX_CONTROL_CAST", "ORC_HAPPY", "MFX_EARTHQUAKE", "MFX_SPAWN_CAST", "", "MFX_TELEPORT_CAST", "PILLAR_CRASH", "MFX_HEAL_CAST",
+                    "MFX_THUNDERBALL_INVEST4", "MFX_SPAWN_CAST", "MFX_FIRESTORM_CAST", "MFX_WINDFIST_CAST", "MFX_SPAWN_CAST", "MFX_FEAR_CAST"};
                 int k = e.a;
                 if (k == PW_SUPER) break;
                 float r = PD[k].r;
                 bool ja = e.b == me && !cfgSpec;
                 if (ja && k == PW_DOSTAWA) say("Dostawa zza Bariery: +400 rudy, +300 drewna", 0xFF90FF90);
-                else if (ja && k == PW_GWARD) say("Elitarna straż świątynna staje u boku Y'Beriona", 0xFF90FF90);
+                else if (ja && k == PW_GWARD) say("Elitarna straż świątynna wchodzi do służby", 0xFF90FF90);
                 else if (ja && k == PW_WEZW) say("Wielkie Przyzwanie: całe wojsko silniejsze przez 25 s", 0xFF90FF90);
                 else if (!ja && k != PW_DOSTAWA && widac(e.p))
-                    say((std::string(FN[W.pl[e.b].fac])+": "+PD[k].n+"!").c_str(), 0xFFFF9060);
+                    say((stronaN(e.b)+": "+TL(PD[k].n)+"!").c_str(), 0xFFFF9060);
                 if (k == PW_WEZW) {
                     snd(DZ[k], ja ? V{SCX, SCZ} : e.p, 1.2f);
                     int n = 0;
@@ -647,7 +659,8 @@ static void events() {
                 if (DZ[k][0]) snd(DZ[k], e.p, 1.2f);
                 if (!widac(e.p) || k == PW_DOSTAWA) break;
                 static const unsigned KO[NPW] = {0xFFFF7020, 0xFFFF5030, 0xFFB0B0A0, 0xFFFF6060, 0, 0xFF70D0FF,
-                    0xFF70FF80, 0xFFB0A0FF, 0xFFFF70FF, 0xFFFF4030, 0xFFC09060, 0xFF90FF60, 0, 0xFF60E070};
+                    0xFF70FF80, 0xFFB0A0FF, 0xFFFF70FF, 0xFFFF4030, 0xFFC09060, 0xFF90FF60, 0, 0xFF60E070, 0xFFC0B090, 0xFFFFE890, 0xFF80B0FF, 0xFF90E0FF, 0xFFFF6020, 0xFFC0E8D0,
+                    0xFFA0B0A0, 0xFFC060FF};
                 fx.push_back({e.p, .6f, KO[k], r});
                 const char*q = k == PW_LOD ? "MFX_ICESPELL_COLLIDE" : k == PW_SEN ? "MFX_SLEEP_ORIGIN"
                     : k == PW_STRAZ ? "MFX_TELEPORT_CAST" : 0;
@@ -657,10 +670,18 @@ static void events() {
                         pfx(q, {e.p.x+cosf(a)*d, e.p.z+sinf(a)*d}, 60, 1.8f);
                     }
                 if (k == PW_LOD) pfx("MFX_ICEWAVE_WAVE", e.p, 80, 2);
+                if (k == PW_WIATR) {
+                    for (int i = 0; i<10; i++) pfx("MFX_WINDFIST_COLLIDE", {e.p.x+cosf(i*.628f)*r*.6f, e.p.z+sinf(i*.628f)*r*.6f}, 70, 1.6f);
+                    fx.push_back({e.p, .35f, 0xFFE8FFF0, r*.6f});
+                }
+                if (k == PW_GROZA) pfx("MFX_FEAR_WAVE", e.p, 90, 2.5f), pfx("MFX_FEAR_FACE", e.p, 260, 2.5f);
                 for (auto&u : W.U)
                     if (u.on && dist(u.p, e.p)<r) {
                         bool m = u.own == e.b;
                         if (m && k == PW_LECZ) pfx("MFX_HEAL_START", u.p, 100, 1.8f);
+                        if (m && k == PW_LASKA) pfx("MFX_HEAL_START", u.p, 100, 1.8f);
+                        if (!m && W.wr(u.own, e.b) && k == PW_PIRO) pfx("MFX_PYROKINESIS_TARGET", u.p, 90, 2.5f);
+                        if (!m && W.wr(u.own, e.b) && k == PW_GROZA) pfx("MFX_CONTROL_TARGET", u.p, 120, 1.6f);
                         if (m && k == PW_SZAL && u.type != WORK) pfx("MFX_BERZERK_TARGET", u.p, 120, 2);
                         if (m && k == PW_KONTR && u.wyg >= 0) pfx("MFX_CONTROL_TARGET", u.p, 120, 2);
                     }
@@ -670,7 +691,7 @@ static void events() {
             if (e.b == SUP && !cfgSpec) {
                 if (e.a == me) say("Kopiec rudy stoi i zbiera moc", 0xFF90C8FF);
                 else {
-                    say((std::string(TL(FN[W.pl[e.a].fac]))+TL(": powstał kopiec magicznej rudy!")).c_str(),
+                    say((stronaN(e.a)+TL(": powstał kopiec magicznej rudy!")).c_str(),
                         0xFFFF8070);
                     snd("MFX_FEAR_CAST", e.p, .5f, 1);
                 }
@@ -719,6 +740,26 @@ static void events() {
         case EV_METEOR:
             if (widac(e.p) && met.size()<40)
                 met.push_back({pfxVob("MFX_FIREBALL_CAST_L4", OX()+e.p.x-700, 1300, e.p.z+500), e.p, MET});
+            break;
+        case EV_PIORUN:
+            if (widac(e.p)) {
+                pfx("MFX_THUNDERBOLT_COLLIDE", e.p, 60, 1.2f);
+                pfx("MFX_LIGHTNING_TARGET", e.p, 100, 1.4f);
+                pfx("MFX_THUNDERBALL_COLLIDE_SPARKS", e.p, 90, 1);
+                fx.push_back({e.p, .25f, 0xFFC0D8FF, 240});
+                for (int i = 1; i<5; i++) pfx("MFX_LIGHTNING_TARGET", e.p, 100+i*260.f, .7f);  // slup iskier z nieba
+                snd("MFX_THUNDERBALL_COLLIDE3", e.p, .7f);
+            }
+            break;
+        case EV_FURIA:
+            if (widac(e.p) && rand()%3 == 0) pfx("MFX_BERZERK_TARGET", e.p, 130, .8f);
+            break;
+        case EV_ZIELE:
+            if (e.a == me && !cfgSpec) {
+                char b[120];
+                sprintf(b, TL("Sprzedaż ziela: +%d rudy, +%d drewna"), ZIELR, ZIELD);
+                say(b, 0xFFA0FF90);
+            }
             break;
         case EV_WSTRZAS:
             if (widac(e.p)) {

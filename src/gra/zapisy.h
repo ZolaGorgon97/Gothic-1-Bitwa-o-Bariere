@@ -162,6 +162,84 @@ static bool szukajZapisu(net::u32 seed, net::u32 krok, net::Plik&f) {
     return jest;
 }
 
+// --- powrot do meczu sieciowego po zerwanym polaczeniu
+static net::Przepustka pwP;
+static net::Plik pwF;    // stan z chwili zerwania
+static bool pwStan = 0, pwProba = 0;
+static int pwJest = -1;  // -1 trzeba sprawdzic plik
+static void pwZapisz(bool jest) {
+    pwJest = jest;
+    if (!jest) {
+        pwP = net::Przepustka();
+        pwF = net::Plik();
+        pwStan = 0;
+        DeleteFileA((folderZ()+"powrot.txt").c_str());
+        return;
+    }
+    char b[160];
+    snprintf(b, sizeof b, "%u %u %u %d %u ", pwP.seed, pwP.z1, pwP.z2, pwP.slot, (unsigned)time(0));
+    plikW("powrot.txt", b+pwP.adr);
+}
+
+static bool powrotJest() {
+    if (pwJest<0) {
+        std::string t;
+        char a[80] = "";
+        unsigned cz = 0;
+        net::Przepustka p;
+        pwJest = plikC("powrot.txt", t, 400) && sscanf(t.c_str(), "%u %u %u %d %u %79s", &p.seed, &p.z1, &p.z2, &p.slot, &cz, a) == 6
+            && (unsigned)time(0)-cz<3*3600;
+        p.adr = a;
+        if (pwJest) pwP = p;
+    }
+    return pwJest>0;
+}
+
+// najpozniejszy samoczynny zapis tego meczu: po ponownym uruchomieniu gry nie trzeba liczyc od poczatku
+static bool ostatniZapis(net::u32 seed, net::Plik&f) {
+    WIN32_FIND_DATAA d;
+    HANDLE h = FindFirstFileA((folderZ()+"*.boz").c_str(), &d);
+    if (h == INVALID_HANDLE_VALUE) return 0;
+    std::string naj;
+    net::u32 k = 0;
+    do {
+        std::string t;
+        net::Przebieg p;
+        if (!plikC(d.cFileName, t, 4096) || net::opisO(t, p) || p.seed != seed || !p.siec || p.krok <= k) continue;
+        naj = d.cFileName;
+        k = p.krok;
+    }
+    while (FindNextFileA(h, &d));
+    FindClose(h);
+    std::string t;
+    return k && plikC(naj, t) && !net::plikO(t, f) && f.swiat;
+}
+
+static void powrotDoMeczu() {
+    if (!powrotJest() || S.rola != net::NIC) return;
+    if (!pwStan) pwStan = ostatniZapis(pwP.seed, pwF);
+    pwProba = 1;
+    lg("powrot: probuje, stan %d krok %u", pwStan, pwStan ? pwF.p.krok : 0);
+    if (!S.wroc(pwP, pwStan ? &pwF : 0)) pwProba = 0;
+}
+
+static bool pwOkno() {return pwJest>0 && mode == 1 && !powt && (S.rola == net::NIC || S.wraca) && !W.over;}
+static bool nadPw() {return pwOkno() && over((VW-PW())/2-220*K, 54*K, 440*K, 96*K);}
+static void powrotOkno() {
+    if (!pwOkno()) return;
+    float cx = (VW-PW())/2, y = 54*K, w = 440*K;
+    board(cx-w/2, y, w, 96*K);
+    if (S.dogania) {
+        text(cx, y+16*K, "Nadrabiam przebieg meczu...", 22*K, 0xFFFFE0A0, 1);
+        pasek(cx-w/2+30*K, y+54*K, w-60*K, 18*K, S.ileNad(), tBarM);
+    } else if (S.rola != net::NIC) text(cx, y+34*K, "Łączę...", 26*K, 0xFFFFE0A0, 1);
+    else {
+        text(cx, y+12*K, "Połączenie zerwane, grasz z komputerem", mies("Połączenie zerwane, grasz z komputerem", 19*K, w-70*K), 0xFFFFB090, 1);
+        if (button(cx-150*K, y+42*K, 300*K, 40*K, "Wróć do przerwanego meczu")) powrotDoMeczu();
+        if (button(cx+w/2-40*K, y+8*K, 28*K, 26*K, "x")) pwZapisz(0);
+    }
+}
+
 static net::Przebieg PWZ;  // co odtwarzamy
 static size_t powI = 0;
 static int powS = 1;
@@ -381,7 +459,8 @@ static void lobbyZapisu() {
         rect(X, Y, L, H, ja ? 0xD0301A0E : 0xC0100C09);
         rect(X+4*K, Y+5*K, 18*K, H-10*K, PAL[q.kol]);
         icon(IKFL+q.fac, X+30*K, Y+4*K, 38*K);
-        text(X+78*K, Y+11*K, FN[q.fac], 21*K, 0xFFE0CCA0);
+        std::string nk = q.czlowiek && !nikS(i).empty() ? nikS(i) : std::string(TL(FN[q.fac]));
+        text(X+78*K, Y+11*K, nk.c_str(), mies(nk.c_str(), 21*K, L-230*K), 0xFFE0CCA0);
         const char*t = ja ? "Ty" : q.czlowiek ? "gotowy" : byl && !gosc ? "czekam na gracza" : "Komputer";
         text(X+L-14*K, Y+13*K, t, 18*K, ja ? 0xFFFFE8A8 : q.czlowiek ? 0xFF90FF90 : 0xFFA89878, 2);
     }
@@ -421,7 +500,7 @@ static bool maSoj() {
 
 static void wiadomosci(float dt) {
     for (auto&w : S.wi) {
-        std::string kt = mode ? std::string(TL(FN[W.pl[w.kto].fac])) : std::string(TL(FN[S.lb.s[w.kto].fac]));
+        std::string kt = nikS(w.kto).empty() ? TL(FN[mode ? W.pl[w.kto].fac : S.lb.s[w.kto].fac]) : nikS(w.kto);
         unsigned c = PAL[S.lb.s[w.kto].kol]|0xFF000000;
         if (w.typ<net::W_ATAK) {
             czL.push_back({kt+(w.typ == net::W_SOJ ? std::string(" (")+TL("sojusznicy")+")" : "")+": "+w.t, 14, c});
@@ -469,6 +548,43 @@ static void znakiMapy() {
     }
 }
 
+// dopisuje do t znaki z klawiatury (uklad gracza, takze polskie litery i cyrylica); ile = najwiecej bajtow
+static void wpisuj(std::string&t, size_t ile) {
+    if (hit(VK_BACK) && !t.empty()) {
+        while (!t.empty() && ((u8)t.back()&0xC0) == 0x80) t.pop_back();
+        if (!t.empty()) t.pop_back();
+    }
+    BYTE st[256] = {};
+    if (keyD[VK_SHIFT]) st[VK_SHIFT] = 0x80;
+    if (keyD[VK_RMENU]) st[VK_CONTROL] = st[VK_MENU] = 0x80;
+    if (GetKeyState(VK_CAPITAL)&1) st[VK_CAPITAL] = 1;
+    for (int v = 0x20; v<0xE0; v++)
+        if (hit(v)) {
+            WCHAR u[4];
+            HKL uk = GetKeyboardLayout(GetWindowThreadProcessId(hwnd(), 0));
+            if (ToUnicodeEx(v, MapVirtualKeyA(v, 0), st, u, 4, 0, uk) != 1 || u[0]<32 || t.size()>ile) continue;
+            if (u[0] != 32 && gl(u[0]) == &GL[0]) continue;  // tylko znaki, ktore umiemy narysowac
+            char o[8] = {};
+            WideCharToMultiByte(CP_UTF8, 0, u, 1, o, 7, 0, 0);
+            t += o;
+        }
+}
+
+// wpisywanie nicku w opcjach; zwraca 1, gdy przejmuje klawisze
+static bool nikKlawisze() {
+    if (!nikP) return 0;
+    if (hit(VK_ESCAPE)) nikP = 0;
+    else if (hit(VK_RETURN)) nikUstaw(nikT);
+    else {
+        std::string s = nikT;
+        wpisuj(nikT, 60);
+        int n = 0;
+        for (char c : nikT) n += ((u8)c&0xC0) != 0x80;
+        if (n>net::NIKZ || nikT.find('%') != std::string::npos) nikT = s;
+    }
+    return 1;
+}
+
 static bool czatKlawisze() {
     if (!S.wczytany && !(S.rola && !S.mecz && !S.laczy && menuT == 5)) {
         czO = 0;
@@ -490,24 +606,7 @@ static bool czatKlawisze() {
         czO = 0;
         return 1;
     }
-    if (hit(VK_BACK) && !czT.empty()) {
-        while (!czT.empty() && ((u8)czT.back()&0xC0) == 0x80) czT.pop_back();
-        if (!czT.empty()) czT.pop_back();
-    }
-    BYTE st[256] = {};
-    if (keyD[VK_SHIFT]) st[VK_SHIFT] = 0x80;
-    if (keyD[VK_RMENU]) st[VK_CONTROL] = st[VK_MENU] = 0x80;
-    if (GetKeyState(VK_CAPITAL)&1) st[VK_CAPITAL] = 1;
-    for (int v = 0x20; v<0xE0; v++)
-        if (hit(v)) {
-            WCHAR u[4];
-            HKL uk = GetKeyboardLayout(GetWindowThreadProcessId(hwnd(), 0));
-            if (ToUnicodeEx(v, MapVirtualKeyA(v, 0), st, u, 4, 0, uk) != 1 || u[0]<32 || czT.size()>150) continue;
-            if (u[0] != 32 && gl(u[0]) == &GL[0]) continue;  // tylko znaki, ktore umiemy narysowac
-            char o[8] = {};
-            WideCharToMultiByte(CP_UTF8, 0, u, 1, o, 7, 0, 0);
-            czT += o;
-        }
+    wpisuj(czT, 150);
     return 1;
 }
 

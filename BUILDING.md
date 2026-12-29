@@ -33,6 +33,7 @@ This page is for people who know Python and the command line. To just play, use 
    python teren.py
    python zbiorka.py
    python modele38.py
+   python kuznia.py
    python baner.py
    python sniacy.py
    python gniazda.py

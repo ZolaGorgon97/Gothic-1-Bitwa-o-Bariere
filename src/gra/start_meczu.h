@@ -42,7 +42,7 @@ static void startGame(bool siec = 0, bool nauka = 0, const net::Przebieg*got = 0
         PRZ = p;
         net::swiatOd(W, PRZ);
     }
-    scenaStart(!(siec && S.zZap));
+    scenaStart(!(siec && (S.zZap || S.wraca)));
 }
 
 static void scenaStart(bool nowy) {
@@ -226,7 +226,7 @@ static void scenaStart(bool nowy) {
     if (cfgWalka == 14) {
         V c = W.pl[0].start;
         zoom = 4200;
-        for (int i = 0; i<110; i++) W.oddzial(0, i%3 ? INF : ARCH, {c.x-3500+i%10*850, c.z+2200+i/10*700});
+        for (int i = 0; i<(getenv("ODZ") ? atoi(getenv("ODZ")) : 110); i++) W.oddzial(0, i%3 ? INF : ARCH, {c.x-3500+i%10*850, c.z+2200+i/10*700});
         SCX = c.x;
         SCZ = c.z+4000;
         W.pl[0].capB = 2000;
@@ -418,6 +418,47 @@ static void scenaStart(bool nowy) {
         }
         W.recount(0);
     }
+    if (cfgWalka == 121) {  // kuznia i moce 4.9 (MOCK = numer mocy rzucanej na wroga)
+        V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
+        SCX = c.x, SCZ = c.z, zoom = getenv("ZOOM") ? atoi(getenv("ZOOM")) : 2100;
+        Player&p = W.pl[0];
+        p.ore = p.wood = 20000, p.capB = 250;
+        for (auto&t : W.T)
+            if (dist(t.p, c)<2800) t.wood = 0;
+        int cx = int(c.x/CELL), cz = int(c.z/CELL);
+        W.addB(0, KOS, cx-10, cz+1), W.addB(0, MAG, cx+5, cz+2);
+        int k = W.addB(0, KUZ, cx-2, cz-1);
+        W.recount(0);
+        if (!getenv("MOCK")) {
+            p.upM[UP_BRON] = 1;
+            W.badaj(0, UP_PANC), p.upT[UP_PANC] = 6;
+            sel = {W.bref(k)}, tab = 1;
+        } else for (int i = 0; i<4; i++) W.oddzial(1, i%2 ? GUARD : INF, {c.x-900+i*600, c.z-1700});
+        for (int i = 0; i<3; i++) W.oddzial(0, i ? INF : GUARD, {c.x-1100+i*900, c.z-1000});
+    }
+    if (cfgWalka == 122) {  // zwarcie 5.0: POJ=1 pojedynki, inaczej oddzialy; AWA awanse, FRB frakcja wroga
+        V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
+        SCX = c.x, SCZ = c.z, zoom = getenv("ZOOM") ? atoi(getenv("ZOOM")) : 1300;
+        for (auto&t : W.T)
+            if (dist(t.p, c)<2600) t.wood = 0;
+        if (getenv("FRB")) W.pl[1].fac = atoi(getenv("FRB"));
+        bool poj = getenv("POJ"), duzo = getenv("DUZO");
+        if (duzo)
+            for (int k = 0; k<24; k++)
+                for (int s = 0; s<2; s++)
+                    for (int j : W.sklad(W.oddzial(s, k%3 ? INF : GUARD, {c.x+(k%6-2.5f)*520, c.z+(s ? 500 : -500)*(1+k/6*.8f)})))
+                        W.U[j].hp = W.U[j].maxhp = W.U[j].maxhp*20;
+        int aw = getenv("AWA") ? atoi(getenv("AWA")) : 0;
+        for (int k = 0; k<(duzo ? 0 : poj ? 6 : 4); k++) {
+            int t = poj ? (k%3 == 0 ? INF : k%3 == 1 ? GUARD : LORD) : k%2 ? GUARD : INF;
+            V a = poj ? V{c.x-700+k%3*700, c.z-500+k/3*700} : V{c.x-500+(k/2)*1000, c.z+(k%2 ? 350 : -350)};
+            for (int s = 0; s<2; s++) {
+                V q{a.x+(s ? 220 : -220)*(poj ? 1 : 2.2f), a.z};
+                int i = poj ? W.addU(s, t, q) : W.oddzial(s, t, q);
+                for (int j : W.sklad(i)) W.U[j].poz = poj ? aw : s ? 0 : aw, W.U[j].hp = W.U[j].maxhp = W.U[j].maxhp*(poj ? 40 : 8);
+            }
+        }
+    }
     if (cfgWalka == 34) {
         V c = W.freeNear({W.S*.36f, W.S*.36f}, W.pl[0].start);
         SCX = c.x;
@@ -566,6 +607,27 @@ static void scenaStart(bool nowy) {
                 break;
             }
     }
+    if (cfgWalka == 120 && !W.OS.empty()) {  // osada: OSB=1 pokonany garnizon, SELW wybor zaznaczenia
+        Osa&o = W.OS[0];
+        SCX = o.p.x;
+        SCZ = o.p.z;
+        zoom = 2900;
+        if (getenv("OSB"))
+            for (auto&u : W.U)
+                if (u.on && u.own == NEU && u.mine == o.leg) W.hurt(W.uref(int(&u-&W.U[0])), 99999, 0, 0);
+        V q = W.freeNear({o.p.x+sinD(o.kat)*2100, o.p.z+cosD(o.kat)*2100}, o.p);
+        int a = W.oddzial(0, GUARD, q), b = W.oddzial(0, ARCH, {q.x+700, q.z});
+        W.pl[0].capB = 100;
+        for (int i : W.sklad(a)) sel.push_back(W.uref(i)), W.U[i].poz = 2;
+        int s = getenv("SELW") ? atoi(getenv("SELW")) : 0;
+        if (s)
+            for (int i : W.sklad(b)) sel.push_back(W.uref(i));
+        V g = W.freeNear({q.x+900, q.z-600}, q);
+        W.rozkaz(W.sklad(a), MOVE, g);
+        W.kolDodaj(W.sklad(a), 0, {AMOVE, W.freeNear({g.x-1200, g.z-500}, g), 0}, 0);
+        W.kolDodaj(W.sklad(a), 0, {MOVE, W.freeNear({g.x-1800, g.z+500}, g), 0}, 0);
+        if (s) W.kolDodaj(W.sklad(b), 0, {AMOVE, {q.x-900, q.z+500}, 0}, 1);
+    }
     if (cfgWalka == 40) {
         for (auto&o : W.OZ)
             if (o.t == 4) {
@@ -593,6 +655,12 @@ static void scenaStart(bool nowy) {
     say(W.tryb == 2 ? "Obroń się przed szesnastoma falami stworów!" : W.tryb
         ? "Zdobądź Wieżę Xardasa i utrzymaj ją przez 8 minut!" : "Zniszcz wszystkie kwatery główne wroga!");
     if (!cfgSpec) say("Kopacze sami wydobywają rudę. Drewno zbierają leśnicy z chaty leśniczego", 0xFFFFE070);
+    static const char*CH[3] = {"napastnik, atakuje wcześnie", "budowniczy, stawia na rozwój",
+        "łowca, poluje na posterunki i osady"};
+    if (!cfgSpec && W.tryb != 2)
+        for (int i = 0, n = 0; i<W.np && n<4; i++)
+            if (W.pl[i].alive && !W.pl[i].human && W.wr(i, me))
+                n++, say((std::string(TL(FN[W.pl[i].fac]))+": "+TL(CH[W.pl[i].chr])).c_str(), PC[i]);
     lg("start mapa %d frakcja %d drzewa %zu", mapSel, facSel, W.T.size());
 }
 

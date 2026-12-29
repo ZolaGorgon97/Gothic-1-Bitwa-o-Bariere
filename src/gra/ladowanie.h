@@ -156,14 +156,6 @@ static int __fastcall hkKadT(void*c, void*, float*bb, int*ctx) {
     return r;
 }
 
-static void __fastcall hkAlfT(void*v, void*, float d, float*al, float*x) {
-    T_<>(0x5D5F60, v, d, al, x);
-    static int l = 0;
-    for (auto&j : pjs)
-        if ((j.v == v || (j.sl && F(j.sl, 0x44, void*) == v)) && l++<14)
-            lg("lista %s odl %.0f alfa %.3f x %.3f", j.v == v ? "pocisk" : "SMUGA", d, *al, *x);
-}
-
 static void __fastcall hkOBB(void*o, void*, void*m, int gl) {
     int n = F(m, 0x34, int);
     if (n <= 20000) {

@@ -151,6 +151,29 @@ static bool isAni(void*n, const char*a) {
     return model(n) && T_<int>(0x55CEF0, model(n), &s);
 }
 
+// odtwarzana wlasnie animacja o tej nazwie (z najwyzszego nalozonego zestawu) albo 0
+static void*gra(void*n, const char*a) {
+    void*m = model(n);
+    if (!m) return 0;
+    ZS s(a);
+    int id = T_<int>(0x47EC50, m, &s);
+    if (id<0) return 0;
+    void**pr = F(m, 0x58, void**), *p = 0;
+    for (int i = F(m, 0x60, int); i-->0 && !p;) p = F(pr[i], 0x48, void**)[id];
+    for (int c = 0, ile = std::min(6, F(m, 0x34, int)); p && c<ile; c++)
+        if (void*x = F(m, 0x38+4*c, void*))
+            if (F(x, 0, void*) == p) return x;
+    return 0;
+}
+
+// zestaw animacji wyszkolonego wojownika, ten sam, ktory Gothic naklada po nauce u nauczyciela
+static void nakladka(void*n, const char*mds) {
+    ZS s(mds);
+    DWORD t = GetTickCount();
+    T_<>(0x68AD40, n, &s);
+    if (TST && GetTickCount()-t>4) lg("nakladka %s: %d ms", mds, (int)(GetTickCount()-t));
+}
+
 static void ani(void*n, const char*a) {
     if (!model(n)) return;
     ZS s(a);
@@ -178,7 +201,7 @@ static float kosc(void*n, const char**kto = 0) {
 }
 
 static float usc(int t) {
-    return t == HARP ? 1.5f : t == GOBL ? 1.5f : t == TROLL ? .95f : t == SNI ? .85f : t == CIEN ? 1.5f : t == GOLEM || t == DEMON
+    return t == HARP ? 1.5f : t == GOBL ? 1.5f : t == TROLL ? .95f : t == SNI ? .85f : t == CIEN ? 1.5f : t == DEMON ? 1.75f : t == GOLEM
         || t == WAZ ? 1.15f : 1.4f;
 }
 

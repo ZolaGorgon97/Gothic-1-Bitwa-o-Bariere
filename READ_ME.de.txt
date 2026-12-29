@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 4.6
+Version 5.0
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -65,6 +65,9 @@ PARTIE SPEICHERN UND LADEN
 - Im Netzwerkspiel erhalten alle den Spielstand. Zum Fortsetzen klickt der Gastgeber in der Lobby
   auf "Spielstand laden", die anderen treten wie gewohnt bei. Für Abwesende spielt der Computer.
 - Spielstände aus einer anderen Mod-Version lassen sich nicht laden.
+- Bricht die Verbindung ab, gibt es im Hauptmenü einen Knopf zur Rückkehr in die Partie. Sie läuft
+  weiter, der Computer spielt für dich, und das Spiel holt die fehlende Zeit nach. Das geht bis zu
+  3 Stunden lang, solange der Gastgeber in der Partie bleibt.
 
 AUFZEICHNUNGEN
 Jede Partie über einer Minute wird von selbst aufgezeichnet. Im Menü "Aufzeichnungen" kannst du sie
@@ -130,6 +133,8 @@ Im Netzwerkspiel wählt jeder seine eigene, die Farben der Computer bestimmt der
 auf der Minikarte, an den Lebensbalken und auf den Bannern der Anführer. Das Zeichen darauf zeigt die Fraktion.
 
 MIT FREUNDEN SPIELEN (MULTIPLAYER)
+Spitzname: Optionen, Zeile "Dein Spitzname". Anklicken, bis zu 16 Zeichen eingeben und Enter drücken. Andere
+Spieler sehen ihn in der Lobby, im Chat und in den Meldungen.
 Wähle im Menü "Multiplayer". Eine Person klickt auf "Spiel erstellen" und gibt den Freunden die IP-Adresse,
 die unten auf dem Bildschirm steht. Die anderen tragen sie unter "Spiel beitreten" ein. Der Gastgeber wählt
 Karte, Modus und Teams und startet die Partie. 2 bis 8 Personen können spielen, freie Plätze übernimmt der
@@ -163,8 +168,7 @@ KAMPF
   schwerer gelingt es.
 - Der Dämon verletzt alle in einem großen Umkreis und setzt sie 4 Sekunden lang in Brand.
 - Trupps im Nahkampf drängen gegeneinander, und der stärkere schiebt den schwächeren zurück.
-- Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm. Die Macht Feuerregen
-  deckt eine dreimal so große Fläche ab.
+- Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm.
 - Ein von drei Feinden umstellter Kämpfer lässt sich nicht wegschieben.
 - Explosionen aus Gothic zeigen die Reichweite eines Flächenangriffs.
 - Jeder Schütze eines Trupps zielt auf einen anderen Feind; sind es zu wenige, teilen sie sich ein Ziel.
@@ -189,7 +193,7 @@ ANFÜHRER DER FRAKTIONEN
 Baue einen Erzhaufen und verbessere ihn (800 Erz, 500 Holz). Dann kommt die mächtigste Figur deiner Fraktion:
 Gomez                    Heldentöter. Seine Verbesserung "Hieb der Erzbarone": Erzbarone treffen alle um das Ziel.
 Saturas und Lee          kommen zusammen für einen Preis
-Y'Berion                 ruft 4 Elitewachen, die dauerhaft bleiben (höchstens 12)
+Y'Berion                 ein mächtiger Magier, der alle um sein Ziel verletzt. Die Wache kommt auch ohne ihn.
 Der Schläfer             übernimmt dauerhaft feindliche Truppen, aber keine Helden. Er schlägt selten zu.
 Der Namenlose ist ein Heldentöter mit zwei Verbesserungen: Runenrüstung (halber Schaden)
 und Uriziel (+60 % Stärke, noch mehr gegen Helden).
@@ -224,6 +228,10 @@ Rechte Taste gehalten    Linie ziehen: die Truppen stellen sich daran auf (mit S
 F + linke Maustaste      Angriffsmarsch (auf einen Baum: Truppen fällen ihn, ohne Holz zu bekommen)
 M                        Musik an/aus
 G                        Halt
+Umschalt + Befehl        hängt den Befehl an; der Trupp führt alle der Reihe nach aus
+K                        Patrouille zwischen gewählten Orten (Umschalt fügt weitere hinzu)
+I                        Befehle anhängen, ohne Umschalt zu halten
+L / O                    Stellung halten / frei kämpfen
 Q                        ganze Armee (zweimal schnell: Kamera zur Armee)
 E                        alle Helden (zweimal schnell: Kamera zu ihnen)
 J                        nächster Trupp
@@ -299,7 +307,7 @@ Hauptquartier - Helden (bei Orks Truppen), die übrigen - Gebäude.
 Ein Haus lässt sich für 100 Erz und 200 Holz ausbauen (Knopf darunter oder Taste U).
 Ausgebaut erhöht es das Bevölkerungslimit um 30 statt um 10.
 Auch die Festung lässt sich ausbauen: auswählen und den Knopf klicken oder U drücken.
-- Neues Lager (3 Stufen): jede gibt der ganzen Armee +12% Schaden.
+- Neues Lager (3 Stufen): jede gibt der ganzen Armee +15% Schaden.
 - Altes Lager (3 Stufen): Der König schickt jede Minute 200 Erz und 130 Holz pro Stufe,
   und Truppen werden pro Stufe 6% schneller ausgebildet.
 - Sumpflager (3 Stufen): jede gibt Kriegern und Helden eine Barriere im Wert von 10% ihres Lebens.
@@ -314,16 +322,40 @@ im Sumpflager F7). Wähle einen aufgedeckten Ort. Nach 4 Sekunden verletzt die E
 Truppen und Gebäude in einem riesigen Kreis, am stärksten in der Mitte. Eigene verletzt sie nicht.
 Auch der Computer baut einen Erzhaufen und feuert; das Spiel warnt dich dann.
 
+NAHKAMPF
+Krieger kämpfen wie in Gothic: Sie schlagen in Serien, umkreisen den Gegner, weichen zurück und springen weg.
+In der Schlacht löst sich der Trupp auf. Sind keine Feinde mehr in der Nähe, kehrt er nach ein paar Sekunden
+in die Formation zurück. Es gibt drei Ausbildungsstufen mit Haltungen und Schlägen aus dem Originalspiel:
+- Anfänger: Serien aus zwei Schlägen, springt selten zurück. So beginnt die leichte Infanterie.
+- Ausgebildet: Serien aus zwei oder drei Schlägen. So beginnen schwere Infanterie, Elite und Helden.
+- Meister: Serien aus drei oder vier Schlägen, weicht Schlägen am häufigsten aus.
+Ein Trupp erreicht die nächste Stufe nach der zweiten Beförderung, ein Held nach der dritten.
+
+SCHMIEDE
+Ein Gebäude für 220 Erz und 200 Holz. Es braucht eine Kaserne, Orks können es sofort bauen. Wähle es aus
+oder öffne den Armee-Reiter, um Upgrades zu kaufen. Sie gelten für die ganze Armee, auch für alte Trupps.
+Waffen (3 Stufen)        +10%, +20% und +30% Schaden
+Rüstungen (3 Stufen)     8%, 16% und 24% leichtere Wunden
+Altes Lager              Tribut für Gomez: der halbe Wert jedes besiegten Feindes kommt als Erz zurück
+Neues Lager              Runenwaffen: Infanterie, Söldner und ihre Anführer verursachen +35% Schaden
+Sumpflager               Sumpfkrauthandel: alle 30 Sekunden +60 Erz und +40 Holz
+Orks                     Raserei: jeder Treffer hat 8% Chance auf doppelten Schaden
+
 KRÄFTE
 Sie sind kostenlos, müssen sich aber aufladen. Der Magierturm schaltet sie frei (Kammer der Magier,
 Guru-Hütte). Verlierst du ihn, sind die Kräfte wieder gesperrt. Orks haben sie von Anfang an.
 Auch der Computer setzt sie ein.
-Alle                     Feuerregen, Dämon beschwören (60 s), Armee der Toten (60 s)
-Altes Lager              Burgwache, Lieferung von draußen
-Neues Lager              Eiswelle, Heilung
+Alle                     Dämon beschwören (60 s): sehr stark, verletzt und verbrennt alle Feinde ringsum
+Altes Lager              Burgwache, Lieferung von draußen, Burgbeschuss (Felsen zermalmen Gebäude und
+                         Truppen), Gnade Innos' (deine Truppen erleiden 15 s lang halben Schaden)
+Neues Lager              Eiswelle, Heilung, Gewittersturm (trifft Feinde von selbst), Eisgolems (drei für
+                         60 s, sie verlangsamen Feinde)
 Sumpflager               Schlaf, Gedankenkontrolle (übernimmt einen gegnerischen Trupp dauerhaft),
-                         Große Anrufung (ganze Armee: +35% Stärke und leichtere Wunden für 25 s)
-Orks                     Kampfrausch, Erdbeben
+                         Große Anrufung (ganze Armee: +35% Stärke und leichtere Wunden für 25 s),
+                         Y'Berions Wache (4 Wachen dauerhaft, höchstens 12), Pyrokinese (Feinde brennen),
+                         Sturmfaust (verletzt und schleudert zurück)
+Orks                     Kampfrausch, Erdbeben, Ruf der Ahnen (6 untote Orks für 60 s), Schrecken des
+                         Schläfers (Feinde fliehen und werden langsamer)
 Den Dämon kann man nicht ausbilden, er ist nur eine Kraft. Beschworene zählen nicht zur Bevölkerung.
 
 KONSOLE
@@ -377,6 +409,18 @@ GEBIETE UND SIEDLUNGEN
 Auf den Karten gibt es Ork-, Sumpf-, Wald-, Friedhofs- und Lagergebiete mit eigenem Boden, eigenen
 Bäumen und Verzierungen. In Ork- und Lagergebieten stehen verlassene Siedlungen mit Palisade. Die
 Palisade hält Truppen auf; hinein geht es durch zwei Tore, eines davon zeigt zur Straße.
+Jede Siedlung hat eine Besatzung. Nach dem Sieg hast du 45 Sekunden zur Wahl: 500 Erz und 250 Holz
+oder ein ausgebildeter Gardetrupp. Eine Siedlung, deren Flagge du hältst, schickt alle 15 Sekunden
+15 Erz und 10 Holz.
+
+AUSWAHLFELD
+Unten rechts stehen der gewählte Trupp oder das Gebäude: Porträt, Gesundheit, Verbesserungen und
+Befehle. Bei mehreren Truppenarten wählt ein Klick auf eine Kachel nur diese Art. Jede Fraktion hat
+eigene Befehlssymbole.
+
+CHARAKTERE DES COMPUTERS
+Der Angreifer schlägt früh mit kleineren Kräften zu, der Baumeister sammelt eine größere Armee, und
+der Jäger kümmert sich mehr um Siedlungen und Beute. Das Spiel nennt die Charaktere zu Beginn.
 
 BAUEN
 Du kannst auch rund um die Festungen und Außenposten deiner Verbündeten bauen. Bauen geht auch auf

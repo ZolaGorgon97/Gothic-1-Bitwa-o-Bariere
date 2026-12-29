@@ -3,7 +3,7 @@
 // Kazda czynnosc ma jeden klawisz; zajety klawisz zamienia sie miejscami.
 // ==========================================================================
 enum{SK_GORA, SK_DOL, SK_LEWO, SK_PRAWO, SK_Z1, SK_Z2, SK_Z3, SK_Z4, SK_WOJSKO, SK_BOH, SK_ODDZ, SK_ZADANIA, SK_KOSZ, SK_WIEZA,
-    SK_TWIER, SK_WALKA, SK_STOJ, SK_ZD1, SK_ZD2, SK_ULEPSZ, SK_ATAK, SK_PAUZA, SK_MUZ, SK_M1, SK_M2, SK_M3, SK_M4, SK_M5,
+    SK_TWIER, SK_WALKA, SK_STOJ, SK_PATROL, SK_KOLEJKA, SK_POZYCJA, SK_SWOBODA, SK_ZD1, SK_ZD2, SK_ULEPSZ, SK_ATAK, SK_PAUZA, SK_MUZ, SK_M1, SK_M2, SK_M3, SK_M4, SK_M5,
     SK_M6, NSK};
 struct Skrot{const char*n, *id; int d;};
 static const Skrot SKR[NSK] = {{"Kamera w górę", "gora", 'W'}, {"Kamera w dół", "dol", 'S'},
@@ -12,7 +12,8 @@ static const Skrot SKR[NSK] = {{"Kamera w górę", "gora", 'W'}, {"Kamera w dó�
     {"Zakładka Bohaterowie", "zakladka4", 'V'}, {"Zaznacz całe wojsko", "wojsko", 'Q'},
     {"Zaznacz bohaterów", "bohaterowie", 'E'}, {"Następny oddział", "oddzial", 'J'}, {"Zadania", "zadania", VK_TAB},
     {"Następne koszary", "koszary", 'B'}, {"Następna wieża magów", "wieza", 'N'}, {"Pokaż twierdzę", "twierdza", 'H'},
-    {"Idź i walcz", "walka", 'F'}, {"Zatrzymaj oddział", "stoj", 'G'}, {"Pierwsza zdolność", "zdolnosc1", 'R'},
+    {"Idź i walcz", "walka", 'F'}, {"Zatrzymaj oddział", "stoj", 'G'}, {"Patrol", "patrol", 'K'},
+    {"Kolejka rozkazów", "kolejka", 'I'}, {"Trzymaj pozycję", "pozycja", 'L'}, {"Walcz swobodnie", "swoboda", 'O'}, {"Pierwsza zdolność", "zdolnosc1", 'R'},
     {"Druga zdolność", "zdolnosc2", 'Y'}, {"Ulepsz budynek", "ulepsz", 'U'}, {"Pokaż miejsce ataku", "atak", 'T'},
     {"Zatrzymaj czas", "pauza", 'P'}, {"Muzyka", "muzyka", 'M'}, {"Moc 1", "moc1", VK_F1}, {"Moc 2", "moc2", VK_F2},
     {"Moc 3", "moc3", VK_F3}, {"Moc 4", "moc4", VK_F4}, {"Moc 5", "moc5", VK_F5}, {"Moc 6", "moc6", VK_F6}};
@@ -63,8 +64,19 @@ static void skCzytaj() {
         zle |= !skWolno(KLW[a]);
         for (int b = 0; b<a; b++) zle |= KLW[a] == KLW[b];
     }
+    // nowa czynnosc moze trafic na klawisz, ktory gracz dal juz innej: dostaje wtedy pierwszy wolny
     if (zle)
-        for (int a = 0; a<NSK; a++) KLW[a] = SKR[a].d;
+        for (int a = 0; a<NSK; a++) {
+            auto zaj = [&](int v) {
+                for (int b = 0; b<NSK; b++)
+                    if (b != a && KLW[b] == v && (b<a || GetPrivateProfileIntA("SKROTY", SKR[b].id, 0, f.c_str()))) return 1;
+                return 0;
+            };
+            if (skWolno(KLW[a]) && !zaj(KLW[a])) continue;
+            KLW[a] = skWolno(SKR[a].d) ? SKR[a].d : 'A';
+            for (int v = 'A'; zaj(KLW[a]) && v <= VK_F9; v++)
+                if (skWolno(v) && !zaj(v)) KLW[a] = v;
+        }
 }
 
 static void skUstaw(int a, int v) {

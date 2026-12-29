@@ -2,6 +2,8 @@
 #pragma once
 #include <cmath>
 #include <cstring>
+#include <map>
+#include <emmintrin.h>
 #include <vector>
 #include <algorithm>
 #include <queue>
@@ -10,7 +12,7 @@ namespace sim {
 // ==========================================================================
 // Rodzaje budynków, jednostek i rozkazów
 // ==========================================================================
-enum{HQ, DOM, KOP, KOS, MAG, LES, WIE, FLA, SUP, XAR, GNI, NB};
+enum{HQ, DOM, KOP, KOS, MAG, LES, WIE, FLA, SUP, XAR, GNI, KUZ, NB};
 enum{WORK, INF, ARCH, BEAST, GUARD, LORD, MAGE, GOLEM, DEMON, WILK, SCIER, KRETO, JASZ, ZEB, TOPI, CIEN, WAZ, KRWIO,
     SZKIEL, ZOMBI, KATA, TROLL, ELITA, GOBL, ORKN, PELZ, PELW, BRZY, HERO0, NT = HERO0+12};
 enum{NHE = 12, GOMEZ = HERO0+5, YBER = HERO0+8, SNI = HERO0+9, SATUR = HERO0+10, LEE = HERO0+11};
@@ -39,7 +41,8 @@ static const BDef BD[NB] = {{"Kwatera główna", 3200, 10, 900, 700, 60, 0, "Raf
     "Jedyne źródło drewna: 3 leśników"}, {"Wieża strażnicza", 550, 3, 120, 160, 18, 6, "Strzela do 3 wrogów naraz"},
     {"Posterunek", 1000, 4, 0, 0, 0, 7, "Strefa budowy wokół flagi"}, {"Kopiec rudy", 1500, 6, 700, 400, 45, 8,
     "Superbroń: eksplozja magicznej rudy"}, {"Wieża Xardasa", 5000, 6, 0, 0, 0, 9, "Utrzymaj ją 8 minut"},
-    {"Legowisko", 1000, 5, 0, 0, 0, 9, "Zniszcz je, a stwory przestaną tu wracać"}};
+    {"Legowisko", 1000, 5, 0, 0, 0, 9, "Zniszcz je, a stwory przestaną tu wracać"},
+    {"Kuźnia", 1100, 5, 220, 200, 24, 10, "Lepsza broń, pancerze i ulepszenie frakcji"}};
 
 struct UDef {
     int hp, dmg;
@@ -54,7 +57,7 @@ static const UDef UD[NT] = {{70, 5, 130, 1.2f, 330, 50, 0, 8, 1, KOP, 5, 0}, {13
     KOS, 6, 0}, {85, 12, 1500, 1.6f, 340, 50, 45, 10, 1, KOS, 7, 1}, {95, 13, 150, .8f, 520, 75, 0, 8, 1, KOS, 8, 0},
     {240, 24, 160, 1.1f, 320, 140, 40, 16, 2, KOS, 9, 0}, {360, 38, 170, 1.1f, 330, 260, 60, 24, 3, KOS, 10, 0},
     {190, 64, 1450, 2.2f, 310, 400, 100, 28, 2, MAG, 11, 1}, {620, 46, 200, 1.9f, 230, 320, 80, 30, 4, MAG, 13, 0},
-    {480, 58, 220, 1.5f, 380, 420, 60, 36, 5, MAG, 14, 0},  // dzikie stwory (wlasciciel NEU), poza limitem populacji
+    {1100, 85, 240, 1.5f, 390, 420, 60, 36, 5, MAG, 14, 0},  // dzikie stwory (wlasciciel NEU), poza limitem populacji
     {95, 14, 150, .9f, 500, 0, 0, 1, 0, HQ, 0, 0}, {85, 11, 150, 1.f, 420, 0, 0, 1, 0, HQ, 0, 0},
     {75, 10, 140, 1.1f, 310, 0, 0, 1, 0, HQ, 0, 0}, {190, 18, 160, 1.2f, 330, 0, 0, 1, 0, HQ, 0, 0},
     {210, 24, 160, 1.f, 470, 0, 0, 1, 0, HQ, 0, 0}, {180, 22, 160, 1.1f, 400, 0, 0, 1, 0, HQ, 0, 0},
@@ -84,11 +87,11 @@ static const char*HN[NHE] = {"Bezimienny", "Milten", "Gorn", "Ur-Shak", "Lester"
 static const int HF[NHE] = {1, 1, 1, 3, 2, 0, 0, 0, 2, 3, 1, 1};
 // zasieg widzenia: zwiadowcy (lekka piechota kazdej frakcji) i psy/wilki widza najdalej
 static const char*BN[4][NB] = {{"Zamek", "Dom", "Kopalnia", "Koszary", "Wieża Magów Ognia", "Chata leśniczego",
-    "Wieża strażnicza", "Posterunek", "Kopiec rudy", "Wieża Xardasa", "Legowisko"}, {"Twierdza", "Chata", "Kopalnia", "Koszary",
-    "Komnata Magów", "Chata leśniczego", "Wieża strażnicza", "Posterunek", "Kopiec rudy", "Wieża Xardasa", "Legowisko"},
+    "Wieża strażnicza", "Posterunek", "Kopiec rudy", "Wieża Xardasa", "Legowisko", "Kuźnia"}, {"Twierdza", "Chata", "Kopalnia", "Koszary",
+    "Komnata Magów", "Chata leśniczego", "Wieża strażnicza", "Posterunek", "Kopiec rudy", "Wieża Xardasa", "Legowisko", "Kuźnia"},
     {"Świątynia", "Chata", "Kopalnia", "Koszary", "Chata Guru", "Chata leśniczego", "Wieża strażnicza", "Posterunek",
-    "Kopiec rudy", "Wieża Xardasa", "Legowisko"}, {"Kwatera wodza", "Jurta", "Kopalnia", "Koszary", "Chata Szamanów",
-    "Chata leśniczego", "Wieża strażnicza", "Posterunek", "Kopiec rudy", "Wieża Xardasa", "Legowisko"}};
+    "Kopiec rudy", "Wieża Xardasa", "Legowisko", "Kuźnia"}, {"Kwatera wodza", "Jurta", "Kopalnia", "Koszary", "Chata Szamanów",
+    "Chata leśniczego", "Wieża strażnicza", "Posterunek", "Kopiec rudy", "Wieża Xardasa", "Legowisko", "Kuźnia"}};
 // legowiska dzikich stworow, w kolejnosci od WILK: nazwa, wytrzymalosc, ruda dla niszczacego
 static const char*GNN[9] = {"Wilcza nora", "Gniazdo ścierwojadów", "Nora kretoszczurów", "Gniazdo jaszczurów",
     "Gniazdo zębaczy", "Gniazdo topielców", "Legowisko cieniostwora", "Gniazdo węży błotnych", "Ul krwiopijców"};
@@ -98,7 +101,7 @@ static const int GNH[9] = {1000, 700, 700, 1000, 1200, 1100, 2600, 1600, 800},
 static const float SI[NT] = {1400, 2900, 2000, 3200, 1900, 1900, 2000, 1900, 1900, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1900,
     1900, 2400, 2000, 2000, 1900, 1900, 1900, 1900, 1900, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2400, 2400,
     2400, 2400};
-static const float SB[NB] = {3600, 2000, 2000, 2000, 2000, 2000, 2900, 2400, 2000, 2600, 0};
+static const float SB[NB] = {3600, 2000, 2000, 2000, 2000, 2000, 2900, 2400, 2000, 2600, 0, 2000};
 static const int GRM = 8, NEU = GRM;  /* najwyzej graczy; NEU: niczyje */
 static inline int druzyn(int np) {return np<3 ? 1 : std::min(np, 5);}  /* ile numerow druzyn, z zerem */
 static const char*WN[9] = {"Wilk", "Ścierwojad", "Kretoszczur", "Jaszczur", "Zębacz", "Topielec", "Cieniostwór",
@@ -109,12 +112,12 @@ inline bool dziki(int t) {return t >= WILK && t <= KRWIO;}  // moce graczy: pier
 // Moce graczy i badania
 // ==========================================================================
 enum{PW_OGIEN, PW_DEMON, PW_NIEUM, PW_STRAZ, PW_DOSTAWA, PW_LOD, PW_LECZ, PW_SEN, PW_KONTR, PW_SZAL, PW_TRZES,
-    PW_WEZW, PW_SUPER, PW_GWARD, NPW};
+    PW_WEZW, PW_SUPER, PW_GWARD, PW_OSTRZ, PW_LASKA, PW_PIOR, PW_LODG, PW_PIRO, PW_WIATR, PW_PRZOD, PW_GROZA, NPW};
 struct PDef{const char*n, *d; float cd, r; int fac; bool cel;};
 // ulepszenia jednostek: kupuje sie je raz, zostaja do konca meczu; typ: kto musi sluzyc przy zakupie
-static const PDef PD[NPW] = {{"Deszcz ognia", "Przez 6 sekund pali wrogów i budynki", 190, 1560, -1, 1},
-    {"Przyzwanie demona", "Demon walczy dla Ciebie przez 60 sekund", 210, 300, -1, 1},
-    {"Armia nieumarłych", "12 szkieletów i 6 zombie na 60 sekund", 250, 500, -1, 1},
+static const PDef PD[NPW] = {{"Deszcz ognia", "", 190, 1560, -2, 1},
+    {"Przyzwanie demona", "Potężny demon pali wrogów wokół siebie przez 60 sekund", 210, 300, -1, 1},
+    {"Armia nieumarłych", "", 250, 500, -2, 1},
     {"Straż zamkowa", "Od razu przybywa oddział strażników", 240, 400, 0, 1},
     {"Dostawa zza Bariery", "+400 rudy i +300 drewna", 170, 0, 0, 0},
     {"Lodowa fala", "Rani wrogów i zamraża ich na 6 sekund", 170, 750, 1, 1},
@@ -125,14 +128,36 @@ static const PDef PD[NPW] = {{"Deszcz ognia", "Przez 6 sekund pali wrogów i bud
     {"Trzęsienie ziemi", "Przez 5 sekund niszczy budynki wroga", 230, 1000, 3, 1},
     {"Wielkie Przyzwanie", "Wszyscy Twoi wojownicy: +35% siły i mniejsze rany, 25 s", 220, 0, 2, 0},
     {"Wybuch magicznej rudy", "Wielka eksplozja niszczy wojsko i budynki wroga", 240, 2000, -1, 1},
-    {"Straż Y'Beriona", "4 elitarnych strażników na stałe, najwyżej 12", 120, 0, 2, 0}};
+    {"Straż Y'Beriona", "4 elitarnych strażników na stałe, najwyżej 12", 420, 0, 2, 0},
+    // po dwie moce tylko dla jednej frakcji, w miejsce wspolnego deszczu ognia i armii nieumarlych (te dwie, z fac -2,
+    // zostaja w spisie, bo korzystaja z nich zdolnosci bohaterow i demona)
+    {"Ostrzał z zamku", "Głazy z katapult przez 5 s kruszą budynki i wojsko", 190, 1100, 0, 1},
+    {"Łaska Innosa", "Twoje wojsko przez 15 s otrzymuje połowę obrażeń", 170, 1000, 0, 1},
+    {"Burza piorunów", "Przez 6 sekund pioruny same trafiają we wrogów", 190, 1300, 1, 1},
+    {"Lodowe golemy", "3 lodowe golemy na 60 sekund, spowalniają wrogów", 230, 400, 1, 1},
+    {"Pirokineza", "Wrogowie stają w płomieniach na 8 sekund", 180, 900, 2, 1},
+    {"Pięść burzy", "Rani wrogów, odrzuca ich i spowalnia", 150, 900, 2, 1},
+    {"Zew przodków", "6 nieumarłych orków walczy przez 60 sekund", 230, 400, 3, 1},
+    {"Groza Śniącego", "Wrogowie uciekają w popłochu i zwalniają", 170, 950, 3, 1}};
+inline bool mocFr(int k, int f) {return PD[k].fac == -1 || PD[k].fac == f;}
 
-enum{UP_RUNY, UP_URI, UP_MAGN, UP_AMUN, NUP};
-struct UpD{const char*n, *d; int ore, wood; float time; int fac, typ;};
+enum{UP_RUNY, UP_URI, UP_MAGN, UP_AMUN, UP_BRON, UP_PANC = UP_BRON+3, UP_HARACZ = UP_PANC+3, UP_RUNB, UP_ZIELE, UP_FURIA, NUP};
+// fac: -1 wszyscy oprocz orkow, -2 wszyscy; typ -1: robi je kuznia, a po = ktore ulepszenie musi byc przedtem
+struct UpD{const char*n, *d; int ore, wood; float time; int fac, typ, po = -1;};
 static const UpD UPS[NUP] = {{"Pancerz runiczny", "Bezimienny otrzymuje połowę obrażeń", 500, 150, 30, 1, HERO0},
     {"Uriziel", "Bezimienny: +60% siły, zabójca bohaterów", 700, 200, 40, 1, HERO0},
     {"Cios magnatów", "Ataki magnatów ranią wszystkich wokół celu", 600, 200, 35, 0, GOMEZ},
-    {"Kule z magicznej rudy", "Katapulty mocno ranią także wojsko", 600, 250, 40, -1, KATA}};
+    {"Kule z magicznej rudy", "Katapulty mocno ranią także wojsko", 600, 250, 40, -1, KATA},
+    {"Ostra stal", "Całe wojsko: +10% obrażeń", 250, 100, 30, -2, -1}, {"Hartowana stal", "Całe wojsko: +20% obrażeń", 450, 200, 45, -2, -1, UP_BRON},
+    {"Ostrza z magicznej rudy", "Całe wojsko: +30% obrażeń", 700, 300, 60, -2, -1, UP_BRON+1},
+    {"Skórzane pancerze", "Całe wojsko: 8% mniejsze rany", 250, 100, 30, -2, -1}, {"Kolczugi", "Całe wojsko: 16% mniejsze rany", 450, 200, 45, -2, -1, UP_PANC},
+    {"Płyty z magicznej rudy", "Całe wojsko: 24% mniejsze rany", 700, 300, 60, -2, -1, UP_PANC+1},
+    {"Haracz dla Gomeza", "Za każdego pokonanego dostajesz 50% jego wartości w rudzie", 450, 250, 45, 0, -1},
+    {"Runiczna broń", "Piechota, najemnicy i ich dowódcy: +35% obrażeń", 500, 250, 45, 1, -1},
+    {"Sprzedaż bagiennego ziela", "Co 30 sekund +60 rudy i +40 drewna", 450, 250, 45, 2, -1},
+    {"Furia", "Każdy cios ma 8% szansy na podwójne obrażenia", 500, 250, 45, 3, -1}};
+static constexpr int UPB = 10, UPP = 8, HARACZ = 50, RUNB = 35, FURIA = 8, ZIELR = 60, ZIELD = 40;
+static constexpr float ZIELT = 30;
 
 // zdolnosci bohaterow: ZD od 2. poziomu, ZD2 (potezna) od 5.; val: obrazenia, procent leczenia albo sekundy, rosnie z
 // poziomem; zas>0: rzucana w miejsce
@@ -290,7 +315,7 @@ struct Unit {
     float back = 0;
     bool fores = 0;
     int lastJob = 0;
-    float zycie = 0, sen = 0, szal = 0, trans = 0, bar = 0, barT = 0, lecT = 0;
+    float zycie = 0, sen = 0, szal = 0, trans = 0, las = 0, bar = 0, barT = 0, lecT = 0;
     int stan = 0, wyg = -1, od = 0;
     float face = 9;
     bool dow = 0, tren = 0, fala = 0;
@@ -302,12 +327,25 @@ struct Unit {
     int cel = 0, wal = 0, kom = 0, cios = 0, dom = 0, okr = 0;
     bool bieg = 0;
     float blok = 0, ogT = 0, ogN = 0, czeka = 0, zim = 0;
+    // zwarcie: man -1 seria skonczona, 1 krok w tyl, 2 odskok, 3 mierzy sie z daleka; ser ile ciosow w serii, cof ruch w tym kroku
+    int man = 0, manS = 1, ser = 0, cof = 0;
+    bool rozs = 0;  // walka rozbila szyk: po niej oddzial zbiera sie na nowo
+    float manT = 0;
+    V manK{};
     int ogO = 0;
     int xp = 0, poz = 0;  // doswiadczenie i awanse (0 = swiezy); oddzial ma je wspolne
     float zdT = 0, zd2T = 0;
     float walT = 0;  // ile jeszcze sekund jednostka jest w walce (od ostatniego zadanego albo otrzymanego ciosu)
     int zad = 0;  // zadanie na mapie: 1 tragarz konwoju, 2 jego straz, 3 wielki potwor
+    int kol = 0;  // kolejka rozkazow albo patrol, do ktorego nalezy
+    bool trz = 0;  // trzyma pozycje: bije tylko tych, ktorych dosiega
 };
+
+// rozkazy po kolei: grupa rusza dalej, gdy skonczy poprzedni; patrol chodzi w kolko
+struct Krok{int ord = 0; V g{}; int tgt = 0;};
+struct Kol{int id = 0, own = 0, n = 0, i = 0; bool pat = 0; Krok k[8];};
+// opuszczona osada: garnizon, nagroda dla zwyciezcy i miejsce do obrony; stan: 0 garnizon, 1 wybor nagrody, 2 zdobyta
+struct Osa{V p{}; float kat = 0; int typ = 0, leg = 0, fl = 0, stan = 0, kto = -1; float t = 0, dan = 0;};
 
 // ==========================================================================
 // Balans: liczebność, koszty i siła oddziałów
@@ -333,7 +371,7 @@ static float BARP = .1f;
 static const float BARC = 6, BARN = 8;
 // Bagno: bariera BARP zdrowia za poziom; wraca po BARC s bez ciosow, pelna w BARN s
 static const int UBR[3] = {300, 500, 750}, UBW[3] = {200, 350, 500};
-static float UND = .12f;
+static float UND = .15f;
 static const int ULP = 3, UNR[3] = {300, 500, 800}, UNW[3] = {200, 350, 550}, USR[3] = {250, 450, 700},
     USW[3] = {200, 350, 500};
 static int KROLR = 200, KROLD = 130;
@@ -341,8 +379,8 @@ static float KROLS = .06f;  // KROLS: o ile szybciej szkoli Stary Oboz za kazdy 
 // Orkowie: mniej liczne oddzialy, ale kazdy wojownik duzo potezniejszy (mnoznik zdrowia i sily)
 static const float UPT = 35, KROLT = 60;
 // Bagno: najliczniejsze oddzialy w grze, pojedynczy wojownik troche slabszy
-static float ORKS = 2.07f, ORKH = 1.45f;  // sila, zdrowie
-static float BAGS = .87f, STAS = 1.26f;
+static float ORKS = 2.13f, ORKH = 1.45f;  // sila, zdrowie
+static float BAGS = .86f, STAS = 1.30f;
 inline int ileF(int f, int t) {
     static const int Q[2][7] = {{1, 22, 17, 13, 15, 9, 9}, {1, 9, 7, 5, 6, 4, 4}};
     return f>1 && f<4 && t <= MAGE ? Q[f-2][t] : ile(t);
@@ -454,19 +492,23 @@ struct Player {
     V start{};
     int bJob = -1;
     bool bReady = 0;  /* tylko w scenach probnych */
-    float upT[NUP] = {-1, -1, -1, -1};
+    float upT[NUP];
+    Player() {std::fill(upT, upT+NUP, -1.f);}
     bool upM[NUP] = {};
     float think = 0, wave = 0;
     int waveN = 0, capB = 0, domN = 0, ulv = 0;
     float krol = 0, flT = 0;
     int zadZ = 0;  // numer zadania, o ktorym komputer juz zdecydowal
+    int chr = 0;  // charakter komputera: 0 napastnik, 1 budowniczy, 2 lowca posterunkow
+    float osT = 0;
     float pcd[NPW] = {};
 };
 
 enum{EV_DIE = 1, EV_BDIE, EV_HIT, EV_SHOT, EV_READY, EV_BUILT, EV_NEW, EV_NOMONEY, EV_ATTACKED, EV_OUT, EV_ORE,
     EV_POP, EV_FELL, EV_CHOP, EV_RYK, EV_MOC, EV_METEOR, EV_WSTRZAS, EV_ULEP, EV_KROL, EV_LECZ, EV_FLAGA, EV_SUPER,
     EV_BADANIE, EV_PRZEJ, EV_GLAZ, EV_WALNIE, EV_FALA, EV_BLOK, EV_OBSZAR, EV_AWANS, EV_ZDOL,
-    EV_ZAD, EV_GNI};
+    EV_ZAD, EV_GNI, EV_OSADA, EV_PIORUN, EV_FURIA, EV_ZIELE};
+enum{NAPASTNIK, BUDOWNICZY, LOWCA};
 #include "teren.h"
 
 // legowisko dzikich stworow; jas = jaskinia, ktora wypuszcza nowe wilki
@@ -537,9 +579,14 @@ struct World {
             I(u.kom);
             I(u.dom);
             F(u.blok);
+            I(u.man);
+            I(u.rozs);
+            I(u.ser);
+            F(u.manT);
             F(u.ogT);
             F(u.czeka);
             F(u.zim);
+            F(u.las);
             I(u.wz);
             I(u.xp);
             I(u.poz);
@@ -548,7 +595,11 @@ struct World {
             F(u.nap.x);
             F(u.nap.z);
             I(u.zad);
+            I(u.kol);
+            I(u.trz);
         }
+        for (auto&k : KO_) I(k.id), I(k.n), I(k.i);
+        for (auto&o : OS) I(o.stan), I(o.kto), F(o.t);
         for (auto&b : B) {
             I(b.on);
             if (!b.on) continue;
@@ -871,6 +922,7 @@ struct World {
             if (q[4]<-9) continue;
             V c{q[0], q[1]};
             bool ork = int(q[3]) == ORKOWY;
+            OS.push_back({c, q[4], ork});
             auto P0 = [&](float a, float r) {return V{c.x+sinD(a)*r, c.z+cosD(a)*r};};
             auto zajmij = [&](V p, int r) {
                 int x = int(p.x/CELL), z = int(p.z/CELL);
@@ -1277,6 +1329,7 @@ struct World {
             if (!b.on || !flaga(b.type)) continue;
             bool xa = b.type == XAR;
             if (xa && b.own == NEU && straz()) continue;
+            if (!xa && b.var && b.own == NEU && osadaZ((int)i)) continue;
             const float FR = xa ? XR : FLR, FC = xa ? 15 : FLT;
             int n[GRM] = {};
             for (auto&u : U)
@@ -1349,6 +1402,10 @@ struct World {
         L.clear();
         R.clear();
         Z.clear();
+        KO_.clear();
+        OS.clear();
+        kolN = 0;
+        kolT = 0;
         for (int i = 0; i<np; i++) {
             Player&p = pl[i];
             p.on = p.alive = tryb != 2 || !i || (ludzie>>i&1);
@@ -1377,6 +1434,9 @@ struct World {
             p.wood = 500+p.mo[M_STARTD];
             for (int k = 0; k<NPW; k++) p.pcd[k] = 0;
             p.wave = (diff == 0 ? 720 : diff == 1 ? 510 : 330)+rng.r(0, 60);
+            p.chr = ((seed*2654435761u>>16)+i)%3;
+            p.wave *= p.chr == NAPASTNIK ? .75f : p.chr == BUDOWNICZY ? 1.25f : 1.f;
+            p.osT = rng.r(0, 60);
         }
         for (int i = 0; i<NO[m]; i++) ore({KO[m][i*2], KO[m][i*2+1]});
         drogi();
@@ -1384,6 +1444,7 @@ struct World {
         osady();
         wieza();
         posterunki();
+        garnizony();
         natura();
         for (int i = 0; i<np; i++) {
             V s = pl[i].start;
@@ -1566,10 +1627,14 @@ struct World {
         return 0;
     }  // ulepszenia jednostek
     bool upMa(int o, int k) {return o >= 0 && o<np && pl[o].upM[k];}
-    bool upFr(int o, int k) {return UPS[k].fac<0 ? pl[o].fac != 3 : UPS[k].fac == pl[o].fac;}
+    bool upFr(int o, int k) {return UPS[k].fac == -2 || (UPS[k].fac<0 ? pl[o].fac != 3 : UPS[k].fac == pl[o].fac);}
+    // stopien broni (k = UP_BRON) albo pancerzy (UP_PANC): 0-3
+    int upSt(int o, int k) {return upMa(o, k)+upMa(o, k+1)+upMa(o, k+2);}
+    // ktory stopien pokazac i kupowac jako nastepny
+    int upNast(int o, int k) {return k+std::min(2, upSt(o, k));}
     bool upOk(int o, int k) {
         return pl[o].alive && upFr(o, k) && !pl[o].upM[k] && pl[o].upT[k]<0
-            && (k == UP_AMUN ? has(o, KOS) : count(o, UPS[k].typ, 0)>0);
+            && (UPS[k].po<0 || pl[o].upM[UPS[k].po]) && (UPS[k].typ<0 ? has(o, KUZ) : k == UP_AMUN ? has(o, KOS) : count(o, UPS[k].typ, 0)>0);
     }
     bool badaj(int o, int k) {
         if (!upOk(o, k)) return 0;
@@ -1593,7 +1658,7 @@ struct World {
     }
     int MAXP = 100;  // limit populacji komputera; gracz nie ma ogolnego limitu
     bool mozeUl(const Bld&b) {
-        return b.type == DOM || b.type == HQ || b.type == FLA || b.type == SUP || b.type == WIE;
+        return b.type == DOM || b.type == HQ || (b.type == FLA && !b.var) || b.type == SUP || b.type == WIE;
     }
     int ulMax(const Bld&b) {return b.type == HQ && pl[b.own].fac<3 ? ULP : 1;}
     int ulR(const Bld&b) {
@@ -1640,6 +1705,7 @@ struct World {
     }  // ile takich budynkow wlasnie powstaje
     // jeden kopiec na gracza, wymaga wiezy magow (orkowie: od poczatku)
     bool mozeSup(int o) {return mocWieza(o) && !has(o, SUP) && !wBud(o, SUP);}
+    bool mozeKuz(int o) {return pl[o].fac == 3 || has(o, KOS);}  // kuznia wymaga koszar (orkowie: od poczatku)
     // kazda kwatera stawia jeden budynek naraz: dwie twierdze to dwie budowy jednoczesnie
     int wolnaHQ(int o, int pref = -1) {
         int k = -1;
@@ -1655,7 +1721,7 @@ struct World {
     bool startB(int own, int b, int pref = -1) {
         Player&p = pl[own];
         int h = wolnaHQ(own, pref);
-        if (!p.alive || h<0 || !canBld(own, b) || (b == SUP && !mozeSup(own))) return 0;
+        if (!p.alive || h<0 || !canBld(own, b) || (b == SUP && !mozeSup(own)) || (b == KUZ && !mozeKuz(own))) return 0;
         if (p.ore<BD[b].ore || p.wood<BD[b].wood) {
             ev(EV_NOMONEY, p.start, own);
             return 0;
@@ -2011,6 +2077,35 @@ struct World {
             }
     }
 
+    // Walka rozsypuje szyk. Gdy caly oddzial stoi bez celu i od paru sekund nikt nie bije, wraca do rownych szeregow
+    // (luki po poleglych sie zamykaja).
+    void zbiorka() {
+        std::map<std::pair<int, int>, int>M;  // oddzial -> 1 rozsypany, 2 jeszcze zajety
+        for (auto&u : U) {
+            if (!u.on || !u.od || u.own<0 || u.own >= np || u.dom || u.zad) continue;
+            int&m = M[{u.own, u.od}];
+            if (u.rozs) m |= 1;
+            if (u.ord != IDLE || u.tgt || u.walT>WALT-2 || u.sen>0 || u.kol || u.knT>0) m |= 2;
+        }
+        for (auto&o : M) {
+            if (o.second != 1) continue;
+            std::vector<int>id;
+            V c{0, 0};
+            for (size_t i = 0; i<U.size(); i++)
+                if (U[i].on && U[i].od == o.first.second && U[i].own == o.first.first)
+                    id.push_back((int)i), c.x += U[i].home.x, c.z += U[i].home.z;
+            for (size_t k = 1; k<id.size(); k++)
+                if (U[id[k]].dow) std::swap(id[0], id[k]);
+            c.x /= id.size(), c.z /= id.size();
+            for (int i : id) U[i].rozs = 0;
+            if (id.size()<2) continue;
+            bool trz = U[id[0]].trz;
+            if (U[id[0]].face<8) U[id[0]].dir = U[id[0]].face;
+            rozkaz(id, AMOVE, c);
+            for (int i : id) U[i].trz = trz;
+        }
+    }
+
     // ---------- Oddziały, dowódcy i szukanie drogi ----------
     int oddzial(int own, int t, V p) {
         int fa = own<np ? pl[own].fac : 0, n = ileF(fa, t), od = n>1 ? ++odN : 0, f = -1;
@@ -2251,7 +2346,7 @@ struct World {
     }  // promien ataku obszarowego; reszta celow dostaje polowe obrazen
     float obszar(int t, int o) {
         return t == TROLL ? 340.f : t == SNI ? 330.f : t == KATA ? 340.f : t == GOLEM ? 250.f : t == ELITA ? 240.f
-            : t == DEMON ? 360.f : t == LORD && upMa(o, UP_MAGN) ? 230.f : t == YBER || t == SATUR ? 320.f
+            : t == DEMON ? 520.f : t == LORD && upMa(o, UP_MAGN) ? 230.f : t == YBER || t == SATUR ? 320.f
             : t == MAGE || UD[t].rng && t != ARCH ? AOE : 0.f;
     }
     void odrzut(int r, V od, float s) {
@@ -2265,7 +2360,11 @@ struct World {
     }  // cios w cel i, gdy atak jest obszarowy, w jego otoczenie; bz: obrazenia bez mnoznika
     static constexpr float OGT = 4;
     static constexpr int OGD = 4;  // ogien demona: czas, obrazenia co pol sekundy
-    void podpal(int r, int own) {if (Unit*u = gu(r))if (u->type != DEMON)u->ogT = OGT, u->ogO = own;}
+    void podpal(int r, int own, float t = OGT) {if (Unit*u = gu(r))if (u->type != DEMON)u->ogT = std::max(u->ogT, t), u->ogO = own;}
+    float ulBron(int o, int t) {
+        if (o<0 || o >= np || t == WORK) return 1;
+        return (1+.01f*UPB*upSt(o, UP_BRON))*((t == INF || t == GUARD || t == LORD) && upMa(o, UP_RUNB) ? 1+.01f*RUNB : 1.f);
+    }
     void cios(int cel, V p, float bz, int t, int own, int src, V od) {
         Unit*c = gu(cel);
         Bld*b = gb(cel);
@@ -2273,6 +2372,9 @@ struct World {
         if (Unit*h = gu(src))
             if (h->type >= HERO0 && h->type == t && h->poz >= POZ2) R = std::max(R, OBSH);
         if (R>0) ev(EV_OBSZAR, p, t, own);
+        if (upMa(own, UP_FURIA))
+            if (Unit*h = gu(src))
+                if (h->type != WORK && rng.n()%100<FURIA) bz *= 2, ev(EV_FURIA, h->p, int(h-&U[0]), own);
         if (t == DEMON || t == SNI) podpal(cel, own);
         if (t == GOLEM)
             if (Unit*g = gu(src)) {
@@ -2318,6 +2420,8 @@ struct World {
         u.stan = 0;
         u.scan = 0;
         u.bar = 0;
+        u.kol = 0;
+        u.trz = 0;
         order(i, IDLE, u.p);
         u.home = u.p;
         if (dw && od) {
@@ -2384,6 +2488,186 @@ struct World {
         }
         if (aw) ev(EV_AWANS, z->p, int(z-&U[0]), z->poz);
     }
+    // ---------- Kolejki rozkazow i patrole ----------
+    std::vector<Kol>KO_;
+    int kolN = 0;
+    float kolT = 0;
+    void kolDodaj(const std::vector<int>&id, int o, Krok k, bool pat) {
+        if (id.empty()) return;
+        Kol*q = 0;
+        for (int i : id)
+            for (auto&x : KO_)
+                if (!q && U[i].kol && x.id == U[i].kol && x.own == o && x.pat == pat) q = &x;
+        if (!q) {
+            KO_.push_back(Kol());
+            q = &KO_.back();
+            q->id = ++kolN;
+            q->own = o;
+            q->pat = pat;
+            if (pat) {
+                V c{};
+                for (int i : id) c.x += U[i].p.x/id.size(), c.z += U[i].p.z/id.size();
+                q->k[0] = {AMOVE, c, 0};
+                q->k[1] = k;
+                q->n = 2;
+                q->i = 1;
+                for (int i : id) U[i].kol = q->id;
+                rozkaz(id, AMOVE, k.g);
+                return;
+            }
+        }
+        if (q->n<8) q->k[q->n++] = k;
+        for (int i : id) U[i].kol = q->id;
+    }
+    void kolejki(float dt) {
+        if ((kolT -= dt)>0) return;
+        kolT = .25f;
+        for (size_t j = 0; j<KO_.size();) {
+            int id = KO_[j].id, wol = 0;
+            bool bije = 0;
+            std::vector<int>v;
+            for (size_t i = 0; i<U.size(); i++)
+                if (U[i].on && U[i].kol == id && U[i].own == KO_[j].own) {
+                    v.push_back((int)i);
+                    bije |= U[i].ord == IDLE && U[i].tgt;
+                    wol += U[i].ord == IDLE && !U[i].tgt;
+                }
+            if (v.empty()) {
+                KO_.erase(KO_.begin()+j);
+                continue;
+            }
+            if (bije || wol*10<(int)v.size()*8) {
+                j++;
+                continue;
+            }
+            Kol&q = KO_[j];
+            Krok k;
+            if (q.pat) q.i = (q.i+1)%q.n, k = q.k[q.i];
+            else {
+                bool ok = 0;
+                while (q.n && !ok) {
+                    k = q.k[0];
+                    q.n--;
+                    for (int i = 0; i<q.n; i++) q.k[i] = q.k[i+1];
+                    V c;
+                    int o;
+                    float R;
+                    ok = !k.tgt || (tinfo(k.tgt, c, o, R) && (o<0 || wr(o, q.own)));
+                    if (k.tgt && ok) k.g = c;
+                }
+                if (!q.n) {
+                    for (int i : v) U[i].kol = 0;
+                    KO_.erase(KO_.begin()+j);
+                    if (!ok) continue;
+                } else j++;
+                rozkaz(v, k.ord, k.g, k.tgt);
+                continue;
+            }
+            j++;
+            rozkaz(v, k.ord, k.g, k.tgt);
+        }
+    }
+
+    // ---------- Osady: garnizon, nagroda i dochód ----------
+    static constexpr int OSR_ = 500, OSD_ = 250, OSDR = 15, OSDD = 10;  // skrzynia; dostawa co 15 s dla trzymajacego
+    std::vector<Osa>OS;
+    int osadaIle(const Osa&o) {
+        int n = 0;
+        for (auto&u : U) n += u.on && u.own == NEU && u.mine == o.leg;
+        return n;
+    }
+    bool osadaZ(int b) {  // flagi osady pilnuje jeszcze garnizon
+        for (auto&o : OS)
+            if (o.fl && gb(o.fl) == &B[b]) return !o.stan;
+        return 0;
+    }
+    void garnizony() {
+        if (nauka) {
+            OS.clear();
+            return;
+        }
+        for (auto&o : OS) {
+            for (int st = 0; st<2 && !o.fl; st++) {  // flaga stoi przy bramie, srodek osady zostaje przejezdny
+                V f{o.p.x+sinD(o.kat+st*3.14159f)*620, o.p.z+cosD(o.kat+st*3.14159f)*620};
+                int x = int(f.x/CELL+.5f)-2, z = int(f.z/CELL+.5f)-2;
+                bool bl = 0;
+                for (auto&b : B) bl |= b.on && flaga(b.type) && dist(b.p, f)<2300;
+                for (int b = z; b<z+4; b++)
+                    for (int a = x; a<x+4; a++) bl |= !fr(a, b);
+                if (bl) continue;
+                int b = addB(NEU, FLA, x, z);
+                mark(x, z, 4, 0);
+                mark(x+1, z+1, 2, 2);
+                B[b].var = 1;
+                o.fl = bref(b);
+            }
+            o.leg = (int)L.size();
+            L.push_back({o.p, WILK, 0, 0, 90});
+            for (int k = 0; k<13; k++) {  // wodz, wojownicy w srodku i strzelcy
+                float a = k*.5236f, r = k ? 430 : 300;
+                int u = addU(NEU, !k ? LORD : k%3 ? (o.typ ? GUARD : INF) : ARCH, {o.p.x+sinD(a)*r, o.p.z+cosD(a)*r});
+                if (u<0) continue;
+                U[u].mine = o.leg;
+                U[u].wyg = o.typ ? 3 : 1;
+                U[u].home = U[u].p;
+                U[u].work = rng.r(2, 14);
+                U[u].hp = U[u].maxhp = U[u].maxhp*(!k ? 6 : o.typ ? 2 : 3);
+            }
+        }
+    }
+    bool osadaNagroda(int o, int i, int co) {
+        if (i<0 || i >= (int)OS.size() || OS[i].stan != 1 || OS[i].kto != o) return 0;
+        Osa&s = OS[i];
+        s.stan = 2;
+        if (co) {
+            int u = oddzial(o, GUARD, {s.p.x, s.p.z+420});
+            if (u >= 0)
+                for (int k : sklad(u)) {
+                    U[k].wyg = s.typ ? 3 : 1;
+                    awansuj(U[k]);
+                }
+            recount(o);
+        } else pl[o].ore += OSR_, pl[o].wood += OSD_;
+        ev(EV_OSADA, s.p, co ? 2 : 1, o);
+        return 1;
+    }
+    // jeden poziom na start, taki sam jak z doswiadczenia
+    void awansuj(Unit&u) {
+        u.xp = progX(u.type, u.poz++);
+        u.hp = u.maxhp += int(u.maxhp*pozB(u.type)/(1+pozB(u.type)*(u.poz-1))+.5f);
+    }
+    float osT = 0;
+    void osadyKrok(float dt) {
+        if ((osT -= dt)>0) return;
+        osT = .5f;
+        for (size_t i = 0; i<OS.size(); i++) {
+            Osa&o = OS[i];
+            if (!o.stan) {
+                if (osadaIle(o)) continue;
+                if (o.kto<0 || !pl[o.kto].alive) {
+                    o.stan = 2;
+                    continue;
+                }
+                o.stan = 1;
+                o.t = 45;
+                ev(EV_OSADA, o.p, 0, o.kto);
+            }
+            if (o.stan == 1) {
+                o.t -= .5f;
+                if (!pl[o.kto].alive) o.stan = 2;
+                else if (!pl[o.kto].human) osadaNagroda(o.kto, (int)i, pl[o.kto].chr != BUDOWNICZY);
+                else if (o.t <= 0) osadaNagroda(o.kto, (int)i, 0);
+            }
+            Bld*b = gb(o.fl);
+            if (!b || b->own >= np || b->sporny) continue;
+            if ((o.dan += .5f)<15) continue;
+            o.dan = 0;
+            Player&p = pl[b->own];
+            p.ore += OSDR;
+            p.wood += OSDD;
+            p.zeb += OSDR+OSDD;
+        }
+    }
     void hurt(int r, int d, int by, int src) {
         V p;
         int own;
@@ -2407,6 +2691,8 @@ struct World {
                 d = std::max(1, int(q+rng.f()));
             }
             if (u->type == HERO0 && upMa(own, UP_RUNY)) d = std::max(1, d/2);
+            if (int st = u->type != WORK && own<np ? upSt(own, UP_PANC) : 0) d = std::max(1, int(d*(1-.01f*UPP*st)+rng.f()));
+            if (u->las>0) d = std::max(1, d/2);
             u->barT = BARC;
             if (u->bar>0) {
                 int q = std::min(d, (int)ceilf(u->bar));
@@ -2423,7 +2709,7 @@ struct World {
                 if (src)
                     for (auto&x : U)
                         if (x.on && x.own == NEU && x.mine == u->mine && !x.tgt && x.type != WORK) x.tgt = src;
-            } else if (u->ord == IDLE && u->type != WORK && src && edge(u->p, src)<3500) {
+            } else if (u->ord == IDLE && !u->trz && u->type != WORK && src && edge(u->p, src)<3500) {
                 for (int k : sklad(int(u-&U[0])))
                     if (U[k].ord == IDLE && U[k].sen <= 0) {
                         V h = U[k].home;
@@ -2431,11 +2717,17 @@ struct World {
                         U[k].tgt = src;
                     }
             }
+            if (own == NEU && by >= 0 && by<np)
+                for (auto&x : OS)
+                    if (!x.stan && x.leg == u->mine) x.kto = by;
             if (u->hp <= 0) {
                 u->on = 0;
+                if (u->od)
+                    for (auto&x : U)
+                        if (x.on && x.od == u->od && x.own == u->own) x.rozs = 1;
                 if (src && wr(by, own)) dosw(src, int(wartX(*u)*(1-SLXP*slab(own))+.5f));
                 if (u->zad) zadPadl(*u, by, src);
-                if (by >= 0 && by<np && wr(by, own)) pl[by].ore += wartX(*u)*pl[by].mo[M_LUPY]/100;
+                if (by >= 0 && by<np && wr(by, own)) pl[by].ore += wartX(*u)*(pl[by].mo[M_LUPY]+(upMa(by, UP_HARACZ) ? HARACZ : 0))/100;
                 if (u->dow && u->od) {
                     int b = -1;
                     float bd = 1e9f;
@@ -2550,10 +2842,16 @@ struct World {
     bool paruje(Unit&c, int t, int st) {
         float s = szBlok(c.type);
         if (s <= 0 || st<0 || duzy(t) || c.sen>0 || c.knT>0 || c.blok>0) return 0;
+        if (c.man == 2 && c.manT>0) return 1;  // w odskoku cios go nie siega
         if (!st) s *= .5f;
         size_t ja = &c-&U[0];
         if (ja<zaj.size() && zaj[ja]>1) s /= 1+.3f*(zaj[ja]-1);  // otoczony paruje rzadziej
         if (rng.f() >= s) return 0;
+        if (c.man <= 0 && !c.trz && rng.f()<.2f+.15f*styl(c) && cofnij(c, 2)) {  // zamiast parowac odskakuje
+            c.atk = 0;
+            c.cd = std::max(c.cd, .6f);
+            return 1;
+        }
         c.blok = .5f;
         c.cd = std::max(c.cd, .3f);
         ev(EV_BLOK, c.p, int(&c-&U[0]), t);
@@ -2608,11 +2906,104 @@ struct World {
                 if (fr(int(n.x/CELL), int(n.z/CELL))) u.p = n;
             }
     }
-    void okraz(Unit&u, V p, const Unit*c, float R, float v, float dt) {
+    // wyszkolenie jak w Gothicu: 0 nowicjusz, 1 wyszkolony, 2 mistrz; zalezy od rodzaju wojska i awansow
+    static int styl(const Unit&u) {
+        int t = u.type;
+        int s = t == GOMEZ || t == LEE || t == ELITA ? 2 : t == GUARD || t == LORD || t == ORKN || t >= HERO0 ? 1 : 0;
+        return std::min(2, s+(u.poz >= (t<HERO0 ? 2 : 3)));
+    }
+    // krok (1) albo odskok (2) w tyl, tylko gdy za plecami jest wolne miejsce
+    bool cofnij(Unit&u, int jak) {
+        float L = jak == 2 ? ODSKOK : KROKT;
+        V k{-sinD(u.dir), -cosD(u.dir)}, q{u.p.x+k.x*L, u.p.z+k.z*L};
+        if (!fr(int(q.x/CELL), int(q.z/CELL)) || !fr(int((u.p.x+q.x)/2/CELL), int((u.p.z+q.z)/2/CELL))) return 0;
+        for (auto&x : U)
+            if (x.on && &x != &u && fabsf(x.p.x-q.x)<55 && fabsf(x.p.z-q.z)<55) return 0;
+        u.man = jak;
+        u.manT = jak == 2 ? ODST : KROKC;
+        u.manK = k;
+        return 1;
+    }
+    // po serii ciosow: odskok, krok w tyl albo od razu krazenie; lepiej wyszkoleni czesciej odskakuja
+    void manewr(Unit&u) {
+        static const int J[3] = {15, 35, 55}, K[3] = {35, 30, 20};
+        int s = styl(u), r = rng.n()%100;
+        u.manS = rng.n()&1 ? 1 : -1;
+        u.man = 0;
+        if (u.trz) return;
+        if (r<J[s]) cofnij(u, 2);
+        else if (r<J[s]+K[s]) cofnij(u, 1);
+    }
+    // ruch w manewrze; 0 = pora nacierac
+    bool wManewrze(Unit&u, V p, float e, float zas, float dt) {
+        if (u.man<=0) return 0;
+        u.path.clear();
+        u.dir = atanD(p.x-u.p.x, p.z-u.p.z);
+        if (u.man<3) {
+            if (u.manT>0) {
+                float f = 1-u.manT/ODST;  // tempo odskoku z animacji Gothica: wybicie, lot, ladowanie
+                float v = u.man == 1 ? KROKT/KROKC : ODSKOK/ODST*(f<.25f ? 1.2f : f<.5f ? 2.12f : .34f);
+                V n{u.p.x+u.manK.x*v*dt, u.p.z+u.manK.z*v*dt};
+                if (fr(int(n.x/CELL), int(n.z/CELL))) u.p = n;
+                u.cof = u.man;
+                return 1;
+            }
+            u.man = 3;
+        }
+        if (e>zas+320 || u.cd <= std::max(0.f, e-zas)/UD[u.type].speed+.05f) {
+            u.man = 0;
+            return 0;
+        }
+        okraz(u, p, 0, dist(u.p, p), KRAZ, dt, u.manS);
+        return 1;
+    }
+    static constexpr float ODSKOK = 150, ODST = .5f, KROKT = 85, KROKC = .65f, KRAZ = 250;
+    // Jednostki nie stoja na sobie. Kazda para jest sprawdzana, wiec pozycje leza w ciasnych tablicach i procesor
+    // odrzuca dalekie po cztery naraz. Kolejnosc par jest stala, bo od niej zalezy zgodnosc meczow w sieci.
+    void rozepchnij(float dt) {
+        static std::vector<float>X, Z_;
+        static std::vector<int>I;
+        X.clear(), Z_.clear(), I.clear();
+        for (size_t i = 0; i<U.size(); i++)
+            if (U[i].on) X.push_back(U[i].p.x), Z_.push_back(U[i].p.z), I.push_back((int)i);
+        int n = (int)I.size();
+        for (int k = 0; k<4; k++) X.push_back(1e9f), Z_.push_back(1e9f);  // dopelnienie ostatniej czworki
+        const __m128 R = _mm_set1_ps(170), znak = _mm_set1_ps(-0.f);
+        for (int a = 0; a<n; a++)
+            for (int b = a+1; b<n; b += 4) {
+                __m128 x = _mm_andnot_ps(znak, _mm_sub_ps(_mm_loadu_ps(&X[b]), _mm_set1_ps(X[a]))),
+                    z = _mm_andnot_ps(znak, _mm_sub_ps(_mm_loadu_ps(&Z_[b]), _mm_set1_ps(Z_[a])));
+                if (!_mm_movemask_ps(_mm_and_ps(_mm_cmple_ps(x, R), _mm_cmple_ps(z, R)))) continue;
+                for (int c = b; c<b+4 && c<n; c++) {
+                    Unit&u = U[I[a]], &q = U[I[c]];
+                    if (!rozepchnij(u, q, dt)) continue;
+                    X[a] = u.p.x, Z_[a] = u.p.z, X[c] = q.p.x, Z_[c] = q.p.z;
+                }
+            }
+    }
+    // odstep w zwarciu od wroga i od swoich: walczacy potrzebuja miejsca na krazenie i odskoki
+    static constexpr float ZWW = 115, ZWS = 150;
+    bool rozepchnij(Unit&a, Unit&b, float dt) {
+        float dx = b.p.x-a.p.x, dz = b.p.z-a.p.z;
+        if (dx>170 || dx<-170 || dz>170 || dz<-170) return 0;
+        float mn = a.type == SNI || b.type == SNI ? 170 : duzy(a.type) || duzy(b.type) ? 165
+            : (a.wal || b.wal) && wr(a.own, b.own) ? ZWW : a.wal || b.wal ? ZWS : 105, d = len(dx, dz);
+        if (d >= mn) return 0;
+        if (d<1) dx = rng.r(-1, 1), dz = rng.r(-1, 1), d = std::max(.1f, len(dx, dz));
+        float k = (mn-d)*.5f*std::min(1.f, dt*8)/d;
+        auto mv = [&](Unit&u, float s) {
+            V n{u.p.x+dx*k*s, u.p.z+dz*k*s};
+            if (fr(int(n.x/CELL), int(n.z/CELL))) u.p = n;
+        };
+        mv(a, -1);
+        mv(b, 1);
+        return 1;
+    }
+    void okraz(Unit&u, V p, const Unit*c, float R, float v, float dt, int str = 0) {
         float dx = u.p.x-p.x, dz = u.p.z-p.z, l = std::max(1.f, len(dx, dz));
         dx /= l;
         dz /= l;
-        int s = (int(&u-&U[0])&1) ? 1 : -1;
+        int s = str ? str : (int(&u-&U[0])&1) ? 1 : -1;
         if (c) {
             float b = c->dir+3.1415927f-atanD(dx, dz);
             while (b>3.1415927f) b -= 6.2831853f;
@@ -2726,7 +3117,7 @@ struct World {
                         }
                     }
                     u.path.clear();
-                    okraz(u, p, 0, d.range+200, 95, dt);
+                    okraz(u, p, 0, d.range+200, 150, dt);
                     return 1;
                 }
                 u.wal = u.tgt;
@@ -2734,11 +3125,15 @@ struct World {
                 if (k<zaj.size()) zaj[k]++;
             }
         bool sz = szermierz(u.type);
+        if (sz && u.atk <= 0) {
+            if (u.man<0) gu(u.tgt) ? manewr(u) : void(u.man = 0);
+            if (wManewrze(u, p, e, d.range, dt)) return 1;
+        }
         if (e <= d.range && u.cd>0 && u.blok <= 0 && u.atk <= 0 && wrecz(u.type) && !duzy(u.type))
             if (Unit*c = gu(u.tgt)) {
                 u.path.clear();
                 u.dir = atanD(p.x-u.p.x, p.z-u.p.z);
-                okraz(u, p, c, 40+d.range*.75f, sz ? 170.f : 130.f, dt);
+                okraz(u, p, c, 40+d.range*.75f, sz ? KRAZ : 170.f, dt);
                 return 1;
             }  // miedzy ciosami obchodzi wroga
         if (e <= d.range) {
@@ -2763,17 +3158,23 @@ struct World {
                 if (d.rng) u.kom = 1;
                 if (sz) {
                     if (u.cd<-1) u.kom = 0;
-                    static const float KM[3] = {.9f, .95f, 1.15f};
+                    // nowicjusz bije po dwa ciosy, wyszkolony po dwa albo trzy, mistrz po trzy albo cztery
+                    static const float KM[4] = {1.05f, 1.12f, 1.3f, 1.4f}, KC[4] = {1, 1.8f, 2.4f, 2.9f};
+                    if (!u.kom) {
+                        int s = styl(u);
+                        u.ser = s == 2 ? 3+(rng.f()<.35f) : s ? 2+(rng.f()<.6f) : 2;
+                    }
                     mk = KM[u.kom];
-                    bool kon = u.kom == 2 || (u.kom == 1 && rng.f()<.5f);
-                    u.cd = d.cd*(!kon ? .6f : u.kom == 1 ? 1.35f : 1.8f);
+                    bool kon = u.kom+1 >= u.ser;
+                    u.cd = d.cd*(kon ? KC[u.kom] : .6f);
+                    u.man = kon ? -1 : 0;
                     u.atk = std::min(d.cd*.6f, .7f);
                     u.cios = u.kom;
-                    u.kom = kon ? 0 : u.kom+1;  /* seria z dwoch albo trzech ciosow */
+                    u.kom = kon ? 0 : u.kom+1;
                 } else u.cd = d.cd, u.atk = std::min(d.cd, .9f);
                 float bz = d.dmg*silaU(u.type)*hart(u.own, u.type)*ulObr(u.own, u.type)*.6f*(u.dow ? 1.5f
                     : 1.f)*(1+u.aA*.01f)*(u.szal>0 ? 1.6f : 1.f)*(u.trans>0 ? 1.35f : 1.f)*(1+pozB(u.type)*u.poz)*(u.zad == 5 ? CIES : u.zad >= 3 ? POTS : 1.f)*premia(u.own, u.type, M_SILA)
-                    *(.85f+.3f*rng.f())*mk;
+                    *(.85f+.3f*rng.f())*mk*ulBron(u.own, u.type);
                 int t = u.zad == 5 ? TROLL : u.type, ow = u.own, ja = uref(i), c = cl;
                 V s0 = u.p;
                 if (t == SNI) {
@@ -2913,16 +3314,6 @@ struct World {
             float d = dist(p, O[i].p);
             if (d<bd) bd = d, b = (int)i;
         }
-        return b;
-    }
-    int nearDrop(int own, V p) {
-        int b = 0;
-        float bd = 1e9f;
-        for (size_t i = 0; i<B.size(); i++)
-            if (B[i].on && B[i].own == own && drop(B[i])) {
-                float d = dist(p, B[i].p);
-                if (d<bd) bd = d, b = bref((int)i);
-            }
         return b;
     }
     int zoneTree(V m, V p, float Z = MZONE) {
@@ -3454,8 +3845,9 @@ struct World {
             Unit&u = U[i];
             if (!u.on) continue;
             u.moving = 0;
-            u.okr = 0;
+            u.okr = u.cof = 0;
             if (u.blok>0) u.blok -= dt;
+            if (u.manT>0) u.manT -= dt;
             if (u.ogT>0) {
                 u.ogT -= dt;
                 if ((u.ogN -= dt) <= 0) {
@@ -3473,6 +3865,7 @@ struct World {
             if (u.zdT>0) u.zdT -= dt;
             if (u.zd2T>0) u.zd2T -= dt;
             if (u.trans>0) u.trans -= dt;
+            if (u.las>0) u.las -= dt;
             if (u.barT>0) u.barT -= dt;
             if (float m = maxBar(u); m>0 || u.bar>0) u.bar = std::min(m, u.barT>0 ? u.bar : u.bar+m*dt/BARN);
             if (u.zycie>0 && (u.zycie -= dt) <= 0) {
@@ -3505,6 +3898,7 @@ struct World {
             switch (u.ord) {
             case MOVE:
                 {
+                    u.man = 0;
                     if (walk(u, u.goal, dt)) u.ord = IDLE, u.home = u.p, u.back = 0;
                     else if (dist(u.p, u.goal)<900 && (u.back += dt)>5)
                         u.ord = IDLE, u.home = u.od ? u.goal : u.p, u.back = 0, u.path.clear();
@@ -3514,6 +3908,7 @@ struct World {
                 if (!fight((int)i, dt)) {
                     u.ord = IDLE;
                     u.home = u.p;
+                    u.rozs = u.od != 0;
                 }
                 break;
             case AMOVE:
@@ -3532,7 +3927,7 @@ struct World {
                 if (u.scan <= 0) {
                     u.scan = .45f;
                     if (!gb(u.tgt) || 1) {
-                        int t = nearest(u, u.own == NEU && !u.fala ? 1100.f : u.dom ? 1300.f : u.ord == AMOVE
+                        int t = nearest(u, u.trz && u.ord == IDLE ? 0.f : u.own == NEU && !u.fala ? 1100.f : u.dom ? 1300.f : u.ord == AMOVE
                             ? 1900.f : 1500.f);
                         if (t) {
                             if (!u.tgt && u.own == NEU) ev(EV_RYK, u.p, u.type);
@@ -3550,6 +3945,7 @@ struct World {
                 }
                 if (u.tgt && u.ord == IDLE && !u.dom && dist(u.p, u.home)>(u.own == NEU ? 1900 : 2600))
                     u.tgt = 0, u.scan = 2;
+                if (u.trz && u.ord == IDLE && u.tgt && edge(u.p, u.tgt)>UD[u.type].range+60) u.tgt = 0;
                 if (u.tgt && fight((int)i, dt)) break;
                 if (u.ord == AMOVE) {
                     if (walk(u, u.goal, dt)) u.ord = IDLE, u.home = u.p;
@@ -3609,29 +4005,11 @@ struct World {
         obrona(dt);
         if (over) return;
         zadania(dt);
-        napor(dt);  // rozpychanie
-        for (size_t i = 0; i<U.size(); i++) {
-            if (!U[i].on) continue;
-            for (size_t j = i+1; j<U.size(); j++) {
-                if (!U[j].on) continue;
-                float dx = U[j].p.x-U[i].p.x;
-                if (dx>170 || dx<-170) continue;
-                float dz = U[j].p.z-U[i].p.z;
-                if (dz>170 || dz<-170) continue;
-                float mn = U[i].type == SNI || U[j].type == SNI ? 170 : duzy(U[i].type) || duzy(U[j].type) ? 165
-                    : (U[i].wal || U[j].wal) && wr(U[i].own, U[j].own) ? 95 : U[i].wal && U[j].wal ? 92 : 105,
-                    d = len(dx, dz);
-                if (d >= mn) continue;
-                if (d<1) dx = rng.r(-1, 1), dz = rng.r(-1, 1), d = std::max(.1f, len(dx, dz));
-                float k = (mn-d)*.5f*std::min(1.f, dt*8)/d;
-                auto mv = [&](Unit&u, float s) {
-                    V n{u.p.x+dx*k*s, u.p.z+dz*k*s};
-                    if (fr(int(n.x/CELL), int(n.z/CELL))) u.p = n;
-                };
-                mv(U[i], -1);
-                mv(U[j], 1);
-            }
-        }
+        osadyKrok(dt);
+        kolejki(dt);
+        if (int(time*2) != int((time-dt)*2)) zbiorka();
+        napor(dt);
+        rozepchnij(dt);
         if (zadT == 3)
             for (auto&u : U)
                 if (u.on && u.zad == 4) u.p = zadB;
@@ -3653,6 +4031,11 @@ struct World {
                 if (c.kind == 4) {
                     Z.push_back({PW_OGIEN, c.own, c.b, 1.5f, 0});
                     Z.back().nx_ = 2;
+                }
+                if (c.kind == 5) {
+                    razPole(c.b, 300, c.dmg, 110, c.own);
+                    if (over) return;
+                    continue;
                 }
                 if (c.kind>1) ;
                 else ev(EV_HIT, c.b, c.kind ? MAGE : ARCH, -1-c.own);
@@ -3769,6 +4152,13 @@ struct World {
                 p.zeb += (KROLR+KROLD)*p.ulv;
                 ev(EV_KROL, p.start, i, p.ulv);
             }  // dostawa od krola
+            if (p.upM[UP_ZIELE] && (p.krol += dt) >= ZIELT) {
+                p.krol = 0;
+                p.ore += ZIELR;
+                p.wood += ZIELD;
+                p.zeb += ZIELR+ZIELD;
+                ev(EV_ZIELE, p.start, i);
+            }
             p.think -= dt;
             if (p.think <= 0) {
                 p.think = 1;
@@ -3902,9 +4292,9 @@ struct World {
 
     // ---------- Moce graczy i superbroń ----------
     bool mocWieza(int o) {return pl[o].fac == 3 || has(o, MAG);}
-    bool mocMa(int o, int k) {return k == PW_GWARD ? count(o, YBER, 0)>0 : k == PW_SUPER ? has(o, SUP) : mocWieza(o);}
+    bool mocMa(int o, int k) {return k == PW_SUPER ? has(o, SUP) : mocWieza(o);}
     bool mocOk(int o, int k) {
-        return k >= 0 && k<NPW && mocMa(o, k) && pl[o].alive && (PD[k].fac<0 || PD[k].fac == pl[o].fac)
+        return k >= 0 && k<NPW && mocMa(o, k) && pl[o].alive && mocFr(k, pl[o].fac)
             && pl[o].pcd[k] <= 0 && (k != PW_GWARD || count(o, ELITA, 0)<12);
     }
     int przyzwij(int o, int t, V p, float r, float zyc) {
@@ -3972,7 +4362,9 @@ struct World {
                 if (u >= 0) U[u].od = od-(i<12), U[u].hp = U[u].maxhp = U[u].maxhp/2;
             }
         if (k == PW_GWARD) {
-            V q = p;
+            V m{S*.5f-g.start.x, S*.5f-g.start.z};  // bez Y'Beriona straz staje przed swiatynia
+            float l = std::max(1.f, len(m.x, m.z));
+            V q = freeNear({g.start.x+m.x/l*1700, g.start.z+m.z/l*1700}, g.start);
             for (auto&u : U)
                 if (u.on && u.own == o && u.type == YBER) q = u.p;
             for (int i = 0, n = 12-count(o, ELITA, 0); i<4 && i<n; i++) przyzwij(o, ELITA, q, 260, 0);
@@ -3987,6 +4379,18 @@ struct World {
                 for (int i : sklad(u)) ev(EV_NEW, U[i].p, o, GUARD);
             recount(o);
         }
+        if (k == PW_OSTRZ) Z.push_back({k, o, p, 5, 0});
+        if (k == PW_PIOR) Z.push_back({k, o, p, 6, 0});
+        if (k == PW_LODG)
+            for (int i = 0; i<3; i++) {
+                int u = przyzwij(o, GOLEM, p, 260, 60);
+                if (u >= 0) U[u].wz = 2+i*3;
+            }
+        if (k == PW_PRZOD)
+            for (int i = 0, od = ++odN; i<6; i++) {
+                int u = przyzwij(o, ORKN, p, rng.r(100, 400), 60);
+                if (u >= 0) U[u].od = od;
+            }
         if (k == PW_DOSTAWA) g.ore += 400, g.wood += 300, g.zeb += 700;
         for (size_t i = 0; i<U.size() && !over; i++) {
             Unit&u = U[i];
@@ -3994,6 +4398,17 @@ struct World {
             bool moj = !wr(u.own, o);
             if (moj && k == PW_LECZ) u.hp = std::min(u.maxhp, u.hp+u.maxhp*6/10);
             if (moj && k == PW_SZAL && u.type != WORK) u.szal = 15;
+            if (moj && k == PW_LASKA) u.las = 15, u.ogT = 0;
+            int ja = uref((int)i);
+            if (!moj && k == PW_PIRO) podpal(ja, o, 8), hurt(ja, 15, o, 0);
+            if (!moj && k == PW_WIATR) odrzut(ja, p, 900), u.zim = std::max(u.zim, 5.f), hurt(ja, 40, o, 0);
+            if (!moj && k == PW_GROZA && u.type<HERO0 && !duzy(u.type)) {
+                float dx = u.p.x-p.x, dz = u.p.z-p.z, l = std::max(1.f, len(dx, dz));
+                V c{std::max(400.f, std::min(S-400.f, u.p.x+dx/l*2400)), std::max(400.f, std::min(S-400.f, u.p.z+dz/l*2400))};
+                u.kol = 0;
+                u.zim = std::max(u.zim, 6.f);
+                order((int)i, MOVE, freeNear(c, u.p));
+            }
             if (!moj && k == PW_SEN) u.sen = 10, u.stan = 2, u.path.clear();
             if (!moj && k == PW_LOD) {
                 u.sen = 6;
@@ -4147,7 +4562,7 @@ struct World {
             }
             z.nx -= dt;
             bool raz = z.nx <= 0;
-            if (raz) z.nx = z.typ == PW_OGIEN ? .067f : .5f;
+            if (raz) z.nx = z.typ == PW_OGIEN ? .067f : z.typ == PW_OSTRZ ? .25f : z.typ == PW_PIOR ? .3f : .5f;
             Z[i] = z;
             if (raz) {
                 if (z.typ == PW_OGIEN) {
@@ -4155,6 +4570,24 @@ struct World {
                     V q{z.p.x+cosD(a)*r, z.p.z+sinD(a)*r};
                     ev(EV_METEOR, q, z.own);
                     z.nx_ == 2 ? razPole(q, 260, 9, 14, z.own) : razPole(q, 300, 18, 30, z.own);
+                } else if (z.typ == PW_OSTRZ) {  // glaz leci od strony zamku i kruszy to, w co trafi
+                    float a = rng.r(0, 6.283f), r = PD[PW_OSTRZ].r*sqrtf(rng.f());
+                    V q{z.p.x+cosD(a)*r, z.p.z+sinD(a)*r}, s = pl[z.own].start;
+                    float l = std::max(1.f, dist(s, q));
+                    P.push_back({{q.x+(s.x-q.x)/l*2600, q.z+(s.z-q.z)/l*2600}, 0, q, 0, 1.3f, 45, 5, z.own, 0});
+                    P.back().h = 700;
+                } else if (z.typ == PW_PIOR) {
+                    std::vector<int>c;
+                    for (size_t k = 0; k<U.size(); k++)
+                        if (U[k].on && wr(U[k].own, z.own) && dist(U[k].p, z.p)<PD[PW_PIOR].r) c.push_back((int)k);
+                    if (c.empty()) ev(EV_PIORUN, {z.p.x+rng.r(-700, 700), z.p.z+rng.r(-700, 700)}, -1, z.own);
+                    else {
+                        int k = c[rng.n()%c.size()];
+                        V q = U[k].p;
+                        ev(EV_PIORUN, q, k, z.own);
+                        hurt(uref(k), 120, z.own, 0);
+                        razPole(q, 240, 40, 0, z.own);
+                    }
                 } else {
                     ev(EV_WSTRZAS, z.p, z.own);
                     razPole(z.p, PD[PW_TRZES].r, 5, 45, z.own);
@@ -4202,7 +4635,9 @@ struct World {
             moc(o, PW_DOSTAWA, g.start);
             return;
         }
-        int k = rng.n()%PW_SUPER;
+        int k = 0, ile = 0;  // jedna z mocy tej frakcji, bez superbroni i strazy
+        for (int i = 0; i<NPW; i++)
+            if (i != PW_SUPER && i != PW_GWARD && mocFr(i, g.fac) && rng.n()%++ile == 0) k = i;
         if (!mocOk(o, k)) return;
         std::vector<int>w;
         for (size_t i = 0; i<U.size(); i++) {
@@ -4223,7 +4658,8 @@ struct World {
         float r = PD[k].r;
         bool tak = k == PW_OGIEN ? bud || ilu(q, r, o, 0) >= 12 : k == PW_TRZES ? bud : k == PW_LECZ
             ? ilu(q = u.p, r, o, 1, 1) >= 10 : k == PW_SZAL ? ilu(q = u.p, r, o, 1) >= 18 : k == PW_LOD
-            || k == PW_SEN ? ilu(q, r, o, 0) >= 12 : k == PW_KONTR ? ilu(q, r, o, 0) >= 6
+            || k == PW_SEN || k == PW_PIOR || k == PW_PIRO || k == PW_WIATR || k == PW_GROZA ? ilu(q, r, o, 0) >= 12
+            : k == PW_OSTRZ ? bud || ilu(q, r, o, 0) >= 14 : k == PW_LASKA ? ilu(q = u.p, r, o, 1) >= 14 : k == PW_KONTR ? ilu(q, r, o, 0) >= 6
             : (q = u.p, bud || ilu(u.p, 1500, o, 0) >= 10);
         if (tak) moc(o, k, q);
     }  // --- AI ---
@@ -4231,7 +4667,7 @@ struct World {
         if (!src) return;
         for (size_t i = 0; i<U.size(); i++) {
             Unit&u = U[i];
-            if (u.on && u.own == o && u.type != WORK && !u.dom && u.ord == IDLE && dist(u.p, p)<5000)
+            if (u.on && u.own == o && u.type != WORK && !u.dom && u.ord == IDLE && !u.trz && dist(u.p, p)<5000)
                 order((int)i, AMOVE, p);
         }
     }
@@ -4294,12 +4730,10 @@ struct World {
     }  // kazda kopalnia i kwatera ma wlasna strefe i zaloge CREW kopaczy; braki uzupelnia sama i za darmo
     void workers(int o) {
         Player&p = pl[o];
-        int w = 0;
         bool any = 0;
         for (size_t i = 0; i<U.size(); i++) {
             Unit&u = U[i];
             if (!u.on || u.own != o || u.type != WORK) continue;
-            w += !u.fores;
             if (auto*h = gb(u.mine))
                 if ((h->type == LES) == u.fores) continue;
             u.mine = 0;
@@ -4332,7 +4766,6 @@ struct World {
             if (u<0) continue;
             U[u].mine = m;
             U[u].fores = b.type == LES;
-            w += !U[u].fores;
             recount(o);
             ev(EV_NEW, U[u].p, o, WORK);
         }
@@ -4395,6 +4828,24 @@ struct World {
         }
         rozkaz(w, AMOVE, t);
     }
+    // osada z garnizonem: komputer idzie na nia calym wolnym wojskiem, gdy jest dosc silny
+    void osadaAi(int o) {
+        Player&p = pl[o];
+        if ((p.osT -= 1)>0 || time<(diff == 0 ? 540 : diff == 1 ? 390 : 300)*(p.chr == LOWCA ? .75f : 1.f)) return;
+        p.osT = p.chr == LOWCA ? 60 : 120;
+        int k = -1;
+        float bd = 14000;
+        for (size_t i = 0; i<OS.size(); i++)
+            if (!OS[i].stan && dist(OS[i].p, p.start)<bd) bd = dist(OS[i].p, p.start), k = (int)i;
+        if (k<0) return;
+        std::vector<int>w;
+        float a = 0;
+        for (size_t i = 0; i<U.size(); i++)
+            if (U[i].on && U[i].own == o && U[i].type != WORK && !U[i].dom && U[i].ord == IDLE && !U[i].tgt)
+                w.push_back((int)i), a += popF(p.fac, U[i].type);
+        if (a<(p.chr == LOWCA ? 20 : 28)) return;
+        rozkaz(w, AMOVE, OS[k].p);
+    }
     void ai(int o) {
         Player&p = pl[o];
         int w = count(o, WORK, 0), kop = 0, kos = count(o, KOS, 1), mg = count(o, MAG, 1);
@@ -4404,7 +4855,8 @@ struct World {
         kop += wBud(o, KOP);
         kos += wBud(o, KOS);
         mg += wBud(o, MAG);
-        int mk = time<330 ? 2 : time<600 ? 3 : diff+3;
+        const int ch = p.chr;
+        int mk = (time<330 ? 2 : time<600 ? 3 : diff+3)+(ch == BUDOWNICZY && time>240)-(ch == NAPASTNIK && time<600 && time >= 330);
         for (size_t i = 0; i<B.size(); i++)
             if (B[i].on && B[i].own == o && B[i].bJob >= 0 && B[i].bReady && !aiPlace(o, (int)i)) cancelH((int)i);
         if (time>330 && p.ore >= WMR+250 && p.wood >= WMD+120 && rng.f()<.3f)
@@ -4430,10 +4882,15 @@ struct World {
             }
         if (time>540 && p.ore>1100 && p.wood>400)
             for (int k = 0; k<NUP; k++)
-                if (upOk(o, k) && (k != UP_AMUN || count(o, KATA, 0))) {
+                if (UPS[k].typ >= 0 && upOk(o, k) && (k != UP_AMUN || count(o, KATA, 0))) {
                     badaj(o, k);
                     break;
                 }
+        if (has(o, KUZ) && time>330 && rng.f()<.35f) {  // kuznia: najpierw ulepszenie frakcji, potem bron i pancerze na zmiane
+            int a = upSt(o, UP_BRON), b = upSt(o, UP_PANC), c = UP_HARACZ+p.fac;
+            int k = upOk(o, c) ? c : a <= b ? UP_BRON+a : UP_PANC+b;
+            if (upOk(o, k) && p.ore>UPS[k].ore+250 && p.wood>UPS[k].wood+80) badaj(o, k);
+        }
         int want = -1;
         if (!kop) want = KOP;
         else if (!les) want = LES;
@@ -4449,6 +4906,7 @@ struct World {
         else if (les<(time>500 ? 4 : 3) && p.wood<250 && time>240) want = LES;
         else if (time>270 && !mg) want = MAG;
         else if (time>(diff == 0 ? 960 : diff == 1 ? SUPAI : 540) && mozeSup(o)) want = SUP;
+        else if (time>(diff == 0 ? 600 : diff == 1 ? 400 : 330) && mozeKuz(o) && !has(o, KUZ) && !wBud(o, KUZ)) want = KUZ;
         else if (kop<mk) want = KOP;
         else if (!orc && kos<2 && time>420) want = KOS;
         else if (time>360 && count(o, WIE, 1)+wBud(o, WIE)<std::min(TW, time>1000 ? 2 : 1)) want = WIE;
@@ -4483,12 +4941,12 @@ struct World {
                     }
         }  // posterunki: wolny oddzial idzie po najblizsza flage, a bogaty gracz stawia druga twierdze
         if ((p.flT -= 1) <= 0 && time>(diff == 0 ? 260 : diff == 1 ? 170 : 120)) {
-            p.flT = diff == 0 ? 70 : diff == 1 ? 40 : 25;
+            p.flT = (diff == 0 ? 70 : diff == 1 ? 40 : 25)*(ch == LOWCA ? .5f : 1.f);
             int f = -1;
-            float bd = 11000;
+            float bd = ch == LOWCA ? 17000 : 11000;
             for (size_t i = 0; i<B.size(); i++)
                 if (B[i].on && B[i].type == FLA && wr(B[i].own, o)) {
-                    bool zle = 0;
+                    bool zle = B[i].var && osadaZ((int)i);
                     for (auto&q : B) zle |= q.on && q.own != o && q.type == HQ && dist(q.p, B[i].p)<4300;
                     float d = dist(B[i].p, p.start)+(B[i].own == NEU ? 0 : 1500);
                     if (!zle && d<bd) bd = d, f = (int)i;
@@ -4526,7 +4984,7 @@ struct World {
                 }
             }
         }
-        if (time>650 && count(o, HQ, 1)<2 && p.ore >= BD[HQ].ore+250 && p.wood >= BD[HQ].wood+100)
+        if (time>(ch == BUDOWNICZY ? 480 : 650) && count(o, HQ, 1)<2 && p.ore >= BD[HQ].ore+250 && p.wood >= BD[HQ].wood+100)
             for (size_t i = 0; i<B.size(); i++)
                 if (B[i].on && B[i].own == o && B[i].type == FLA && B[i].ul<0 && !ilu(B[i].p, 2500, o, 0)) {
                     ulepsz(o, (int)i);
@@ -4535,12 +4993,13 @@ struct World {
         // ktos trzyma wieze za dlugo
         if (tryb && xar >= 0 && wr(B[xar].own, o) && B[xar].own != NEU && xarT>150) p.wave = std::min(p.wave, 20.f);
         zadAi(o);
+        osadaAi(o);
         // fale ataku
         float army = 0;
         for (auto&u : U)
             if (u.on && u.own == o && u.type != WORK && !u.dom && u.ord != AMOVE) army += popF(p.fac, u.type);
         p.wave -= 1;
-        int need = (diff == 0 ? 8 : diff == 1 ? 11 : 13)+p.waveN*4;
+        int need = (diff == 0 ? 8 : diff == 1 ? 11 : 13)+p.waveN*4+(ch == BUDOWNICZY ? 4 : ch == NAPASTNIK ? -2 : 0);
         need = std::min(need, std::max(8, std::min(46, (p.cap-w)*6/10)));
         if ((p.wave <= 0 && army >= need) || (p.pop >= p.cap-3 && p.cap >= 60 && army>30)) {
             int t = -1;
@@ -4555,7 +5014,7 @@ struct World {
                     }
             if (t >= 0) {
                 p.waveN++;
-                p.wave = diff == 0 ? 240 : diff == 1 ? 165 : 100;
+                p.wave = (diff == 0 ? 240 : diff == 1 ? 165 : 100)*(ch == NAPASTNIK ? .85f : ch == BUDOWNICZY ? 1.15f : 1.f);
                 std::vector<int>w;
                 for (size_t i = 0; i<U.size(); i++)
                     if (U[i].on && U[i].own == o && U[i].type != WORK && !U[i].dom

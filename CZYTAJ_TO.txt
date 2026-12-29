@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 4.6
+Wersja 5.0
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
@@ -54,6 +54,9 @@ ZAPIS I WCZYTANIE MECZU
 - W grze sieciowej zapis powstaje u wszystkich. Aby wrócić do meczu, zakładający klika w lobby
   "Wczytaj mecz z zapisu", a pozostali dołączają jak zwykle. Za nieobecnych gra komputer.
 - Zapisy z innej wersji moda się nie wczytają.
+- Gdy zerwie Ci połączenie, masz w menu głównym przycisk "Wróć do przerwanego meczu". Mecz trwa dalej,
+  komputer gra za Ciebie, a po powrocie gra nadrabia brakujący czas. Działa do 3 godzin, dopóki
+  zakładający nie wyjdzie z meczu.
 
 POWTÓRKI
 Każdy mecz dłuższy niż minuta zapisuje się sam. W menu "Powtórki" możesz go obejrzeć w tempie od 1x
@@ -115,6 +118,8 @@ sieciowej każdy wybiera swoją, a kolory komputerów ustawia zakładający. Bar
 życia i na sztandarach dowódców. Znak na sztandarze pokazuje frakcję.
 
 GRA ZE ZNAJOMYMI (MULTIPLAYER)
+Nick: Opcje, wiersz "Twój nick". Kliknij, wpisz do 16 znaków i naciśnij Enter. Inni gracze zobaczą go
+w poczekalni, na czacie i w komunikatach meczu.
 W menu wybierz "Multiplayer". Jedna osoba klika "Załóż grę" i podaje znajomym adres IP, który widzi na dole
 ekranu. Pozostali wpisują go w polu "Dołącz do gry". Zakładający wybiera mapę, tryb i drużyny i klika
 "Rozpocznij". Gra od 2 do 8 osób, a wolne miejsca zajmuje komputer. Działa też wspólna Obrona: fale rosną
@@ -147,7 +152,7 @@ WALKA
   tym trudniej blokować.
 - Demon rani wszystkich na dużym obszarze i podpala ich na 4 sekundy.
 - Oddziały w zwarciu napierają na siebie, a silniejszy spycha słabszy do tyłu.
-- Śniący na przemian przejmuje wojsko i ciska głową burzę ognia. Moc Deszcz ognia obejmuje trzy razy większy obszar.
+- Śniący na przemian przejmuje wojsko i ciska głową burzę ognia.
 - Wojownika otoczonego przez trzech wrogów nie da się zepchnąć.
 - Wybuchy z Gothica pokazują zasięg ataku obszarowego.
 - Każdy strzelec w oddziale celuje w innego wroga; dzielą się celem, gdy wrogów jest za mało. Kółko pod
@@ -171,7 +176,7 @@ PRZYWÓDCY
 Postaw Kopiec rudy i ulepsz go (800 rudy, 500 drewna). Wtedy przyjdzie najpotężniejsza postać frakcji:
 Gomez                    zabójca bohaterów. Jego ulepszenie "Cios magnatów": magnaci ranią wszystkich wokół celu.
 Saturas i Lee            przychodzą razem, za jedną cenę
-Y'Berion                 wzywa 4 elitarnych strażników, którzy zostają na stałe (najwyżej 12)
+Y'Berion                 potężny mag, który rani wszystkich wokół celu. Straż wezwiesz też bez niego.
 Śniący                   przejmuje na stałe wrogie wojsko, ale nie bohaterów. Uderza rzadko.
 Bezimienny jest zabójcą bohaterów i ma dwa ulepszenia: Pancerz runiczny (połowa obrażeń)
 i Uriziel (+60% siły, jeszcze mocniej przeciw bohaterom).
@@ -205,6 +210,10 @@ Prawy przytrzymany       przeciągnij linię: wojsko ustawi się wzdłuż niej w
 F + lewy przycisk        marsz z atakiem (na drzewie: wojsko je ścina, bez zysku drewna)
 M                        muzyka włącz/wyłącz
 G                        stój
+Shift + rozkaz           dodaje rozkaz do kolejki: oddział wykona je po kolei
+K                        patrol między wskazanymi miejscami (Shift dodaje kolejne)
+I                        dodawanie do kolejki bez trzymania Shift
+L / O                    trzymaj pozycję / walcz swobodnie
 Q                        cała armia (dwa razy szybko: kamera do armii)
 E                        wszyscy bohaterowie (dwa razy szybko: kamera do nich)
 J                        następny oddział
@@ -277,7 +286,7 @@ kwatera - Bohaterowie (u orków Wojsko), pozostałe - Budynki.
 Chatę można ulepszyć (przycisk pod nią albo klawisz U) za 100 rudy i 200 drewna.
 Ulepszona daje 30 do limitu populacji zamiast 10.
 Twierdzę też można ulepszyć: zaznacz ją i kliknij przycisk albo naciśnij U.
-- Nowy Obóz (3 poziomy): każdy daje całemu wojsku +12% obrażeń.
+- Nowy Obóz (3 poziomy): każdy daje całemu wojsku +15% obrażeń.
 - Stary Obóz (3 poziomy): król przysyła co minutę 200 rudy i 130 drewna za każdy poziom,
   a wojsko szkoli się o 6% szybciej za każdy poziom.
 - Obóz na Bagnie (3 poziomy): każdy daje wojownikom i bohaterom barierę wartą 10% ich zdrowia.
@@ -291,15 +300,38 @@ Co 4 minuty daje wybuch magicznej rudy: ostatnia ikona na pasku mocy (F6, w Oboz
 Wskaż odkryte miejsce, a po 4 sekundach eksplozja rani wrogie wojsko i budynki w wielkim kręgu,
 najmocniej w środku. Swoich nie rani. Komputer też buduje kopiec i strzela, gra wtedy ostrzega.
 
+WALKA WRĘCZ
+Wojownicy walczą jak w Gothicu: tną seriami, krążą wokół wroga, cofają się krokiem i odskakują.
+Oddział w bitwie się rozsypuje. Gdy w pobliżu nie ma już wrogów, po paru sekundach sam wraca do szyku.
+Są trzy stopnie wyszkolenia, z postawą i ciosami z oryginalnej gry:
+- Nowicjusz: serie po dwa ciosy, rzadko odskakuje. Tak zaczyna lekka piechota.
+- Wyszkolony: serie po dwa lub trzy ciosy. Tak zaczyna ciężka piechota, elita z koszar i bohaterowie.
+- Mistrz: serie po trzy lub cztery ciosy, najczęściej odskakuje przed ciosem wroga.
+Oddział wchodzi na wyższy stopień po drugim awansie, a bohater po trzecim.
+
+KUŹNIA
+Budynek za 220 rudy i 200 drewna. Wymaga koszar, orkowie mogą ją postawić od razu. Zaznacz ją albo otwórz
+zakładkę wojska, żeby kupić ulepszenia. Działają na całe wojsko, także na oddziały, które już masz.
+Broń (3 stopnie)         +10%, +20% i +30% obrażeń
+Pancerze (3 stopnie)     8%, 16% i 24% mniejsze rany
+Stary Obóz               Haracz dla Gomeza: połowa wartości każdego pokonanego wroga wraca do Ciebie w rudzie
+Nowy Obóz                Runiczna broń: piechota, najemnicy i ich dowódcy zadają +35% obrażeń
+Obóz na Bagnie           Sprzedaż bagiennego ziela: co 30 sekund +60 rudy i +40 drewna
+Orkowie                  Furia: każdy cios ma 8% szansy na podwójne obrażenia
+
 MOCE
 Są darmowe, ale się odnawiają. Odblokowuje je wieża magów (Komnata Magów, Chata Guru). Gdy ją
 stracisz, moce znów są zablokowane. Orkowie mają je od początku. Komputer też ich używa.
-Wszyscy                  Deszcz ognia, Przyzwanie demona (60 s), Armia nieumarłych (60 s)
-Stary Obóz               Straż zamkowa, Dostawa zza Bariery
-Nowy Obóz                Lodowa fala, Uzdrowienie
+Wszyscy                  Przyzwanie demona (60 s): bardzo silny, rani i podpala wszystkich wrogów wokół
+Stary Obóz               Straż zamkowa, Dostawa zza Bariery, Ostrzał z zamku (głazy kruszą budynki i wojsko),
+                         Łaska Innosa (Twoje wojsko przez 15 s otrzymuje połowę obrażeń)
+Nowy Obóz                Lodowa fala, Uzdrowienie, Burza piorunów (sama trafia we wrogów), Lodowe golemy
+                         (trzy na 60 s, spowalniają wrogów)
 Obóz na Bagnie           Sen, Kontrola umysłu (na stałe przejmuje oddział wroga), Wielkie Przyzwanie
-                         (całe wojsko: +35% siły i mniejsze rany przez 25 s)
-Orkowie                  Szał bojowy, Trzęsienie ziemi
+                         (całe wojsko: +35% siły i mniejsze rany przez 25 s), Straż Y'Beriona (4 strażników
+                         na stałe, najwyżej 12), Pirokineza (wrogowie płoną), Pięść burzy (rani i odrzuca)
+Orkowie                  Szał bojowy, Trzęsienie ziemi, Zew przodków (6 nieumarłych orków na 60 s),
+                         Groza Śniącego (wrogowie uciekają i zwalniają)
 Demona nie da się już wyszkolić, jest tylko mocą. Przywołani nie zajmują populacji.
 
 KONSOLA
@@ -349,6 +381,17 @@ KRAINY I OSADY
 Na mapach są krainy: orkowa, bagienna, leśna, cmentarna i obozowa. Każda ma własną ziemię, drzewa i
 ozdoby. W krainach orkowych i obozowych stoją opuszczone osady z palisadą. Palisada zatrzymuje
 wojsko, a do środka wchodzi się dwiema bramami, z których jedna patrzy na drogę.
+Osad pilnuje załoga. Po jej pokonaniu masz 45 sekund na wybór: 500 rudy i 250 drewna albo wyszkolony
+oddział straży. Osada, w której trzymasz flagę, przysyła co 15 sekund 15 rudy i 10 drewna.
+
+PANEL ZAZNACZENIA
+Na dole po prawej widać zaznaczony oddział lub budynek: portret, zdrowie, ulepszenia i rozkazy.
+Przy kilku rodzajach wojska kliknij kafelek, aby wybrać tylko ten rodzaj. Każda frakcja ma własne
+ikony rozkazów.
+
+CHARAKTERY KOMPUTERA
+Napastnik atakuje wcześnie mniejszymi siłami, budowniczy zbiera większą armię, a łowca chętniej zajmuje
+osady i poluje na mapie. Charaktery przeciwników gra podaje na początku meczu.
 
 BUDOWANIE
 Budynki postawisz też wokół twierdz i posterunków sojuszników. Możesz budować na drzewach i

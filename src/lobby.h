@@ -6,8 +6,9 @@ static const char*powodT(int p) {
     static const char*T[] = {"", "Inna wersja moda: zainstalujcie tę samą", "W tej grze nie ma wolnego miejsca",
         "Ten mecz już trwa", "Brak połączenia. Sprawdź adres i zaporę Windows.",
         "Zakładający grę zakończył połączenie", "Komputery policzyły mecz inaczej",
-        "Wpisz adres IP, na przykład 26.12.34.56", "Gra jest już założona na tym komputerze"};
-    return T[p >= 0 && p<9 ? p : 0];
+        "Wpisz adres IP, na przykład 26.12.34.56", "Gra jest już założona na tym komputerze",
+        "Nie można już wrócić do tego meczu"};
+    return T[p >= 0 && p<10 ? p : 0];
 }
 
 static void sekcja(float x, float y, float w, float h, const char*t) {
@@ -166,10 +167,8 @@ static void lobby(bool siec) {
                 }
                 int fr = i == ja ? facSel : S.lb.s[i].fac;
                 icon(IKFL+fr, X+34*K, Y+4*K, 38*K);
-                char t[90], e[60];
-                sprintf(e, TL("Gracz %d"), i+1);
-                sprintf(t, "%s: %s", to ? TL("Ty") : e, TL(FN[fr]));
-                text(X+80*K, Y+12*K, t, mies(t, 20*K, W0-90*K), to ? 0xFFFFE8A8 : 0xFFB8E0FF);
+                std::string t = (to && nikS(i).empty() ? std::string(TL("Ty")) : nikGr(i))+": "+TL(FN[fr]);
+                text(X+80*K, Y+12*K, t.c_str(), mies(t.c_str(), 20*K, W0-90*K), to ? 0xFFFFE8A8 : 0xFFB8E0FF);
             }
         }
         for (int i = 0; i<9; i++) {
@@ -212,11 +211,8 @@ static void lobby(bool siec) {
             }
             frame(X, Y, W0, hh, to ? 0xFFC08838 : o ? 0xFF907848 : 0xFF40382C, to ? 2*K : 1.2f*K);
             icon(IKFL+fr, X+102*K, Y+11*K, 46*K);
-            char g[60];
-            if (to) strcpy(g, TL("Ty"));
-            else if (czl) sprintf(g, TL("Gracz %d"), i+1);
-            else strcpy(g, TL("Komputer"));
-            text(X+156*K, Y+8*K, g, mies(g, 25*K, W0-B-160*K), to ? 0xFFFFE8A8 : czl ? 0xFFB8E0FF : 0xFFE0CCA0);
+            std::string g = !to && !czl ? std::string(TL("Komputer")) : to && nikS(i).empty() ? std::string(TL("Ty")) : nikGr(i);
+            text(X+156*K, Y+8*K, g.c_str(), mies(g.c_str(), 25*K, W0-B-160*K), to ? 0xFFFFE8A8 : czl ? 0xFFB8E0FF : 0xFFE0CCA0);
             text(X+156*K, Y+38*K, FN[fr], mies(FN[fr], 19*K, W0-B-160*K), 0xFFB8A888);
             if (dwie) ;
             else if (siec && !czl) {
@@ -262,8 +258,8 @@ static void lobby(bool siec) {
             if (ad.empty()) a += "?";
         } else a = TL("Połączono. Mecz zacznie zakładający grę.");
         if (bm>0) {
-            char b[120];
-            sprintf(b, TL("Gracz %d nie ma tej mapy: wybierz inną"), bm+1);
+            char b[300];
+            sprintf(b, TL("%s nie ma tej mapy: wybierz inną"), nikGr(bm).c_str());
             a = b;
         }
         bool brakM = gosc && net::mapaZ(S.lb.mapa)<0, maM = brakM && S.mapaOdH == S.lb.mapa && !S.mapaOd.empty();
@@ -333,6 +329,8 @@ static void lobby(bool siec) {
     }
 }
 
+static bool powrotJest();
+static void powrotDoMeczu();
 static void mpMenu() {
     if (!mpWcz) {
         mpWcz = 1;
@@ -393,6 +391,10 @@ static void mpMenu() {
     }
     if (button(lx+lw/2-140*K, ly+112*K, 280*K, 48*K, "Dołącz") || hit(VK_RETURN)) {
         if (S.dolacz(mpAdr)) WritePrivateProfileStringA("OPCJE", "adres", mpAdr.c_str(), (SYS+OPLIK()).c_str());
+        return;
+    }
+    if (powrotJest() && button(cx-150*K, y+62*K, 300*K, 36*K, "Wróć do przerwanego meczu")) {
+        powrotDoMeczu();
         return;
     }
     if (S.powod) {

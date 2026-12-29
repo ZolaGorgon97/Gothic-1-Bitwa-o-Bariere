@@ -50,6 +50,7 @@ struct UV {
     int an = -1;
     int pre = 0;
     int kf = -1;
+    int st = 0;  // zestaw animacji walki: 0 nowicjusz, 1 wyszkolony, 2 mistrz
     float t = 0;
     bool dead = 0;
     float dt = 0;
@@ -64,7 +65,6 @@ struct UV {
 
 static int zleN = 0, zleSt = 0;
 static float zleMax = 0;
-static bool STARE = 0;
 static UV uv[4100];
 struct BV {
     float h = 0;
@@ -99,7 +99,8 @@ static std::vector<Fx>fx;
 static int mx = 0, my = 0, wheel = 0;
 static bool lb = 0, rb = 0, plb = 0, prb = 0, drag = 0;
 static int dx0, dy0;
-static bool placing = 0, amoveMode = 0;
+static bool placing = 0;
+static int amoveMode = 0;  // 1 idz i walcz, 2 patrol
 static int tab = 0;
 static int mapSel = 0, facSel = 0, diffSel = 1, enemySel[7] = {3, 1, 2, 0, 3, 1, 2};
 static bool keyD[256], keyP[256];

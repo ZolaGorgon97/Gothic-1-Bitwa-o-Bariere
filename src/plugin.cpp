@@ -160,6 +160,8 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD r, LPVOID) {
     cfgSpeed = (float)GetPrivateProfileIntA("TEST", "tempo", 1, cf.c_str());
     AddVectoredExceptionHandler(1, veh);
     callp(0x63DC71, (void*)hkWorld);
+    callp(0x5AA9FF, (void*)hkCialo);
+    callp(0x5A6879, (void*)hkLod);
     callp(0x63DEDB, (void*)hkView);
     callp(0x63F049, (void*)hkOne);
     callp(0x427B73, (void*)hkOne);

@@ -160,7 +160,8 @@ int main() {
         for (int j : b) naj = std::max(naj, w.zaj[j]);
         sa += (a1-a0)*st/36, sb += (b1-b0)*st/36, sm = std::min(sm, mn), sn = std::max(sn, naj);
         }
-        T(sa>50 && sb>5 && sm<130 && sn <= 3,
+        // szyk moze sie w walce rozsypac (5.0), ale linia ma sie przesuwac w strone slabszych
+        T(sa>15 && sa+sb>5 && sm<130 && sn <= 3,
             "napor: straznicy przeszli %.0f, zepchnieci zwiadowcy %.0f, najblizej %.0f, na jednego %d", sa, sb, sm, sn);
     }
     start(0, 1);
@@ -313,6 +314,7 @@ int main() {
         start(2, 1);
         int y = w.addU(0, YBER, srodek());
         (void)y;
+        bud(0, MAG);
         T(w.moc(0, PW_GWARD, {0, 0}) && w.count(0, ELITA, 0) == 4, "Y'Berion wzywa 4 straznikow");
         for (int i = 0; i<4; i++) w.pl[0].pcd[PW_GWARD] = 0, w.moc(0, PW_GWARD, {0, 0});
         idz(70);

@@ -33,7 +33,7 @@ K=[ # od tych, na ktore najdluzej czeka reszta
    ('orkobj', '', 'miasto orków'),('voby', '', 'obiekty świata'),('beben', '', 'bębny'),('bud', 'wyt orkobj voby beben', 'budynki'),
    ('teren', 'wyt', 'ziemia obozów'),('swiat', 'mapa wyt teren', 'świat, woda i Bariera (najdłuższy krok)'),('zbiorka', 'bud teren baner', 'posterunki'),('ikony', 'bud art zbiorka', 'ikony'),
    ('ikonbud', 'ikony swiat', 'ikony budynków i map'),('ikonpost', 'ikonbud', 'portrety'),
-   ('modele38', 'bud teren', 'katapulty i wieża'),('ikony38', 'ikonpost modele38', 'nowe ikony'),('obrazy', 'wyt', 'tło menu'),('sniacy', '', 'chodzący Śniący'),
+   ('modele38', 'bud teren', 'katapulty i wieża'),('kuznia', 'bud teren', 'kuźnie'),('ikony38', 'ikonpost modele38 kuznia baner', 'nowe ikony'),('obrazy', 'wyt', 'tło menu'),('sniacy', '', 'chodzący Śniący'),
    ('przewodnik', 'teren', 'przewodnicy stad'),('ui_frakcje', 'teren', 'interfejsy frakcji'),('znaki_kampanii', 'teren', 'znaki kampanii'),('gniazda', 'bud teren', 'legowiska stworów'),
    ('poziomy', 'bud teren', 'znaki poziomów'),('czcionka', 'art', 'czcionka'),('pack', 'ikonpost ikony38 modele38 swiat obrazy zbiorka baner sniacy przewodnik ui_frakcje znaki_kampanii gniazda poziomy czcionka', 'archiwum moda')]
 env={k:v for k,v in os.environ.items() if not k.startswith('PYTHON')}; env.update(PYTHONIOENCODING='utf-8',OPENBLAS_NUM_THREADS='1'); ZR=set(); IDA={}; LOG=open(CEL+'/skladanie.log','w',encoding='utf-8')

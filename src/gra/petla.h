@@ -51,6 +51,18 @@ static void siecKrok(float dt) {
         }
     }
     if (S.rola == net::NIC && menuT == 5 && mode == 0) menuT = 4;
+    if (TST && cfgWalka == 62 && getenv("WROCT")) {  // proba: zerwanie i powrot
+        static int e = 0;
+        static float t = 0;
+        t += dt;
+        if (!e && S.mecz && W.time>12) e = 1, t = 0, S.g.zle = 1;
+        if (e == 1 && t>8 && S.rola == net::NIC) e = 2, powrotDoMeczu();
+    }
+    if (pwProba && S.rola == net::NIC) {  // nie udalo sie
+        pwProba = 0;
+        if (mode == 1) say(powodT(S.powod), 0xFFFF8070);
+        if (S.powod == net::P_POWROT) pwZapisz(0);
+    }
     if (S.rola == net::NIC) return;
     bool gral = S.mecz;
     if (TST && cfgWalka == 61 && !S.mecz && mode == 0 && S.ludzi()>1) {
@@ -108,9 +120,19 @@ static void siecKrok(float dt) {
         }
     }
     S.krok(W, dt*cfgSpeed, TV[S.lb.tempo]);
+    if (S.dogania && !S.nowyStart) {
+        if (S.nadrabiaj(W, 25)) lg("powrot: nadrobione, krok %u czas %.1f", S.prz.krok, W.time), pwProba = 0;
+        return;
+    }
     if (S.nowyStart) {
         S.nowyStart = 0;
+        bool wr = S.wraca;
         startGame(1);
+        if (wr) {
+            if (S.mecz && pwStan) widokO(pwF.widok);
+            return;
+        }
+        if (S.mecz && S.rola == net::GOSC) pwP = S.moja, pwStan = 0, pwZapisz(1);
         if (S.mecz && S.zZap) widokO(S.zp.widok);
         say("Mecz się zaczyna");
         say("Enter: czat, Alt + klik: sygnał dla sojuszników", 0xFF90D0FF);
@@ -118,15 +140,29 @@ static void siecKrok(float dt) {
     }
     for (int i : S.odeszli) {
         char b[120];
-        sprintf(b, TL("%s: gracz wyszedł, dalej gra komputer"), TL(FN[W.pl[i].fac]));
+        sprintf(b, TL("%s: gracz wyszedł, dalej gra komputer"), stronaN(i).c_str());
         say(b, PC[i]);
     }
     S.odeszli.clear();
+    for (int i : S.wrocili) {
+        char b[120];
+        sprintf(b, TL("%s: gracz wrócił do meczu"), stronaN(i).c_str());
+        say(b, PC[i]);
+        lg("powrot: gracz %d czas %.1f", i, W.time);
+    }
+    S.wrocili.clear();
+    if (S.mecz && W.over && pwJest>0) pwZapisz(0);
     if (gral && (S.powod == net::P_ROZJAZD || S.rola == net::NIC)) {
         int p = S.powod;
         lg("siec: koniec, powod %d, czas %.1f tura %d", p, W.time, S.tura);
         S.koniec();
         if (mode == 1 || mode == 2) {
+            if (p == net::P_ROZJAZD) pwZapisz(0);
+            else if (pwJest>0) {
+                net::Plik f;
+                pwStan = !net::plikO(net::plikZ(S.prz, &W, widokZ()), f);
+                if (pwStan) pwF = f;
+            }
             samDalej();
             say(powodT(p), 0xFFFF8070);
             say("Grasz dalej z komputerem", 0xFFFFE070);
@@ -135,7 +171,85 @@ static void siecKrok(float dt) {
     if (S.mecz && mode == 3) W.E.clear();
 }
 
+// szczegolowosc postaci: Gothic umie rysowac je z mniejszej liczby punktow; robimy to dopiero w tloku i z daleka.
+// Tylko cialo i zbroja - drzewce, bron i budynki przy uproszczeniu znikaly
+static float lodCialo = 1;
+static bool lodTeraz = 0;
+static int __attribute__((fastcall)) hkCialo(void*m, void*ctx, void*arg) {
+    lodTeraz = lodCialo<.99f;
+    int r = ((int(__attribute__((fastcall))*)(void*, void*, void*))0x5A6870)(m, ctx, arg);
+    lodTeraz = 0;
+    return r;
+}
+static float __attribute__((fastcall)) hkLod(void*m, void*ctx) {
+    return lodTeraz ? lodCialo : ((float(__attribute__((fastcall))*)(void*, void*))0x5A66C0)(m, ctx);
+}
+static void lodKrok(float dt) {
+    int n = 0;
+    float r = zoom*1.5f;
+    for (auto&u : W.U) n += u.on && fabsf(u.p.x-SCX)<r && fabsf(u.p.z-SCZ)<r && widU(u);
+    float c = 1-std::max(0.f, std::min(1.f, (n-120)/330.f))*(zoom<1700 ? .3f : .6f);
+    static const char*wym = TST ? getenv("LODM") : 0;
+    if (wym) c = (float)atof(wym);
+    lodCialo += (c-lodCialo)*std::min(1.f, dt*2);
+}
+
+// pomiar etapow klatki (tylko w probach)
+enum{CZ_ZAS, CZ_ZDARZ, CZ_MGLA, CZ_SCENA, CZ_FX, CZ_SILNIK, CZ_N};
+static double czE[CZ_N];
+static int czK = 0;
+static double teraz() {
+    static LARGE_INTEGER f;
+    LARGE_INTEGER n;
+    if (!f.QuadPart) QueryPerformanceFrequency(&f);
+    QueryPerformanceCounter(&n);
+    return n.QuadPart*1000./f.QuadPart;
+}
+
+// probnik (tylko w probach, PROBNIK=1): co milisekunde zapisuje, gdzie jest glowny watek i kto go wywolal
+static HANDLE prW;
+static std::map<unsigned, int>prS, prI;
+static DWORD WINAPI probnik(void*) {
+    Sleep(14000);
+    static unsigned st[3000];
+    int n = 0;
+    for (DWORD t = GetTickCount(); GetTickCount()-t<9000; n++) {
+        Sleep(1);
+        if (SuspendThread(prW) == (DWORD)-1) break;
+        CONTEXT c{};
+        c.ContextFlags = CONTEXT_CONTROL;
+        GetThreadContext(prW, &c);
+        SIZE_T ile = 0;
+        ReadProcessMemory(GetCurrentProcess(), (void*)c.Esp, st, sizeof st, &ile);
+        ResumeThread(prW);
+        prS[c.Eip>>4<<4]++;
+        std::map<unsigned, bool>by;
+        for (unsigned k = 0; k<ile/4; k++) {
+            unsigned a = st[k];
+            if (a<0x401000 || a>0x7D0000) continue;
+            u8*q = (u8*)a;
+            if (q[-5] != 0xE8) continue;
+            unsigned f = a+*(int*)(q-4);
+            if (f>0x401000 && f<0x7D0000) by[f] = 1;
+        }
+        for (auto&x : by) prI[x.first]++;
+    }
+    std::vector<std::pair<int, unsigned>>v;
+    for (auto&x : prI) v.push_back({x.second, x.first});
+    std::sort(v.rbegin(), v.rend());
+    for (size_t k = 0; k<v.size() && k<60; k++) lg("PR funkcja %06X %d/%d", v[k].second, v[k].first, n);
+    v.clear();
+    for (auto&x : prS) v.push_back({x.second, x.first});
+    std::sort(v.rbegin(), v.rend());
+    for (size_t k = 0; k<v.size() && k<40; k++) lg("PR miejsce %08X %d", v[k].second, v[k].first);
+    return 0;
+}
+
 static void frameStep() {
+    if (TST && !prW && getenv("PROBNIK")) {
+        DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &prW, 0, 0, DUPLICATE_SAME_ACCESS);
+        CloseHandle(CreateThread(0, 0, probnik, 0, 0, 0));
+    }
     static LARGE_INTEGER f, l;
     LARGE_INTEGER n;
     QueryPerformanceCounter(&n);
@@ -265,6 +379,12 @@ static void frameStep() {
         }
     }
     if (blysk>0) blysk -= std::min(dt, .05f)*2.2f;
+    if (TST && cfgWalka == 121 && getenv("TAB1")) tab = 1;
+    if (TST && cfgWalka == 121 && mode == 1 && getenv("MOCK")) {
+        static float t = 0;
+        static bool e = 0;
+        if ((t += dt)>3 && !e) e = 1, lg("moc %d: %d", atoi(getenv("MOCK")), W.moc(0, atoi(getenv("MOCK")), {SCX, SCZ-1500})), SCZ -= 1500;
+    }
     if (TST && cfgWalka == 32 && mode == 1) {
         static float t = 0;
         static int e = 0;
@@ -325,7 +445,7 @@ static void frameStep() {
             e = 2;
             W.addU(0, HERO0+5, {c.x-3200, c.z-3200});
             W.addU(0, GUARD, {c.x-1200, c.z-1800});
-            mocS = PW_OGIEN;
+            mocS = PW_OSTRZ;
             SCX = c.x-700;
             SCZ = c.z-1100;
             zoom = 3300;
@@ -465,7 +585,7 @@ static void frameStep() {
             if (sel.size() == 1)
                 if (auto*b = W.gb(sel[0]))
                     if (b->own == me)
-                        tab = b->type == KOS ? 1 : b->type == MAG ? 2 : b->type == SUP ? 3 : b->type == HQ
+                        tab = b->type == KOS || b->type == KUZ ? 1 : b->type == MAG ? 2 : b->type == SUP ? 3 : b->type == HQ
                             ? (W.pl[me].fac == 3 ? 1 : 3) : 0;
         }
         if (mode == 1 && !sel.empty() && (sel != os || (dr && !drag))) powiedzSel(0);
@@ -679,6 +799,8 @@ static void frameStep() {
             T_<>(0x607640, (void*)0x008CF1E8, stopP ? .0001f : 1.f);
         }
     }
+    double cz = teraz();
+    auto et = [&](int k) {double t = teraz(); czE[k] += t-cz; cz = t;};
     siecKrok(dt);
     if (mode == 1 || (mode == 2 && S.mecz)) {
         // stale kroki, takie same jak w sieci: dzieki nim powtorka policzy dokladnie ten sam mecz
@@ -698,6 +820,7 @@ static void frameStep() {
             }
             if (powt && powS>4 && W.E.size()>200) W.E.resize(200);
         }
+        et(CZ_ZAS);
         events();
         sel.erase(std::remove_if(sel.begin(), sel.end(), [](int r) {return !W.gu(r) && !W.gb(r);}), sel.end());
         statProbka(0);
@@ -717,11 +840,16 @@ static void frameStep() {
         }
     }
     if (mode) {
+        et(CZ_ZDARZ);
         fogKrok(std::min(dt, .1f));
+        et(CZ_MGLA);
         sel.erase(std::remove_if(sel.begin(), sel.end(), [](int r) {auto*u = W.gu(r); return u && !widU(*u);}),
             sel.end());
+        lodKrok(dt);
         syncScene(stopP ? 0 : dt);
+        et(CZ_SCENA);
         syncFx(stopP ? 0 : dt);
+        et(CZ_FX);
     }
     for (size_t i = 0; i<msgs.size();)
         if ((msgs[i].t -= dt) <= 0) msgs.erase(msgs.begin()+i);
@@ -744,6 +872,11 @@ static void frameStep() {
         ll = 10;
         lg("najdluzsza klatka %.0f ms, efekty %zu, pociski %zu", mxd*1000, pfxs.size(), pjs.size());
         mxd = 0;
+        czK = std::max(1, czK);
+        lg("klatka ms: zasady %.1f zdarzenia %.1f mgla %.1f scena %.1f efekty %.1f silnik %.1f", czE[0]/czK, czE[1]/czK, czE[2]/czK,
+            czE[3]/czK, czE[4]/czK, czE[5]/czK);
+        memset(czE, 0, sizeof czE);
+        czK = 0;
         int u = 0;
         for (auto&x : W.U) u += x.on;
         lg("t=%.0f fps=%.0f jednostki=%d tryb=%d mysz=%d,%d ruda=%d drewno=%d", W.time, fps, u, mode, mx, my,
@@ -756,7 +889,10 @@ static void frameStep() {
 
 static void TC hkWorld(void*w, void*cam) {
     if (w && G(void*, 0x8DBBB0)) frameStep();
+    double t = teraz();
     T_<>(0x5F3EC0, w, cam);
+    czE[CZ_SILNIK] += teraz()-t;
+    czK++;
 }
 
 static void shotCheck() {

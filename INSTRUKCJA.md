@@ -31,6 +31,10 @@ Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią 
 | Prawy przytrzymany | Przeciągnij linię: wojsko ustawi się wzdłuż niej w szyku (z Ctrl: marsz z atakiem) |
 | `F` + lewy przycisk | Marsz z atakiem |
 | `G` | Stój |
+| Shift + rozkaz | Dodaje rozkaz do kolejki: oddział wykona je po kolei |
+| `K` | Patrol między wskazanymi miejscami (Shift dodaje kolejne) |
+| `I` | Dodawanie do kolejki bez trzymania Shift |
+| `L` / `O` | Trzymaj pozycję / walcz swobodnie |
 | `Q` / `E` / `J` | Cała armia / wszyscy bohaterowie / następny oddział |
 | `Tab` | Zadania główne i dodatkowe |
 | `Ctrl`+`1`-`9`, potem `1`-`9` | Zapisanie i wybór grupy |
@@ -77,6 +81,8 @@ Każdy krok możesz pominąć.
 - W grze sieciowej zapis powstaje u wszystkich. Aby wrócić do meczu, zakładający klika w lobby "Wczytaj mecz z
   zapisu", a pozostali dołączają jak zwykle. Za nieobecnych gra komputer.
 - Zapisy z innej wersji moda się nie wczytają.
+- Gdy zerwie Ci połączenie, masz w menu głównym przycisk "Wróć do przerwanego meczu". Mecz trwa dalej, komputer gra za
+  Ciebie, a po powrocie gra nadrabia brakujący czas. Działa do 3 godzin, dopóki zakładający nie wyjdzie z meczu.
 
 ## Powtórki
 
@@ -162,6 +168,11 @@ liczbą graczy, a grę kończy dopiero upadek wszystkich obozów.
 - Zakładaj grę i dołączaj tylko z osobami, którym ufasz: połączenie nie jest szyfrowane i nie ma hasła.
 - W meczu nie ma pauzy. Gdy ktoś wyjdzie, jego obóz przejmuje komputer. Gdy wyjdzie zakładający, każdy
   dokańcza mecz sam z komputerem.
+- Nick: Opcje, wiersz "Twój nick". Kliknij, wpisz do 16 znaków i naciśnij Enter. Inni gracze zobaczą go w poczekalni,
+  na czacie i w komunikatach meczu. W menu wybierz "Multiplayer". Jedna osoba klika "Załóż grę" i podaje znajomym
+  adres IP, który widzi na dole ekranu. Pozostali wpisują go w polu "Dołącz do gry". Zakładający wybiera mapę, tryb i
+  drużyny i klika "Rozpocznij". Gra od 2 do 8 osób, a wolne miejsca zajmuje komputer. Działa też wspólna Obrona: fale
+  rosną z liczbą graczy, a grę kończy dopiero upadek wszystkich obozów.
 
 ## Kto jest dobry na kogo
 
@@ -188,11 +199,23 @@ Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silni
   trudniej blokować.
 - Demon rani wszystkich na dużym obszarze i podpala ich na 4 sekundy.
 - Oddziały w zwarciu napierają na siebie, a silniejszy spycha słabszy do tyłu.
-- Śniący na przemian przejmuje wojsko i ciska głową burzę ognia. Moc Deszcz ognia obejmuje trzy razy większy obszar.
+- Śniący na przemian przejmuje wojsko i ciska głową burzę ognia.
 - Wojownika otoczonego przez trzech wrogów nie da się zepchnąć.
 - Wybuchy z Gothica pokazują zasięg ataku obszarowego.
 - Każdy strzelec w oddziale celuje w innego wroga; dzielą się celem, gdy wrogów jest za mało. Kółko pod
   jednostką ma kolor jej gracza.
+
+## Walka wręcz
+
+Wojownicy walczą jak w Gothicu: tną seriami, krążą wokół wroga, cofają się krokiem i odskakują. Oddział w bitwie się
+rozsypuje. Gdy w pobliżu nie ma już wrogów, po paru sekundach sam wraca do szyku. Są trzy stopnie wyszkolenia, z
+postawą i ciosami z oryginalnej gry:
+
+- Nowicjusz: serie po dwa ciosy, rzadko odskakuje. Tak zaczyna lekka piechota.
+- Wyszkolony: serie po dwa lub trzy ciosy. Tak zaczyna ciężka piechota, elita z koszar i bohaterowie.
+- Mistrz: serie po trzy lub cztery ciosy, najczęściej odskakuje przed ciosem wroga.
+
+Oddział wchodzi na wyższy stopień po drugim awansie, a bohater po trzecim.
 
 ## Mieszkańcy i strażnicy
 
@@ -223,7 +246,7 @@ Postaw Kopiec rudy i ulepsz go (800 rudy, 500 drewna). Wtedy przyjdzie najpotę�
 |---|---|
 | **Gomez** | zabójca bohaterów. Jego ulepszenie "Cios magnatów": magnaci ranią wszystkich wokół celu. |
 | **Saturas i Lee** | przychodzą razem, za jedną cenę |
-| **Y'Berion** | wzywa 4 elitarnych strażników, którzy zostają na stałe (najwyżej 12) |
+| **Y'Berion** | potężny mag, który rani wszystkich wokół celu. Straż wezwiesz też bez niego. |
 | **Śniący** | przejmuje na stałe wrogie wojsko, ale nie bohaterów. Uderza rzadko. |
 
 Bezimienny jest zabójcą bohaterów i ma dwa ulepszenia: Pancerz runiczny (połowa obrażeń)
@@ -259,9 +282,23 @@ Przy wodzie żyją topielce, węże błotne i krwiopijcy.
 | Frakcja | Poziomy | Co daje |
 |---|---|---|
 | Stary Obóz | 3 | Za każdy: 200 rudy i 130 drewna na minutę, szkolenie szybsze o 6% |
-| Nowy Obóz | 3 | Za każdy: całe wojsko zadaje o 12% więcej obrażeń |
+| Nowy Obóz | 3 | Za każdy: całe wojsko zadaje o 15% więcej obrażeń |
 | Obóz na Bagnie | 3 | Za każdy: bariera warta 10% zdrowia. Odnawia się po 6 sekundach bez ciosów |
 | Orkowie | 1 | Dziewięciu kopaczy w twierdzy zamiast trzech |
+
+## Kuźnia
+
+Budynek za 220 rudy i 200 drewna. Wymaga koszar, orkowie mogą ją postawić od razu. Zaznacz ją albo otwórz zakładkę
+wojska, żeby kupić ulepszenia. Działają na całe wojsko, także na oddziały, które już masz.
+
+| Ulepszenie | Działanie |
+|---|---|
+| Broń (3 stopnie) | +10%, +20% i +30% obrażeń |
+| Pancerze (3 stopnie) | 8%, 16% i 24% mniejsze rany |
+| Stary Obóz | Haracz dla Gomeza: połowa wartości każdego pokonanego wroga wraca do Ciebie w rudzie |
+| Nowy Obóz | Runiczna broń: piechota, najemnicy i ich dowódcy zadają +35% obrażeń |
+| Obóz na Bagnie | Sprzedaż bagiennego ziela: co 30 sekund +60 rudy i +40 drewna |
+| Orkowie | Furia: każdy cios ma 8% szansy na podwójne obrażenia |
 
 ## Moce
 
@@ -269,11 +306,11 @@ Są darmowe, ale się odnawiają. Gdy stracisz wieżę magów, znów są zabloko
 
 | Kto | Moce |
 |---|---|
-| Wszyscy | Deszcz ognia, Przyzwanie demona, Armia nieumarłych |
-| Stary Obóz | Straż zamkowa, Dostawa zza Bariery |
-| Nowy Obóz | Lodowa fala, Uzdrowienie |
-| Obóz na Bagnie | Sen, Kontrola umysłu, Wielkie Przyzwanie |
-| Orkowie | Szał bojowy, Trzęsienie ziemi |
+| Wszyscy | Przyzwanie demona (60 s): bardzo silny, rani i podpala wszystkich wrogów wokół |
+| Stary Obóz | Straż zamkowa, Dostawa zza Bariery, Ostrzał z zamku (głazy kruszą budynki i wojsko), Łaska Innosa (Twoje wojsko przez 15 s otrzymuje połowę obrażeń) |
+| Nowy Obóz | Lodowa fala, Uzdrowienie, Burza piorunów (sama trafia we wrogów), Lodowe golemy (trzy na 60 s, spowalniają wrogów) |
+| Obóz na Bagnie | Sen, Kontrola umysłu (na stałe przejmuje oddział wroga), Wielkie Przyzwanie (całe wojsko: +35% siły i mniejsze rany przez 25 s), Straż Y'Beriona (4 strażników na stałe, najwyżej 12), Pirokineza (wrogowie płoną), Pięść burzy (rani i odrzuca) |
+| Orkowie | Szał bojowy, Trzęsienie ziemi, Zew przodków (6 nieumarłych orków na 60 s), Groza Śniącego (wrogowie uciekają i zwalniają) |
 
 ## Superbroń: Kopiec rudy
 
@@ -334,6 +371,19 @@ Mapa pojawi się w menu „Potyczka”. W grze mieści się najwyżej 6 własnyc
 Na mapach są krainy: orkowa, bagienna, leśna, cmentarna i obozowa. Każda ma własną ziemię, drzewa i ozdoby. W krainach
 orkowych i obozowych stoją opuszczone osady z palisadą. Palisada zatrzymuje wojsko, a do środka wchodzi się dwiema
 bramami, z których jedna patrzy na drogę.
+
+Osad pilnuje załoga. Po jej pokonaniu masz 45 sekund na wybór: 500 rudy i 250 drewna albo wyszkolony oddział straży.
+Osada, w której trzymasz flagę, przysyła co 15 sekund 15 rudy i 10 drewna.
+
+## Panel zaznaczenia
+
+Na dole po prawej widać zaznaczony oddział lub budynek: portret, zdrowie, ulepszenia i rozkazy. Przy kilku rodzajach
+wojska kliknij kafelek, aby wybrać tylko ten rodzaj. Każda frakcja ma własne ikony rozkazów.
+
+## Charaktery komputera
+
+Napastnik atakuje wcześnie mniejszymi siłami, budowniczy zbiera większą armię, a łowca chętniej zajmuje osady i poluje
+na mapie. Charaktery przeciwników gra podaje na początku meczu.
 
 ## Opcje i własna muzyka
 

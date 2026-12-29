@@ -32,6 +32,7 @@ zobacz [Instalacja](README.pl.md#instalacja).
    python teren.py
    python zbiorka.py
    python modele38.py
+   python kuznia.py
    python baner.py
    python sniacy.py
    python gniazda.py

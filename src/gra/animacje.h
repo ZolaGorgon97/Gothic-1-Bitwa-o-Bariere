@@ -108,8 +108,40 @@ static float wypad(float zostalo) {
     return D[k]+(D[k+1]-D[k])*(f-k);
 }
 
+// Wyszkolenie w broni jak w Gothicu: ludzie dostaja nakladki 1HST1/2 i 2HST1/2 (inna postawa, szybsze i dluzsze serie).
+static void szkolenie(UV&v, int s, bool ork) {
+    if (s == v.st) return;
+    if (!ork && (v.pre == 3 || v.pre == 4))
+        for (int k = v.st+1; k <= s; k++) {
+            char b[32];
+            sprintf(b, "HUMANS_%dHST%d.MDS", v.pre-2, k);
+            nakladka(v.npc, b);
+        }
+    v.st = s;
+}
+
+// Cios numer c w serii. Wyszkoleni i orkowie graja jedna plynna serie: kolejny cios wchodzi od klatki DEF_HIT_END,
+// dokladnie tak, jak silnik Gothica przechodzi do nastepnego ciosu po nacisnieciu klawisza w pore.
+static void cios(UV&v, int c, bool ork) {
+    static const float LUD[2][2][4] = {{{0, 33, 68, 103}, {0, 30, 62, 94}}, {{0, 38, 78, -1}, {0, 38, 78, 123}}};
+    static const float ORK[4] = {0, 38, -1, -2};
+    c = std::max(0, std::min(3, c));
+    const char*p = PRE[v.pre];
+    float f = ork ? ORK[c] : v.st ? LUD[v.pre-3][v.st-1][c] : -float(c);
+    char b[32];
+    if (f<0) sprintf(b, "T_%sATTACK%c", p, int(f)&1 ? 'L' : 'R');
+    else sprintf(b, "S_%sATTACK", p);
+    void*a = f>0 ? gra(v.npc, b) : 0;
+    if (!a) ani(v.npc, b), a = gra(v.npc, b);
+    if (a && f>0) F(a, 0xC, float) = f;
+    if (TST) {
+        static int li[3][4] = {};
+        if (++li[v.st][c]%40 == 1) lg("cios st%d nr%d %s klatka %.0f gra=%d", v.st, c, b, f, a != 0);
+    }
+}
+
 static void animate(UV&v, int want, int type, bool force) {
-    // 0 stoi 1 biegnie 2 atak 3 praca
+    // 0 stoi 1 biegnie 2 atak 3 praca 4 idzie 5 paruje 6-7 krazy 8 krok w tyl 9 odskok
     if (v.an == want && !force) return;
     char b[64];
     const char*p = PRE[v.pre];
@@ -119,6 +151,8 @@ static void animate(UV&v, int want, int type, bool force) {
         if (v.pre>1 && v.pre<5) sprintf(b, "S_%sWALKL", p);
         else strcpy(b, "S_FISTWALKL");
     } else if (want == 5) sprintf(b, "T_%sPARADE_O", p);
+    else if (want == 8) sprintf(b, "S_%sWALKBL", p);
+    else if (want == 9) sprintf(b, "T_%sJUMPB", p);
     else if (want>5) sprintf(b, "T_%sRUNSTRAFE%c", p, want == 6 ? 'L' : 'R');
     else if (want == 2) {
         if (v.pre == 5 || v.pre == 6 || v.pre == 8) sprintf(b, "S_%sSHOOT", p);
@@ -135,10 +169,9 @@ static void animate(UV&v, int want, int type, bool force) {
         ani(v.npc, b);
     }
     if (want>4) {
-        static int li[2][2] = {};
+        static int li[5][2] = {};
         bool j = isAni(v.npc, b);
-        if (TST && ++li[want>5][j]%25 == 1)
-            lg("ruch %s %s: gra %d, brak %d", want == 5 ? "blok" : "krazenie", b, li[want>5][1], li[want>5][0]);
+        if (TST && ++li[want-5][j]%25 == 1) lg("ruch %s: gra %d, brak %d", b, li[want-5][1], li[want-5][0]);
         if (!j) anSt(b, v.pre), ani(v.npc, b);
     }
 }

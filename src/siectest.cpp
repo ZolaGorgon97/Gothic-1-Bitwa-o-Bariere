@@ -50,6 +50,8 @@ int main(int c, char**v) {
         port = getenv("PORT") ? atoi(getenv("PORT")) : 27700+z, odejdz = c>7 ? atoi(v[7]) : 0;
     srand(z*31+(ro == 'h' ? 0 : GetCurrentProcessId()));
     setvbuf(stdout, 0, _IONBF, 0);
+    if (getenv("NIK")) S.nik = net::nikO(getenv("NIK"));
+    static struct Kon{char r; ~Kon() {printf("%c nicki: [%s] [%s] [%s]\n", r, S.nikG[0].c_str(), S.nikG[1].c_str(), S.nikG[2].c_str());}}kon{ro};
     if (ro == 'x') {
         Sesja::wsa();
         for (int k = 0; k<6; k++) {
@@ -138,7 +140,7 @@ int main(int c, char**v) {
                 }
             st = 1;
         }
-        if (st && !W.over && W.pl[S.slot].alive && !getenv("WYGR") && rand()%(getenv("PORT") ? 60 : 6) == 0) {
+        if (st && S.rola != NIC && !S.dogania && !W.over && W.pl[S.slot].alive && !getenv("WYGR") && rand()%(getenv("PORT") ? 60 : 6) == 0) {
             Roz r;
             int o = S.slot;
             std::vector<int>u, b;
@@ -224,6 +226,34 @@ int main(int c, char**v) {
             return 0;
         }
         if (getenv("PSUJ") && ro == (char)106 && st && W.time>40 && W.time<41) W.pl[0].ore++;
+        // WROC=1 powrot z wlasnym zapisem, 2 bez zapisu, 3 zla przepustka
+        static int wr = 0;
+        static DWORD wrT = 0;
+        static Plik wrF;
+        if (getenv("WROC") && ro == 'j' && atoi(getenv("WROCS") ? getenv("WROCS") : "1") == S.slot) {
+            int w = atoi(getenv("WROC"));
+            if (!wr && st && W.time>60) {
+                wr = 1;
+                wrT = GetTickCount();
+                if (w != 2) plikO(plikZ(S.prz, &W, ""), wrF);
+                printf("j zrywa w %.1f, krok %u\n", W.time, S.prz.krok);
+                S.koniec();
+            }
+            if (wr == 1 && GetTickCount()-wrT>2500) {
+                wr = 2;
+                if (w == 3) S.moja.z2 ^= 1;
+                Przepustka p = S.moja;
+                printf("j wraca: %d\n", S.wroc(p, w == 2 ? 0 : &wrF));
+            }
+        }
+        if (S.dogania) {
+            DWORD a = GetTickCount();
+            u32 k = S.prz.krok;
+            while (!S.nadrabiaj(W, 20)) S.krok(W, 0, 1);
+            printf("j nadrobil %u krokow w %u ms, czas %.1f\n", S.prz.krok-k, (unsigned)(GetTickCount()-a), W.time);
+        }
+        for (int i : S.wrocili) printf("%c: wrocil gracz %d, czas %.1f\n", ro, i, W.time);
+        S.wrocili.clear();
         {
             static DWORD kl = GetTickCount();
             DWORD n = GetTickCount();

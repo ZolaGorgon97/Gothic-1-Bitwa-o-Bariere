@@ -6,7 +6,7 @@ An unofficial fan mod that turns Gothic 1 into a real-time strategy game. You ga
 lead squads with their leaders and heroes, and finally tear down the enemy fortresses. You play alone
 or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
-**Current version: 4.7** · [what is new](../../releases/tag/v4.7)
+**Current version: 5.0 "Steel and Blood"** · [what is new](../../releases/tag/v5.0)
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
@@ -29,7 +29,7 @@ Older videos: [version 4.2](https://youtu.be/SwIQYGADgIs) (72 seconds) · [versi
 message and does not run, and the game itself stays unchanged. Other releases and language versions have not been
 tested yet.
 
-1. Download **[Bitwa-o-Bariere-4.7-instalator.exe](../../releases/download/v4.7/Bitwa-o-Bariere-4.7-instalator.exe)** (36 MB).
+1. Download **[Bitwa-o-Bariere-5.0-instalator.exe](../../releases/download/v5.0/Bitwa-o-Bariere-5.0-instalator.exe)** (36 MB).
 2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
 3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
 4. Click **Install** and wait. Setup builds the mod from your own game, which takes from one to a few minutes.
@@ -37,7 +37,7 @@ tested yet.
 
 **Updating:** the mod (since version 4.1) puts a **Bitwa o Bariere - aktualizacja** shortcut on your desktop. It checks GitHub for a newer version
 and installs it when you agree. If you have version 4.0 or older, download the updater:
-**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v4.7/Aktualizuj-Bitwa-o-Bariere.exe)**.
+**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v5.0/Aktualizuj-Bitwa-o-Bariere.exe)**.
 
 To remove the mod, run the installer again and click **Remove mod**. Regular Gothic and its saves stay unchanged.
 The installer and the game use the language of your Windows. More details: [installation guide](INSTALL.en.md).
@@ -66,10 +66,13 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 - **Roguelike campaign:** an expedition across the Colony, from the exchange place to the Orc City, with a choice of roads,
   bonuses before each battle and permanent upgrades bought with ore, alone or for two ([how it works](MANUAL.md#campaign))
 - **Saves, replays and a tutorial:** also saves of multiplayer matches, and replays at up to 8x speed
+- **Melee combat in the style of Gothic:** warriors circle, step back, jump away and strike in combos, and their skill grows with promotions
+- **Smithy:** better weapons and armour for the whole army, plus one upgrade unique to each faction
+- **Faction powers:** each camp has its own, such as Castle Bombardment, Thunderstorm, Pyrokinesis or Call of the Ancestors
 - **Experience:** heroes reach level 10 and gain two abilities each, squads reach level 5
 - **Two kinds of workers:** diggers mine ore, foresters plant and cut trees
 - **Base building:** houses, mines, barracks, mage towers, forester's huts and watchtowers, also around your allies' bases and in place of trees
-- **Multiplayer:** 2 to 8 people over an IP address, with the computer in the empty slots ([how to play together](MANUAL.md#playing-with-friends-multiplayer))
+- **Multiplayer:** 2 to 8 people over an IP address, with your own nickname, a way back after a lost connection, and the computer in the empty slots ([how to play together](MANUAL.md#playing-with-friends-multiplayer))
 - **Three game modes:** destroy the enemy, hold Xardas' Tower for 8 minutes, or survive 16 waves of creatures, alone or together
 - **Objectives on the map (Tab):** an ore convoy, the great troll, the crawler queen and the great shadowbeast
 - **Your own keyboard shortcuts** in Options
@@ -81,7 +84,7 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 - **Faction leaders and war machines:** Gomez, Saturas and Lee, Y'Berion, the Sleeper, catapults and trolls
 - **Powers:** Rain of Fire, Summon Demon, Army of the Dead and powers unique to each faction
 - **Superweapon:** every 4 minutes the Ore Mound gives you a huge magic ore blast. The computer uses it too
-- **Lands on the maps:** orc, swamp, forest, graveyard and camp lands, with abandoned settlements behind palisades
+- **Lands on the maps:** orc, swamp, forest, graveyard and camp lands, with settlements behind palisades: beat the garrison and choose a reward
 - **Outposts:** capture flags, build around them and turn them into more fortresses
 - **A living world:** fog of war, rivers with bridges, wild creatures whose lairs you can destroy for ore, and harpies in the sky
 - **Map editor:** draw your own map and play on it ([how it works](MANUAL.md#map-editor)). The installer includes it, and in a network game your map is sent to the other players

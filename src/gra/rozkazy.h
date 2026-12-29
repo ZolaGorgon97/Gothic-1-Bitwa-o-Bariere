@@ -5,48 +5,20 @@
 static void slot(int i, float x0, float y0, int ic, const char*name, int ore, int wood, float prog, int qn, bool ok,
     bool ready, const char*desc, bool&l, bool&r) {
     name = TL(name);
-    float s = 107*K, h = 104*K, x = x0+(i%2)*(s+6*K), y = y0+(i/2)*(h+5*K);
+    float s = 70.6f*K, h = 72*K, x = x0+(i%3)*(s+4*K), y = y0+(i/3)*(h+3*K);
     l = click(x, y, s, h);
     r = rclick(x, y, s, h);
     bool o = over(x, y, s, h), poor = W.pl[me].ore<ore || W.pl[me].wood<wood;
     rect(x+3*K, y+3*K, s-6*K, h-6*K, 0xC0060504);
     tile(ready ? tSlotE : o && ok ? tSlotH : tSlot, x, y, s, h, 0, 0, 1, 1, 0xFFFFFFFF);
-    float z = 64*K;  // obrazek nie dotyka zdobien ramki
-    icon(ic, x+(s-z)/2-3*K, y+11*K, z, !ok ? 0xFF585450 : poor && prog<0 ? 0xFFA09080 : o ? 0xFFFFFFFF : 0xFFECE8E0);
+    float z = 52*K;  // obrazek nie dotyka zdobien ramki
+    icon(ic, x+(s-z)/2, y+(h-z)/2, z, !ok ? 0xFF585450 : poor && prog<0 ? 0xFFA09080 : o ? 0xFFFFFFFF : 0xFFECE8E0);
     if (prog >= 0 && !ready) {
         rect(x+4*K, y+4*K, s-8*K, (h-8*K)*(1-prog), 0xA0000000);
-        textf(x+s/2, y+28*K, 28*K, 0xFFFFFFFF, 1, "%d%%", int(prog*100));
+        textf(x+s/2, y+24*K, 22*K, 0xFFFFFFFF, 1, "%d%%", int(prog*100));
     }
-    if (ready) text(x+s/2, y+32*K, "GOTOWE", 22*K, 0xFF90FF90, 1);
-    if (qn>0) textf(x+9*K, y+5*K, 23*K, 0xFFFFE070, 0, "%d", qn);
-    {
-        std::string a = name, b;
-        float t = 17*K, m = s-14*K;
-        if (tw(name, t)>m) {
-            size_t q = std::string::npos, k = 0;
-            float bd = 1e9f;
-            while ((k = a.find(' ', k)) != std::string::npos) {
-                float d = fabsf(tw(a.substr(0, k).c_str(), t)-tw(a.substr(k+1).c_str(), t));
-                if (d<bd) bd = d, q = k;
-                k++;
-            }
-            if (q != std::string::npos) {
-                b = a.substr(q+1);
-                a = a.substr(0, q);
-                t = 15.5f*K;
-            }
-            while (std::max(tw(a.c_str(), t), tw(b.c_str(), t))>m) t *= .96f;
-        }
-        unsigned c = ok ? 0xFFF0DCB0 : 0xFF8A8278;
-        float H = b.empty() ? 22*K : 35*K;
-        for (int i = 0; i<4; i++) rect(x+5*K, y+h-6*K-H-(3-i)*3*K, s-10*K, 3*K, (unsigned)(0x28*(i+1))<<24|0x060403);
-        rect(x+5*K, y+h-6*K-H+3*K, s-10*K, H-3*K, 0xC0060403);
-        if (b.empty()) text(x+s/2, y+h-25*K+(17*K-t)*.5f, a.c_str(), t, c, 1);
-        else {
-            text(x+s/2, y+h-39*K, a.c_str(), t, c, 1);
-            text(x+s/2, y+h-23*K, b.c_str(), t, c, 1);
-        }
-    }
+    if (ready) text(x+s/2, y+27*K, "GOTOWE", 15*K, 0xFF90FF90, 1);
+    if (qn>0) textf(x+9*K, y+6*K, 20*K, 0xFFFFE070, 0, "%d", qn);
     if (o) {
         tip1 = name;
         tip2 = desc ? desc : "";
@@ -134,46 +106,309 @@ static void zdolSel(int nr, V p) {
             : "Ta zdolność jeszcze się odnawia", 0xFFFF8070);
 }
 
-static void poziomPanel(float x, float y, float w, const Unit&u) {
-    int m = pozM(u.type);
-    if (!(kosR(u.type)+kosD(u.type)) || u.zycie>0) return;
-    znakiPoz(x, y+1*K, 18*K, u.poz+1);
-    float X = x+84*K, L = w-84*K;
-    int a = u.poz ? progX(u.type, u.poz-1) : 0, b = u.poz<m ? progX(u.type, u.poz) : 0;
-    rect(X, y+6*K, L, 9*K, 0xFF14100C);
-    rect(X, y+6*K, b ? L*std::max(0.f, std::min(1.f, (u.xp-a)/(float)std::max(1, b-a))) : L, 9*K, 0xFFD8A040);
-    frame(X, y+6*K, L, 9*K, 0xFF5C4B36);
-    if (over(x, y, w, 20*K)) {
-        char t[80];
-        if (b) sprintf(t, TL("Doświadczenie: %d z %d"), u.xp, b);
-        else strcpy(t, TL("Najwyższy poziom"));
-        tip1 = t;
-        sprintf(t, TL("Poziom %d"), u.poz+1);
-        tip1 = std::string(t)+". "+tip1;
-        sprintf(t, TL("+%d%% obrażeń i zdrowia"), int(pozB(u.type)*100*u.poz+.5f));
-        tip2 = t;
-        tipO = -1;
-    }
-    if (u.type<HERO0) return;
-    for (int nr = 0; nr<2; nr++) {
-        const ZDef&z = (nr ? ZD2 : ZD)[u.type-HERO0];
-        float s = 58*K, bx = x+nr*w/2, by = y+24*K, t = nr ? u.zd2T : u.zdT;
-        bool ma = u.poz >= (nr ? POZ2 : 1), o = over(bx, by, w/2-4*K, s), moj = u.own == me && !powt;
-        rect(bx+3*K, by+3*K, s-6*K, s-6*K, zdS == nr && moj ? 0xFF502410 : 0xA0000000);
-        tile(o && moj ? tSlotH : tSlot, bx, by, s, s, 0, 0, 1, 1, 0xFFFFFFFF);
-        icon(z.ik, bx+8*K, by+9*K, s-18*K, ma && t <= 0 ? 0xFFFFFFFF : 0xFF706C64);
-        if (ma && t>0) {
-            rect(bx+4*K, by+4*K, s-8*K, (s-8*K)*std::min(1.f, t/z.cd), 0xA0000000);
-            textf(bx+s/2, by+17*K, 21*K, 0xFFFFFFFF, 1, "%d", (int)ceilf(t/TV[tempoSel]));
+static int kolM = 0;  // przycisk kolejki: dziala jak trzymany Shift
+static void wydaj(int i);
+// male pole panelu: ramka, obrazek, postep, podpis klawisza; zwraca 1 po kliknieciu
+static bool pole(float x, float y, float w, float h, int ic, bool ok, bool on = 0, float pr = -1, const char*kl = 0) {
+    bool o = ic >= 0 && over(x, y, w, h);
+    float d = std::min(w, h)*(ic >= 213 && ic<241 ? .07f : .13f), z = std::min(w, h)-2*d;
+    rect(x+2*K, y+2*K, w-4*K, h-4*K, on ? 0xF0502410 : ic<0 ? 0x90000000 : 0xC0060504);
+    tile(on ? tSlotE : o && ok ? tSlotH : tSlot, x, y, w, h, 0, 0, 1, 1, ic<0 ? 0xFF807A70 : 0xFFFFFFFF);
+    if (ic<0) return 0;
+    icon(ic, x+(w-z)/2, y+(h-z)/2, z, !ok ? 0xFF6A6660 : o ? 0xFFFFFFFF : 0xFFECE8E0);
+    if (pr >= 0 && pr<1) rect(x+3*K, y+3*K, w-6*K, (h-6*K)*(1-pr), 0xA0000000);
+    if (kl && *kl) text(x+5*K, y+3*K, kl, 13*K, ok ? 0xFFFFE070 : 0xFF908878);
+    return click(x, y, w, h);
+}
+
+static int rozkazIk(int k) {return 213+uiF*7+k;}  // walka, stop, patrol, kolejka, pozycja, swobodnie, mlot
+static void rozkazTrz(int a) {
+    net::Roz q;
+    q.typ = net::R_STOP;
+    q.a = a;
+    q.u = sel;
+    zlec(q);
+}
+
+static void tipU(const std::string&n, const std::string&d, int o = -1, int w = 0) {
+    tip1 = n;
+    tip2 = d;
+    tipO = o;
+    tipW = w;
+}
+
+// dol panelu: zaznaczony oddzial albo budynek, jego zdolnosci, ulepszenia i pasek rozkazow
+static const float DOLH = 340;
+static void dolPanel(float X, float M, int wy) {
+    Player&p = W.pl[me];
+    float Y = VH-16*K-DOLH*K;
+    int hp = 0, mhp = 0, cnt = 0, one = -1, mine = 0, odd = 0, moje = 0, aa = 0, ao = 0, pu = -1, trz = 0, zol = 0;
+    float barS = 0, barM = 0;
+    const char*nm = FN[p.fac];
+    struct Gru{int ic, n, ile;};
+    std::vector<Gru>g;
+    std::vector<int>so, ics;
+    auto add = [&](int ic, bool nowy) {
+        for (auto&e : g)
+            if (e.ic == ic) {
+                e.n += nowy;
+                e.ile++;
+                return;
+            }
+        g.push_back({ic, 1, 1});
+    };
+    Unit*hu = 0;
+    for (int s : sel) {
+        int ic = -1;
+        if (auto*u = W.gu(s)) {
+            hp += u->hp;
+            mhp += u->maxhp;
+            barS += u->bar;
+            barM += W.maxBar(*u);
+            cnt++;
+            nm = u->zad == 5 ? "Wielki cieniostwór" : u->zad == 4 ? "Królowa pełzaczy" : u->zad == 3 ? "Wielki troll"
+                : uname(ufac(*u), u->type);
+            one = ic = u->zad == 4 ? uic(0, PELW) : uic(ufac(*u), u->type);
+            bool no = !u->od || std::find(so.begin(), so.end(), u->od) == so.end();
+            if (no && u->od) so.push_back(u->od);
+            odd += no;
+            add(ic, no);
+            aa += u->aA;
+            ao += u->aO;
+            if (u->own == me) moje++, zol += u->type != WORK, trz += u->trz;
+            if (u->type != WORK && u->own<W.np && (pu<0 || u->poz>W.U[pu].poz)) pu = s&0xFFF;
+            if (u->type >= HERO0) hu = u;
+        } else if (auto*b = W.gb(s)) {
+            hp += b->hp;
+            mhp += b->maxhp;
+            cnt++;
+            nm = b->type == GNI ? GNN[W.L[b->var].typ-WILK] : b->type == FLA && b->var ? "Osada"
+                : BN[W.pl[b->own].fac][b->type];
+            one = ic = b->type == GNI ? uic(0, W.L[b->var].typ) : bic(b->own == NEU ? 4 : W.pl[b->own].fac, b->type, b->type == FLA ? 0 : b->var);
+            add(ic, 1);
+            if (W.crewed(*b)) mine = s;
         }
-        text(bx+s+5*K, by+6*K, nr ? "[Y]" : "[R]", 19*K, ma ? 0xFFFFE070 : 0xFF807868);
-        if (!ma) textf(bx+s+5*K, by+30*K, 14*K, 0xFFFF9070, 0, "poz. %d", nr ? POZ2+1 : 2);
-        if (o) tip1 = TL(z.n), tip2 = TL(z.d), tipO = -1;
-        if (o && moj && ma && click(bx, by, w/2-4*K, s) && mode == 1) {
-            if (z.zas>0 && t <= 0) zdS = nr;
-            else zdolSel(nr, u.p);
+        ics.push_back(ic);
+    }
+    bool wiele = g.size()>1;
+    Bld*db = sel.size() == 1 ? W.gb(sel[0]) : 0;
+    Bld*fb = db && flaga(db->type) ? db : 0;
+    if (odd>1 || !hu || cnt>1) hu = 0;
+    // nazwa
+    rect(X, Y, M, 25*K, 0xE0080605);
+    frame(X, Y, M, 25*K, 0xFF6A5A40, 1.2f*K);
+    char t[160];
+    if (wiele) sprintf(t, TL(odd ? "Oddziały: %d (%d)" : "Zaznaczono: %d"), odd ? odd : cnt, cnt);
+    else if (odd>1) snprintf(t, sizeof t, "%s ×%d", TL(nm), odd);
+    else snprintf(t, sizeof t, "%s", TL(nm));
+    text(X+M/2, Y+3*K, t, mies(t, 18*K, M-12*K), 0xFFFFE8B0, 1);
+    Y += 29*K;
+    float z = 53*K, PZ = 108*K;
+    if (wiele) {  // kilka rodzajow wojska: klikniecie zostawia tylko jeden
+        int wyb = -1;
+        for (int i = 0; i<8; i++) {
+            float a = X+(i%4)*(M-z)/3, b = Y+(i/4)*(z+2*K);
+            bool ma = i<(int)g.size();
+            if (pole(a, b, z, z, ma ? g[i].ic : -1, 1)) wyb = g[i].ic;
+            if (!ma) continue;
+            textf(a+z-6*K, b+z-20*K, 16*K, 0xFFFFE070, 2, "%d", g[i].n);
+            if (over(a, b, z, z)) tipU(TL("Kliknij, aby zostawić tylko ten rodzaj"), "");
+        }
+        if (wyb >= 0) {
+            std::vector<int>s;
+            for (size_t i = 0; i<sel.size(); i++)
+                if (ics[i] == wyb) s.push_back(sel[i]);
+            sel = s;
+            return;
+        }
+    } else {
+        // portret po prawej, po lewej cztery pola: zdolnosci bohatera albo kolejka budynku
+        float px = X+M-PZ;
+        rect(px+3*K, Y+3*K, PZ-6*K, PZ-6*K, 0xB0000000);
+        tile(tSlot, px, Y, PZ, PZ, 0, 0, 1, 1, 0xFFFFFFFF);
+        if (one >= 0) icon(one, px+13*K, Y+13*K, PZ-26*K);
+        else if (uiF<3 && tZnk[uiF]) tile(tZnk[uiF], px+14*K, Y+14*K, PZ-28*K, PZ-28*K, 0, 0, 1, 1, 0xF0FFFFFF);
+        else maska(px+PZ/2, Y+PZ*.32f, PZ*.74f, 0xE0FFFFFF);
+        if (pu >= 0 && W.U[pu].poz) znakiPoz(px+13*K, Y+PZ-32*K, 17*K, W.U[pu].poz+1);
+        if (mine) {
+            Bld&b = *W.gb(mine);
+            textf(px+PZ-14*K, Y+PZ-34*K, 18*K, 0xFFFFE070, 2, "%d/%d", W.crew(mine), W.cmax(b));
+        } else if (cnt>1) textf(px+PZ-14*K, Y+PZ-34*K, 18*K, 0xFFFFE070, 2, "%d", cnt);
+        struct Q{int ic; float pr; const char*n; int t;};
+        std::vector<Q>kq;
+        if (wy >= 0 && W.B[wy].on) {
+            Bld&h = W.B[wy];
+            if (h.bJob >= 0) kq.push_back({bic(p.fac, h.bJob), h.bReady ? 1 : h.bT/BD[h.bJob].time, BN[p.fac][h.bJob], -1});
+            for (auto&j : h.q)
+                kq.push_back({j.type == SATUR ? 199 : uic(p.fac, j.type), j.t/czasS(j.type), j.type == SATUR
+                    ? "Saturas i Lee" : uname(p.fac, j.type), j.type});
+        }
+        for (int i = 0; i<4; i++) {
+            float a = X+(i%2)*(z+2*K), b = Y+(i/2)*(z+2*K);
+            if (hu && i<2) {
+                const ZDef&zd = (i ? ZD2 : ZD)[hu->type-HERO0];
+                float ct = i ? hu->zd2T : hu->zdT;
+                bool ma = hu->poz >= (i ? POZ2 : 1), moj = hu->own == me && !powt;
+                bool k = pole(a, b, z, z, zd.ik, ma && ct <= 0, zdS == i && moj, ma && ct>0 ? 1-std::min(1.f, ct/zd.cd) : -1,
+                    moj ? skNaz(KLW[SK_ZD1+i]).c_str() : 0);
+                if (ma && ct>0) textf(a+z/2, b+16*K, 20*K, 0xFFFFFFFF, 1, "%d", (int)ceilf(ct/TV[tempoSel]));
+                if (!ma) textf(a+z/2, b+z-19*K, 13*K, 0xFFFF9070, 1, "poz. %d", i ? POZ2+1 : 2);
+                if (over(a, b, z, z)) tipU(TL(zd.n), TL(zd.d));
+                if (k && moj && ma && mode == 1) {
+                    if (zd.zas>0 && ct <= 0) zdS = i;
+                    else zdolSel(i, hu->p);
+                }
+            } else if (i<(int)kq.size()) {
+                Q&q = kq[i];
+                bool k = pole(a, b, z, z, q.ic, 1, q.t<0 && q.pr >= 1, q.pr);
+                if (i == 3 && kq.size()>4) textf(a+z-7*K, b+z-20*K, 16*K, 0xFFFFE070, 2, "+%d", (int)kq.size()-4);
+                if (over(a, b, z, z)) tipU(TL(q.n), TL(q.t<0 && q.pr >= 1 ? "Gotowy: kliknij i wskaż miejsce" : "Kliknij, aby anulować"));
+                if (k) {
+                    if (q.t >= 0) zlecA(net::R_ODSZKOL, q.t, wy);
+                    else if (q.pr >= 1) placing = 1, plB = W.B[wy].bJob;
+                    else zlecA(net::R_COFNIJH, wy);
+                }
+            } else pole(a, b, z, z, -1, 0);
+        }
+        if (over(px, Y, PZ, PZ) && one >= 0) {
+            char s[120] = "";
+            if (hu) sprintf(s, TL("Aura +%d%% at. +%d%% obr."), auraA(hu->type), auraO(hu->type));
+            else if (aa+ao) sprintf(s, TL("+%d%% ataku, +%d%% obr."), aa/cnt, ao/cnt);
+            tipU(TL(nm), s);
         }
     }
+    Y += PZ+4*K;
+    // zycie, a pod nim jedna linia opisu
+    if (cnt && !fb) {
+        bool br = barM>0;
+        pasek(X, Y, M, (br ? 11 : 17)*K, hp/(float)std::max(1, mhp), tBarH);
+        if (br) pasek(X, Y+10*K, M, 9*K, barS/barM, tBarN);
+        if (!br) textf(X+M/2, Y+1*K, 14*K, 0xFFFFF0E0, 1, "%d / %d", hp, mhp);
+    } else pasek(X, Y, M, 17*K, fb ? fb->own == NEU ? fb->zaj : 1 : 0, tBarM);
+    Y += 20*K;
+    std::string o1;
+    unsigned oc = 0xFFD8CCB0;
+    if (fb && fb->type == XAR) {
+        int st = W.straz();
+        if (fb->own == NEU && st) sprintf(t, TL("Straż: %d"), st), o1 = t;
+        else o1 = TL(fb->own == me ? "Należy do Ciebie" : fb->own == NEU ? "Niczyj" : "Trzyma ją wróg");
+        oc = fb->own == me ? 0xFFA0E0A0 : 0xFFFFB070;
+    } else if (fb) {
+        int os = -1;
+        for (auto&q : W.OS)
+            if (q.fl && W.gb(q.fl) == fb) os = q.stan ? 0 : W.osadaIle(q);
+        if (os>0) sprintf(t, TL("Garnizon: %d"), os), o1 = t;
+        else if (os == 0 && fb->own == me) sprintf(t, TL("+%d rudy i +%d drewna na minutę"), World::OSDR*4, World::OSDD*4), o1 = t;
+        else o1 = TL(fb->own == me ? "Strefa budowy" : fb->own == NEU ? "Przejmij wojskiem" : "Posterunek wroga");
+        oc = fb->own == me ? 0xFFA0E0A0 : 0xFFFFB070;
+    } else if (db && db->type == GNI) o1 = TL("Zniszcz je dla rudy");
+    else if (db && db->own == me && db->type == DOM) sprintf(t, TL("Limit populacji +%d"), db->lvl ? DOMP*3 : DOMP), o1 = t;
+    else if (db && db->own == me && db->type == HQ && db->lvl && p.fac<3) {
+        if (p.fac == 1) sprintf(t, TL("Obrażenia +%d%%"), int(UND*100+.5f)*db->lvl);
+        else if (p.fac == 2) sprintf(t, TL("Bariera +%d%%"), int(BARP*100+.5f)*db->lvl);
+        else sprintf(t, TL("Król/min: %d/%d"), KROLR*db->lvl, KROLD*db->lvl);
+        o1 = t;
+    } else if (cnt>1 && odd == 1)
+        for (int q : sel)
+            if (auto*uu = W.gu(q))
+                if (uu->dow && uu->kto) sprintf(t, TL("Dowódca: %s"), TL(imieU(*uu))), o1 = t;
+    if (o1.empty() && aa+ao && cnt) sprintf(t, TL("+%d%% ataku, +%d%% obr."), aa/cnt, ao/cnt), o1 = t;
+    if (!o1.empty()) text(X+M/2, Y, o1.c_str(), mies(o1.c_str(), 15*K, M), oc, 1);
+    Y += 19*K;
+    // ulepszenia: poziom oddzialu, ulepszenie budynku i badania, ktore go dotycza
+    float uw = (M-8*K)/3, uh = 60*K;
+    int n = 0;
+    auto miej = [&] {return X+(n++)*(uw+4*K);};
+    if (pu >= 0 && kosR(W.U[pu].type)+kosD(W.U[pu].type) && W.U[pu].zycie <= 0) {
+        const Unit&u = W.U[pu];
+        int m = pozM(u.type), a = u.poz ? progX(u.type, u.poz-1) : 0, b = u.poz<m ? progX(u.type, u.poz) : 0;
+        float x = miej(), f = b ? std::max(0.f, std::min(1.f, (u.xp-a)/(float)std::max(1, b-a))) : 1;
+        rect(x+2*K, Y+2*K, uw-4*K, uh-4*K, 0xC0060504);
+        tile(over(x, Y, uw, uh) ? tSlotH : tSlot, x, Y, uw, uh, 0, 0, 1, 1, 0xFFFFFFFF);
+        textf(x+uw/2, Y+9*K, 14*K, 0xFFFFE8B0, 1, "Poziom %d", u.poz+1);
+        float zw = znakiPoz(-1, 0, 15*K, u.poz+1), s = std::min(15*K, 15*K*(uw-16*K)/zw);
+        znakiPoz(x+(uw-zw*s/(15*K))/2, Y+25*K, s, u.poz+1);
+        rect(x+9*K, Y+44*K, uw-18*K, 7*K, 0xFF14100C);
+        rect(x+9*K, Y+44*K, (uw-18*K)*f, 7*K, 0xFFD8A040);
+        frame(x+9*K, Y+44*K, uw-18*K, 7*K, 0xFF5C4B36);
+        if (over(x, Y, uw, uh)) {
+            char s1[80], s2[80];
+            if (b) sprintf(s1, TL("Doświadczenie: %d z %d"), u.xp, b);
+            else strcpy(s1, TL("Najwyższy poziom"));
+            sprintf(s2, TL("+%d%% obrażeń i zdrowia"), int(pozB(u.type)*100*u.poz+.5f));
+            tipU(s1, s2);
+        }
+    }
+    if (db && db->own == me && W.mozeUl(*db)) {
+        bool hq = db->type == HQ, tr = db->ul >= 0, m = db->lvl >= W.ulMax(*db);
+        int cr = W.ulR(*db), cd = W.ulD(*db);
+        float x = miej();
+        bool k = pole(x, Y, uw, uh, rozkazIk(6), !m, m, tr ? std::min(1.f, db->ul/W.ulT(*db)) : -1, skNaz(KLW[SK_ULEPSZ]).c_str());
+        if (tr) textf(x+uw/2, Y+20*K, 19*K, 0xFFFFFFFF, 1, "%d%%", int(db->ul/W.ulT(*db)*100));
+        else if (W.ulMax(*db)>1) textf(x+uw-7*K, Y+uh-20*K, 15*K, 0xFFFFE070, 2, "%d/%d", db->lvl, W.ulMax(*db));
+        if (over(x, Y, uw, uh))
+            tipU(TL(m ? "Ulepszona" : fb ? "Zbuduj twierdzę" : "Ulepsz budynek"), TL(m && hq ? "" : fb ? "Kwatera w miejscu flagi"
+                : db->type == WIE ? (p.fac == 3 ? "Szaman razi grupy wrogów" : p.fac == 2 ? "Guru razi grupy wrogów"
+                : "Mag razi grupy wrogów") : db->type == SUP ? "Możesz wezwać przywódcę" : hq ? (p.fac == 1
+                ? "+15% obrażeń całego wojska" : p.fac == 0 ? "Stałe dostawy króla i szybsze szkolenie" : p.fac == 2
+                ? "Magiczna bariera całego wojska" : "+6 kopaczy") : "Limit populacji +30 zamiast +10"), m || tr ? -1 : cr, cd);
+        if (k && !tr && !m) zlecA(net::R_ULEPSZ, sel[0]&0xFFF);
+    }
+    auto bad = [&](int k) {
+        if (n>2 || !W.upFr(me, k)) return;
+        bool m = p.upM[k], tr = p.upT[k] >= 0 && !m;
+        float x = miej();
+        int st = k<UP_BRON || k >= UP_HARACZ ? 0 : W.upSt(me, k<UP_PANC ? UP_BRON : UP_PANC);
+        bool l = pole(x, Y, uw, uh, ulIk(k), W.upOk(me, k) || m || tr, m, tr ? p.upT[k]/UPS[k].time : -1);
+        if (tr) textf(x+uw/2, Y+20*K, 19*K, 0xFFFFFFFF, 1, "%d%%", int(p.upT[k]/UPS[k].time*100));
+        else if (k >= UP_BRON && k<UP_HARACZ) textf(x+uw-7*K, Y+uh-20*K, 15*K, 0xFFFFE070, 2, "%d/3", st);
+        if (over(x, Y, uw, uh))
+            tipU(TL(UPS[k].n), TL(!m && !tr && !W.upOk(me, k) ? ulWym(k) : UPS[k].d), m || tr ? -1 : UPS[k].ore, UPS[k].wood);
+        if (l && W.upOk(me, k)) zlecA(net::R_BADAJ, k);
+    };
+    {
+        bool ko = 0, bz = 0, go = 0, ku = 0;
+        for (int s : sel) {
+            if (auto*u = W.gu(s)) {
+                if (u->own == me) ko |= u->type == KATA, bz |= u->type == HERO0, go |= u->type == GOMEZ || u->type == LORD;
+            } else if (auto*b = W.gb(s))
+                if (b->own == me) ko |= b->type == KOS, bz |= b->type == HQ, go |= b->type == SUP, ku |= b->type == KUZ;
+        }
+        if (ko) bad(UP_AMUN);
+        if (bz) bad(UP_RUNY), bad(UP_URI);
+        if (go) bad(UP_MAGN);
+        if (ku) bad(W.upNast(me, UP_BRON)), bad(W.upNast(me, UP_PANC)), bad(UP_HARACZ+p.fac);
+    }
+    while (n<3) pole(miej(), Y, uw, uh, -1, 0);
+    Y += uh+5*K;
+    // pasek rozkazow
+    static const char*RN[6] = {"Idź i walcz", "Zatrzymaj oddział", "Patrol", "Kolejka rozkazów", "Trzymaj pozycję",
+        "Walcz swobodnie"}, *RO[6] = {"Wskaż miejsce: wojsko bije wszystko po drodze", "Przerywa marsz, atak, patrol i kolejkę",
+        "Wskaż miejsce: oddział chodzi tam i z powrotem", "Kolejne rozkazy dopisują się jeden po drugim",
+        "Bije tylko tych, których dosięga, i nie goni", "Rusza na wrogów, których zobaczy w pobliżu"};
+    static const int RK[6] = {SK_WALKA, SK_STOJ, SK_PATROL, SK_KOLEJKA, SK_POZYCJA, SK_SWOBODA};
+    float rw = (M-6*K)/3, rh = 45*K;
+    for (int i = 0; i<6; i++) {
+        float x = X+i%3*(rw+3*K), Y1 = Y+i/3*(rh+2*K);
+        bool ok = zol>0 && !powt && !cfgSpec, on = ok && (i == 0 ? amoveMode == 1 : i == 2 ? amoveMode == 2 : i == 3
+            ? kolM || (keyD[VK_SHIFT] && moje) : i == 4 ? trz*2>zol : i == 5 ? trz*2 <= zol : 0);
+        bool k = pole(x, Y1, rw, rh, rozkazIk(i), ok, on);
+        if (over(x, Y1, rw, rh))
+            tipU(std::string(TL(RN[i]))+" ["+(i == 3 ? "Shift, " : "")+skNaz(KLW[RK[i]])+"]", TL(RO[i]));
+        if (k && ok) wydaj(i);
+    }
+}
+
+// rozkaz z paska albo z klawisza
+static void wydaj(int i) {
+    int n = 0;
+    for (int r : sel)
+        if (auto*u = W.gu(r)) n += u->own == me && u->type != WORK;
+    if (!n || powt || cfgSpec) return;
+    if (i == 0) amoveMode = amoveMode == 1 ? 0 : 1;
+    else if (i == 2) amoveMode = amoveMode == 2 ? 0 : 2;
+    else if (i == 3) kolM = !kolM;
+    else rozkazTrz(i == 1 ? 0 : i == 4 ? 1 : 2), kolM = 0, amoveMode = 0;
 }
 
 static void panel() {
@@ -216,12 +451,10 @@ static void panel() {
         rect(X+2*K, y+2*K, bw-4*K, bw-4*K, tab == i ? 0xFF502410 : 0x90000000);
         tile(tab == i ? tSlotE : o ? tSlotH : tSlot, X, y, bw, bw, 0, 0, 1, 1, 0xFFFFFFFF);
         icon(TI[i], X+7*K, y+8*K, bw-16*K, tab == i || o ? 0xFFFFFFFF : 0xFF989088);
-        if (o) tip1 = std::string(TL(TN[i]))+" ["+"ZXCV"[i]+"]";
+        if (o) tip1 = std::string(TL(TN[i]))+" ["+skNaz(KLW[SK_Z1+i])+"]";
         if (click(X, y, bw, bw)) tab = i;
     }
-    y += bw+3*K;
-    naglowek(x+w/2, y, ms, TN[tab], 21*K);
-    y += 27*K;
+    y += bw+6*K;
     int wy = -1;
     if (sel.size() == 1)
         if (auto*q = W.gb(sel[0]))
@@ -265,20 +498,19 @@ static void panel() {
     auto ul = [&](int k) {
         if (!W.upFr(me, k)) return;
         bool m = p.upM[k];
-        slot(n++, x+pd, y, 201+k, UPS[k].n, UPS[k].ore, UPS[k].wood, p.upT[k] >= 0 && !m ? p.upT[k]/UPS[k].time : -1,
+        slot(n++, x+pd, y, ulIk(k), UPS[k].n, UPS[k].ore, UPS[k].wood, p.upT[k] >= 0 && !m ? p.upT[k]/UPS[k].time : -1,
             0, W.upOk(me, k) || m || p.upT[k] >= 0, m, !m && p.upT[k]<0 && !W.upOk(me, k)
-            ? (k == UP_AMUN ? "Wymaga koszar" : k == UP_MAGN ? "Wymaga Gomeza w służbie"
-            : "Wymaga Bezimiennego w służbie") : UPS[k].d, l, r);
+            ? ulWym(k) : UPS[k].d, l, r);
         if (l && W.upOk(me, k)) zlecA(net::R_BADAJ, k);
         if (r) zlecA(net::R_ODBADAJ, k);
     };
     auto bud = [&](int b) {
         int c = W.wBud(me, b), g = W.gotowa(me, b), wo = W.wolnaHQ(me, wy);
-        bool mo = b != SUP || c || W.mozeSup(me);
+        bool mo = c || (b == SUP ? W.mozeSup(me) : b != KUZ || W.mozeKuz(me));
         float pr = -1;
         for (auto&h : W.B)
             if (h.on && h.own == me && h.bJob == b) pr = std::max(pr, std::min(1.f, h.bT/BD[b].time));
-        std::string ds = b != SUP || mo ? std::string() : W.mocWieza(me)
+        std::string ds = mo ? std::string() : b == KUZ ? std::string(TL("Wymaga: "))+TL(BN[p.fac][KOS]) : W.mocWieza(me)
             ? std::string("Możesz mieć tylko jeden kopiec") : std::string(TL("Wymaga: "))+TL(BN[p.fac][MAG]);
         if (wo<0 && !c && ds.empty()) ds = TL("Każda twierdza stawia jeden budynek naraz");
         slot(n++, x+pd, y, bic(p.fac, b, p.domN), BN[p.fac][b], BD[b].ore, BD[b].wood, pr, c>1 ? c : 0,
@@ -300,6 +532,7 @@ static void panel() {
         for (int t = INF; t <= LORD; t++) unit(t);
         unit(p.fac == 3 ? TROLL : KATA);
         ul(UP_AMUN);
+        if (W.has(me, KUZ)) ul(W.upNast(me, UP_BRON)), ul(W.upNast(me, UP_PANC)), ul(UP_HARACZ+p.fac);
     } else if (tab == 2) {
         for (int t = MAGE; t<DEMON; t++) unit(t);
         bud(SUP);
@@ -308,192 +541,8 @@ static void panel() {
             for (int h = 0; h<NHE; h++)
                 if (HF[h] == p.fac && HERO0+h != LEE && lider(HERO0+h) == (c == 1)) unit(HERO0+h);
         for (int k : {UP_RUNY, UP_URI, UP_MAGN}) ul(k);
-    }  // zaznaczenie: portret, nazwa, pasek zycia z gry; przy grupie portrety wedlug typu
-    if (uiF<3 && tZnk[uiF] && sel.empty() && y+(n+1)/2*109*K<VH-160*K)
-        tile(tZnk[uiF], x+w/2-62*K, VH-150*K, 124*K, 124*K, 0, 0, 1, 1, 0xF0FFFFFF);
-    else if (sel.empty() && y+(n+1)/2*109*K<VH-130*K) maska(x+w/2, VH-112*K, 150*K, 0xB0FFFFFF);
-    float iy = y+(n+1)/2*109*K+4*K;
-    if (!sel.empty()) {
-        int hp = 0, mhp = 0, cnt = 0, one = 0, mine = 0;
-        float barS = 0, barM = 0;
-        Bld*fb = sel.size() == 1 ? W.gb(sel[0]) : 0;
-        if (fb && !flaga(fb->type)) fb = 0;
-        bool les = 0, gnz = 0;
-        const char*nm = "";
-        int odd = 0, odt = 0, aa = 0, ao = 0, bh = 0;
-        std::vector<int>so;
-        std::vector<std::pair<int, int>>g;
-        auto add = [&](int ic) {
-            for (auto&e : g)
-                if (e.first == ic) {
-                    e.second++;
-                    return;
-                }
-            g.push_back({ic, 1});
-        };
-        for (int s : sel) {
-            if (auto*u = W.gu(s)) {
-                hp += u->hp;
-                mhp += u->maxhp;
-                barS += u->bar;
-                barM += W.maxBar(*u);
-                cnt++;
-                nm = u->zad == 5 ? "Wielki cieniostwór" : u->zad == 4 ? "Królowa pełzaczy" : u->zad == 3 ? "Wielki troll" : uname(ufac(*u), u->type);
-                one = u->zad == 4 ? uic(0, PELW) : uic(ufac(*u), u->type);
-                if (!u->od) add(one), odd++;
-                else if (std::find(so.begin(), so.end(), u->od) == so.end()) so.push_back(u->od), add(one), odd++;
-                odt = u->type;
-                aa += u->aA;
-                ao += u->aO;
-                bh = u->type >= HERO0 ? u->type : 0;
-            } else if (auto*b = W.gb(s)) {
-                hp += b->hp;
-                mhp += b->maxhp;
-                cnt++;
-                nm = b->type == GNI ? GNN[W.L[b->var].typ-WILK] : BN[W.pl[b->own].fac][b->type];
-                gnz = b->type == GNI;
-                one = b->type == GNI ? uic(0, W.L[b->var].typ) : bic(b->own == NEU ? 4 : W.pl[b->own].fac, b->type, b->var);
-                add(one);
-                if (W.crewed(*b)) mine = s, les = b->type == LES;
-            }
-        }
-        auto life = [&](float X, float Y, float L) {
-            bool br = barM>0;
-            pasek(X, Y-(br ? 3 : 0)*K, L, (br ? 15 : 20)*K, hp/(float)std::max(1, mhp), tBarH);
-            if (br) pasek(X, Y+11*K, L, 11*K, barS/barM, tBarN);
-        };
-        if (cnt && iy<VH-100*K) {
-            if (cnt == 1 || (odd == 1 && !mine && g.size() == 1)) {
-                float z = 82*K;
-                rect(x+pd+3*K, iy+3*K, z-6*K, z-6*K, 0xA0000000);
-                tile(tSlot, x+pd, iy, z, z, 0, 0, 1, 1, 0xFFFFFFFF);
-                icon(one, x+pd+4*K, iy+4*K, z-8*K);
-                float X = x+pd+z+6*K, t = 20*K;
-                while (tw(nm, t)>ms-z-6*K) t *= .95f;
-                text(X, iy+4*K, nm, t, 0xFFFFE8B0);
-                if (fb && fb->type == XAR) {
-                    int st = W.straz();
-                    if (fb->own == NEU && st) textf(X, iy+30*K, 17*K, 0xFFFFB070, 0, "Straż: %d", st);
-                    else
-                        text(X, iy+30*K, fb->own == me ? "Należy do Ciebie" : fb->own == NEU ? "Niczyj"
-                            : "Trzyma ją wróg", 17*K, fb->own == me ? 0xFFA0E0A0 : 0xFFFFB070);
-                    text(X, iy+51*K, "Utrzymaj ją 8 minut", 16*K, 0xFFC8C0B0);
-                } else if (fb) {
-                    bool mj = fb->own == me;
-                    text(X, iy+30*K, mj ? "Strefa budowy" : fb->own == NEU ? "Niczyj" : "Posterunek wroga", 17*K,
-                        mj ? 0xFFA0E0A0 : 0xFFFFB070);
-                    text(X, iy+51*K, mj ? "wokół flagi" : "Przejmij wojskiem", 16*K, 0xFFC8C0B0);
-                } else life(X, iy+30*K, ms-z-6*K);
-                if (!fb)
-                    textf(X, iy+53*K, 16*K, 0xFFC8C0B0, 0, mine ? (les ? "Leśnicy %d/%d" : "Kopacze %d/%d") : cnt>1
-                        ? "W oddziale: %d" : "%d / %d", mine ? W.crew(mine) : cnt>1 ? cnt : hp,
-                        mine ? W.cmax(*W.gb(mine)) : mhp);
-                if (gnz && cnt == 1) text(X, iy+70*K, "Zniszcz je dla rudy", 15*K, 0xFFFFD860);
-                if (cnt>1 && !mine)
-                    for (int q : sel)
-                        if (auto*uu = W.gu(q))
-                            if (uu->dow && uu->kto) {
-                                textf(X, iy+70*K, 15*K, 0xFFFFD860, 0, "Dowódca: %s", imieU(*uu));
-                                break;
-                            }
-                Bld*db = W.gb(sel[0]);
-                if (db && db->own == me && W.mozeUl(*db)) {
-                    bool hq = db->type == HQ;
-                    int cr = W.ulR(*db), cd = W.ulD(*db);
-                    float Y = iy+90*K, H = 46*K, X0 = x+pd;
-                    bool g = db->ul >= 0, m = db->lvl >= W.ulMax(*db), kl = !g && !m, o = kl && over(X0, Y, ms, H);
-                    if (fb) ;
-                    else if (db->type == WIE)
-                        text(X, iy+70*K, m ? (p.fac == 3 ? "Szaman razi grupy wrogów" : p.fac == 2
-                            ? "Guru razi grupy wrogów" : "Mag razi grupy wrogów") : "Trzej strażnicy na pomoście",
-                            14*K, 0xFFFFD860);
-                    else if (db->type == SUP)
-                        text(X, iy+70*K, m ? "Możesz wezwać przywódcę" : "Superbroń gotowa do ulepszenia", 14*K,
-                            0xFFFFD860);
-                    else if (!hq) textf(X, iy+70*K, 14*K, 0xFFFFD860, 0, "Limit populacji +%d", m ? DOMP*3 : DOMP);
-                    else if (p.fac == 1)
-                        textf(X, iy+70*K, 14*K, 0xFFFFD860, 0, "Obrażenia +%d%%", int(UND*100+.5f)*db->lvl);
-                    else if (p.fac == 2)
-                        textf(X, iy+70*K, 14*K, 0xFFFFD860, 0, "Bariera +%d%%", int(BARP*100+.5f)*db->lvl);
-                    else if (p.fac == 0)
-                        textf(X, iy+70*K, 14*K, 0xFFFFD860, 0, "Król/min: %d/%d", KROLR*db->lvl, KROLD*db->lvl);
-                    rect(X0, Y, ms, H, o ? 0xF0502410 : 0xE0140F0A);
-                    if (g) rect(X0, Y, ms*std::min(1.f, db->ul/W.ulT(*db)), H, 0xA0407030);
-                    frame(X0, Y, ms, H, kl ? 0xFFD8A040 : 0xFF706040);
-                    if (g)
-                        textf(X0+ms/2, Y+13*K, 18*K, 0xFFFFFFFF, 1, fb ? "Budowa twierdzy %d%%" : "Ulepszanie %d%%",
-                            int(db->ul/W.ulT(*db)*100));
-                    else if (m) text(X0+ms/2, Y+13*K, "Ulepszona", 18*K, 0xFF90FF90, 1);
-                    else {
-                        text(X0+ms/2, Y+4*K, fb ? "Zbuduj twierdzę [U]" : db->type == WIE
-                            ? (p.fac == 3 ? "Ulepsz [U]: szaman" : p.fac == 2 ? "Ulepsz [U]: guru"
-                            : "Ulepsz [U]: mag") : db->type == SUP ? "Ulepsz [U]: przywódca" : hq
-                            ? (p.fac == 1 ? "Ulepsz [U]: +15% obrażeń" : p.fac == 0 ? "Ulepsz [U]: dostawy króla"
-                            : p.fac == 2 ? "Ulepsz [U]: bariera" : "Ulepsz [U]: +6 kopaczy") : "Ulepsz [U]: limit 30",
-                            17*K, 0xFFFFE8B0, 1);
-                        icon(60, X0+34*K, Y+22*K, 22*K);
-                        textf(X0+58*K, Y+24*K, 16*K, p.ore<cr ? 0xFFFF7060 : 0xFFA0D0FF, 0, "%d", cr);
-                        icon(61, X0+100*K, Y+22*K, 22*K);
-                        textf(X0+124*K, Y+24*K, 16*K, p.wood<cd ? 0xFFFF7060 : 0xFFE8C080, 0, "%d", cd);
-                        if (click(X0, Y, ms, H)) zlecA(net::R_ULEPSZ, sel[0]&0xFFF);
-                    }
-                }
-                int pu = -1;
-                for (int q : sel)
-                    if (auto*uu = W.gu(q))
-                        if (uu->type != WORK && uu->own<W.np && (pu<0 || uu->poz>W.U[pu].poz)) pu = q&0xFFF;
-                if (pu >= 0 && !mine) poziomPanel(x+pd, iy+(bh ? 90 : 106)*K, ms, W.U[pu]);
-                if (bh) textf(X, iy+70*K, 14*K, 0xFFFFD860, 0, "Aura +%d%% at. +%d%% obr.", auraA(bh), auraO(bh));
-                else if (aa+ao)
-                    textf(X, iy+(cnt>1 ? 87 : 70)*K, 14*K, 0xFFFFD860, 0, "+%d%% ataku, +%d%% obr.", aa/cnt, ao/cnt);
-            } else {
-                textf(x+pd, iy, 19*K, 0xFFFFE8B0, 0, odd ? "Oddziały: %d (%d)" : "Zaznaczono: %d", odd ? odd : cnt,
-                    cnt);
-                life(x+pd, iy+24*K, ms);
-                float z = ms/5;
-                for (size_t i = 0; i<g.size() && i<10; i++) {
-                    float X = x+pd+(i%5)*z, Y = iy+48*K+(i/5)*z;
-                    if (Y+z>VH-8*K) break;
-                    tile(tSlot, X, Y, z-2*K, z-2*K, 0, 0, 1, 1, 0xFFFFFFFF);
-                    icon(g[i].first, X+2*K, Y+2*K, z-6*K);
-                    textf(X+z-5*K, Y+z-20*K, 16*K, 0xFFFFE070, 2, "%d", g[i].second);
-                }
-            }
-        }
-    }  // wlasna kolejka zaznaczonego budynku: budowa i szkolenie, klikniecie anuluje
-    if (wy >= 0 && W.B[wy].on) {
-        Bld&h = W.B[wy];
-        bool hq = h.type == HQ;
-        if (!h.q.empty() || h.bJob >= 0) {
-            float Y = iy+(W.mozeUl(h) ? 142 : 90)*K, z = ms/5;
-            int k = 0;
-            auto pole = [&](int ic, float f, const char*nm) {
-                float X = x+pd+(k%5)*z, y1 = Y+(k/5)*z;
-                k++;
-                if (y1+z>VH-4*K) return false;
-                bool o = over(X, y1, z-2*K, z-2*K);
-                rect(X+2*K, y1+2*K, z-6*K, z-6*K, 0xC0060504);
-                tile(o ? tSlotH : tSlot, X, y1, z-2*K, z-2*K, 0, 0, 1, 1, 0xFFFFFFFF);
-                icon(ic, X+3*K, y1+3*K, z-8*K);
-                if (f<1) rect(X+3*K, y1+3*K, z-8*K, (z-8*K)*(1-std::max(0.f, f)), 0xA0000000);
-                if (o) tip1 = TL(nm), tip2 = TL("Kliknij, aby anulować"), tipO = -1;
-                return click(X, y1, z-2*K, z-2*K);
-            };
-            if (hq && h.bJob >= 0 && pole(bic(p.fac, h.bJob), h.bReady ? 1 : h.bT/BD[h.bJob].time,
-                BN[p.fac][h.bJob])) {
-                if (h.bReady) placing = 1, plB = h.bJob;
-                else zlecA(net::R_COFNIJH, wy);
-            }
-            for (size_t i = 0; i<h.q.size(); i++) {
-                int t = h.q[i].type;
-                if (pole(t == SATUR ? 199 : uic(p.fac, t), h.q[i].t/czasS(t), t == SATUR ? "Saturas i Lee"
-                    : uname(p.fac, t))) {
-                    zlecA(net::R_ODSZKOL, t, wy);
-                    break;
-                }
-            }
-        }
     }
+    dolPanel(x+pd, ms, wy);
     if (!tip1.empty()) {
         float tz = 17*K, cw = tipO >= 0 ? 150*K : 0,
             wd = std::max(std::max(tw(tip1.c_str(), 21*K), tw(tip2.c_str(), tz)), cw)+36*K,
@@ -578,7 +627,7 @@ static void caleOddzialy() {
 }
 
 // imie bohatera w ramce z tekstur gry; pasek koloru gracza, jasniejsza ramka gdy zaznaczony
-static void command(V g, int t, bool am) {
+static void command(V g, int t, bool am, bool pat = 0) {
     if (auto*f = W.gb(t))
         if (flaga(f->type)) {
             g = f->p;
@@ -596,7 +645,7 @@ static void command(V g, int t, bool am) {
     if (!n) {
         for (int r : sel)
             if (auto*b = W.gb(r))
-                if (b->own == me && b->type != KOP && b->type != DOM && b->type != LES && b->type != WIE
+                if (b->own == me && b->type != KOP && b->type != DOM && b->type != LES && b->type != WIE && b->type != KUZ
                     && !flaga(b->type)) {
                     net::Roz q;
                     q.typ = net::R_ZBIORKA;
@@ -629,7 +678,9 @@ static void command(V g, int t, bool am) {
     q.typ = net::R_ROZKAZ;
     q.a = en ? ATTACK : am ? AMOVE : MOVE;
     q.b = en ? t : 0;
-    q.p = en ? tp : g;
+    q.p = en && !pat ? tp : g;
+    q.c = pat ? 2 : keyD[VK_SHIFT] || kolM ? 1 : 0;
+    if (pat) q.a = AMOVE, q.b = 0;
     q.u = v;
     zlec(q);
 }
@@ -727,6 +778,30 @@ static std::vector<int>swoi() {
         if (u && u->own == me && u->type != WORK) v.push_back(r&0xFFF);
     }
     return v;
+}
+
+// kolejne miejsca z kolejki albo patrolu zaznaczonego oddzialu
+static void podgladKolejki() {
+    if (cfgSpec) return;
+    std::vector<int>w;
+    for (int r : sel) {
+        Unit*u = W.gu(r);
+        if (!u || u->own != me || !u->kol || std::find(w.begin(), w.end(), u->kol) != w.end()) continue;
+        w.push_back(u->kol);
+        for (auto&k : W.KO_) {
+            if (k.id != u->kol) continue;
+            unsigned c = k.pat ? 0xFF70C0FF : 0xFF90FF80;
+            V o = k.pat ? k.k[k.n-1].g : u->goal;
+            for (int i = 0; i<k.n; i++) {
+                V g = k.k[i].g;
+                float a, b, d, e;
+                if (proj(OX()+o.x, 8, o.z, a, b) && proj(OX()+g.x, 8, g.z, d, e) && (a<VW-PW() || d<VW-PW()))
+                    line(a, b, d, e, (c&0xFFFFFF)|0x90000000);
+                krag(g, 90, k.k[i].ord == MOVE ? c : k.pat ? c : 0xFFFF7050, 4);
+                o = g;
+            }
+        }
+    }
 }
 
 static void podgladSzyku() {

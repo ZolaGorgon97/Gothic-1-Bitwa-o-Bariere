@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 4.6
+Version 5.0
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -63,6 +63,9 @@ SAVING AND LOADING A MATCH
 - In a network game everyone gets the save. To resume, the host clicks "Load a saved match" in the
   lobby and the others join as usual. The computer plays for those who are absent.
 - Saves from another version of the mod cannot be loaded.
+- If you lose the connection, the main menu shows "Return to the interrupted match". The match goes on,
+  the computer plays for you, and the game catches up when you return. It works for up to 3 hours,
+  as long as the host stays in the match.
 
 REPLAYS
 Every match longer than a minute is saved by itself. In the "Replays" menu you can watch it at 1x to
@@ -125,6 +128,8 @@ Online everyone picks their own, and the host sets the computers' colours. The c
 on health bars and on the leaders' banners. The sign on the banner shows the faction.
 
 PLAYING WITH FRIENDS (MULTIPLAYER)
+Nickname: Options, the "Your nickname" row. Click it, type up to 16 characters and press Enter. Other players
+see it in the lobby, in chat and in match messages.
 Choose "Multiplayer" in the menu. One person clicks "Host a game" and gives friends the IP address shown at the
 bottom of the screen. The others type it under "Join a game". The host picks the map, mode and teams and
 starts the match. 2 to 8 people can play; the computer takes empty slots. Defence can be played together:
@@ -157,8 +162,7 @@ COMBAT
   the harder it is to parry.
 - The demon hurts everyone in a large area and sets them on fire for 4 seconds.
 - Squads in melee push against each other, and the stronger one drives the weaker one back.
-- The Sleeper takes turns taking over troops and hurling a firestorm with his head. The Rain of Fire power covers
-  three times the area.
+- The Sleeper takes turns taking over troops and hurling a firestorm with his head.
 - A fighter surrounded by three enemies cannot be pushed.
 - Gothic's own explosions show the reach of an area attack.
 - Every shooter in a squad aims at a different enemy; they share one when there are too few. The circle
@@ -182,7 +186,7 @@ FACTION LEADERS
 Build an Ore Mound and upgrade it (800 ore, 500 wood). Then the mightiest character of your faction can come:
 Gomez                    a hero killer. His "Barons' Strike" upgrade: ore barons hurt everyone around the target.
 Saturas and Lee          come together for one price
-Y'Berion                 calls 4 elite guards who stay for good (12 at most)
+Y'Berion                 a mighty mage who wounds everyone around his target. The guard comes without him too.
 The Sleeper              takes over enemy troops for good, but not heroes. It strikes rarely.
 The Nameless Hero is a hero killer with two upgrades: Rune Armour (half damage)
 and Uriziel (+60% strength, even more against heroes).
@@ -216,6 +220,10 @@ Right button held        draw a line: the troops form up along it (with Ctrl: at
 F + left button          attack move (on a tree: troops cut it down, you get no wood)
 M                        music on/off
 G                        stop
+Shift + order            adds the order to the queue; the squad carries them out in turn
+K                        patrol between chosen places (Shift adds more)
+I                        queue orders without holding Shift
+L / O                    hold position / fight freely
 Q                        whole army (twice quickly: camera to the army)
 E                        all heroes (twice quickly: camera to them)
 J                        next squad
@@ -290,7 +298,7 @@ headquarters - Heroes (Army for orcs), the others - Buildings.
 A house can be upgraded (the button below it or the U key) for 100 ore and 200 wood.
 An upgraded one adds 30 to the population limit instead of 10.
 A fortress can be upgraded too: select it and click the button or press U.
-- New Camp (3 levels): each gives the whole army +12% damage.
+- New Camp (3 levels): each gives the whole army +15% damage.
 - Old Camp (3 levels): every minute the king sends 200 ore and 130 wood per level,
   and troops train 6% faster per level.
 - Swamp Camp (3 levels): each gives warriors and heroes a barrier worth 10% of their health.
@@ -305,16 +313,39 @@ A building in the Magic tab: 700 ore and 400 wood, one per player. It requires a
 enemy troops and buildings in a huge circle, most of all in the middle. It does not hurt your own.
 The computer builds a mound and fires too; the game warns you then.
 
+MELEE COMBAT
+Warriors fight as in Gothic: they strike in combos, circle the enemy, step back and jump away.
+A squad breaks up in battle. When no enemies are left nearby, it returns to formation after a few seconds.
+There are three levels of training, with stances and strikes from the original game:
+- Novice: combos of two strikes, rarely jumps back. Light infantry starts here.
+- Trained: combos of two or three strikes. Heavy infantry, barracks elites and heroes start here.
+- Master: combos of three or four strikes, jumps away from enemy strikes most often.
+A squad reaches the next level after its second promotion, a hero after the third.
+
+SMITHY
+A building for 220 ore and 200 wood. It needs a barracks; orcs can build it right away. Select it or open
+the army tab to buy upgrades. They work for the whole army, including the squads you already have.
+Weapons (3 levels)       +10%, +20% and +30% damage
+Armour (3 levels)        8%, 16% and 24% lighter wounds
+Old Camp                 Gomez's Tribute: half the value of every enemy you defeat comes back to you in ore
+New Camp                 Runic Weapons: infantry, mercenaries and their captains deal +35% damage
+Swamp Camp               Swampweed Trade: +60 ore and +40 wood every 30 seconds
+Orcs                     Fury: every hit has an 8% chance to deal double damage
+
 POWERS
 They are free but need time to recharge. The mage tower unlocks them (Mages' Chamber, Guru Hut).
 If you lose it, the powers are locked again. Orcs have them from the start. The computer uses
 them too.
-Everyone                 Rain of Fire, Summon Demon (60 s), Army of the Dead (60 s)
-Old Camp                 Castle Guard, Outside Delivery
-New Camp                 Ice Wave, Healing
+Everyone                 Summon Demon (60 s): very strong, wounds and burns every enemy around it
+Old Camp                 Castle Guard, Outside Delivery, Castle Bombardment (boulders crush buildings and
+                         troops), Grace of Innos (your troops take half damage for 15 s)
+New Camp                 Ice Wave, Healing, Thunderstorm (finds enemies by itself), Ice Golems (three for
+                         60 s, they slow enemies)
 Swamp Camp               Sleep, Mind Control (takes over an enemy squad for good), Great Invocation
-                         (whole army: +35% strength and lighter wounds for 25 s)
-Orcs                     Battle Rage, Earthquake
+                         (whole army: +35% strength and lighter wounds for 25 s), Y'Berion's Guard (4 guards
+                         for good, 12 at most), Pyrokinesis (enemies burn), Storm Fist (wounds, hurls back)
+Orcs                     Battle Rage, Earthquake, Call of the Ancestors (6 undead orcs for 60 s),
+                         Dread of the Sleeper (enemies flee and slow down)
 A demon cannot be trained, it is only a power. Summoned creatures take no population.
 
 CONSOLE
@@ -368,6 +399,17 @@ LANDS AND SETTLEMENTS
 The maps have orc, swamp, forest, graveyard and camp lands, each with its own ground, trees and
 decorations. Orc and camp lands have abandoned settlements with a palisade. The palisade stops
 troops; you enter through two gates, one of them facing the road.
+A garrison guards each settlement. After beating it you have 45 seconds to choose: 500 ore and 250 wood,
+or a trained guard squad. A settlement whose flag you hold sends 15 ore and 10 wood every 15 seconds.
+
+SELECTION PANEL
+The bottom right shows the selected squad or building: portrait, health, upgrades and orders. With
+several kinds of troops selected, click a tile to keep only that kind. Each faction has its own order
+icons.
+
+COMPUTER CHARACTERS
+The attacker strikes early with smaller forces, the builder gathers a bigger army, and the hunter is
+keener on settlements and hunting on the map. The game names your opponents' characters at the start.
 
 BUILDING
 You can also build around your allies' strongholds and outposts. You can build on trees and

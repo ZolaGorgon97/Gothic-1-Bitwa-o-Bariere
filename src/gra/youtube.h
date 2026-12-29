@@ -242,6 +242,14 @@ static void linOkno(float cx, float cy) {
 }
 
 static void opcjeBlok(float x, float&y, float w) {
+    etyk(x, y+8*K, "Twój nick", 22*K, 0xFFFFE8B0, 182*K);
+    {
+        bool byl = nikP;
+        std::string t = byl ? nikT+(GetTickCount()/450&1 ? "_" : " ") : S.nik.empty() ? "Kliknij i wpisz nick" : S.nik;
+        if (byl && lb && !plb && !over(x+190*K, y, 450*K, 42*K)) nikUstaw(nikT);
+        if (button(x+190*K, y, 450*K, 42*K, t.c_str(), byl) && !byl) nikP = 1, nikT = S.nik;
+    }
+    y += 48*K;
     etyk(x, y+8*K, "Utwór", 22*K, 0xFFFFE8B0, 182*K);
     {
         const Utw*u = utwor();
@@ -324,6 +332,21 @@ static void opcjeBlok(float x, float&y, float w) {
     if (button(x+190*K, y, 221*K, 42*K, "Pełny ekran", !gOkn)) gOkn = 0;
     if (button(x+419*K, y, 221*K, 42*K, "W oknie", gOkn)) gOkn = 1;
     y += 56*K;
+}
+
+// okno opcji, wspolne dla menu glownego i pauzy; zwraca 1, gdy gracz wraca
+static bool opcjeOkno(float cx, float cy) {
+    float w = 640*K, x = cx-w/2, y = cy-384*K;
+    board(x-50*K, y-20*K, w+100*K, 792*K);
+    maska(cx, y-78*K, 150*K);
+    naglowek(cx, y+18*K, w, "Opcje", 38*K);
+    y += 78*K;
+    opcjeBlok(x, y, w);
+    if (pozycja(cx+170*K, cy+322*K, "Skróty klawiszowe", 30*K, 60)) skrO = 1;
+    if (!pozycja(cx-210*K, cy+322*K, "Wróć", 30*K, 4)) return 0;
+    if (nikP) nikUstaw(nikT);
+    suwA = -1;
+    return 1;
 }
 
 static void tloMenu(unsigned cien) {

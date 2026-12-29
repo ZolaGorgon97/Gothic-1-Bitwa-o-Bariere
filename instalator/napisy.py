@@ -23,6 +23,7 @@ N=[
  ('nowe ikony', 'new icons', 'neue Symbole', 'новые значки', 'нові значки'),
  ('ziemia obozów', 'camp ground', 'Boden der Lager', 'земля лагерей', 'земля таборів'),
 ('znaki poziomów', 'level marks', 'Stufenzeichen', 'знаки уровней', 'знаки рівнів'),
+ ('kuźnie', 'smithies', 'Schmieden', 'кузницы', 'кузні'),
  ('legowiska stworów', 'creature lairs', 'Kreaturenbaue', 'логова тварей', 'лігва тварюк'),
   ('banery', 'banners', 'Banner', 'знамёна', 'прапори'),
  ('posterunki', 'outposts', 'Außenposten', 'заставы', 'застави'),

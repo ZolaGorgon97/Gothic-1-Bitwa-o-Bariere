@@ -31,6 +31,10 @@ Destroy the fortresses of all your enemies. You lose when your last fortress fal
 | Right button held | Draw a line: the troops form up along it (with Ctrl: attack march) |
 | `F` + left button | Attack move |
 | `G` | Stop |
+| Shift + order | Adds the order to the queue; the squad carries them out in turn |
+| `K` | Patrol between chosen places (Shift adds more) |
+| `I` | Queue orders without holding Shift |
+| `L` / `O` | Hold position / fight freely |
 | `Q` / `E` / `J` | Whole army / all heroes / next squad |
 | `Tab` | Main and optional objectives |
 | `Ctrl`+`1`-`9`, then `1`-`9` | Save and select a group |
@@ -78,6 +82,9 @@ You can skip any step.
 - In a network game everyone gets the save. To resume, the host clicks "Load a saved match" in the lobby and the
   others join as usual. The computer plays for those who are absent.
 - Saves from another version of the mod cannot be loaded.
+- If you lose the connection, the main menu shows "Return to the interrupted match". The match goes on, the computer
+  plays for you, and the game catches up when you return. It works for up to 3 hours, as long as the host stays in the
+  match.
 
 ## Replays
 
@@ -165,6 +172,11 @@ grow with the number of players, and the game ends only when every camp has fall
 - Only play with people you trust: the connection is not encrypted and has no password.
 - There is no pause. If someone leaves, the computer takes over their camp. If the host leaves, everyone
   finishes the match alone with the computer.
+- Nickname: Options, the "Your nickname" row. Click it, type up to 16 characters and press Enter. Other players see it
+  in the lobby, in chat and in match messages. Choose "Multiplayer" in the menu. One person clicks "Host a game" and
+  gives friends the IP address shown at the bottom of the screen. The others type it under "Join a game". The host
+  picks the map, mode and teams and starts the match. 2 to 8 people can play; the computer takes empty slots. Defence
+  can be played together: waves grow with the number of players, and the game ends only when every camp has fallen.
 
 ## Who is good against whom
 
@@ -191,12 +203,23 @@ Golems, catapults, trolls and mages hurt several targets at once. Mages are stro
   harder it is to parry.
 - The demon hurts everyone in a large area and sets them on fire for 4 seconds.
 - Squads in melee push against each other, and the stronger one drives the weaker one back.
-- The Sleeper takes turns taking over troops and hurling a firestorm with his head. The Rain of Fire power covers
-  three times the area.
+- The Sleeper takes turns taking over troops and hurling a firestorm with his head.
 - A fighter surrounded by three enemies cannot be pushed.
 - Gothic's own explosions show the reach of an area attack.
 - Every shooter in a squad aims at a different enemy; they share one when there are too few. The circle under a
   unit has its player's colour.
+
+## Melee combat
+
+Warriors fight as in Gothic: they strike in combos, circle the enemy, step back and jump away. A squad breaks up in
+battle. When no enemies are left nearby, it returns to formation after a few seconds. There are three levels of
+training, with stances and strikes from the original game:
+
+- Novice: combos of two strikes, rarely jumps back. Light infantry starts here.
+- Trained: combos of two or three strikes. Heavy infantry, barracks elites and heroes start here.
+- Master: combos of three or four strikes, jumps away from enemy strikes most often.
+
+A squad reaches the next level after its second promotion, a hero after the third.
 
 ## Residents and guards
 
@@ -227,7 +250,7 @@ Build an Ore Mound and upgrade it (800 ore, 500 wood). Then the mightiest charac
 |---|---|
 | **Gomez** | a hero killer. His "Barons' Strike" upgrade: ore barons hurt everyone around the target. |
 | **Saturas and Lee** | come together for one price |
-| **Y'Berion** | calls 4 elite guards who stay for good (12 at most) |
+| **Y'Berion** | a mighty mage who wounds everyone around his target. The guard comes without him too. |
 | **The Sleeper** | takes over enemy troops for good, but not heroes. It strikes rarely. |
 
 The Nameless Hero is a hero killer with two upgrades: Rune Armour (half damage)
@@ -263,9 +286,23 @@ Lurkers, swampsharks and bloodflies live near water.
 | Faction | Levels | What you get |
 |---|---|---|
 | Old Camp | 3 | Per level: 200 ore and 130 wood a minute, training 6% faster |
-| New Camp | 3 | Per level: the whole army deals 12% more damage |
+| New Camp | 3 | Per level: the whole army deals 15% more damage |
 | Swamp Camp | 3 | Per level: a barrier worth 10% of health. It regenerates after 6 seconds without a hit |
 | Orcs | 1 | Nine diggers in the fortress instead of three |
+
+## Smithy
+
+A building for 220 ore and 200 wood. It needs a barracks; orcs can build it right away. Select it or open the army tab
+to buy upgrades. They work for the whole army, including the squads you already have.
+
+| Upgrade | Effect |
+|---|---|
+| Weapons (3 levels) | +10%, +20% and +30% damage |
+| Armour (3 levels) | 8%, 16% and 24% lighter wounds |
+| Old Camp | Gomez's Tribute: half the value of every enemy you defeat comes back to you in ore |
+| New Camp | Runic Weapons: infantry, mercenaries and their captains deal +35% damage |
+| Swamp Camp | Swampweed Trade: +60 ore and +40 wood every 30 seconds |
+| Orcs | Fury: every hit has an 8% chance to deal double damage |
 
 ## Powers
 
@@ -273,11 +310,11 @@ They are free but need time to recharge. If you lose your mage tower, they are l
 
 | Who | Powers |
 |---|---|
-| Everyone | Rain of Fire, Summon Demon, Army of the Dead |
-| Old Camp | Castle Guard, Outside Delivery |
-| New Camp | Ice Wave, Healing |
-| Swamp Camp | Sleep, Mind Control, Great Invocation |
-| Orcs | Battle Rage, Earthquake |
+| Everyone | Summon Demon (60 s): very strong, wounds and burns every enemy around it |
+| Old Camp | Castle Guard, Outside Delivery, Castle Bombardment (boulders crush buildings and troops), Grace of Innos (your troops take half damage for 15 s) |
+| New Camp | Ice Wave, Healing, Thunderstorm (finds enemies by itself), Ice Golems (three for 60 s, they slow enemies) |
+| Swamp Camp | Sleep, Mind Control (takes over an enemy squad for good), Great Invocation (whole army: +35% strength and lighter wounds for 25 s), Y'Berion's Guard (4 guards for good, 12 at most), Pyrokinesis (enemies burn), Storm Fist (wounds, hurls back) |
+| Orcs | Battle Rage, Earthquake, Call of the Ancestors (6 undead orcs for 60 s), Dread of the Sleeper (enemies flee and slow down) |
 
 ## Superweapon: Ore Mound
 
@@ -338,6 +375,19 @@ The map appears in the "Skirmish" menu. The game holds at most 6 maps of your ow
 The maps have orc, swamp, forest, graveyard and camp lands, each with its own ground, trees and decorations. Orc and
 camp lands have abandoned settlements with a palisade. The palisade stops troops; you enter through two gates, one of
 them facing the road.
+
+A garrison guards each settlement. After beating it you have 45 seconds to choose: 500 ore and 250 wood, or a trained
+guard squad. A settlement whose flag you hold sends 15 ore and 10 wood every 15 seconds.
+
+## Selection panel
+
+The bottom right shows the selected squad or building: portrait, health, upgrades and orders. With several kinds of
+troops selected, click a tile to keep only that kind. Each faction has its own order icons.
+
+## Computer characters
+
+The attacker strikes early with smaller forces, the builder gathers a bigger army, and the hunter is keener on
+settlements and hunting on the map. The game names your opponents' characters at the start.
 
 ## Options and your own music
 

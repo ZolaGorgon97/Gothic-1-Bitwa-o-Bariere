@@ -31,6 +31,10 @@ Zerstöre die Festungen aller Gegner. Du verlierst, wenn deine letzte Festung f�
 | Rechte Taste gehalten | Linie ziehen: die Truppen stellen sich daran auf (mit Strg: Angriffsmarsch) |
 | `F` + linke Maustaste | Angriffsmarsch |
 | `G` | Halt |
+| Umschalt + Befehl | Hängt den Befehl an; der Trupp führt alle der Reihe nach aus |
+| `K` | Patrouille zwischen gewählten Orten (Umschalt fügt weitere hinzu) |
+| `I` | Befehle anhängen, ohne Umschalt zu halten |
+| `L` / `O` | Stellung halten / frei kämpfen |
 | `Q` / `E` / `J` | Ganze Armee / alle Helden / nächster Trupp |
 | `Tab` | Haupt- und Nebenaufgaben |
 | `Strg`+`1`-`9`, dann `1`-`9` | Gruppe speichern und auswählen |
@@ -78,6 +82,9 @@ Schritt kannst du überspringen.
 - Im Netzwerkspiel erhalten alle den Spielstand. Zum Fortsetzen klickt der Gastgeber in der Lobby auf
   "Spielstand laden", die anderen treten wie gewohnt bei. Für Abwesende spielt der Computer.
 - Spielstände aus einer anderen Mod-Version lassen sich nicht laden.
+- Bricht die Verbindung ab, gibt es im Hauptmenü einen Knopf zur Rückkehr in die Partie. Sie läuft weiter, der
+  Computer spielt für dich, und das Spiel holt die fehlende Zeit nach. Das geht bis zu 3 Stunden lang, solange der
+  Gastgeber in der Partie bleibt.
 
 ## Aufzeichnungen
 
@@ -168,6 +175,12 @@ endet erst, wenn alle Lager gefallen sind.
 - Spiele nur mit Leuten, denen du vertraust: Die Verbindung ist unverschlüsselt und hat kein Passwort.
 - Es gibt keine Pause. Geht jemand, übernimmt der Computer das Lager. Geht der Gastgeber, spielt jeder die
   Partie allein mit dem Computer zu Ende.
+- Spitzname: Optionen, Zeile "Dein Spitzname". Anklicken, bis zu 16 Zeichen eingeben und Enter drücken. Andere Spieler
+  sehen ihn in der Lobby, im Chat und in den Meldungen. Wähle im Menü "Multiplayer". Eine Person klickt auf "Spiel
+  erstellen" und gibt den Freunden die IP-Adresse, die unten auf dem Bildschirm steht. Die anderen tragen sie unter
+  "Spiel beitreten" ein. Der Gastgeber wählt Karte, Modus und Teams und startet die Partie. 2 bis 8 Personen können
+  spielen, freie Plätze übernimmt der Computer. Auch die gemeinsame Verteidigung geht online: Die Wellen wachsen mit
+  der Spielerzahl, und das Spiel endet erst, wenn alle Lager gefallen sind.
 
 ## Wer ist gut gegen wen
 
@@ -194,13 +207,24 @@ Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind
   gelingt es.
 - Der Dämon verletzt alle in einem großen Umkreis und setzt sie 4 Sekunden lang in Brand.
 - Trupps im Nahkampf drängen gegeneinander, und der stärkere schiebt den schwächeren zurück.
-- Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm. Die Macht Feuerregen
-  deckt eine dreimal so große Fläche ab.
+- Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm.
 - Ein von drei Feinden umstellter Kämpfer lässt sich nicht wegschieben.
 - Explosionen aus Gothic zeigen die Reichweite eines Flächenangriffs.
 - Jeder Schütze eines Trupps zielt auf einen anderen Feind; sind es zu wenige, teilen sie sich ein Ziel. Der
   Kreis unter einer Einheit hat die Farbe
   ihres Spielers.
+
+## Nahkampf
+
+Krieger kämpfen wie in Gothic: Sie schlagen in Serien, umkreisen den Gegner, weichen zurück und springen weg. In der
+Schlacht löst sich der Trupp auf. Sind keine Feinde mehr in der Nähe, kehrt er nach ein paar Sekunden in die Formation
+zurück. Es gibt drei Ausbildungsstufen mit Haltungen und Schlägen aus dem Originalspiel:
+
+- Anfänger: Serien aus zwei Schlägen, springt selten zurück. So beginnt die leichte Infanterie.
+- Ausgebildet: Serien aus zwei oder drei Schlägen. So beginnen schwere Infanterie, Elite und Helden.
+- Meister: Serien aus drei oder vier Schlägen, weicht Schlägen am häufigsten aus.
+
+Ein Trupp erreicht die nächste Stufe nach der zweiten Beförderung, ein Held nach der dritten.
 
 ## Bewohner und Wachen
 
@@ -231,7 +255,7 @@ Baue einen Erzhaufen und verbessere ihn (800 Erz, 500 Holz). Dann kommt die mäc
 |---|---|
 | **Gomez** | Heldentöter. Seine Verbesserung "Hieb der Erzbarone": Erzbarone treffen alle um das Ziel. |
 | **Saturas und Lee** | kommen zusammen für einen Preis |
-| **Y'Berion** | ruft 4 Elitewachen, die dauerhaft bleiben (höchstens 12) |
+| **Y'Berion** | ein mächtiger Magier, der alle um sein Ziel verletzt. Die Wache kommt auch ohne ihn. |
 | **Der Schläfer** | übernimmt dauerhaft feindliche Truppen, aber keine Helden. Er schlägt selten zu. |
 
 Der Namenlose ist ein Heldentöter mit zwei Verbesserungen: Runenrüstung (halber Schaden)
@@ -268,9 +292,23 @@ Am Wasser leben Lurker, Sumpfhaie und Blutfliegen.
 | Fraktion | Stufen | Was du bekommst |
 |---|---|---|
 | Altes Lager | 3 | Pro Stufe: 200 Erz und 130 Holz pro Minute, Ausbildung 6% schneller |
-| Neues Lager | 3 | Pro Stufe: Die ganze Armee verursacht 12% mehr Schaden |
+| Neues Lager | 3 | Pro Stufe: Die ganze Armee verursacht 15% mehr Schaden |
 | Sumpflager | 3 | Pro Stufe: eine Barriere im Wert von 10% des Lebens. Sie erneuert sich nach 6 Sekunden ohne Treffer |
 | Orks | 1 | Neun Buddler in der Festung statt drei |
+
+## Schmiede
+
+Ein Gebäude für 220 Erz und 200 Holz. Es braucht eine Kaserne, Orks können es sofort bauen. Wähle es aus oder öffne
+den Armee-Reiter, um Upgrades zu kaufen. Sie gelten für die ganze Armee, auch für alte Trupps.
+
+| Upgrade | Wirkung |
+|---|---|
+| Waffen (3 Stufen) | +10%, +20% und +30% Schaden |
+| Rüstungen (3 Stufen) | 8%, 16% und 24% leichtere Wunden |
+| Altes Lager | Tribut für Gomez: der halbe Wert jedes besiegten Feindes kommt als Erz zurück |
+| Neues Lager | Runenwaffen: Infanterie, Söldner und ihre Anführer verursachen +35% Schaden |
+| Sumpflager | Sumpfkrauthandel: alle 30 Sekunden +60 Erz und +40 Holz |
+| Orks | Raserei: jeder Treffer hat 8% Chance auf doppelten Schaden |
 
 ## Kräfte
 
@@ -278,11 +316,11 @@ Sie sind kostenlos, müssen sich aber aufladen. Verlierst du deinen Magierturm, 
 
 | Wer | Kräfte |
 |---|---|
-| Alle | Feuerregen, Dämon beschwören, Armee der Toten |
-| Altes Lager | Burgwache, Lieferung von draußen |
-| Neues Lager | Eiswelle, Heilung |
-| Sumpflager | Schlaf, Gedankenkontrolle, Große Anrufung |
-| Orks | Kampfrausch, Erdbeben |
+| Alle | Dämon beschwören (60 s): sehr stark, verletzt und verbrennt alle Feinde ringsum |
+| Altes Lager | Burgwache, Lieferung von draußen, Burgbeschuss (Felsen zermalmen Gebäude und Truppen), Gnade Innos' (deine Truppen erleiden 15 s lang halben Schaden) |
+| Neues Lager | Eiswelle, Heilung, Gewittersturm (trifft Feinde von selbst), Eisgolems (drei für 60 s, sie verlangsamen Feinde) |
+| Sumpflager | Schlaf, Gedankenkontrolle (übernimmt einen gegnerischen Trupp dauerhaft), Große Anrufung (ganze Armee: +35% Stärke und leichtere Wunden für 25 s), Y'Berions Wache (4 Wachen dauerhaft, höchstens 12), Pyrokinese (Feinde brennen), Sturmfaust (verletzt und schleudert zurück) |
+| Orks | Kampfrausch, Erdbeben, Ruf der Ahnen (6 untote Orks für 60 s), Schrecken des Schläfers (Feinde fliehen und werden langsamer) |
 
 ## Superwaffe: Erzhaufen
 
@@ -345,6 +383,19 @@ Die Karte erscheint im Menü „Gefecht“. Ins Spiel passen höchstens 6 eigene
 Auf den Karten gibt es Ork-, Sumpf-, Wald-, Friedhofs- und Lagergebiete mit eigenem Boden, eigenen Bäumen und
 Verzierungen. In Ork- und Lagergebieten stehen verlassene Siedlungen mit Palisade. Die Palisade hält Truppen auf;
 hinein geht es durch zwei Tore, eines davon zeigt zur Straße.
+
+Jede Siedlung hat eine Besatzung. Nach dem Sieg hast du 45 Sekunden zur Wahl: 500 Erz und 250 Holz oder ein
+ausgebildeter Gardetrupp. Eine Siedlung, deren Flagge du hältst, schickt alle 15 Sekunden 15 Erz und 10 Holz.
+
+## Auswahlfeld
+
+Unten rechts stehen der gewählte Trupp oder das Gebäude: Porträt, Gesundheit, Verbesserungen und Befehle. Bei mehreren
+Truppenarten wählt ein Klick auf eine Kachel nur diese Art. Jede Fraktion hat eigene Befehlssymbole.
+
+## Charaktere des Computers
+
+Der Angreifer schlägt früh mit kleineren Kräften zu, der Baumeister sammelt eine größere Armee, und der Jäger kümmert
+sich mehr um Siedlungen und Beute. Das Spiel nennt die Charaktere zu Beginn.
 
 ## Optionen und eigene Musik
 

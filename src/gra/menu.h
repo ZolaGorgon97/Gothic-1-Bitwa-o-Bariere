@@ -14,7 +14,7 @@ static void menu() {
                 menuT = 5, mapSel = getenv("WYGR") ? 0 : cfgMap, trybSel = 0, teamSel[0] = 1, S.zaloz(), probaZapisu();
             if (TST && cfgWalka == 64) menuT = 2, trybSel = 2, mapSel = 5;
             if (TST && cfgWalka == 62) menuT = 4, facSel = 3, teamSel[0] = 1, S.dolacz("127.0.0.1");
-            if (TST && cfgWalka == 63) menuT = 4;
+            if (TST && cfgWalka == 63) menuT = getenv("MENUT") ? atoi(getenv("MENUT")) : 4;
             if (TST && (cfgWalka == 50 || cfgWalka == 52))
                 menuT = cfgWalka == 50 ? 2 : 0, mapSel = cfgMap ? cfgMap : 3, trybSel = 0, teamSel[0] = teamSel[1] =
                     1, teamSel[2] = teamSel[3] = 2, palS = getenv("PALETA") ? atoi(getenv("PALETA")) : -1;
@@ -121,17 +121,7 @@ static void menu() {
             return;
         }
         if (hit(VK_ESCAPE) && resT <= 0) menuT = 0;
-        float w = 640*K, x = cx-w/2, y = VH*.5f-372*K;
-        board(x-50*K, y-20*K, w+100*K, 744*K);
-        maska(cx, y-78*K, 150*K);
-        naglowek(cx, y+18*K, w, "Opcje", 38*K);
-        y += 78*K;
-        opcjeBlok(x, y, w);
-        if (pozycja(cx+170*K, VH*.5f+286*K, "Skróty klawiszowe", 30*K, 60)) skrO = 1;
-        if (pozycja(cx-210*K, VH*.5f+286*K, "Wróć", 30*K, 4)) {
-            menuT = 0;
-            suwA = -1;
-        }
+        if (opcjeOkno(cx, VH*.5f)) menuT = 0;
         return;
     }
     if (menuT == 2 && hit(VK_ESCAPE)) {
@@ -176,17 +166,13 @@ static void mgla() {
 
 static int mocIle() {
     int n = 0;
-    for (auto&q : PD) n += q.fac<0 || q.fac == W.pl[me].fac;
+    for (auto&q : PD) n += q.fac == -1 || q.fac == W.pl[me].fac;
     return n;
 }
 
 static float mocY() {return VH*.5f-(mocIle()*42+2)*K;}
 static bool nadMoc() {return mx<92*K && my >= mocY()-8*K && my<mocY()+mocIle()*84*K;}
 static void wybierzMoc(int k) {
-    if (k == PW_GWARD && !W.mocMa(me, k)) {
-        say("Najpierw wezwij Y'Beriona z ulepszonego kopca", 0xFFFF8070);
-        return;
-    }
     if (k == PW_GWARD && W.count(me, ELITA, 0) >= 12) {
         say("Masz już 12 elitarnych strażników", 0xFFFF8070);
         return;
@@ -211,7 +197,7 @@ static void wybierzMoc(int k) {
 static int mocN(int i) {
     int n = 0;
     for (int k = 0; k<NPW; k++)
-        if (PD[k].fac<0 || PD[k].fac == W.pl[me].fac)
+        if (mocFr(k, W.pl[me].fac))
             if (n++ == i) return k;
     return -1;
 }
@@ -228,11 +214,10 @@ static void moce() {
         bool wz = W.mocMa(me, k), g = wz && p.pcd[k] <= 0, o = over(x, y, z, z);
         rect(x+3*K, y+3*K, z-6*K, z-6*K, mocS == k ? 0xFF502410 : 0xA0000000);
         tile(mocS == k ? tSlotE : o ? tSlotH : tSlot, x, y, z, z, 0, 0, 1, 1, 0xFFFFFFFF);
-        icon(k == PW_SUPER ? IKOP : k == PW_GWARD ? 205 : 89+k, x+7*K, y+7*K, z-14*K, g ? 0xFFFFFFFF : 0xFF706C64);
+        icon(mocIk(k), x+7*K, y+7*K, z-14*K, g ? 0xFFFFFFFF : 0xFF706C64);
         if (!wz) {
             rect(x+4*K, y+4*K, z-8*K, z-8*K, 0x90000000);
-            if (k == PW_GWARD) icon(uic(2, YBER), x+z*.42f, y+z*.42f, z*.5f, 0xFFC8C0B0);
-            else if (k != PW_SUPER) icon(bic(p.fac, MAG), x+z*.42f, y+z*.42f, z*.5f, 0xFFC8C0B0);
+            if (k != PW_SUPER) icon(bic(p.fac, MAG), x+z*.42f, y+z*.42f, z*.5f, 0xFFC8C0B0);
         } else if (!g) {
             float f = std::min(1.f, p.pcd[k]/PD[k].cd);
             rect(x+4*K, y+4*K, z-8*K, (z-8*K)*f, 0xA0000000);
@@ -253,7 +238,7 @@ static void moce() {
             textf(X+18*K, Y+61*K, 16*K, 0xFFA89880, 0, "Odnawia się %d s", int(PD[k].cd/TV[tempoSel]));
         else
             textf(X+18*K, Y+61*K, 16*K, 0xFFFF9070, 0, "Wymaga: %s",
-                TL(k == PW_GWARD ? HN[YBER-HERO0] : BN[p.fac][k == PW_SUPER ? SUP : MAG]));
+                TL(BN[p.fac][k == PW_SUPER ? SUP : MAG]));
     }
     if (mocS >= 0 && mode == 1 && mx<VW-PW() && !nadMoc()) {
         V g = TST && cfgWalka == 32 ? ground(int(VW*.42f), int(VH*.5f)) : ground(mx, my);

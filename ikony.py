@@ -103,6 +103,7 @@ def zadanie(a):
     k,arg=a
     try:
         if k=='bud': return nieco(rysuj(bud3ds(arg),128,-.7854 if (arg=='RTS_MAG1' or arg.startswith('RTS_HQ')) else .55,.6 if (arg=='RTS_MAG1' or arg.startswith('RTS_HQ')) else .55,gain=1.9),1)
+        if k=='nic': return Image.new('RGBA',(128,128))
         if k=='runa': return nieco(rysuj(mrm(arg[0]),128,arg[1] if len(arg)>1 else 0,arg[1] if len(arg)>1 else 1.35,gain=2.4),1)
         if k=='ork' : return nieco(rysuj(mrm('ITMI_NUGGET_01'),128,.4,.5,gain=2.2),1)
         if k=='baner': import baner; q=baner.plotno(arg); im=Image.new('RGBA',(128,128)); q=q.resize((62,124),Image.LANCZOS); im.paste(q,(33,2),q); return nieco(im,1)
@@ -136,6 +137,8 @@ if __name__=='__main__':
     Z2=[('bud','RTS_WIE%d'%f) for f in range(4)]+[('bud','RTS_DOM%s%d'%(o,f)) for f in range(4) for o in('','B','C')]+[('post',(W[n],None,3)) for n in wyglad.DZIKIE]+[('post',(W['SKELETON'],'ITMW_1H_SWORD_OLD_01',1)),('post',(W['ZOMBIE'],None,3))]
     R_=lambda n:('runa',('ITAR_RUNE_%s'%n,)); Z2+=[R_('25'),('post',(W['DEMON'],None,3)),('post',(W['SKELETON'],None,'glowa')),('post',(W['GRD_245_GARDIST'],None,1)),('runa',('OC_SAECKE_01',.6)),R_('22'),R_('27'),R_('09'),R_('02'),R_('07'),R_('04'),R_('20')]
     Z2+=[('baner',f) for f in range(5)]+[('post',(W[n],None,3)) for n in wyglad.WODNE]
+    assert len(Z2)<=48,len(Z2); Z2+=[('nic',0)]*(48-len(Z2)) # 112-119: moce z wersji 4.9
+    Z2+=[('runa',('MIN_LOB_STONE_V2_30',.6)),R_('42'),R_('18'),R_('21'),R_('26'),R_('06'),('post',(W['UNDEADORCWARRIOR'],None,'glowa')),('runa',('ITAR_SCROLL_34',.9))]
     with ProcessPoolExecutor(6) as ex: R=list(ex.map(zadanie,Z+Z2))
     R,R2=R[:len(Z)],R[len(Z):]; a2=Image.new('RGBA',(1024,1024),(14,14,14,0))
     for i,r in enumerate(R2):

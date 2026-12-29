@@ -179,6 +179,11 @@ static void input(float dt) {
         wheel = 0;
         return;
     }
+    if (nikKlawisze()) {
+        memcpy(keyP, keyD, 256);
+        wheel = 0;
+        return;
+    }
     if (czatKlawisze()) {
         memcpy(keyP, keyD, 256);
         wheel = 0;
@@ -247,13 +252,10 @@ static void input(float dt) {
         if (i<0) say("Nie masz chaty do ulepszenia", 0xFFFF8070);
         else zlecA(net::R_ULEPSZ, i);
     }
-    if (sk(SK_WALKA) && !sel.empty()) amoveMode = 1;
-    if (sk(SK_STOJ)) {
-        net::Roz q;
-        q.typ = net::R_STOP;
-        q.u = sel;
-        zlec(q);
-    }
+    static const int RK[6] = {SK_WALKA, SK_STOJ, SK_PATROL, SK_KOLEJKA, SK_POZYCJA, SK_SWOBODA};
+    for (int i = 0; i<6; i++)
+        if (sk(RK[i])) wydaj(i);
+    if (sel.empty()) kolM = 0;
     if (sk(SK_TWIER) || hit(VK_SPACE))
         for (auto&b : W.B)
             if (b.on && b.own == me && b.type == HQ) {
@@ -274,7 +276,7 @@ static void input(float dt) {
     if (sk(SK_ZD2)) zdolSel(1, ground(mx, my));
     if (placing || amoveMode) mocS = -1;
     if (placing || amoveMode || mocS >= 0 || sel.empty()) zdS = -1;
-    bool ip = mx >= VW-PW() || (!powt && nadMoc()) || nadOdt() || nadZad() || nadPowt() || nadSam();
+    bool ip = mx >= VW-PW() || (!powt && nadMoc()) || nadOdt() || nadZad() || nadPowt() || nadSam() || nadOsa() || nadPw();
     if (fDrag && !f) fDrag = 0;
     if (ip && !drag && !fDrag) return;
     if (placing) return;
@@ -313,8 +315,8 @@ static void input(float dt) {
             int o = me;
             float R;
             W.tinfo(t, p, o, R);
-            command(ground(mx, my), o == me ? 0 : t, 1);
-            amoveMode = 0;
+            command(ground(mx, my), o == me ? 0 : t, 1, amoveMode == 2);
+            if (!keyD[VK_SHIFT] && !kolM) amoveMode = 0;
             return;
         }
         drag = 1;

@@ -119,7 +119,7 @@ static void wykres(float x, float y, float w, float h) {
         float X = x+p%kol*lw, Y = y+h-28*K+p/kol*leg;
         rect(X+4*K, Y+7*K, 18*K, 6*K, PC[p]);
         char b[80];
-        sprintf(b, TL(p == me ? "Ty, %s: %d" : "%s: %d"), TL(FN[W.pl[p].fac]), ST[nad].v[stZ][p]);
+        sprintf(b, TL(p == me ? "Ty, %s: %d" : "%s: %d"), p == me ? TL(FN[W.pl[p].fac]) : stronaN(p).c_str(), ST[nad].v[stZ][p]);
         float t = 18*K;
         while (tw(b, t)>lw-32*K && t>10*K) t *= .96f;
         text(X+28*K, Y+(18*K-t)*.5f, b, t, p == me ? 0xFFFFF0C0 : 0xFFD0C0A0);
@@ -238,9 +238,46 @@ static void falaHud() {
 }
 
 static void zadOkno();
+static void powrotOkno();
+// zdobyta osada: wybor nagrody, 45 sekund na decyzje
+static int osadaK() {
+    if (cfgSpec || powt || mode != 1) return -1;
+    for (size_t i = 0; i<W.OS.size(); i++)
+        if (W.OS[i].stan == 1 && W.OS[i].kto == me) return (int)i;
+    return -1;
+}
+
+static const float OSAW = 560, OSAH = 176;
+static float osaY() {return VH-(OSAH+60)*K;}
+static bool nadOsa() {return osadaK() >= 0 && over((VW-PW()-OSAW*K)/2, osaY(), OSAW*K, OSAH*K);}
+static void osadaOkno() {
+    int i = osadaK();
+    if (i<0) return;
+    Osa&o = W.OS[i];
+    float w = OSAW*K, x = (VW-PW()-w)/2, y = osaY(), b = (w-76*K)/2;
+    board(x, y, w, OSAH*K);
+    naglowek(x+w/2, y+24*K, w-60*K, "Osada zdobyta: wybierz nagrodę", 24*K);
+    char t[100];
+    for (int k = 0; k<2; k++) {
+        float X = x+32*K+k*(b+12*K), Y = y+62*K;
+        bool n = over(X, Y, b, 72*K);
+        rect(X, Y, b, 72*K, n ? 0xE0502410 : 0xC0100C09);
+        frame(X, Y, b, 72*K, n ? 0xFFFFD070 : 0xFF6A5A40, 1.4f*K);
+        icon(k ? uic(o.typ ? 3 : 1, GUARD) : 60, X+8*K, Y+10*K, 52*K);
+        etyk(X+68*K, Y+13*K, k ? "Najemnicy" : "Skrzynia rudy", 20*K, 0xFFFFE8B0, b-76*K);
+        if (k) strcpy(t, TL("Oddział dołącza do Ciebie"));
+        else sprintf(t, TL("+%d rudy, +%d drewna"), World::OSR_, World::OSD_);
+        etyk(X+68*K, Y+40*K, t, 16*K, 0xFFD8D0C0, b-76*K);
+        if (click(X, Y, b, 72*K)) zlecA(net::R_OSADA, i, k);
+    }
+    pasek(x+32*K, y+144*K, w-64*K, 12*K, o.t/45, tBarM);
+}
+
 static void wiezaHud() {
+    powrotOkno();
     falaHud();
     zadOkno();
+    osadaOkno();
     if (W.tryb != 1 || W.xar<0 || W.wolna) return;
     Bld&b = W.B[W.xar];
     int st = W.straz();
@@ -254,7 +291,7 @@ static void wiezaHud() {
         if (st) sprintf(t, TL("Straż wieży: %d"), st), c = 0xFFFFB070;
         else strcpy(t, TL("Wieża Xardasa jest niczyja"));
     } else {
-        sprintf(t, TL("Wieżę trzyma: %s"), TL(b.own == me && !cfgSpec ? "Ty" : FN[W.pl[b.own].fac]));
+        sprintf(t, TL("Wieżę trzyma: %s"), b.own == me && !cfgSpec ? TL("Ty") : stronaN(b.own).c_str());
         c = PC[b.own];
     }
     etyk(X, y+10*K, t, 19*K, c, m-66*K*(b.own != NEU));
@@ -299,7 +336,7 @@ static void zadOkno() {
         zadPoz(X, Y, m, 198, "Odeprzyj szesnaście fal stworów", t, std::max(0, W.falaN-(W.falaZ>0))/(float)World::FALE, 0);
     } else if (W.tryb == 1 && W.xar >= 0) {
         Bld&b = W.B[W.xar];
-        sprintf(t, TL("Wieżę trzyma: %s"), TL(b.own == NEU ? "Niczyja" : b.own == me ? "Ty" : FN[W.pl[b.own].fac]));
+        sprintf(t, TL("Wieżę trzyma: %s"), b.own == NEU ? TL("Niczyja") : b.own == me ? TL("Ty") : stronaN(b.own).c_str());
         if (zadPoz(X, Y, m, 206, "Zajmij Wieżę Xardasa i utrzymaj ją 8 minut", t, b.own == NEU ? 0 : W.xarT/World::XHOLD,
             1)) SCX = b.p.x, SCZ = b.p.z;
     } else {
@@ -440,7 +477,7 @@ static void ui() {
             float a = std::min(1.f, blysk*1.1f);
             rect(0, 0, VW-PW(), (float)VH, (unsigned)(a*a*a*225)<<24|0xD0E4FF);
         }
-        if (S.mecz && S.czeka && !W.over) {
+        if (S.mecz && S.czeka && !W.over && !S.dogania) {
             float cx = (VW-PW())/2, w = 420*K;
             board(cx-w/2, 54*K, w, 60*K);
             text(cx, 68*K, "Czekam na pozostałych graczy...", 24*K, 0xFFFFE0A0, 1);
@@ -487,7 +524,9 @@ static void ui() {
                         ring(ground(mx, my), (zdS ? ZD2 : ZD)[u->type-HERO0].r, 0xFFFFC040);
             text((VW-PW())/2, VH-40*K, "Zdolność: wskaż miejsce, prawy przycisk anuluje", 24*K, 0xFFFFC080, 1);
         }
-        if (amoveMode) text((VW-PW())/2, VH-40*K, "Atak: wskaż cel lub miejsce", 24*K, 0xFFFF9080, 1);
+        if (amoveMode)
+            text((VW-PW())/2, VH-40*K, amoveMode == 2 ? "Patrol: wskaż miejsce, Shift dodaje kolejne" : "Atak: wskaż cel lub miejsce",
+                24*K, amoveMode == 2 ? 0xFF90D0FF : 0xFFFF9080, 1);
         if (!powt) moce();
         wiezaHud();
         samouczek();
@@ -531,17 +570,7 @@ static void ui() {
         else if (mode == 2 && wybL) wybor(cx, cy);
         else if (mode == 2 && pauT && skrO) skEkran(cx, cy);
         else if (mode == 2 && pauT) {
-            float w = 640*K, x = cx-w/2, y = cy-372*K;
-            board(x-50*K, y-20*K, w+100*K, 744*K);
-            maska(cx, y-78*K, 150*K);
-            naglowek(cx, y+18*K, w, "Opcje", 38*K);
-            y += 78*K;
-            opcjeBlok(x, y, w);
-            if (pozycja(cx+170*K, cy+286*K, "Skróty klawiszowe", 30*K, 60)) skrO = 1;
-            if (pozycja(cx-210*K, cy+286*K, "Wróć", 30*K, 4)) {
-                pauT = 0;
-                suwA = -1;
-            }
+            if (opcjeOkno(cx, cy)) pauT = 0;
         } else if (mode == 2) {
             bool zap = !powt && !W.nauka, wcz = zap && !S.mecz;
             float H = (400+(zap ? 64 : 0)+(wcz ? 64 : 0))*K, y = cy-H/2;

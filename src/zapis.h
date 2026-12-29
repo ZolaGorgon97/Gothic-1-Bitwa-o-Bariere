@@ -110,6 +110,8 @@ template<class X, class A>void wektory(X&w, A a) {
     a(w.strazy);
     a(w.faP);
     a(w.OZ);
+    a(w.KO_);
+    a(w.OS);
 }
 
 template<class V_>void vecZ(Zap&z, const V_&v) {

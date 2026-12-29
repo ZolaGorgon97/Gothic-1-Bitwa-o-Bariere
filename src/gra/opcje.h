@@ -364,7 +364,41 @@ static void kolZmien(int i, int k) {
     if (!i) mojK = k;
 }
 
+// --- nick w grze przez siec
+static bool nikP = 0;  // trwa wpisywanie
+static std::string nikT;
+static std::string nikS(int i) {return S.rola && i >= 0 && i<GRM ? S.nikG[i] : std::string();}
+// gracz numer i: nick albo "Gracz 2"
+static std::string nikGr(int i) {
+    char b[60];
+    sprintf(b, TL("Gracz %d"), i+1);
+    return nikS(i).empty() ? std::string(b) : nikS(i);
+}
+// nazwa strony w komunikatach meczu: nick czlowieka z sieci albo frakcja
+static std::string stronaN(int i) {return nikS(i).empty() ? std::string(TL(FN[W.pl[i].fac])) : nikS(i);}
+// w pliku znaki spoza ASCII sa zapisane jako %XX, zeby nie zalezaly od strony kodowej Windows
+static void nikUstaw(const std::string&t) {
+    nikP = 0;
+    S.nik = net::nikO(t);
+    std::string z;
+    char b[4];
+    for (char c : S.nik) (u8)c<128 ? z += c : z += (sprintf(b, "%%%02X", (u8)c), b);
+    WritePrivateProfileStringA("OPCJE", "nick", z.c_str(), (SYS+OPLIK()).c_str());
+}
+static void nikCzytaj() {
+    char b[300];
+    GetPrivateProfileStringA("OPCJE", "nick", "", b, sizeof b, (SYS+OPLIK()).c_str());
+    std::string t;
+    for (char*c = b; *c; c++) {
+        int v = 0;
+        if (*c == '%' && sscanf(c+1, "%2x", &v) == 1) t += (char)v, c += 2;
+        else t += *c;
+    }
+    S.nik = net::nikO(t);
+}
+
 static void opcjeCzytaj() {
+    nikCzytaj();
     if (GetFileAttributesA((SYS+OPLIK()).c_str()) == INVALID_FILE_ATTRIBUTES) {
         int l = GetUserDefaultUILanguage()&0x3FF;
         gJez = l == LANG_POLISH ? 0 : l == LANG_GERMAN ? 2 : l == LANG_RUSSIAN ? 3 : l == LANG_UKRAINIAN ? 4 : 1;
