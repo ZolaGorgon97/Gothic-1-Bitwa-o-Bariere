@@ -6,7 +6,7 @@ An unofficial fan mod that turns Gothic 1 into a real-time strategy game. You ga
 lead squads with their leaders and heroes, and finally tear down the enemy fortresses. You play alone
 or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
-**Current version: 5.1 "Until the Walls Fall"** · [what is new](../../releases/tag/v5.1) · **[Mod page on ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
+**Current version: 5.1 "Until the Walls Fall"** · [what is new](../../releases/tag/v5.1) · **[Mod website](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/)** · **[Mod page on ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
