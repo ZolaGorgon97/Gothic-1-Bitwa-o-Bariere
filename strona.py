@@ -275,7 +275,7 @@ def strona(j,W,ROZ):
 <title>{s['tytul']}</title><meta name="description" content="{esc(s['opis'])}">
 <link rel="canonical" href="{ja}">{''.join(f'<link rel="alternate" hreflang="{a}" href="{URL+adres(a)}">' for a,_ in JEZ)}<link rel="alternate" hreflang="x-default" href="{URL}">
 <meta property="og:type" content="website"><meta property="og:title" content="{s['tytul']} – {s['pod']}"><meta property="og:description" content="{esc(s['opis'])}"><meta property="og:url" content="{ja}"><meta property="og:image" content="{URL}img/udostepnij.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{I}ikona.png"><link rel="stylesheet" href="{b}styl.css"><style>:root{{--nap:url({I}napisy-{j}.webp);--nw:%%NW%%em}}</style></head><body>
+<link rel="icon" href="{I}ikona.png"><link rel="stylesheet" href="{b}styl.css"><style>:root{{--nw:%%NW%%em}}</style></head><body>
 <nav><div class="w"><a class="ico" href="#top" aria-label="{s['tytul']}"><img src="{I}ikona.png" alt="" width="44" height="44"></a><div class="sr">{''.join(f'<a href="#{a}">{N(n)}</a>' for a,n in s['nav'])}</div><details class="jez"><summary aria-label="{s['jw']}: {dict(JEZ)[j]}">{N(dict(JEZ)[j])}</summary><div>{''.join(f'<a href="{b+adres(a) or "./"}" hreflang="{a}" lang="{a}"{" aria-current=page" if a==j else ""}>{N(t)}</a>' for a,t in JEZ)}</div></details></div></nav>
 <main id="top"><header class="hero">{img('hero','',0,' fetchpriority=high')}<h1>{img('tytul-'+j,s['tytul']+' – '+s['pod'],0)}</h1><div class="menu"><a href="{exe}">{N(s['pobierz']%nr)}</a>{''.join(f'<a href="{u}">{N(t)}</a>' for u,t in (('#films',s['zobacz']),('#versions',s['conowego']),('#screens',s['zrh']),(MD,'ModDB'),(YT,'YouTube'),(G,'GitHub')))}</div></header>
 <section class="b" style="padding-top:84px"><div class="w rama czaszka wstep" style="max-width:940px"><p>{s['lead']}</p><a class="p c" href="{exe}">{N(s['pobierz']%nr)}</a><small>{s['pobierz2']}</small></div></section>
@@ -312,7 +312,7 @@ if __name__=='__main__':
     for f in range(4):
         m=baner.plotno(f); m=m.crop(m.getchannel('A').getbbox()); m.save(D+'img/flaga%d.webp'%f,quality=88,method=6); ROZ['flaga%d'%f]=m.size
     shutil.copy('moddb/ikona.png',D+'img/ikona.png'); Image.open('moddb/miniatura.jpg').convert('RGB').resize((1200,675),Image.LANCZOS).crop((0,0,1200,630)).save(D+'img/udostepnij.jpg',quality=85)
-    open(D+'styl.css','w',encoding='utf-8',newline='\n').write(CSS.lstrip()); open(D+'strona.js','w',encoding='utf-8',newline='\n').write(JS); open(D+'.nojekyll','w').close()
+    open(D+'styl.css','w',encoding='utf-8',newline='\n').write(CSS.lstrip()+''.join(f':root:lang({j}){{--nap:url(img/napisy-{j}.webp)}}\n' for j in S)); open(D+'strona.js','w',encoding='utf-8',newline='\n').write(JS); open(D+'.nojekyll','w').close()
     for j in S: open(D+adres(j)+'index.html','w',encoding='utf-8',newline='\n').write(strona(j,W,ROZ))
     for r in W: print(r['tag_name'],[zmiany(r['body'],j).count('<li>') for j in('en','pl')],end='  ')
     if SJ.BRAK: print('\nBEZ TLUMACZENIA:',*SJ.BRAK,sep='\n  ')
