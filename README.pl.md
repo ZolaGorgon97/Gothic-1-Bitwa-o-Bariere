@@ -6,7 +6,7 @@ Nieoficjalny, fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczyw
 rudę, budujesz bazę, prowadzisz oddziały z dowódcami i bohaterami, a na końcu burzysz twierdze wrogów.
 Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych Barierą.
 
-**Aktualna wersja: 5.1** · [co nowego](../../releases/tag/v5.1)
+**Aktualna wersja: 5.1 „Aż runą mury”** · [co nowego](../../releases/tag/v5.1)
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 

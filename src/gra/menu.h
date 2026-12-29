@@ -76,7 +76,7 @@ static void menu() {
         }
         textf(VW-14*s, VH-32*s, 21*s, 0xFFB8AC94, 2, "Wersja %s", wer.c_str());
         tile(tLogo, cx-330*s, -4*s, 660*s, 165*s, 0, 0, 1, 1, 0xFFFFFFFF);
-        tile(tTyt[gJez], cx-285*s, 104*s, 570*s, 142.5f*s, 0, 0, 1, 1, 0xFFFFFFFF);
+        tile(tTyt[gJez], cx-285*s, 137*s, 570*s, 142.5f*s, 0, 0, 1, 1, 0xFFFFFFFF);
         float y;
         y = VH*.5f+(ED ? 81 : 86)*K;
         const float mz = (ED ? 30 : 32)*K;

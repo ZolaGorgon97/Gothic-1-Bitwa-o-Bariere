@@ -3,6 +3,7 @@ import sys,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 import teren,gen
 NAP=['BITWA O BARIERĘ','BATTLE FOR THE BARRIER','KAMPF UM DIE BARRIERE','БИТВА ЗА БАРЬЕР',"БИТВА ЗА БАР’ЄР"]
+POD=['AŻ RUNĄ MURY','UNTIL THE WALLS FALL','BIS DIE MAUERN FALLEN','ПОКА НЕ РУХНУТ СТЕНЫ','ПОКИ НЕ ВПАДУТЬ МУРИ'] # nazwa wersji, drugi wiersz
 F1=ImageFont.truetype('C:/Windows/Fonts/palab.ttf',330); F2=ImageFont.truetype('C:/Windows/Fonts/palab.ttf',272)
 def maska(n):
     x=70; L=[]; po=1
@@ -36,5 +37,8 @@ def zrob(i,n):
 if __name__=='__main__':
     pod=Image.new('RGBA',(1024,1280),(24,30,26,255))
     for i,n in enumerate(NAP):
-        q=zrob(i,n); k=min(1024/q.width,256/q.height); q=q.resize((round(q.width*k),round(q.height*k)),Image.LANCZOS); o=Image.new('RGBA',(1024,256)); o.paste(q,((1024-q.width)//2,(256-q.height)//2)); o.save('out/tyt%d.png'%i); teren.zapisz(o,'RTS_TYT%d'%i); pod.alpha_composite(o,(0,i*256)); print(i,q.size)
+        o=Image.new('RGBA',(1024,256)); y=0
+        for t,sz,wy in((n,1024,152),(POD[i],800,100)): # oba wiersze przyciete do liter i cienia
+            q=zrob(i,t); q=q.crop(q.getbbox()); k=min(sz/q.width,wy/q.height); q=q.resize((round(q.width*k),round(q.height*k)),Image.LANCZOS); o.alpha_composite(q,((1024-q.width)//2,y)); y+=q.height+4
+        o.save('out/tyt%d.png'%i); teren.zapisz(o,'RTS_TYT%d'%i); pod.alpha_composite(o,(0,i*256)); print(i,q.size,y)
     pod.convert('RGB').save('out/b.png')
