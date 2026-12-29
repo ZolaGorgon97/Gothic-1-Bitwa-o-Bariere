@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 5.0
+Version 5.1
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -29,12 +29,15 @@ Optionen, Zeile "Sprache": Deutsch, Englisch, Russisch, Ukrainisch und Polnisch.
 AUFLÖSUNG
 Hauptmenü, Optionen (oder Esc und Optionen im Spiel): mit den Pfeilen auswählen und "Anwenden" klicken.
 Die Änderung wirkt sofort. Ohne Bestätigung kehrt nach 15 Sekunden die vorherige zurück.
+Optionen, Bild: Vollbild, Fenster oder randloses Fenster in der gewählten Auflösung.
 
 ZIEL
-Zerstöre die Festungen aller Gegner. Verlierst du deine letzte Festung, hast du verloren.
+Zerstöre alle Basen der Gegner. Verlierst du deine letzte Basis, hast du verloren. Eine Basis ist eine
+Festung oder eine eroberte Fahne mit mindestens einem eigenen Gebäude daneben. Die Aufgaben (Tab)
+zeigen, wie viele noch stehen.
 
 SPIELMODI
-Vernichtung              normale Partie: zerstöre die Festungen aller Gegner
+Vernichtung              normale Partie: zerstöre alle Basen der Gegner
 Herr des Turms           In der Kartenmitte steht der Turm des Xardas, bewacht von Golems und Dämonen. Besiege
                          die Wachen, besetze den Turm mit Truppen und halte ihn 8 Minuten. Auch die
                          Vernichtung aller Gegner bringt den Sieg.
@@ -124,7 +127,7 @@ BÜNDNISSE
 Auf Karten ab 3 Spielern kannst du vor der Partie Teams festlegen. Klicke im Menü "Gefecht" auf das
 Nummernfeld bei dir und den Computergegnern: gleiche Nummer heißt Bündnis, ein Strich heißt allein.
 Verbündete bekämpfen sich nicht, teilen die Sicht auf der Karte, heilen und verteidigen einander und gewinnen
-gemeinsam. Rohstoffe und Bau bleiben getrennt. Verlierst du deine letzte Festung, hast du verloren, auch wenn
+gemeinsam. Rohstoffe und Bau bleiben getrennt. Verlierst du deine letzte Basis, hast du verloren, auch wenn
 ein Verbündeter noch kämpft.
 
 SPIELERFARBEN
@@ -206,7 +209,7 @@ ENDE DER PARTIE
 Nach der Partie siehst du Diagramme: Armee, Rohstoffe, Getötete und Gebäude, jeder Spieler in seiner
 Farbe. Zeige mit der Maus auf ein Diagramm, um die Werte einer bestimmten Minute abzulesen. Nach einem
 Sieg kannst du "Weiterspielen" klicken und auf der Karte bleiben. Die Partie endet dann erst, wenn du
-deine letzte Festung verlierst.
+deine letzte Basis verlierst.
 
 POSTEN
 Auf jeder Karte stehen Fahnen. Lass Truppen 10 Sekunden an einer Fahne stehen, und sie gehört dir
@@ -214,7 +217,8 @@ Auf jeder Karte stehen Fahnen. Lass Truppen 10 Sekunden an einer Fahne stehen, u
 die Eroberung. Nahe jeder Fahne liegt ein Erzbrocken, dort lohnt sich also eine Mine.
 Um deine eigene Fahne herum kannst du bauen. Wähle sie aus und drücke U, um sie für 900 Erz und
 700 Holz zu einer zweiten Festung auszubauen. Erobert der Gegner die Fahne, bricht der Bau ab. Eine
-zerstörte Festung hinterlässt eine neutrale Fahne. Du verlierst erst mit deiner letzten Festung.
+zerstörte Festung hinterlässt eine neutrale Fahne. Du verlierst erst mit deiner letzten Basis.
+Ohne Festung kannst du nichts Neues bauen, sie aber mit U aus einer Fahne wieder errichten.
 
 BALKEN
 Rot: Leben, blau: Barriere des Sumpflagers, gelb: Holz im gefällten Baum.
@@ -307,7 +311,7 @@ Hauptquartier - Helden (bei Orks Truppen), die übrigen - Gebäude.
 Ein Haus lässt sich für 100 Erz und 200 Holz ausbauen (Knopf darunter oder Taste U).
 Ausgebaut erhöht es das Bevölkerungslimit um 30 statt um 10.
 Auch die Festung lässt sich ausbauen: auswählen und den Knopf klicken oder U drücken.
-- Neues Lager (3 Stufen): jede gibt der ganzen Armee +15% Schaden.
+- Neues Lager (3 Stufen): jede gibt der ganzen Armee +10% Schaden.
 - Altes Lager (3 Stufen): Der König schickt jede Minute 200 Erz und 130 Holz pro Stufe,
   und Truppen werden pro Stufe 6% schneller ausgebildet.
 - Sumpflager (3 Stufen): jede gibt Kriegern und Helden eine Barriere im Wert von 10% ihres Lebens.
@@ -324,12 +328,19 @@ Auch der Computer baut einen Erzhaufen und feuert; das Spiel warnt dich dann.
 
 NAHKAMPF
 Krieger kämpfen wie in Gothic: Sie schlagen in Serien, umkreisen den Gegner, weichen zurück und springen weg.
-In der Schlacht löst sich der Trupp auf. Sind keine Feinde mehr in der Nähe, kehrt er nach ein paar Sekunden
+Ein Trupp rückt in Formation vor und löst sie erst kurz vor dem Feind auf. Sind keine Feinde mehr in der Nähe, kehrt er nach ein paar Sekunden
 in die Formation zurück. Es gibt drei Ausbildungsstufen mit Haltungen und Schlägen aus dem Originalspiel:
 - Anfänger: Serien aus zwei Schlägen, springt selten zurück. So beginnt die leichte Infanterie.
 - Ausgebildet: Serien aus zwei oder drei Schlägen. So beginnen schwere Infanterie, Elite und Helden.
 - Meister: Serien aus drei oder vier Schlägen, weicht Schlägen am häufigsten aus.
 Ein Trupp erreicht die nächste Stufe nach der zweiten Beförderung, ein Held nach der dritten.
+Wer getroffen wird, taumelt und verliert seinen Hieb: Menschen kurz, Orks länger, Zombies am längsten. Danach ist er
+kurz davor geschützt; Riesen und Helden taumeln seltener. Pfeile bringen nur bei kritischen Treffern ins Taumeln.
+Wilde Kreaturen taumeln nach fast jedem kräftigen Hieb, und Riesen führen einen begonnenen Schlag erst zu Ende.
+Der Schaden wird wie in Gothic 1 berechnet: Waffe und Stärke minus Rüstung. Schwache Hiebe verlieren an schwerer
+Rüstung am meisten, Pfeile und Zauber durchdringen sie leicht. Ein kritischer Treffer zählt die Waffe doppelt: 10%
+Chance beim Anfänger, 20% beim Ausgebildeten, 35% beim Meister. Tiere treffen nie kritisch.
+Zähne und Klauen kann man nicht mit der Waffe abwehren, nur ausweichen. Ein Sprung zurück schützt vor jedem Hieb von vorn.
 
 SCHMIEDE
 Ein Gebäude für 220 Erz und 200 Holz. Es braucht eine Kaserne, Orks können es sofort bauen. Wähle es aus
@@ -340,6 +351,19 @@ Altes Lager              Tribut für Gomez: der halbe Wert jedes besiegten Feind
 Neues Lager              Runenwaffen: Infanterie, Söldner und ihre Anführer verursachen +35% Schaden
 Sumpflager               Sumpfkrauthandel: alle 30 Sekunden +60 Erz und +40 Holz
 Orks                     Raserei: jeder Treffer hat 8% Chance auf doppelten Schaden
+Orks, nach Raserei       Felswurf: Trolle werfen aus der Ferne Felsen auf Gebäude und Mauern, Truppen schlagen sie weiter im Nahkampf
+                        Der Troll trägt den Felsen dann in der Hand.
+
+Jede Fraktion hat ihren eigenen Mauszeiger: Schwert, Erzkristall, Sumpfkrautblatt oder Orkmesser. Das Symbol daneben
+zeigt, was ein Klick bewirkt: Angriff, Bau, Zauber, Patrouille, Sammelpunkt, Einnahme. Rot heißt Feind oder verboten.
+
+VERTEIDIGUNGSMAUERN
+Wähle eine Festung und klicke auf das Mauersymbol: 1200 Erz und 900 Holz, bis zu 50 Sekunden Bauzeit. Die Mauer steht am
+Rand der Bauzone und umgeht Felsen, Flaggen und Siedlungen. Das Alte Lager hat eine Palisade, das Neue Lager Stein.
+- Durch die Tore gehen nur deine Truppen und Verbündete. Gegner müssen Tor oder Mauer einreißen.
+- An jedem Tor stehen zwei Türme, auf den Mauern Schützen. Sie schießen von selbst.
+- Derselbe Knopf baut zerstörte Teile wieder auf, du zahlst nur das Fehlende. Fällt die Festung, verschwinden die Mauern.
+- Zwei benachbarte Festungen (deine oder die eines Verbündeten) teilen sich eine Mauer: Wo sich die Kreise überlappen, steht keine. Fällt eine, schließt eine Reparatur die andere.
 
 KRÄFTE
 Sie sind kostenlos, müssen sich aber aufladen. Der Magierturm schaltet sie frei (Kammer der Magier,
@@ -369,9 +393,16 @@ REGELN
 - Das Hauptquartier jeder Fraktion ist auch Raffinerie, bestimmt die Bauzone und bildet Helden aus.
 - Arbeiter sind entweder Buddler oder Förster. Sie erscheinen von selbst und kostenlos, auch über das
   Bevölkerungslimit hinaus.
+- Unter "Spielregeln" vor der Partie kannst du Mauern (niemand kann sie bauen) und Nebenaufgaben (Konvois und große Bestien) abschalten. Online entscheidet der Gastgeber für alle.
 - Jedes Hauptquartier und jede Mine hat eine eigene Zone und 3 Buddler, die nur Erz abbauen.
   Sie schlagen es mit der Spitzhacke direkt aus dem Brocken aus magischem Erz.
   Die Zone siehst du beim Platzieren einer Mine und wenn du sie auswählst.
+- Eine Mine lässt sich zweimal ausbauen: größere Säcke (mehr Erz pro Gang, 150 Erz und 100 Holz), dann Erzkisten (doppelter Gewinn, 300 Erz und 200 Holz). Die Buddler tragen sie auf dem Rücken.
+  Gewinn durch Säcke und Kisten, auch bei Holz: Altes Lager und Orks +25% pro Stufe, Sumpflager +15%, Neues Lager +10%.
+- Die Mine hat zwei weitere Ausbauten: zusätzliche Buddler (+2, 300 Erz und 200 Holz) und bessere Spitzhacken (doppelt so schnell, 200 Erz und 100 Holz).
+- Auch die Försterhütte lässt sich ausbauen: Holzkisten (zwei Stufen) und eine Baumschule (Setzlinge wachsen doppelt so schnell).
+- Jede Fraktion hat eine kostenlose Eigenschaft der Mine. Altes Lager: zwei Gardisten mit Armbrust. Neues Lager: die Wassermagier geben 10 Erz pro Minute dazu.
+  Sumpflager: Buddler tragen Erz schneller. Orks: 2 zusätzliche Sklaven.
 - Ein Haus erhöht das Bevölkerungslimit um 10, ausgebaut um 30.
 - Jedes neue Haus sieht anders aus: Jede Fraktion hat 3 Varianten, die sich abwechseln.
 - Ein Wachturm schießt auf 3 verschiedene Gegner gleichzeitig. Er zählt nicht zur Bevölkerung.
@@ -411,7 +442,7 @@ Bäumen und Verzierungen. In Ork- und Lagergebieten stehen verlassene Siedlungen
 Palisade hält Truppen auf; hinein geht es durch zwei Tore, eines davon zeigt zur Straße.
 Jede Siedlung hat eine Besatzung. Nach dem Sieg hast du 45 Sekunden zur Wahl: 500 Erz und 250 Holz
 oder ein ausgebildeter Gardetrupp. Eine Siedlung, deren Flagge du hältst, schickt alle 15 Sekunden
-15 Erz und 10 Holz.
+15 Erz und 10 Holz. Du erkennst sie am niedrigen Wimpel mit Runenzeichen: sie wird nie zur Festung.
 
 AUSWAHLFELD
 Unten rechts stehen der gewählte Trupp oder das Gebäude: Porträt, Gesundheit, Verbesserungen und
@@ -433,7 +464,7 @@ Stimme des Schläfers oder Orkgebrüll. In den Optionen kannst du
 stattdessen ein festes Stück wählen.
 Esc, Optionen, dann der Knopf neben "Titel": die Musikliste. Darin sind das Konzert von In Extremo und
 16 Themen aus deinem Gothic, standardmäßig mit 20% Lautstärke. Die Mod ist absichtlich leise: 100% am Regler
-sind 28% der vollen Lautstärke bei Musik und 5,5% bei Geräuschen und Stimmen.
+sind 16% der vollen Lautstärke bei Musik und 9% bei Geräuschen und Stimmen.
 Hörst du etwas nicht, schiebe den Regler höher.
 Eigene Musik (mp3, wav, wma) fügst du in den Optionen unter Esc mit dem Knopf "Neu" hinzu. Das Spiel
 kopiert die Dateien in den Ordner "Muzyka RTS" im Spielordner. Löschst du dort eine Datei, verschwindet

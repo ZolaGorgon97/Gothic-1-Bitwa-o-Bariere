@@ -10,8 +10,8 @@ LISTA=[f'RTS_{b}{f}' for f in range(4) for b in('HQ','DOM','DOMB','DOMC','KOP','
 MIP={}; ZN=float(__import__('os').environ.get('ZN','-1'))
 def mip(n,l):
     if n not in MIP:
-        a=np.asarray(tex(n)).astype(float); L=[a]
-        while min(L[-1].shape[:2])>4 and all(q%2==0 for q in L[-1].shape[:2]): b=L[-1]; L.append((b[::2,::2]+b[1::2,::2]+b[::2,1::2]+b[1::2,1::2])/4)
+        L=[np.asarray(tex(n))] # poziom 0 to bajty wspolne z tex, mniejsze float32: srednie sa dokladne, a pamieci idzie 5 razy mniej
+        while min(L[-1].shape[:2])>4 and all(q%2==0 for q in L[-1].shape[:2]): b=L[-1].astype(np.float32); L.append((b[::2,::2]+b[1::2,::2]+b[::2,1::2]+b[1::2,1::2])/4)
         MIP[n]=L
     return MIP[n][min(l,len(MIP[n])-1)]
 def probka(t,u,v):

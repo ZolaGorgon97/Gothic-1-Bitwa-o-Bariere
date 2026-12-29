@@ -830,7 +830,7 @@ static void frameStep() {
         if (W.pl[me].alive || W.time<1) padl = 0;
         else if (soj && !padl && !W.over && !powt) {
             padl = 1;
-            say("Twoja twierdza padła, ale sojusznik walczy dalej", 0xFFFF8070);
+            say("Tracisz ostatnią bazę, ale sojusznik walczy dalej", 0xFFFF8070);
         }
         if (powt ? kon : W.over || (!W.pl[me].alive && !soj && !cfgSpec)) {
             zapiszPowtorke();

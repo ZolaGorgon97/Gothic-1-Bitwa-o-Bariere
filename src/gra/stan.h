@@ -44,12 +44,16 @@ struct UV {
     void*kat = 0, *ram = 0;
     int zbr = 0;
     void*npc = 0;
+    void*glaz = 0;  // skala w dloni trolla
+    V gP{};
+    float gY = 0, gS = 0;
     void*ban = 0;
     int wy = -1;
     int gen = -1;
     int an = -1;
     int pre = 0;
     int kf = -1;
+    float chw = 0, traf = 0, trafT = 0;  // zachwianie i lekkie drgniecie po trafieniu
     int st = 0;  // zestaw animacji walki: 0 nowicjusz, 1 wyszkolony, 2 mistrz
     float t = 0;
     bool dead = 0;
@@ -83,7 +87,8 @@ struct BV {
     float stC[4] = {0, 0, 0, 0};
 };
 
-static BV bv[600];
+static const size_t NBV = 1600;  // z murami osmiu twierdz
+static BV bv[NBV];
 static std::vector<void*>ov;
 struct TreeV{void*v = 0; int gen = 0; float fall = -1; bool dirty = 0;};
 static std::vector<TreeV>tv;
@@ -116,7 +121,7 @@ static bool odkryte(V p) {return cfgSpec || powM || cfgWalka == 41 || cfgWalka =
 static bool widU(const Unit&u) {return u.own == me || widac(u.p);}
 static bool widB(size_t i) {
     const Bld&b = W.B[i];
-    return b.own == me || cfgSpec || powM || (i<600 && bv[i].seen && bv[i].gen == b.gen);
+    return b.own == me || cfgSpec || powM || (i<NBV && bv[i].seen && bv[i].gen == b.gen);
 }
 
 static int ufac(const Unit&u) {return u.wyg >= 0 ? u.wyg : W.pl[u.own].fac;}

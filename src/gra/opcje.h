@@ -16,6 +16,12 @@ static void zdejmijZbedna(void*n, int wm) {
     }
 }
 
+// zniewolony troll orkow: kajdany na skorze (wariant V1 z kajdany.py); dzikie trolle bez nich
+static void zakuj(void*n) {
+    ZS b("Tro_Body"), g("");
+    T_<>(0x694EF0, n, &b, 1, 0, &g, 0, 0, -1);
+}
+
 static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kto = 0, int wz = 0) {
     ND d = type == HARP ? HARPN : type<0 ? NL[fac] : type == SZKIEL || type == ZOMBI ? NU[type-SZKIEL] : dziki(type)
         ? NW[type-WILK] : type >= HERO0 ? NH[type-HERO0] : type >= KATA ? NX[type-KATA] : NI[fac][type];
@@ -142,11 +148,11 @@ static void anBg(char*b, int pre) {
 }
 
 static bool stopP = 0;  // pauza pod P: walka stoi, kamera i rozkazy dzialaja
-static int tempoSel = 1;
-/* OGOL: muzyka i film, suwak 100 to 28% pelnej glosnosci; ODZW: dzwieki i glosy postaci, suwak 100 to 5,5%;
+static int tempoSel = 1, bezMur = 0, bezZad = 0;  // bez murow, bez zadan dodatkowych: wybor przed meczem
+/* OGOL: muzyka i film, suwak 100 to 16% pelnej glosnosci; ODZW: dzwieki i glosy postaci, suwak 100 to 9%;
    OWAL: dzwieki walki sa jeszcze cichsze */
 static const float TV[3] = {.65f, 1, 1.5f};  // opcje gracza (0-100), zapisywane w system\\GothicRTS_opcje.ini
-static const float OGOL = .28f, ODZW = .055f, OWAL = .55f;
+static const float OGOL = .16f, ODZW = .09f, OWAL = .45f;
 static int gMus = 20, gDzw = 100, gGlos = 100, gPrz = 50, gKraw = 1;
 static std::string SYS;
 struct Opc{const char*n; int*v; int mx;};
@@ -156,11 +162,11 @@ static const char*TL(const char*);
 static std::wstring TLW(const char*);
 static float PW();  /*linC: muzyka gry milczy, bo gra cos w przegladarce; linO: okno z adresem*/
 static bool musOn = 1, linC = 0, linO = 0;
-static int musI = 1, gOkn = 0;
+static int musI = 1, gOkn = 0;  // gOkn: 0 pelny ekran, 1 okno z ramka, 2 okno bez ramki
 // lista utworow: 0 nagranie z gry, 1 muzyka Gothica (DirectMusic), 2 plik gracza z folderu "Muzyka RTS", 3 dynamiczna
 static Opc OPC[] = {{"muzyka", &gMus, 100}, {"dzwieki", &gDzw, 100}, {"glosy", &gGlos, 100},
-    {"przewijanie", &gPrz, 100}, {"krawedzie", &gKraw, 1}, {"tempo", &tempoSel, 2}, {"muzyka_wlaczona", &musI, 1},
-    {"jezyk", &gJez, 4}, {"okno", &gOkn, 1}, {"wielkosc_ui", &gUi, 100}};
+    {"przewijanie", &gPrz, 100}, {"krawedzie", &gKraw, 1}, {"tempo", &tempoSel, 2}, {"bez_murow", &bezMur, 1}, {"bez_zadan", &bezZad, 1}, {"muzyka_wlaczona", &musI, 1},
+    {"jezyk", &gJez, 4}, {"okno", &gOkn, 2}, {"wielkosc_ui", &gUi, 100}};
 static const char*OPLIK() {return TST ? "GothicRTS_opcje_test.ini" : "GothicRTS_opcje.ini";}
 struct Utw{int typ; std::string id, naz; std::wstring plik;};
 static std::vector<Utw>UT;

@@ -64,6 +64,19 @@ static void zRamka(HWND h, const MONITORINFO&m) {
     lg("okno z ramka %ldx%ld, obraz %dx%d", r.right, r.bottom, VW, VH);
 }
 
+// opcja "Bez ramki": samo okno w wybranej rozdzielczosci na srodku monitora, bez paska tytulu i obramowania
+static void samoOkno(HWND h, const MONITORINFO&m) {
+    int W0 = m.rcMonitor.right-m.rcMonitor.left, H0 = m.rcMonitor.bottom-m.rcMonitor.top;
+    float q = std::min(1.f, std::min(W0/(float)VW, H0/(float)VH));
+    int w = int(VW*q+.5f), k = int(VH*q+.5f);
+    SetWindowLongA(h, GWL_STYLE, WS_POPUP|WS_VISIBLE);
+    SetWindowLongA(h, GWL_EXSTYLE, WS_EX_APPWINDOW);
+    SetWindowPos(h, HWND_NOTOPMOST, m.rcMonitor.left+(W0-w)/2, m.rcMonitor.top+(H0-k)/2, w, k, SWP_FRAMECHANGED|SWP_SHOWWINDOW);
+    RECT r;
+    GetClientRect(h, &r);
+    lg("samo okno %ldx%ld, obraz %dx%d", r.right, r.bottom, VW, VH);
+}
+
 static void bezRamki() {
     static int n = 0, sO = -1, sW = 0, sH = 0;
     HWND h = hwnd();
@@ -74,8 +87,8 @@ static void bezRamki() {
     GetWindowRect(h, &r);
     LONG st = GetWindowLongA(h, GWL_STYLE);
     if (gOkn) {
-        if (sO != 1 || sW != VW || sH != VH || !(st&WS_THICKFRAME)) zRamka(h, m);
-        sO = 1;
+        if (sO != gOkn || sW != VW || sH != VH || !(st&WS_THICKFRAME) != (gOkn == 2)) gOkn == 2 ? samoOkno(h, m) : zRamka(h, m);
+        sO = gOkn;
         sW = VW;
         sH = VH;
         return;

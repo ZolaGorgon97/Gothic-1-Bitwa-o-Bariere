@@ -80,7 +80,7 @@ static void lobby(bool siec) {
         plb = 1;
     }  /* paleta lapie klikniecie przed reszta ekranu */
     int diff = gosc ? S.lb.diff : diffSel, tempo = gosc ? S.lb.tempo : tempoSel;
-    float cx = VW*.5f, w = 1360*K, h = 806*K, x = cx-w/2, y = VH*.5f-h/2+16*K;
+    float cx = VW*.5f, w = 1360*K, h = 858*K, x = cx-w/2, y = VH*.5f-h/2+16*K;
     board(x, y, w, h);
     maska(cx, y-44*K, 150*K);  // --- lewa strona: mapa i zasady
     naglowek(cx, y+30*K, w-120*K, siec ? "Multiplayer" : "Potyczka", 38*K, 0xFFFFE0A0);
@@ -129,19 +129,30 @@ static void lobby(bool siec) {
     }
     ly += 418*K;
     static const char*TG[3] = {"Zniszcz wroga", "Władca Wieży", "Obrona"},
-        *OG[3] = {"Zniszcz twierdze wszystkich wrogów", "Zajmij Wieżę Xardasa i utrzymaj ją 8 minut",
+        *OG[3] = {"Zniszcz wszystkie bazy wrogów", "Zajmij Wieżę Xardasa i utrzymaj ją 8 minut",
         "Odeprzyj szesnaście fal stworów"}, *D[3] = {"Łatwy", "Normalny", "Trudny"},
         *TT[3] = {"Wolne", "Normalne", "Szybkie"};
     sekcja(lx, ly, lw, 106*K, "Tryb gry");
     wyborR(lx+14*K, ly+22*K, lw-28*K, TG, 3, trybSel, ed);
     text(lx+lw/2, ly+74*K, OG[trybSel], mies(OG[trybSel], 19*K, lw-30*K), 0xFFC8B890, 1);
     ly += 130*K;
-    float pw = (lw-20*K)/2;
-    sekcja(lx, ly, pw, 74*K, "Poziom trudności");
-    sekcja(lx+pw+20*K, ly, pw, 74*K, "Tempo gry");
+    // --- zasady: trudnosc, tempo, mury i zadania dodatkowe
+    sekcja(lx, ly, lw, 126*K, "Zasady meczu");
+    {
+        const int bez = gosc ? S.lb.bez : bezMur|bezZad<<1;
+        float pw = (lw-38*K)/2;
+        auto zas = [&](int i, const char*wz, const char*war) {
+            char t[120];
+            sprintf(t, TL(wz), TL(war));
+            return button(lx+14*K+i%2*(pw+10*K), ly+20*K+i/2*50*K, pw, 44*K, t) && ed;
+        };
+        if (zas(0, "Poziom: %s", D[diff])) diffSel = (diffSel+1)%3;
+        if (zas(1, "Tempo: %s", TT[tempo])) tempoSel = (tempoSel+1)%3;
+        if (zas(2, "Mury: %s", bez&1 ? "nie" : "tak")) bezMur ^= 1;
+        const bool obr = trybSel == 2;  // w obronie zadan nigdy nie ma
+        if (zas(3, "Zadania dodatkowe: %s", bez&2 || obr ? "nie" : "tak") && !obr) bezZad ^= 1;
+    }
     // --- prawa strona: gracze i frakcja
-    if (button(lx+14*K, ly+20*K, pw-28*K, 44*K, D[diff]) && ed) diffSel = (diffSel+1)%3;
-    if (button(lx+pw+34*K, ly+20*K, pw-28*K, 44*K, TT[tempo]) && ed) tempoSel = (tempoSel+1)%3;
     float rx = lx+lw+28*K, rw = x+w-44*K-rx, ry = y+104*K;
     bool jedna = 0;
     if (trybSel == 2) {
@@ -239,11 +250,11 @@ static void lobby(bool siec) {
             17*K, jedna ? 0xFFFF7060 : 0xFFA89878, 1);
     }
     ry += 352*K;
-    sekcja(rx, ry, rw, 214*K, "Twoja frakcja");
+    sekcja(rx, ry, rw, 226*K, "Twoja frakcja");
     {
         float b = (rw-28*K-3*10*K)/4;
         for (int i = 0; i<4; i++)
-            if (karta(rx+14*K+i*(b+10*K), ry+22*K, b, 180*K, bic(i, HQ), FN[i], facSel == i, IKFL+i)) facSel = i;
+            if (karta(rx+14*K+i*(b+10*K), ry+22*K, b, 192*K, bic(i, HQ), FN[i], facSel == i, IKFL+i)) facSel = i;
     }  // --- dol: siec i przyciski
     float dy = y+h-82*K;
     if (siec) {
@@ -281,7 +292,7 @@ static void lobby(bool siec) {
             }
             mKom = w ? "Nie udało się zapisać tej mapy." : "Brak wolnego miejsca. Wyczyść jedną mapę w edytorze.";
         }
-        text(rx+rw/2, ry+226*K, a.c_str(), mies(a.c_str(), 21*K, rw), bm>0 ? 0xFFFF8070 : 0xFF90D0FF, 1);
+        text(rx+rw/2, ry+240*K, a.c_str(), mies(a.c_str(), 21*K, rw), bm>0 ? 0xFFFF8070 : 0xFF90D0FF, 1);
         bool mozna = !gosc && S.ludzi()>1 && bm<0 && !jedna;
         if (!gosc && S.ludzi()<2) text(cx+330*K, dy+44*K, "Czekam, aż ktoś dołączy", 18*K, 0xFFA89878, 1);
         if (pozycja(cx-330*K, dy, gosc ? "Rozłącz" : "Zamknij grę", 30*K, 5) || hit(VK_ESCAPE)) {

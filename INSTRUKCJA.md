@@ -6,7 +6,8 @@ Instrukcja do wersji 4.0. Pełny opis w pliku tekstowym: [CZYTAJ_TO.txt](CZYTAJ_
 
 ## Cel
 
-Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią twierdzę.
+Zniszcz wszystkie bazy wrogów. Tracisz ostatnią bazę - przegrywasz. Bazą jest twierdza, a także zajęta flaga, przy
+której stoi choć jeden Twój budynek. Zadania (Tab) pokazują, ile baz zostało.
 
 ## Pierwsze minuty
 
@@ -49,13 +50,19 @@ Zniszcz twierdze wszystkich wrogów. Przegrywasz, gdy stracisz swoją ostatnią 
 | `M` | Muzyka włącz/wyłącz |
 | `~` | Konsola |
 
+Kursor myszy każdej frakcji jest inny: miecz, kryształ rudy, liść ziela albo orkowy nóż. Symbol obok pokazuje, co
+zrobi kliknięcie: atak, budowę, czar, patrol, punkt zbiórki, zajęcie flagi. Czerwony znaczy wróg albo zakaz.
+
 ## Tryby gry
 
 | | |
 |---|---|
-| **Zniszcz wroga** | zwykły mecz: zniszcz twierdze wszystkich wrogów |
+| **Zniszcz wroga** | zwykły mecz: zniszcz wszystkie bazy wrogów |
 | **Władca Wieży** | na środku mapy stoi Wieża Xardasa, strzeżona przez golemy i demony. Pokonaj straż, zajmij wieżę wojskiem i utrzymaj ją przez 8 minut. Zniszczenie wrogów też wygrywa. |
 | **Obrona** | grasz sam albo ze znajomymi przeciw 16 falom stworów, po dwie fale każdego rodzaju: kretoszczury, ścierwojady, gobliny, zębacze, pełzacze, pełzacze wojownicy, brzytwy i nieumarli orkowie. Ostatnią falę prowadzi Śniący. Pierwsza przychodzi po 150 sekundach. |
+
+Przed meczem w "Zasadach meczu" wyłączysz mury (nikt ich nie zbuduje) i zadania dodatkowe (konwoje i wielkie potwory).
+W grze sieciowej ustawia to zakładający, a wybór dotyczy wszystkich.
 
 ## Kampania
 
@@ -145,7 +152,7 @@ czynność zamienia się miejscami.
 Na mapach dla co najmniej 3 graczy możesz przed meczem ustalić drużyny. W menu "Potyczka" kliknij pole z numerem
 przy sobie i przy komputerach: ten sam numer oznacza sojusz, a kreska samodzielną grę. Sojusznicy nie walczą
 ze sobą, widzą to samo na mapie, leczą się i bronią nawzajem, a wygrywają razem. Surowce i budowanie mają osobno.
-Gdy stracisz ostatnią twierdzę, przegrywasz, nawet jeśli sojusznik jeszcze walczy.
+Gdy stracisz ostatnią bazę, przegrywasz, nawet jeśli sojusznik jeszcze walczy.
 
 ## Kolory graczy
 
@@ -207,15 +214,23 @@ Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silni
 
 ## Walka wręcz
 
-Wojownicy walczą jak w Gothicu: tną seriami, krążą wokół wroga, cofają się krokiem i odskakują. Oddział w bitwie się
-rozsypuje. Gdy w pobliżu nie ma już wrogów, po paru sekundach sam wraca do szyku. Są trzy stopnie wyszkolenia, z
-postawą i ciosami z oryginalnej gry:
+Wojownicy walczą jak w Gothicu: tną seriami, krążą wokół wroga, cofają się krokiem i odskakują. Oddział podchodzi do
+wroga w szyku i rozbija go dopiero tuż przy nim. Gdy w pobliżu nie ma już wrogów, po paru sekundach sam wraca do
+szyku. Są trzy stopnie wyszkolenia, z postawą i ciosami z oryginalnej gry:
 
 - Nowicjusz: serie po dwa ciosy, rzadko odskakuje. Tak zaczyna lekka piechota.
 - Wyszkolony: serie po dwa lub trzy ciosy. Tak zaczyna ciężka piechota, elita z koszar i bohaterowie.
 - Mistrz: serie po trzy lub cztery ciosy, najczęściej odskakuje przed ciosem wroga.
 
 Oddział wchodzi na wyższy stopień po drugim awansie, a bohater po trzecim.
+
+Trafiony chwieje się i przerywa cios: ludzie krótko, orkowie dłużej, zombie najdłużej. Zaraz potem jest przez chwilę
+odporny, a olbrzymy i bohaterowie chwieją się rzadziej. Strzały zachwieją tylko przy trafieniu krytycznym. Dzikie
+stwory chwieją się po prawie każdym mocnym ciosie, a olbrzymy najpierw kończą rozpoczęty zamach. Obrażenia liczą się
+jak w Gothicu 1: broń i siła minus pancerz. Słabe ciosy tracą więc na ciężkiej zbroi najwięcej, a strzały i czary
+łatwo ją przebijają. Cios krytyczny liczy broń podwójnie: 10% szans u nowicjusza, 20% u wyszkolonego, 35% u mistrza.
+Zwierzęta nie biją krytycznie. Zębów i pazurów nie da się zablokować bronią, można tylko odskoczyć. Odskok chroni
+przed każdym ciosem z przodu.
 
 ## Mieszkańcy i strażnicy
 
@@ -274,6 +289,7 @@ Przy wodzie żyją topielce, węże błotne i krwiopijcy.
 - Blisko każdej flagi leży bryła rudy, więc warto postawić tam kopalnię.
 - Zaznacz swoją flagę i naciśnij `U`, żeby za 900 rudy i 700 drewna zbudować z niej kolejną twierdzę.
 - Po zniszczonej twierdzy zostaje niczyja flaga.
+- Bez twierdzy nie postawisz nowych budynków, ale możesz ją odbudować z flagi klawiszem U.
 
 ![Przejmowanie posterunku](zrzuty/pl/posterunek.jpg)
 
@@ -282,9 +298,31 @@ Przy wodzie żyją topielce, węże błotne i krwiopijcy.
 | Frakcja | Poziomy | Co daje |
 |---|---|---|
 | Stary Obóz | 3 | Za każdy: 200 rudy i 130 drewna na minutę, szkolenie szybsze o 6% |
-| Nowy Obóz | 3 | Za każdy: całe wojsko zadaje o 15% więcej obrażeń |
+| Nowy Obóz | 3 | Za każdy: całe wojsko zadaje o 10% więcej obrażeń |
 | Obóz na Bagnie | 3 | Za każdy: bariera warta 10% zdrowia. Odnawia się po 6 sekundach bez ciosów |
 | Orkowie | 1 | Dziewięciu kopaczy w twierdzy zamiast trzech |
+
+## Mury obronne
+
+Zaznacz twierdzę i kliknij ikonę muru: 1200 rudy i 900 drewna, do 50 sekund budowy. Mur staje na skraju strefy budowy
+i sam omija skały, flagi oraz osady. Stary Obóz ma palisadę, Nowy Obóz kamień.
+
+- Przez bramy przechodzą tylko Twoje oddziały i sojusznicy. Wróg musi zburzyć bramę albo mur.
+- Przy każdej bramie stoją dwie baszty, a na murach strzelcy. Strzelają sami.
+- Zniszczone części odbudujesz tym samym przyciskiem, płacisz tylko za braki. Gdy twierdza padnie, mury znikają.
+- Dwie twierdze obok siebie (Twoje albo sojusznika) mają wspólny mur: tam, gdzie koła się nakładają, muru nie ma. Gdy
+  jedna padnie, naprawa domknie drugą.
+
+## Kopalnie i leśnicy
+
+- Kopalnię ulepszysz dwa razy: większe worki (więcej rudy z kursu, 150 rudy i 100 drewna), potem skrzynie na rudę (dwa
+  razy tyle, 300 rudy i 200 drewna). Kopacze noszą je na plecach. Zysk z worków i skrzyń, także na drewno: Stary Obóz
+  i orkowie +25% za stopień, Bagno +15%, Nowy Obóz +10%.
+- Kopalnia ma jeszcze dwa ulepszenia: dodatkowi kopacze (+2, 300 rudy i 200 drewna) i lepsze kilofy (odkuwają dwa razy
+  szybciej, 200 rudy i 100 drewna).
+- Chatę leśniczego też ulepszysz: skrzynie na drewno (dwa stopnie) i szkółka leśna (sadzonki rosną dwa razy szybciej).
+- Każda frakcja ma darmową cechę kopalni. Stary Obóz: dwaj strażnicy z kuszami. Nowy Obóz: magowie wody dokładają 10
+  rudy na minutę. Obóz na Bagnie: kopacze szybciej niosą rudę. Orkowie: 2 dodatkowych niewolników.
 
 ## Kuźnia
 
@@ -299,6 +337,7 @@ wojska, żeby kupić ulepszenia. Działają na całe wojsko, także na oddziały
 | Nowy Obóz | Runiczna broń: piechota, najemnicy i ich dowódcy zadają +35% obrażeń |
 | Obóz na Bagnie | Sprzedaż bagiennego ziela: co 30 sekund +60 rudy i +40 drewna |
 | Orkowie | Furia: każdy cios ma 8% szansy na podwójne obrażenia |
+| Orkowie, po Furii | Ciskanie głazów: trolle rzucają głazami w budynki i mury z daleka, wojsko nadal biją z bliska. Po ulepszeniu troll nosi głaz w dłoni. |
 
 ## Moce
 
@@ -373,7 +412,8 @@ orkowych i obozowych stoją opuszczone osady z palisadą. Palisada zatrzymuje wo
 bramami, z których jedna patrzy na drogę.
 
 Osad pilnuje załoga. Po jej pokonaniu masz 45 sekund na wybór: 500 rudy i 250 drewna albo wyszkolony oddział straży.
-Osada, w której trzymasz flagę, przysyła co 15 sekund 15 rudy i 10 drewna.
+Osada, w której trzymasz flagę, przysyła co 15 sekund 15 rudy i 10 drewna. Osadę poznasz po niskim proporcu ze znakiem
+runy: nie da się jej zamienić w twierdzę.
 
 ## Panel zaznaczenia
 
@@ -388,6 +428,7 @@ na mapie. Charaktery przeciwników gra podaje na początku meczu.
 ## Opcje i własna muzyka
 
 - Głośność, tempo, kamerę, rozdzielczość i grę w oknie zmienisz w Opcjach, z menu głównego albo po naciśnięciu `Esc`.
+- Opcje, Obraz: pełny ekran, okno z ramką albo okno bez ramki w wybranej rozdzielczości.
 - Domyślnie muzyka jest dynamiczna: każda frakcja ma własne utwory, a w bitwie gra utwór bojowy. Początek bitwy
   ogłasza sygnał frakcji: trąba, bębny, głos Śniącego albo ryk orków. W Opcjach możesz wybrać zamiast tego jeden stały
   utwór.

@@ -34,6 +34,7 @@ This page is for people who know Python and the command line. To just play, use 
    python zbiorka.py
    python modele38.py
    python kuznia.py
+   python mury.py
    python baner.py
    python sniacy.py
    python gniazda.py
@@ -46,8 +47,12 @@ This page is for people who know Python and the command line. To just play, use 
    python ikonpost.py
    python czcionka.py
    python tytul.py
+   python osady.py
    python ikony38.py
+   python ikonkop.py
    python ui_frakcje.py
+   python kursory.py
+   python kajdany.py
    python poziomy.py
    python znaki_kampanii.py
    python przewodnik.py

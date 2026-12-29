@@ -303,6 +303,10 @@ static void dolPanel(float X, float M, int wy) {
         oc = fb->own == me ? 0xFFA0E0A0 : 0xFFFFB070;
     } else if (db && db->type == GNI) o1 = TL("Zniszcz je dla rudy");
     else if (db && db->own == me && db->type == DOM) sprintf(t, TL("Limit populacji +%d"), db->lvl ? DOMP*3 : DOMP), o1 = t;
+    else if (db && db->own == me && db->type == KOP) {  // cecha kopalni frakcji
+        if (p.fac == 1) sprintf(t, TL("Magowie: +%d rudy/min"), CECHN), o1 = t;
+        else o1 = TL(p.fac == 0 ? "Strażnicy bronią kopalni" : p.fac == 2 ? "Ziele: szybszy marsz z rudą" : "Niewolnicy: +2 kopaczy");
+    }
     else if (db && db->own == me && db->type == HQ && db->lvl && p.fac<3) {
         if (p.fac == 1) sprintf(t, TL("Obrażenia +%d%%"), int(UND*100+.5f)*db->lvl);
         else if (p.fac == 2) sprintf(t, TL("Bariera +%d%%"), int(BARP*100+.5f)*db->lvl);
@@ -340,19 +344,64 @@ static void dolPanel(float X, float M, int wy) {
         }
     }
     if (db && db->own == me && W.mozeUl(*db)) {
-        bool hq = db->type == HQ, tr = db->ul >= 0, m = db->lvl >= W.ulMax(*db);
-        int cr = W.ulR(*db), cd = W.ulD(*db);
+        const bool rob = db->type == KOP || db->type == LES;
+        const bool hq = db->type == HQ, trw = db->ul >= 0, tr = trw && !db->ulk, m = db->lvl >= W.ulMax(*db);
+        const int cr = W.ulR(*db), cd = W.ulD(*db);
+        const float post = trw ? std::min(1.f, db->ul/W.ulT(*db)) : -1;
         float x = miej();
-        bool k = pole(x, Y, uw, uh, rozkazIk(6), !m, m, tr ? std::min(1.f, db->ul/W.ulT(*db)) : -1, skNaz(KLW[SK_ULEPSZ]).c_str());
-        if (tr) textf(x+uw/2, Y+20*K, 19*K, 0xFFFFFFFF, 1, "%d%%", int(db->ul/W.ulT(*db)*100));
+        const int ic = !rob ? rozkazIk(6) : db->type == KOP && !db->lvl ? 940 : 941;
+        bool k = pole(x, Y, uw, uh, ic, !m, m, tr ? post : -1, skNaz(KLW[SK_ULEPSZ]).c_str());
+        if (tr) textf(x+uw/2, Y+20*K, 19*K, 0xFFFFFFFF, 1, "%d%%", int(post*100));
         else if (W.ulMax(*db)>1) textf(x+uw-7*K, Y+uh-20*K, 15*K, 0xFFFFE070, 2, "%d/%d", db->lvl, W.ulMax(*db));
-        if (over(x, Y, uw, uh))
+        if (over(x, Y, uw, uh) && rob) {
+            char o[120];
+            const bool kop = db->type == KOP;
+            sprintf(o, TL(kop ? "Kopacze przyniosą +%d%% rudy z kursu" : "Leśnicy przyniosą +%d%% drewna z kursu"),
+                WORP[p.fac&3]*std::min(db->lvl+1, KOPU));
+            tipU(TL(!kop ? "Skrzynie na drewno" : db->lvl ? "Skrzynie na rudę" : "Większe worki"), o, m || trw ? -1 : cr, cd);
+        } else if (over(x, Y, uw, uh))
             tipU(TL(m ? "Ulepszona" : fb ? "Zbuduj twierdzę" : "Ulepsz budynek"), TL(m && hq ? "" : fb ? "Kwatera w miejscu flagi"
                 : db->type == WIE ? (p.fac == 3 ? "Szaman razi grupy wrogów" : p.fac == 2 ? "Guru razi grupy wrogów"
                 : "Mag razi grupy wrogów") : db->type == SUP ? "Możesz wezwać przywódcę" : hq ? (p.fac == 1
-                ? "+15% obrażeń całego wojska" : p.fac == 0 ? "Stałe dostawy króla i szybsze szkolenie" : p.fac == 2
-                ? "Magiczna bariera całego wojska" : "+6 kopaczy") : "Limit populacji +30 zamiast +10"), m || tr ? -1 : cr, cd);
-        if (k && !tr && !m) zlecA(net::R_ULEPSZ, sel[0]&0xFFF);
+                ? "+10% obrażeń całego wojska" : p.fac == 0 ? "Stałe dostawy króla i szybsze szkolenie" : p.fac == 2
+                ? "Magiczna bariera całego wojska" : "+6 kopaczy") : "Limit populacji +30 zamiast +10"), m || trw ? -1 : cr, cd);
+        if (k && !trw && !m) zlecA(net::R_ULEPSZ, sel[0]&0xFFF);
+        for (int d = 1; d<3; d++) {  // dodatkowe ulepszenia kopalni i chaty lesniczego
+            if (!W.jestDod(*db, d)) continue;
+            const bool jest = db->dod>>d&1, tenT = trw && db->ulk == d, kop = db->type == KOP;
+            x = miej();
+            const bool kl = pole(x, Y, uw, uh, !kop ? 943 : d == 1 ? uic(p.fac, WORK) : 942, !jest, jest, tenT ? post : -1);
+            if (tenT) textf(x+uw/2, Y+20*K, 19*K, 0xFFFFFFFF, 1, "%d%%", int(post*100));
+            if (over(x, Y, uw, uh))
+                tipU(TL(!kop ? "Szkółka leśna" : d == 1 ? "Dodatkowi kopacze" : "Lepsze kilofy"), TL(!kop
+                    ? "Sadzonki wokół chaty rosną dwa razy szybciej" : d == 1 ? "+2 kopaczy w tej kopalni"
+                    : "Kopacze dwa razy szybciej odkuwają rudę"), jest || trw ? -1 : W.dodR(*db, d), W.dodD(*db, d));
+            if (kl && !trw && !jest) {
+                net::Roz q;
+                q.typ = net::R_ULEPSZ;
+                q.a = sel[0]&0xFFF;
+                q.b = d+1;
+                zlec(q);
+            }
+        }
+    }
+    if (db && db->own == me && db->type == HQ && !W.BEZM) {  // mury obronne wokol strefy budowy
+        int cr, cd;
+        W.murKoszt(sel[0]&0xFFF, cr, cd);
+        bool tr = db->murT >= 0, m = !tr && !cr;
+        float x = miej(), f = tr ? std::min(1.f, db->murT/db->mcd) : -1;
+        bool k = pole(x, Y, uw, uh, bic(p.fac, MUR), !m, m, f);
+        if (tr) textf(x+uw/2, Y+20*K, 19*K, 0xFFFFFFFF, 1, "%d%%", int(f*100));
+        if (over(x, Y, uw, uh))
+            tipU(TL(m ? "Mury stoją" : cr<World::MURK ? "Napraw mury" : "Mury obronne"),
+                TL("Bramy dla swoich, baszty i strzelcy na murach"), m || tr ? -1 : cr, cd);
+        if (k && !tr && !m) {
+            net::Roz q;
+            q.typ = net::R_ULEPSZ;
+            q.a = sel[0]&0xFFF;
+            q.b = 1;
+            zlec(q);
+        }
     }
     auto bad = [&](int k) {
         if (n>2 || !W.upFr(me, k)) return;
@@ -377,7 +426,7 @@ static void dolPanel(float X, float M, int wy) {
         if (ko) bad(UP_AMUN);
         if (bz) bad(UP_RUNY), bad(UP_URI);
         if (go) bad(UP_MAGN);
-        if (ku) bad(W.upNast(me, UP_BRON)), bad(W.upNast(me, UP_PANC)), bad(UP_HARACZ+p.fac);
+        if (ku) bad(W.upNast(me, UP_BRON)), bad(W.upNast(me, UP_PANC)), bad(p.fac == 3 && p.upM[UP_FURIA] ? int(UP_GLAZY) : UP_HARACZ+p.fac);
     }
     while (n<3) pole(miej(), Y, uw, uh, -1, 0);
     Y += uh+5*K;
@@ -532,7 +581,7 @@ static void panel() {
         for (int t = INF; t <= LORD; t++) unit(t);
         unit(p.fac == 3 ? TROLL : KATA);
         ul(UP_AMUN);
-        if (W.has(me, KUZ)) ul(W.upNast(me, UP_BRON)), ul(W.upNast(me, UP_PANC)), ul(UP_HARACZ+p.fac);
+        if (W.has(me, KUZ)) ul(W.upNast(me, UP_BRON)), ul(W.upNast(me, UP_PANC)), ul(UP_HARACZ+p.fac), ul(UP_GLAZY);
     } else if (tab == 2) {
         for (int t = MAGE; t<DEMON; t++) unit(t);
         bud(SUP);

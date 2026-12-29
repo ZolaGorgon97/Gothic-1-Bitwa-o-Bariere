@@ -176,6 +176,49 @@ static void animate(UV&v, int want, int type, bool force) {
     }
 }
 
+// Trafienie jak w Gothicu: pelne zachwianie (T_STUMBLEB po ciosie z przodu, T_STUMBLE z tylu) przerywa cios,
+// a slabsze trafienie to tylko drgniecie nakladane na biezacy ruch (T_GOTHIT, maja je ludzie i szkielety).
+static bool szkieletowy(int t) {return World::szermierz(t);}
+static bool zachwiany(UV&v, const Unit&u, float dt) {
+    v.trafT -= dt;
+    if (u.chw>0) {
+        if (u.chw>v.chw+.01f) {
+            const char*a = u.chwT ? "T_STUMBLE" : "T_STUMBLEB";
+            ani(v.npc, a);
+            if (!isAni(v.npc, a)) ani(v.npc, "T_STUMBLE");  // np. waz blotny ma tylko jedna
+            if (TST) {
+                static int li = 0;
+                if (li++%15 == 0) lg("zachwianie %s typ %d gra=%d", a, u.type, isAni(v.npc, a) || isAni(v.npc, "T_STUMBLE"));
+            }
+        }
+        if (TST) {  // czy zachwianie naprawde widac: ile klatek gra z tych, w ktorych powinno
+            static int gr[NT][2] = {};
+            int*g = gr[u.type];
+            g[isAni(v.npc, "T_STUMBLEB") || isAni(v.npc, "T_STUMBLE")]++;
+            if ((g[0]+g[1])%60 == 0) lg("widac zachwianie typ %d: %d%% z %d klatek", u.type, 100*g[1]/(g[0]+g[1]), g[0]+g[1]);
+        }
+        v.chw = u.chw;
+        v.traf = u.hurt;
+        v.an = 10;
+        v.run = 0;
+        v.lf = -1;
+        return 1;
+    }
+    v.chw = 0;
+    if (TST && u.type >= GOLEM && u.type<HERO0 && !szkieletowy(u.type) && u.atk>.05f && !u.moving) {
+        static int gr[NT][2] = {};
+        int*g = gr[u.type];
+        g[isAni(v.npc, "S_FISTATTACK")]++;
+        if ((g[0]+g[1])%200 == 0) lg("widac atak typ %d: %d%% z %d klatek", u.type, 100*g[1]/(g[0]+g[1]), g[0]+g[1]);
+    }
+    if (u.hurt>v.traf+.01f && v.trafT <= 0 && u.type != WORK && u.type != BEAST && !dziki(u.type) && !duzy(u.type) && ufac(u) != 3) {
+        ani(v.npc, "T_GOTHIT");
+        v.trafT = .5f;
+    }
+    v.traf = u.hurt;
+    return 0;
+}
+
 static float gy(float, float) {return 0;}
 static void clearFx();
 struct Gn{V p; float h;};
@@ -210,6 +253,7 @@ static void clearScene() {
         rmVob(v.kat);
         rmVob(v.ram);
         rmVob(v.npc);
+        rmVob(v.glaz);
         rmVob(v.ban);
         v = UV();
     }

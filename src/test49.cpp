@@ -112,11 +112,11 @@ int main() {
     start(3, 1);
     T(w.startB(0, KUZ), "orkowie bez koszar");
     int a = bronCios(INF, 0, UP_BRON, 0), b = bronCios(INF, 0, UP_BRON, 3);
-    T(b>a*1.24f && b<a*1.36f, "bron +30%%: %d -> %d", a, b);
+    T(b>a*1.24f && b<a*1.6f, "bron +30%%, przez pancerz wiecej: %d -> %d", a, b);
     a = pancCios(0), b = pancCios(3);
     T(b<a*.81f && b>a*.70f, "pancerze -24%%: %d -> %d", a, b);
     a = bronCios(INF, 1, UP_RUNB, 0), b = bronCios(INF, 1, UP_RUNB, 1);
-    T(b>a*1.27f && b<a*1.43f, "runiczna bron +35%%: %d -> %d", a, b);
+    T(b>a*1.27f && b<a*1.75f, "runiczna bron +35%%, przez pancerz wiecej: %d -> %d", a, b);
     a = bronCios(INF, 3, UP_FURIA, 0), b = bronCios(INF, 3, UP_FURIA, 1);
     T(b>a && b<a*1.2f, "furia ok. +8%%: %d -> %d", a, b);
     start(2, 1);

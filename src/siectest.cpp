@@ -91,6 +91,7 @@ int main(int c, char**v) {
         }
         S.lb.mapa = mapaH(mapa);
         S.lb.tryb = tryb;
+        if (getenv("BEZ")) S.lb.bez = atoi(getenv("BEZ"));
         S.uloz(1, gr>2 ? 1 : 0);
         if (getenv("MAPAT")) S.lb.mapa = 0x51234567, S.mapaTekst = [](u32) {return calyPlik(getenv("MAPAT"));};  // mapa, ktorej nikt inny nie ma
     } else {
@@ -293,7 +294,7 @@ int main(int c, char**v) {
         Sleep(op ? rand()%8 == 0 ? rand()%op : 1 : 1);
     }
     printf("%c wiadomosci %d, podsluchane %d\n", ro, wiN, wiS);
-    printf("%c m%d t%d s%d slot %d: czas %.1f tura %d odcisk %08x koniec %d wygral %d rozkazy %d nieudane %d jednostek %zu odeszli %zu rozjazd %d\n", ro, mapa, tryb, z, S.slot, W.time, S.tura, W.odcisk(), W.over, W.winner, wyd, nieu, W.U.size(), S.odeszli.size(), S.powod == P_ROZJAZD);
+    printf("%c m%d t%d s%d slot %d: czas %.1f tura %d odcisk %08x koniec %d wygral %d rozkazy %d nieudane %d jednostek %zu bez %d%d odeszli %zu rozjazd %d\n", ro, mapa, tryb, z, S.slot, W.time, S.tura, W.odcisk(), W.over, W.winner, wyd, nieu, W.U.size(), (int)W.BEZM, (int)W.BEZZ, S.odeszli.size(), S.powod == P_ROZJAZD);
     S.koniec();
     return 0;
 }

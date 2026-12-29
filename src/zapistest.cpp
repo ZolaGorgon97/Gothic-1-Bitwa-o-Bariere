@@ -15,6 +15,7 @@ int main(int c, char**v) {
     p.seed = atoi(v[3]);
     int ile = atoi(v[4])*2400, zle = 0;
     p.ludzie = 1;
+    if (getenv("BEZ")) p.bez = atoi(getenv("BEZ"));
     for (int i = 0; i<GRM; i++) p.fac[i] = (i+p.seed)&3;
     swiatOd(A, p);
     srand(p.seed);  // gracz 0 jest czlowiekiem: wydaje proste rozkazy, zeby powtorka miala co odtwarzac

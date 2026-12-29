@@ -6,7 +6,7 @@ An unofficial fan mod that turns Gothic 1 into a real-time strategy game. You ga
 lead squads with their leaders and heroes, and finally tear down the enemy fortresses. You play alone
 or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
-**Current version: 5.0 "Steel and Blood"** · [what is new](../../releases/tag/v5.0)
+**Current version: 5.1** · [what is new](../../releases/tag/v5.1)
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
@@ -29,7 +29,7 @@ Older videos: [version 4.5](https://youtu.be/MCSaOEln3p8) (62 seconds) · [versi
 message and does not run, and the game itself stays unchanged. Other releases and language versions have not been
 tested yet.
 
-1. Download **[Bitwa-o-Bariere-5.0-instalator.exe](../../releases/download/v5.0/Bitwa-o-Bariere-5.0-instalator.exe)** (36 MB).
+1. Download **[Bitwa-o-Bariere-5.1-instalator.exe](../../releases/download/v5.1/Bitwa-o-Bariere-5.1-instalator.exe)** (36 MB).
 2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
 3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
 4. Click **Install** and wait. Setup builds the mod from your own game, which takes from one to a few minutes.
@@ -37,7 +37,7 @@ tested yet.
 
 **Updating:** the mod (since version 4.1) puts a **Bitwa o Bariere - aktualizacja** shortcut on your desktop. It checks GitHub for a newer version
 and installs it when you agree. If you have version 4.0 or older, download the updater:
-**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v5.0/Aktualizuj-Bitwa-o-Bariere.exe)**.
+**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v5.1/Aktualizuj-Bitwa-o-Bariere.exe)**.
 
 To remove the mod, run the installer again and click **Remove mod**. Regular Gothic and its saves stay unchanged.
 The installer and the game use the language of your Windows. More details: [installation guide](INSTALL.en.md).
@@ -67,6 +67,8 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
   bonuses before each battle and permanent upgrades bought with ore, alone or for two ([how it works](MANUAL.md#campaign))
 - **Saves, replays and a tutorial:** also saves of multiplayer matches, and replays at up to 8x speed
 - **Melee combat in the style of Gothic:** warriors circle, step back, jump away and strike in combos, and their skill grows with promotions
+- **Defensive walls:** a fortress upgrade with gates, towers and archers. The Old Camp has a palisade, the New Camp stone
+- **Mines and forester's huts to upgrade:** bigger sacks and crates, extra diggers, better pickaxes and a tree nursery, plus a free mine trait for each faction
 - **Smithy:** better weapons and armour for the whole army, plus one upgrade unique to each faction
 - **Faction powers:** each camp has its own, such as Castle Bombardment, Thunderstorm, Pyrokinesis or Call of the Ancestors
 - **Experience:** heroes reach level 10 and gain two abilities each, squads reach level 5
@@ -82,7 +84,7 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 - **Defended bases:** warriors live around your houses, and watchtowers have guards and can get a mage
 - **Heroes:** their auras strengthen nearby troops and add up
 - **Faction leaders and war machines:** Gomez, Saturas and Lee, Y'Berion, the Sleeper, catapults and trolls
-- **Powers:** Rain of Fire, Summon Demon, Army of the Dead and powers unique to each faction
+- **Powers:** Summon Demon and powers unique to each faction
 - **Superweapon:** every 4 minutes the Ore Mound gives you a huge magic ore blast. The computer uses it too
 - **Lands on the maps:** orc, swamp, forest, graveyard and camp lands, with settlements behind palisades: beat the garrison and choose a reward
 - **Outposts:** capture flags, build around them and turn them into more fortresses

@@ -32,6 +32,7 @@ static void startGame(bool siec = 0, bool nauka = 0, const net::Przebieg*got = 0
         p.tryb = trybSel;
         p.diff = diffSel;
         p.tempo = tempoSel;
+        p.bez = nauka ? 0 : bezMur|bezZad<<1;
         p.ludzie = !cfgSpec;
         p.nauka = nauka;
         for (int i = 0; i<GRM; i++) {
@@ -627,6 +628,140 @@ static void scenaStart(bool nowy) {
         W.kolDodaj(W.sklad(a), 0, {AMOVE, W.freeNear({g.x-1200, g.z-500}, g), 0}, 0);
         W.kolDodaj(W.sklad(a), 0, {MOVE, W.freeNear({g.x-1800, g.z+500}, g), 0}, 0);
         if (s) W.kolDodaj(W.sklad(b), 0, {AMOVE, {q.x-900, q.z+500}, 0}, 1);
+    }
+    if (cfgWalka == 133) {  // glosy stworow: kazdy gatunek walczy ze straznikiem
+        static const int G[16] = {WILK, SCIER, KRETO, JASZ, ZEB, TOPI, CIEN, WAZ, KRWIO, GOBL, PELZ, ORKN, BEAST, GOLEM, DEMON, ZOMBI};
+        V c = W.pl[0].start;
+        c.z += 4200;
+        for (auto&t : W.T) if (dist(t.p, c)<3000) t.wood = 0, t.grow = 1, t.dead = 99;
+        for (auto&u : W.U) if (dist(u.p, c)<3000) u.on = 0;
+        for (int i = 0; i<16; i++) {
+            V q{c.x-900+i%4*600, c.z-900+i/4*600};
+            int a = W.addU(1, G[i], q), b = W.addU(0, GUARD, {q.x+180, q.z});
+            W.U[a].hp = W.U[a].maxhp = W.U[b].hp = W.U[b].maxhp = 900;
+            W.order(a, ATTACK, q, W.uref(b));
+            W.order(b, ATTACK, q, W.uref(a));
+        }
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = 2000;
+        memset(W.fog, 2, sizeof W.fog);
+    }
+    if (cfgWalka == 132) {  // flagi: z przodu osady, z tylu zwykle posterunki, wszystkie frakcje i niczyja
+        V c = W.pl[0].start;
+        c.z += 4200;
+        for (auto&t : W.T) if (dist(t.p, c)<3500) t.wood = 0, t.grow = 1, t.dead = 99;
+        for (auto&u : W.U) if (dist(u.p, c)<3500) u.on = 0;
+        for (int r = 0; r<2; r++)
+            for (int k = 0; k<5; k++) {
+                int b = W.addB(k<4 ? k : int(NEU), FLA, int((c.x-1500+k*750)/CELL), int((c.z-450+r*1100)/CELL));
+                W.B[b].var = !r;
+            }
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = getenv("MZ") ? (float)atof(getenv("MZ")) : 1500;
+        sel.clear();
+        memset(W.fog, 2, sizeof W.fog);
+    }
+    if (cfgWalka == 131) {  // worki kopaczy: kopalnie na poziomach 0, 1 i 2, kopacze z ladunkiem ida obok siebie
+        zoom = getenv("MZ") ? (float)atof(getenv("MZ")) : 900;
+        V c{W.pl[0].start.x, W.pl[0].start.z+1500};
+        for (auto&p : W.pl) p.ore = p.wood = 5000;
+        W.NIES = W.NIESO = .08f;
+        int kop = -1;
+        for (int k = 0; k<3; k++) {
+            V q = W.freeNear({c.x-900+k*900, c.z+900}, c);
+            int b = W.addB(0, KOP, int(q.x/CELL)-1, int(q.z/CELL)-1);
+            W.B[b].hp = W.B[b].maxhp;
+            W.B[b].lvl = k;
+            if (k == 1) kop = b;
+            for (int j = 0; j<2; j++) {
+                int u = W.addU(0, WORK, {c.x-520+k*420+j*150, c.z-300.f-j*120});
+                W.U[u].carry = 20;
+                W.U[u].ctype = 0;
+                W.U[u].mine = W.bref(b);
+                W.U[u].ord = RET;
+            }
+        }
+        if (getenv("LESX")) {
+            V q = W.freeNear({c.x-400, c.z-1300}, c);
+            kop = W.addB(0, LES, int(q.x/CELL)-1, int(q.z/CELL)-1);
+            W.B[kop].hp = W.B[kop].maxhp;
+        }
+        sel = {W.bref(kop)};
+        SCX = c.x;
+        SCZ = c.z-300;
+        memset(W.fog, 2, sizeof W.fog);
+    }
+    if (cfgWalka == 130) {  // mury: MW=0 wlasna brama, 1 troll rzuca w mur wroga, 2 osada; ustawia kamere
+        auto ev = [](const char*n, float d) {const char*v = getenv(n); return v ? (float)atof(v) : d;};
+        int mw = (int)ev("MW", 0), o = mw == 1;
+        for (auto&p : W.pl) p.ore = p.wood = 20000;
+        for (size_t h = 0; h<W.B.size(); h++)
+            if (W.B[h].on && W.B[h].type == HQ && W.B[h].own == o) {
+                W.budujMury((int)h);
+                break;
+            }
+        if (mw == 4) {  // druga twierdza obok: nakladajace sie odcinki obu murow maja zniknac
+            int h1 = -1, h2 = -1, s = BD[HQ].size;
+            for (size_t h = 0; h<W.B.size(); h++)
+                if (h1<0 && W.B[h].on && W.B[h].type == HQ && !W.B[h].own) h1 = (int)h;
+            V c = W.B[h1].p;
+            for (int q = 0; q<400 && h2<0; q++) {
+                float a = q*.31f, d = 6000+q*4.f;
+                int x = int((c.x+sinD(a)*d)/CELL), z = int((c.z+cosD(a)*d)/CELL);
+                bool ok = 1;
+                for (int i = -s/2-1; i <= s/2+1; i++)
+                    for (int j = -s/2-1; j <= s/2+1; j++) ok = ok && W.in(x+i, z+j) && W.blk[z+j][x+i] <= 1;
+                if (ok) h2 = W.addB(0, HQ, x-s/2, z-s/2);
+            }
+            if (h2 >= 0) {
+                W.B[h2].hp = W.B[h2].maxhp;
+                W.budujMury(h2);
+                int n = 0, r = 0;
+                V m[2]{}, g = W.B[h2].p;
+                for (auto&p : W.murP) {
+                    n += p.pom;
+                    if (p.z && !p.pom && (!r || dist(p.p, m[0])>2500) && r<2) m[r++] = p.p;
+                }
+                lg("dwie twierdze: usunietych czesci %d, rogow %d", n, r);
+                V w = ev("RG", 0) == 1 ? m[0] : ev("RG", 0) == 2 ? m[1] : V{(c.x+g.x)*.5f, (c.z+g.z)*.5f};
+                SCX = w.x;
+                SCZ = w.z;
+                memset(W.fog, 2, sizeof W.fog);
+            }
+        }
+        for (auto&b : W.B) {
+            if (mw == 4 || !b.on || !(mw == 2 ? b.type == FLA && b.var : b.type == BRA && b.own == o)) continue;
+            V n{sinD(b.kat), cosD(b.kat)};
+            SCX = b.p.x;
+            SCZ = b.p.z;
+            if (mw == 0) {
+                W.oddzial(0, GUARD, {b.p.x-n.x*700, b.p.z-n.z*700});
+                int e = W.oddzial(1, INF, {b.p.x+n.x*1500, b.p.z+n.z*1500});
+                for (int i : W.sklad(e)) W.order(i, AMOVE, b.p);
+            }
+            if (mw == 1) {
+                W.pl[0].upM[UP_GLAZY] = 1;
+                for (int k = -1; k<2; k++) {
+                    int i = W.addU(0, TROLL, {b.p.x+n.x*1250+n.z*k*420, b.p.z+n.z*1250-n.x*k*420});
+                    W.U[i].hp = W.U[i].maxhp = 9000;
+                    W.order(i, ATTACK, b.p, W.bref(int(&b-&W.B[0])));
+                }
+                SCX += n.x*600;
+                SCZ += n.z*600;
+            }
+            if (mw == 2 && ev("MO", 0)) b.own = 0;
+            break;
+        }
+        if (mw == 3)
+            for (size_t h = 0; h<W.B.size(); h++)
+                if (W.B[h].on && W.B[h].type == HQ && !W.B[h].own) {
+                    for (auto&b : W.B)
+                        if (b.on && murow(b.type) && int(&b-&W.B[0])%3) b.on = 0, W.zwolnij(int(&b-&W.B[0]));
+                    sel = {W.bref((int)h)};
+                }
+        zoom = ev("MZ", 2300);
     }
     if (cfgWalka == 40) {
         for (auto&o : W.OZ)

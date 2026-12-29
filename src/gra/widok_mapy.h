@@ -152,10 +152,14 @@ static void naPlecach(size_t i, Unit&u, UV&v, float ox, bool wid) {
         float kr = std::min(1.f, v.sp/300), y = wid ? -6+7*kr*sinf(GetTickCount()*.012f+i) : -4000;
         setPos(v.ban, ox+v.p.x, y, v.p.z, v.dir+.05f*kr*sinf(GetTickCount()*.006f+i), 1.2f);
     } else if (World::niesie(u)) {  // ladunek na plecach: worek rudy albo skrzynka z drewnem, modele z Gothica
-        if (!v.ban) v.ban = vob(u.ctype ? "DT_CRATE_V1.3DS" : "OC_SACK_V01.3DS", ox+v.p.x, -4000, v.p.z, v.dir);
+        Bld*kop = u.ctype ? 0 : W.gb(u.mine);
+        int pw = kop && kop->type == KOP ? kop->lvl : 0;  // ulepszona kopalnia: wiekszy worek, potem skrzynia
+        Bld*les = u.ctype ? W.gb(u.mine) : 0;
+        const float skr = .8f+(les && les->type == LES ? .14f*les->lvl : 0);
+        if (!v.ban) v.ban = vob(u.ctype || pw>1 ? "DT_CRATE_V1.3DS" : "OC_SACK_V01.3DS", ox+v.p.x, -4000, v.p.z, v.dir);
         bool ork = ufac(u) == 3;
         float b = ork ? 42 : 27, y = wid ? (ork ? 168 : 150)+2.5f*sinf(GetTickCount()*.0136f+i) : -4000;
-        setPos(v.ban, ox+v.p.x-sinf(v.dir)*b, y, v.p.z-cosf(v.dir)*b, v.dir, (u.ctype ? .8f : .86f)*(ork ? 1.2f : 1));
+        setPos(v.ban, ox+v.p.x-sinf(v.dir)*b, y, v.p.z-cosf(v.dir)*b, v.dir, (u.ctype ? skr : pw>1 ? 1.05f : pw ? 1.3f : .86f)*(ork ? 1.2f : 1));
     } else if (v.ban) rmVob(v.ban);
 }
 
@@ -220,6 +224,7 @@ static void syncScene(float dt) {
         if (v.npc && (!u.on || v.gen != u.gen)) {
             ani(v.npc, "T_DEADB");
             corpses.push_back({v.npc, 6});
+            rmVob(v.glaz);
             rmVob(v.ban);
             v = UV();
         }
@@ -232,12 +237,14 @@ static void syncScene(float dt) {
         int zb = u.type == HERO0 ? W.upMa(u.own, UP_RUNY)+2*W.upMa(u.own, UP_URI) : 0;
         if (v.npc && zb != v.zbr) {
             rmVob(v.npc);
+            rmVob(v.glaz);
             v = UV();
         }
         upW = zb;
         if (!v.npc && !wid) continue;
         if (v.npc && (v.fores != u.fores || v.prz != przew(u))) {
             rmVob(v.npc);
+            rmVob(v.glaz);
             rmVob(v.ban);
             v = UV();
         }
@@ -247,6 +254,7 @@ static void syncScene(float dt) {
             v.zbr = zb;
             v.npc = mkNpc(ufac(u), u.fores ? -1 : wygT(u), ox+u.p.x, u.p.z, u.dir, &v.pre, u.zad == 4 ? -2 : przew(u) || u.zad == 3 ? -1 : u.zad == 5 ? -3 : u.kto,
                 u.od || u.type == GOLEM ? u.wz : (int)i*3+u.gen);
+            if (v.npc && u.type == TROLL && u.own<NEU && !u.fores) zakuj(v.npc);
             if (v.pre == 6 && ufac(u) == 3) v.pre = 8;
             v.gen = u.gen;
             v.p = u.p;
@@ -356,7 +364,8 @@ static void syncScene(float dt) {
             }
         }  // spokojne stworzenie: skubie trawe, drapie sie, weszy, spi
         // animacje z flaga "bezczynnosc" silnik zamraza z dala od kamery (nogi zastygaly w pol kroku), wiec zdejmujemy flage
-        if (wGryz) {}  // ugryzienie trwa do konca
+        if (i<4100 && zachwiany(v, u, dt)) stz[i].f = 0, gryz[i] = Gryz();
+        else if (wGryz) {}  // ugryzienie trwa do konca
         else if (i<4100 && u.type == SNI && !mv && (sniC[i]>0 || (u.tgt && u.cd<.5f && u.cd>.05f && v.an != 12))) {
             if (sniC[i]>0) {
                 sniC[i] -= dt;
@@ -422,7 +431,7 @@ static void syncScene(float dt) {
             for (int c = 0, ile = std::min(6, F(m, 0x34, int)); c<ile; c++)
                     if (void*a = F(m, 0x38+4*c, void*))
                         if (void*pr = F(a, 0, void*)) F(pr, 0xE0, u8) &= ~0x10;
-        if (w == 0 && !v.zach && v.an<12 && !(i<4100 && stz[i].f) && (v.chk -= dt) <= 0) {
+        if (w == 0 && u.chw <= 0 && !v.zach && v.an<12 && !(i<4100 && stz[i].f) && (v.chk -= dt) <= 0) {
             v.chk = .2f;
             char b[32];
             anSt(b, v.pre);
@@ -463,7 +472,7 @@ static void syncScene(float dt) {
             }
         }
     }
-    for (size_t i = 0; i<W.B.size() && i<600; i++) {
+    for (size_t i = 0; i<W.B.size() && i<NBV; i++) {
         Bld&b = W.B[i];
         BV&v = bv[i];
         if (v.v && (!b.on || v.gen != b.gen)) {
@@ -480,7 +489,7 @@ static void syncScene(float dt) {
             v.seen = 1;
         }
         if (!v.v) {
-            static const char*N[] = {"HQ", "DOM", "KOP", "KOS", "MAG", "LES", "WIE", "FLA", "SUP", "XAR", "GN", "KUZ"},
+            static const char*N[] = {"HQ", "DOM", "KOP", "KOS", "MAG", "LES", "WIE", "FLA", "SUP", "XAR", "GN", "KUZ", "MR", "BR", "WIE"},
                 *OD[3] = {"", "B", "C"};
             char n[40];
             sprintf(n, "RTS_%s%s%d.3DS", N[b.type], b.type == DOM ? OD[b.var%3] : "", W.pl[b.own].fac);
@@ -492,9 +501,10 @@ static void syncScene(float dt) {
                 if (t) sprintf(n, "RTS_GN%d.3DS", t);
                 else strcpy(n, "RTS_JASK.3DS");
             }
-            wyrownaj(b);
-            v.h = podest(b);
-            v.v = vob(n, ox+b.p.x, v.h, b.p.z, 0);
+            const bool ml = b.type == MUR || b.type == BRA;  // mur idzie za terenem, bez rownania ziemi
+            if (!murow(b.type)) wyrownaj(b);
+            v.h = ml ? 0 : podest(b);
+            v.v = vob(n, ox+b.p.x, v.h, b.p.z, b.kat);
             if (b.type == HQ)
                 for (int k = 0; k<3; k++) {
                     sprintf(n, "RTS_HQ%d%c.3DS", W.pl[b.own].fac, 66+k);
@@ -516,7 +526,7 @@ static void syncScene(float dt) {
                 for (auto&g : ZI) jest |= g.hq && dist(g.p, b.p)<80 && g.f == W.pl[b.own].fac;
                 if (!jest) ZI.push_back({b.p, W.pl[b.own].fac, 1, 2730*gndSc(b.p), 0});
                 gndH.push_back({b.p, v.h});
-            } else if (b.type != FLA && b.type != GNI) {
+            } else if (b.type != FLA && b.type != GNI && !murow(b.type)) {
                 bool X = b.type == XAR;
                 int f = X ? 4 : W.pl[b.own].fac;
                 bool jest = 0;
@@ -539,7 +549,7 @@ static void syncScene(float dt) {
         }
         {
             float R = BD[b.type].size*45.f, q = b.hp/(float)b.maxhp;
-            for (int k = 0; k<3; k++) {
+            for (int k = 0; k<(murow(b.type) ? 1 : 3); k++) {
                 bool w = q<.6f-.2f*k;
                 if (w && !v.fire[k]) {
                     static const float ax[3] = {-.4f, .6f, 0}, az[3] = {-.5f, .1f, .6f};
@@ -548,14 +558,19 @@ static void syncScene(float dt) {
                 } else if (!w && v.fire[k]) rmVob(v.fire[k]);
             }
         }
-        if (b.type == WIE && b.age>1.5f && b.own<NEU) {
-            static const float PY[4] = {800, 864, 751, 503};
+        const bool mst = b.type == MUR, kst = W.straz2(b);  // kst: straznicy przy kopalni Starego Obozu
+        if ((mst ? b.var != 0 : b.type == BAS || kst) && !widac(b.p)) {  // strzelcy na murach istnieja tylko w kadrze
+            for (auto&f : v.str)
+                if (f) rmVob(f), f = 0;
+        } else if ((b.type == WIE || b.type == BAS || kst || (mst && b.var)) && b.age>1.5f && b.own<NEU) {
+            static const float PY[4] = {800, 864, 751, 503}, PM[4] = {228, 236, 212, 335};
             int fa = W.pl[b.own].fac;
-            for (int k = 0; k<(b.lvl>0 ? 4 : 3); k++) {
+            for (int k = 0; k<(mst ? 1 : b.type == BAS || kst ? 2 : b.lvl>0 ? 4 : 3); k++) {
                 bool mg = k == 3;
                 int&stP = mg ? v.stM : v.stP;
-                V st = World::naWiezy(b, k);
+                V st = mst ? World::naMurze(b) : kst ? World::przyKop(b, k) : World::naWiezy(b, k);
                 if (!v.str[k]) {
+                    if (b.type != WIE) v.stD[k] = mst ? b.kat : b.kat+(k ? .5f : -.5f);
                     v.str[k] = mkNpc(fa, mg ? MAGE : ARCH, ox+st.x, st.z, v.stD[k], &stP, 0, (int)i*3+k);
                     if (stP == 6 && fa == 3) stP = 8;
                     v.stF[k] = 0;
@@ -596,18 +611,18 @@ static void syncScene(float dt) {
                         if (void*a = F(m, 0x38+4*c, void*))
                             if (void*pr = F(a, 0, void*)) F(pr, 0xE0, u8) &= ~0x10;
                 }
-                setPos(v.str[k], ox+st.x, PY[fa]+v.h+of+wys(ox+b.p.x, b.p.z)-wys(ox+st.x, st.z), st.z, v.stD[k]);
+                setPos(v.str[k], ox+st.x, kst ? of : (mst ? PM[fa] : PY[fa])+v.h+of+wys(ox+b.p.x, b.p.z)-wys(ox+st.x, st.z), st.z, v.stD[k]);
             }
         }
         if (flaga(b.type)) {
-            float fd = b.type == XAR ? -590.f : 0, fs = b.type == XAR ? 2.6f : 1.38f, fk = b.type == XAR ? -2.356f
+            float fd = b.type == XAR ? -590.f : 0, fs = b.type == XAR ? 2.6f : b.var ? 1.25f : 1.38f, fk = b.type == XAR ? -2.356f
                 : .785f;
             if (v.wl<0 || ((cfgSpec || powM || b.own == me || v.wl == me || W.fogB(b)) && v.wl != b.own)) {
                 bool byl = v.wl >= 0;
                 v.wl = b.own;
                 rmVob(v.flag);
                 char n[32];
-                sprintf(n, b.type == XAR ? "RTS_BAN%d.3DS" : "RTS_ZB%d.3DS", b.own == NEU ? 4 : W.pl[b.own].fac);
+                sprintf(n, b.type == XAR ? "RTS_BAN%d.3DS" : b.var ? "RTS_OS%d.3DS" : "RTS_ZB%d.3DS", b.own == NEU ? 4 : W.pl[b.own].fac);
                 v.flag = b.type == XAR && b.own == NEU ? 0 : vob(n, ox+b.p.x+fd, v.h, b.p.z+fd, fk, fs);
                 if (byl) fx.push_back({b.p, .9f, PC[b.own], b.type == XAR ? World::XR : World::FLR});
             }
@@ -629,7 +644,7 @@ static void syncScene(float dt) {
         }  // ulepszona chata: wieksza, z banerem
         float g = std::min(1.f, b.age/1.2f);
         if (b.age<1.5f && !v.up) {
-            setPos(v.v, ox+b.p.x, v.h+(b.type == HQ ? -1500 : -900)*(1-g), b.p.z, 0);
+            setPos(v.v, ox+b.p.x, v.h+(b.type == HQ ? -1500 : murow(b.type) && b.type != BAS ? -500 : -900)*(1-g), b.p.z, b.kat);
             for (auto c : v.cz)
                 if (c) setPos(c, ox+b.p.x, v.h-1500*(1-g), b.p.z, 0);
         }
@@ -729,6 +744,48 @@ static void ogien(float dt) {
 }
 
 static void probaZb(float dt);
+static void*kosc(void*m, const char*nazwa) {
+    void**L = F(m, 0x64, void**);
+    for (int k = 0, c = F(m, 0x6C, int); k<c; k++) {
+        const char*n = F(F(L[k], 4, void*), 4+8, const char*);
+        if (n && !strcmp(n, nazwa)) return L[k];
+    }
+    return 0;
+}
+
+// Troll z ulepszeniem "Ciskanie glazow" nosi skale w lewej dloni; po rzucie podnosi nastepna
+static constexpr float GLAZS = .3f;
+static void skaly(float dt) {
+    for (size_t i = 0; i<W.U.size() && i<4100; i++) {
+        Unit&u = W.U[i];
+        UV&v = uv[i];
+        bool ma = u.on && v.npc && v.gen == u.gen && u.type == TROLL && !u.fores && u.own<NEU && W.upMa(u.own, UP_GLAZY) && widU(u);
+        for (auto&p : W.P)
+            if (ma && p.src == W.uref((int)i) && p.kind == 2 && p.t >= .05f) ma = 0;  // skala wlasnie leci
+        void*m = ma ? model(v.npc) : 0;
+        if (!m) {
+            rmVob(v.glaz);
+            v.gS = 0;
+            continue;
+        }
+        void*b = kosc(m, "BIP01 L HAND");
+        if (!b) continue;
+        M4 t{};
+        T_<>(0x560BF0, m, &t, b);
+        const M4&w = F(v.npc, 0x3C, M4);
+        float q[3];
+        for (int r = 0; r<3; r++)
+            q[r] = w.m[r][0]*t.m[0][3]+w.m[r][1]*t.m[1][3]+w.m[r][2]*t.m[2][3]+w.m[r][3];
+        v.gS = std::min(1.f, v.gS+dt*4);
+        float sc = GLAZS*v.gS, c = cosf(v.dir)*sc, s = sinf(v.dir)*sc;  // srodek skaly (68, 208, 0) w dloni
+        v.gP = {q[0]-68*c, q[2]+68*s};
+        v.gY = q[1]-208*sc-wys(v.gP.x, v.gP.z);
+        if (!v.glaz) v.glaz = vob("MIN_LOB_STONE_V2_30.3DS", v.gP.x, v.gY, v.gP.z, v.dir, sc);
+        if (v.glaz) setPos(v.glaz, v.gP.x, v.gY, v.gP.z, v.dir, sc);
+        if (TST && getenv("GLT") && i%1 == 0) lg("glaz %zu reka %.0f %.0f %.0f troll %.0f %.0f %.0f atk %.2f", i, t.m[0][3], t.m[1][3], t.m[2][3], (W.S*0.f)+u.p.x-q[0], q[1], u.p.z-q[2], u.atk);
+    }
+}
+
 static void syncFx(float dt) {
     int ox = OX();
     if (TST && cfgWalka == 75) SCX += 170*dt;
@@ -818,10 +875,11 @@ static void syncFx(float dt) {
         } else i++;
     static int nid = 0;
     for (auto&j : pjs) j.seen = 0;
+    skaly(dt);
     for (auto&p : W.P) {
-        float t = std::min(1.f, p.t/p.T), x = ox+p.a.x+(p.b.x-p.a.x)*t, z = p.a.z+(p.b.z-p.a.z)*t,
+        float t = std::max(0.f, std::min(1.f, p.t/p.T)), x = ox+p.a.x+(p.b.x-p.a.x)*t, z = p.a.z+(p.b.z-p.a.z)*t,
             y = 130+p.h*(1-t)+(p.kind == 1 ? 0 : p.kind ? 120*(1-t)-90*t+std::min(2600.f, dist(p.a, p.b))*t*(1-t)
-            : 300*t*(1-t))-(widac({x-ox, z}) ? 0 : 5000), dir = atan2f(p.b.x-p.a.x, p.b.z-p.a.z);
+            : 300*t*(1-t))-(p.t >= 0 && widac({x-ox, z}) ? 0 : 5000), dir = atan2f(p.b.x-p.a.x, p.b.z-p.a.z);
         PJ*j = 0;
         if (!p.id) {
             p.id = ++nid;
@@ -837,8 +895,18 @@ static void syncFx(float dt) {
             if (q.id == p.id) j = &q;
         if (j) {
             j->seen = 1;
+            if (p.kind == 2 && p.typ == TROLL && p.t >= 0) {  // glaz wylatuje dokladnie z dloni trolla
+                if (!j->z && y>-3000) {
+                    j->z = 1;
+                    if (Unit*u = W.gu(p.src))
+                        if (UV&v = uv[u-&W.U[0]]; v.glaz) j->dx = v.gP.x-x, j->dy = v.gY-y, j->dz = v.gP.z-z, rmVob(v.glaz);
+                }
+                x += j->dx*(1-t);
+                y += j->dy*(1-t);
+                z += j->dz*(1-t);
+            }
             setPos(j->v, x, y, z, p.kind>1 ? dir+t*6 : p.kind ? dir : dir+1.5708f, p.kind == 3 ? .5f : p.kind == 2 || p.kind == 5
-                ? .42f : p.kind ? 1 : belt(p) ? 5.5f : 2.2f);
+                ? (p.typ == TROLL ? GLAZS : .42f) : p.kind ? 1 : belt(p) ? 5.5f : 2.2f);
             if (!p.kind) {
                 if (!widac({x-ox, z})) sladUsun(j->sl);
                 else {

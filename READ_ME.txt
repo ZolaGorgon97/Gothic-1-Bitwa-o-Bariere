@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 5.0
+Version 5.1
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -27,12 +27,14 @@ takes the language from Windows. The voices are the ones from your copy of Gothi
 RESOLUTION
 Main menu, Options (or Esc and Options in a match): choose with the arrows and click "Apply".
 It changes at once. Unless you confirm it, the previous one returns after 15 seconds.
+Options, Display: full screen, a normal window or a borderless window in the chosen resolution.
 
 GOAL
-Destroy the fortresses of all your enemies. If you lose your last fortress, you lose the match.
+Destroy all enemy bases. If you lose your last base, you lose the match. A base is a fortress, or a
+captured flag with at least one of your buildings next to it. The task window (Tab) shows how many are left.
 
 GAME MODES
-Destroy enemy            a normal match: destroy the strongholds of all enemies
+Destroy enemy            a normal match: destroy all enemy bases
 Lord of the Tower        Xardas' Tower stands in the middle of the map, guarded by golems and demons. Beat the
                          guards, take the tower with troops and hold it for 8 minutes. Destroying all enemies
                          wins too.
@@ -120,7 +122,7 @@ ALLIANCES
 On maps for 3 or more players you can set teams before the match. In the "Skirmish" menu click the number
 field next to yourself and the computer players: the same number means an alliance, a dash means playing alone.
 Allies do not fight each other, share their view of the map, heal and defend each other, and win together.
-Resources and building stay separate. If you lose your last stronghold you lose, even if an ally fights on.
+Resources and building stay separate. If you lose your last base you lose, even if an ally fights on.
 
 PLAYER COLOURS
 Click the coloured field next to a player and pick one of 14 colours. Two players cannot have the same one.
@@ -198,7 +200,7 @@ buildings at once. A selected building trains by itself; otherwise the game pick
 END OF THE MATCH
 After a match you will see charts: army, resources, kills and buildings, each player in their own
 color. Point at a chart to read the values for a given minute. After a victory you can click
-"Keep playing" and stay on the map. The match then ends only when you lose your last fortress.
+"Keep playing" and stay on the map. The match then ends only when you lose your last base.
 
 OUTPOSTS
 There are flags on every map. Keep troops at one for 10 seconds and it is yours (diggers and
@@ -206,7 +208,8 @@ summoned creatures cannot capture it). While two sides stand at the flag, captur
 There is an ore boulder near every flag, so it is worth building a mine there.
 You can build around your own flag. Select it and press U to turn it into a second fortress for
 900 ore and 700 wood. If the enemy captures the flag, construction stops. A destroyed fortress
-leaves a neutral flag. You lose only after your last fortress falls.
+leaves a neutral flag. You lose only after your last base falls. Without a fortress you cannot
+put up new buildings, but you can rebuild it from a flag with U.
 
 BARS
 Red: health, blue: the Swamp Camp barrier, yellow: wood in the tree being cut.
@@ -298,7 +301,7 @@ headquarters - Heroes (Army for orcs), the others - Buildings.
 A house can be upgraded (the button below it or the U key) for 100 ore and 200 wood.
 An upgraded one adds 30 to the population limit instead of 10.
 A fortress can be upgraded too: select it and click the button or press U.
-- New Camp (3 levels): each gives the whole army +15% damage.
+- New Camp (3 levels): each gives the whole army +10% damage.
 - Old Camp (3 levels): every minute the king sends 200 ore and 130 wood per level,
   and troops train 6% faster per level.
 - Swamp Camp (3 levels): each gives warriors and heroes a barrier worth 10% of their health.
@@ -315,12 +318,19 @@ The computer builds a mound and fires too; the game warns you then.
 
 MELEE COMBAT
 Warriors fight as in Gothic: they strike in combos, circle the enemy, step back and jump away.
-A squad breaks up in battle. When no enemies are left nearby, it returns to formation after a few seconds.
+A squad approaches in formation and breaks up only when it is close to the enemy. When no enemies are left nearby, it returns to formation after a few seconds.
 There are three levels of training, with stances and strikes from the original game:
 - Novice: combos of two strikes, rarely jumps back. Light infantry starts here.
 - Trained: combos of two or three strikes. Heavy infantry, barracks elites and heroes start here.
 - Master: combos of three or four strikes, jumps away from enemy strikes most often.
 A squad reaches the next level after its second promotion, a hero after the third.
+A warrior who is hit staggers and loses the strike: humans briefly, orcs longer, zombies longest. Right after that
+they cannot be staggered for a moment, and giants and heroes stagger less often. Arrows stagger only on a critical hit.
+Wild creatures stagger after almost every solid hit, and giants finish the swing they have started first.
+Damage works as in Gothic 1: weapon and strength minus armour. Weak strikes lose the most against heavy armour, while
+arrows and spells pass through it easily. A critical hit counts the weapon twice: 10% chance for a novice, 20% when
+trained, 35% for a master. Animals never score critical hits.
+Teeth and claws cannot be blocked with a weapon, only dodged. Jumping back avoids any strike from the front.
 
 SMITHY
 A building for 220 ore and 200 wood. It needs a barracks; orcs can build it right away. Select it or open
@@ -331,6 +341,19 @@ Old Camp                 Gomez's Tribute: half the value of every enemy you defe
 New Camp                 Runic Weapons: infantry, mercenaries and their captains deal +35% damage
 Swamp Camp               Swampweed Trade: +60 ore and +40 wood every 30 seconds
 Orcs                     Fury: every hit has an 8% chance to deal double damage
+Orcs, after Fury         Boulder Throwing: trolls hurl boulders at buildings and walls from afar, but still fight troops up close
+                         Upgraded trolls carry a boulder in hand.
+
+Every faction has its own mouse cursor: a sword, an ore crystal, a swampweed leaf or an orc knife. The symbol next
+to it shows what a click will do: attack, build, cast, patrol, rally or capture. Red means an enemy or not allowed.
+
+DEFENSIVE WALLS
+Select a stronghold and click the wall icon: 1200 ore and 900 wood, up to 50 seconds to build. The wall rises at the
+edge of the building zone and goes around rocks, flags and settlements. The Old Camp has a palisade, the New Camp stone.
+- Only your troops and allies can pass the gates. Enemies must break a gate or a wall.
+- Two towers stand by every gate, with archers on the walls. They shoot on their own.
+- The same button rebuilds destroyed parts and you pay only for what is missing. If the stronghold falls, its walls vanish.
+- Two neighbouring fortresses (yours or an ally's) share one wall: where their circles overlap there is none. If one falls, a repair closes the other.
 
 POWERS
 They are free but need time to recharge. The mage tower unlocks them (Mages' Chamber, Guru Hut).
@@ -359,9 +382,16 @@ RULES
 - The headquarters of every faction is also a refinery, sets the building zone and trains heroes.
 - Workers are either diggers or foresters. They appear by themselves and for free, even above the
   population limit.
+- "Match rules" before a match let you turn off walls (nobody can build them) and side tasks (convoys and great beasts). Online, the host decides for everyone.
 - Every headquarters and mine has its own zone and 3 diggers, who mine only ore.
   They chip it straight off the boulder of magic ore with pickaxes.
   You can see the zone while placing a mine and after selecting it.
+- A mine has two upgrades: bigger sacks (more ore per trip, 150 ore and 100 wood), then ore crates (twice the gain, 300 ore and 200 wood). Diggers carry them on their backs.
+  Gain from sacks and crates, wood too: Old Camp and orcs +25% per step, Swamp Camp +15%, New Camp +10%.
+- A mine has two more upgrades: extra diggers (+2, 300 ore and 200 wood) and better pickaxes (they chip ore twice as fast, 200 ore and 100 wood).
+- The forester's hut has upgrades too: wood crates (two steps) and a tree nursery (saplings grow twice as fast).
+- Each faction has a free mine trait. Old Camp: two guards with crossbows. New Camp: the water mages add 10 ore per minute.
+  Swamp Camp: diggers carry ore faster. Orcs: 2 extra slaves.
 - A house raises the population limit by 10, an upgraded one by 30.
 - Each new house looks different: every faction has 3 variants that take turns.
 - A watchtower shoots at 3 different enemies at once. It takes no population.
@@ -400,7 +430,8 @@ The maps have orc, swamp, forest, graveyard and camp lands, each with its own gr
 decorations. Orc and camp lands have abandoned settlements with a palisade. The palisade stops
 troops; you enter through two gates, one of them facing the road.
 A garrison guards each settlement. After beating it you have 45 seconds to choose: 500 ore and 250 wood,
-or a trained guard squad. A settlement whose flag you hold sends 15 ore and 10 wood every 15 seconds.
+or a trained guard squad. A settlement whose flag you hold sends 15 ore and 10 wood every 15 seconds. A settlement has a low
+pennant with a rune sign: it cannot become a stronghold.
 
 SELECTION PANEL
 The bottom right shows the selected squad or building: portrait, health, upgrades and orders. With
@@ -421,7 +452,7 @@ fight. The start of a battle is announced by your faction's signal: a trumpet, d
 voice or an orc roar. In Options you can choose one fixed track instead.
 Esc, Options, then the button next to "Track": the list of music. It has the In Extremo concert and
 16 themes from your copy of Gothic, at 20% volume by default. The mod is quiet on purpose: 100% on the
-slider is 28% of full volume for music and 5.5% for sounds and voices.
+slider is 16% of full volume for music and 9% for sounds and voices.
 If you cannot hear something, move its slider up.
 Add your own music (mp3, wav, wma) with the "Add" button in the options under Esc. The game copies
 the files to the "Muzyka RTS" folder in the game folder. Deleting a file there removes the track.

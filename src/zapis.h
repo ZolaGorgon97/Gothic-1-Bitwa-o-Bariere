@@ -11,6 +11,7 @@ struct Przebieg {
     u32 mapa = 0, seed = 0;
     int tryb = 0, diff = 1, tempo = 1, ludzie = 1, ja = 0;
     bool siec = 0, nauka = 0;
+    int bez = 0;  // wylaczone przed meczem: 1 mury, 2 zadania dodatkowe
     int fac[GRM] = {}, team[GRM] = {}, kol[GRM] = {};
     int mo[2][NMO] = {};  // kampania: premie gracza i wrogow
     int kampS = 0, kampM = 0;  // kampania: numer wyprawy i miejsce na mapie+1
@@ -21,7 +22,7 @@ struct Przebieg {
     void pisz(Zap&z) const {
         z.i(mapa);
         z.i(seed);
-        for (int v : {tryb, diff, tempo, ludzie, ja, (int)siec, (int)nauka}) z.i(v);
+        for (int v : {tryb, diff, tempo, ludzie, ja, (int)siec, (int)nauka, bez}) z.i(v);
         for (int i = 0; i<GRM; i++) z.b(fac[i]), z.b(team[i]), z.b(kol[i]);
         for (auto&a : mo)
             for (int v : a) z.i(v);
@@ -44,6 +45,7 @@ struct Przebieg {
         ja = o.i();
         siec = o.i() != 0;
         nauka = o.i() != 0;
+        bez = o.i()&3;
         for (int i = 0; i<GRM; i++) fac[i] = o.b()&3, team[i] = o.b()&7, kol[i] = o.b();
         for (auto&a : mo)
             for (int&v : a)
@@ -83,6 +85,8 @@ static void swiatOd(World&W, const Przebieg&p) {
     for (int i = 0; i<GRM; i++) W.tm[i] = p.tryb == 2 ? p.ludzie>>i&1 : MP[m]>2 && i<MP[m] ? p.team[i] : 0;
     W.tryb = p.tryb;
     W.nauka = p.nauka;
+    W.BEZM = p.bez&1;
+    W.BEZZ = p.bez>>1&1;
     memcpy(W.moG, p.mo, sizeof W.moG);
     W.ludzie = p.ludzie;
     Rowno r;
@@ -107,6 +111,9 @@ template<class X, class A>void wektory(X&w, A a) {
     a(w.odS);
     a(w.odI);
     a(w.zaj);
+    a(w.podO);
+    a(w.murP);
+    a(w.szkL);
     a(w.strazy);
     a(w.faP);
     a(w.OZ);

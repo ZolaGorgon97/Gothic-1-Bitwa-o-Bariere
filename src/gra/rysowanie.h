@@ -22,7 +22,7 @@ static void frame(float x, float y, float w, float h, unsigned c, float t = 1) {
     rect(x+w-t, y, t, h, c);
 }
 
-static void*texI2, *texI3, *texB[4], *texKa, *texPo;
+static void*texI2, *texI3, *texI4, *texB[4], *texKa, *texPo, *texKu;
 // poziom jako znaki z Gothica: gwiazda = 5 poziomow, moneta = 1; oddaje szerokosc, x<0 tylko mierzy
 static float znakiPoz(float x, float y, float s, int poziom) {
     float w = 0;
@@ -34,6 +34,11 @@ static float znakiPoz(float x, float y, float s, int poziom) {
 }
 
 static void icon(int n, float x, float y, float s, unsigned c = 0xFFFFFFFF) {
+    if (n >= 940) {  // worek, skrzynia, kilof, sadzonka
+        n -= 940;
+        tile(texI4, x, y, s, s, (n%4*128+1.f)/512, (n/4*128+1.f)/256, (n%4*128+127.f)/512, (n/4*128+127.f)/256, c);
+        return;
+    }
     if (n >= 900) {  // znaki kampanii: 900 + miejsce, 919 + frakcja
         n -= 900;
         tile(texKa, x, y, s, s, (n%8*128+1.f)/1024, (n/8*128+1.f)/512, (n%8*128+127.f)/1024, (n/8*128+127.f)/512, c);
@@ -443,6 +448,8 @@ static int bic(int f, int b, int var = 0) {
     if (b == SUP) return IKOP;
     if (b == XAR) return 206;
     if (b == KUZ) return 241+(f&3);
+    if (b == MUR || b == BRA) return 252+(f&3);
+    if (b == BAS) b = WIE;
     static const int L[7] = {0, 1, 4, 5, 6, 7, 8};
     int k = b == DOM ? 1+var%3 : L[b];
     if (f == 3) {
@@ -654,13 +661,20 @@ static void minimap(float x, float y, float s) {
         if (W.B[i].on && widB(i)) {
             if (flaga(W.B[i].type)) {
                 if (W.B[i].type == XAR) P(W.B[i].p, 15*K, 0xFF1A0C24), P(W.B[i].p, 11*K, 0xFFB070FF);
-                int o = i<600 && bv[i].wl >= 0 ? bv[i].wl : NEU;
+                int o = size_t(i)<NBV && bv[i].wl >= 0 ? bv[i].wl : NEU;
                 V2 q = MP(W.B[i].p);
+                if (W.B[i].type == FLA && W.B[i].var) {  // osada: mniejszy znaczek w ksztalcie chaty
+                    rect(q.x-5*K, q.y-4*K, 10*K, 8*K, 0xFF100C08);
+                    rect(q.x-3*K, q.y-7*K, 6*K, 4*K, 0xFF100C08);
+                    rect(q.x-4*K, q.y-3*K, 8*K, 6*K, PC[o]);
+                    rect(q.x-2*K, q.y-6*K, 4*K, 3*K, PC[o]);
+                    continue;
+                }
                 rect(q.x-1.5f*K, q.y-13*K, 3*K, 14*K, 0xFF100C08);
                 rect(q.x, q.y-14*K, 11*K, 8*K, 0xFF100C08);
                 rect(q.x+1*K, q.y-13*K, 9*K, 6*K, PC[o]);
             } else if (W.B[i].type == GNI) P(W.B[i].p, 9*K, 0xFF14100C), P(W.B[i].p, 6*K, 0xFFC08A50);
-            else P(W.B[i].p, W.B[i].type == HQ ? 11*K : 7*K, PC[W.B[i].own]);
+            else P(W.B[i].p, W.B[i].type == HQ ? 11*K : murow(W.B[i].type) ? 3.5f*K : 7*K, PC[W.B[i].own]);
         }
     for (auto&u : W.U)
         if (u.on && widU(u)) P(u.p, 3*K, PC[u.own]);

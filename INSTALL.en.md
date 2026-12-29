@@ -14,7 +14,7 @@
 
 ## Installation
 
-1. Download **[Bitwa-o-Bariere-5.0-instalator.exe](../../releases/download/v5.0/Bitwa-o-Bariere-5.0-instalator.exe)** (36 MB).
+1. Download **[Bitwa-o-Bariere-5.1-instalator.exe](../../releases/download/v5.1/Bitwa-o-Bariere-5.1-instalator.exe)** (36 MB).
 2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
 3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
 4. Click **Install** and wait. Setup builds the mod from your own game, which takes a few minutes.
@@ -30,7 +30,7 @@ On first launch the mod follows the language of Windows. To change it, choose "O
 
 ## Updating and removing
 
-Use the **Bitwa o Bariere - aktualizacja** shortcut on your desktop: it checks GitHub for a newer version and installs it when you agree. Version 4.0 and older do not have it, so download **[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v5.0/Aktualizuj-Bitwa-o-Bariere.exe)** and run it. You can also install the new version over the old one yourself. To remove the mod, run the installer again and click **Remove mod**, or use the app list in Windows Settings. Gothic itself and your saves stay unchanged.
+Use the **Bitwa o Bariere - aktualizacja** shortcut on your desktop: it checks GitHub for a newer version and installs it when you agree. Version 4.0 and older do not have it, so download **[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v5.1/Aktualizuj-Bitwa-o-Bariere.exe)** and run it. You can also install the new version over the old one yourself. To remove the mod, run the installer again and click **Remove mod**, or use the app list in Windows Settings. Gothic itself and your saves stay unchanged.
 
 ## If something goes wrong
 

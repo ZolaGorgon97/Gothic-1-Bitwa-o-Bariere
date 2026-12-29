@@ -265,6 +265,33 @@ static bool edgeB(const Bld&b, V p) {
     return fabsf(p.x-b.p.x)<R && fabsf(p.z-b.p.z)<R;
 }
 
+// Glosy stworow z Gothica: atak i bol. Trzyliterowy poczatek nazwy nagrania albo 0, gdy to czlowiek lub machina.
+static const char*stwor(const Unit*u, int t) {
+    static const char*const WP[9] = {"WOL", "SCA", "MOL", "WAR", "SNA", "LUR", "SHA", "SWA", "BLO"};
+    if (u && u->zad == 4) return "CRW";
+    if (u && u->zad == 5) return "SHA";
+    return t == BEAST ? "WOL" : dziki(t) ? WP[t-WILK] : t == GOBL ? "GOB" : t == PELZ || t == PELW ? "CRW" : t == BRZY ? "SNA"
+        : t == ORKN ? "ORC" : t == TROLL ? "TRO" : t == ZOMBI ? "ZOM" : t == SZKIEL ? "SKE" : t == GOLEM ? "GOL"
+        : t == DEMON ? "DEM" : 0;
+}
+// walcza zebami, pazurami albo piesciami, wiec bez brzeku metalu
+static bool pazury(int t) {
+    return t == BEAST || dziki(t) || t == PELZ || t == PELW || t == BRZY || t == TROLL || t == ZOMBI || t == GOLEM || t == DEMON;
+}
+static void glosStwora(const Unit*u, int t, bool bol, V p) {
+    const char*s = stwor(u, t);
+    if (!s) return;
+    const std::string n(s);
+    if (bol ? n == "LUR" || n == "GOL" : n == "SKE" || t == TROLL) return;  // brak nagrania; ryk trolla gra przy powaleniu
+    if (!widac(p)) return;
+    static std::map<std::string, DWORD>ost;  // w duzej bitwie jeden gatunek odzywa sie najwyzej 4 razy na sekunde
+    DWORD&o = ost[n+(bol ? "b" : "a")], t0 = GetTickCount();
+    if (t0-o<250) return;
+    o = t0;
+    const bool dwa = n != "TRO" && n != "GOL" && !(bol && n == "DEM");  // drugie nagranie na zmiane
+    snd((n+(bol ? "_HURT" : "_ATTACK")+(dwa && rand()&1 ? "_A1" : "")).c_str(), p, .8f);
+}
+
 static void events() {
     for (auto&e : W.E)
         switch (e.k) {
@@ -462,10 +489,12 @@ static void events() {
             break;
         case EV_ULEP:
             if (e.a == me && !cfgSpec) {
-                say(e.b == WIE ? (W.pl[me].fac == 3 ? "Na wieży stanął szaman" : W.pl[me].fac == 2
+                say(e.b == MUR ? "Mury obronne gotowe" : e.b == KOP ? "Kopalnia ulepszona: kopacze noszą więcej rudy" :
+                    e.b == LES ? "Chata ulepszona: leśnicy noszą więcej drewna" : e.b == (KOP|1<<8) ? "Do kopalni idzie 2 nowych kopaczy" :
+                    e.b == (KOP|2<<8) ? "Kopacze dostali lepsze kilofy" : e.b == (LES|1<<8) ? "Szkółka gotowa: sadzonki rosną szybciej" : e.b == WIE ? (W.pl[me].fac == 3 ? "Na wieży stanął szaman" : W.pl[me].fac == 2
                     ? "Na wieży stanął guru" : "Na wieży stanął mag") : e.b == SUP
                     ? "Kopiec ulepszony: możesz wezwać przywódcę frakcji" : e.b == HQ
-                    ? (W.pl[me].fac == 1 ? "Twierdza ulepszona: całe wojsko +15% obrażeń" : W.pl[me].fac == 0
+                    ? (W.pl[me].fac == 1 ? "Twierdza ulepszona: całe wojsko +10% obrażeń" : W.pl[me].fac == 0
                     ? "Król zwiększa dostawy, wojsko szkoli się szybciej" : W.pl[me].fac == 2
                     ? "Świątynia ulepszona: silniejsza bariera wojowników"
                     : "Twierdza ulepszona: przybędzie 6 kopaczy") : "Ulepszenie gotowe: +20 do limitu populacji",
@@ -551,9 +580,19 @@ static void events() {
                 say(skTekst("Jesteśmy atakowani! (%s - pokaż)", {SK_ATAK}).c_str(), 0xFFFF6050);
             }
             break;
+        case EV_BEZTW:
+            {
+                char t[200];
+                if (e.a == me) say(TL("Twierdza padła! Zaznacz flagę i naciśnij U, żeby zbudować nową"), 0xFFFF8070);
+                else {
+                    sprintf(t, TL("%s: twierdza zniszczona, zostały bazy: %d"), stronaN(e.a).c_str(), e.b);
+                    say(t, PC[e.a]);
+                }
+            }
+            break;
         case EV_OUT:
             {
-                std::string s = stronaN(e.a)+TL(e.a == me ? " - Twoja kwatera padła"
+                std::string s = stronaN(e.a)+TL(e.a == me ? " - Tracisz ostatnią bazę"
                     : " - wyeliminowani!");
                 say(s.c_str(), PC[e.a]);
             }
@@ -573,7 +612,8 @@ static void events() {
                 int f = 0;
                 if (e.b<0) f = W.pl[-1-e.b].fac;
                 else if (e.b<(int)W.U.size()) f = W.pl[W.U[e.b].own].fac;
-                if (e.a == KATA) snd("OW_WOOD_CRACKLE", e.p, .9f), snd("CS_IHO_WO_WO", e.p, .5f);
+                if (e.a == TROLL) snd("TRO_ATTACK", e.p, .8f), snd("GOL_FALLDOWN", e.p, .25f);
+                else if (e.a == KATA) snd("OW_WOOD_CRACKLE", e.p, .9f), snd("CS_IHO_WO_WO", e.p, .5f);
                 else if (e.a == ARCH) snd(f == 3 ? "CROSSBOWSHOOT" : "BOWSHOOT", e.p, .6f);
                 else snd(MAGIC[f].sc, e.p, .8f);
             }
@@ -597,9 +637,18 @@ static void events() {
                 for (auto&b : W.B)
                     if (b.on && edgeB(b, e.p)) bl = 1;
                 pfx(bl ? "CPFX_STONE" : "PFX_BLOOD", e.p, 120, 1);
-                if (e.a != ARCH)
-                    snd(bl ? "CS_IHL_ME_ST" : e.a == BEAST || dziki(e.a) || e.a == WORK ? "CS_IAI_ME_ME" : rand()&1
+                const Unit*kto = e.a != ARCH && e.b >= 0 && e.b<(int)W.U.size() ? &W.U[e.b] : 0;
+                glosStwora(kto, e.a, 0, e.p);
+                if (e.a != ARCH && !pazury(e.a))  // zwierzeta i demony nie maja broni: slychac tylko ich glos
+                    snd(bl ? "CS_IHL_ME_ST" : e.a == WORK ? "CS_IAI_ME_ME" : rand()&1
                         ? "CS_IAM_ME_FL" : "CS_IAI_ME_ME", e.p, .6f);
+                if (!bl) {
+                    const Unit*c = 0;
+                    float naj = 160;
+                    for (auto&u : W.U)
+                        if (u.on && &u != kto && dist(u.p, e.p)<naj) naj = dist(u.p, e.p), c = &u;
+                    if (c && rand()%3) glosStwora(c, c->type, 1, e.p);
+                }
             }
             break;
         case EV_ORE:

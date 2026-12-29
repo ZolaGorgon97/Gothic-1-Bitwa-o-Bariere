@@ -6,7 +6,8 @@ Manual for version 4.0.
 
 ## Goal
 
-Destroy the fortresses of all your enemies. You lose when your last fortress falls.
+Destroy all enemy bases. If you lose your last base, you lose the match. A base is a fortress, or a captured flag with
+at least one of your buildings next to it. The task window (Tab) shows how many are left.
 
 ## The first minutes
 
@@ -49,15 +50,21 @@ Destroy the fortresses of all your enemies. You lose when your last fortress fal
 | `M` | Music on/off |
 | `~` | Console |
 
+Every faction has its own mouse cursor: a sword, an ore crystal, a swampweed leaf or an orc knife. The symbol next to
+it shows what a click will do: attack, build, cast, patrol, rally or capture. Red means an enemy or not allowed.
+
 ## Game modes
 
 | | |
 |---|---|
-| **Destroy enemy** | a normal match: destroy the strongholds of all enemies |
+| **Destroy enemy** | a normal match: destroy all enemy bases |
 | **Lord of the Tower** | Xardas' Tower stands in the middle of the map, guarded by golems and demons. Beat the guards, take the tower with troops and hold it for 8 minutes. Destroying all enemies wins too. |
 | **Defence** | you play alone or with friends against 16 waves of creatures, two waves of each kind: molerats,
   scavengers, goblins, snappers, minecrawlers, minecrawler warriors, razors and undead orcs. The Sleeper leads the
   last wave. The first one comes after 150 seconds. |
+
+"Match rules" before a match let you turn off walls (nobody can build them) and side tasks (convoys and great beasts).
+Online, the host decides for everyone.
 
 ## Campaign
 
@@ -149,7 +156,7 @@ the two swap.
 On maps for 3 or more players you can set teams before the match. In the "Skirmish" menu click the number
 field next to yourself and the computer players: the same number means an alliance, a dash means playing alone.
 Allies do not fight each other, share their view of the map, heal and defend each other, and win together.
-Resources and building stay separate. If you lose your last stronghold you lose, even if an ally fights on.
+Resources and building stay separate. If you lose your last base you lose, even if an ally fights on.
 
 ## Player colours
 
@@ -211,15 +218,23 @@ Golems, catapults, trolls and mages hurt several targets at once. Mages are stro
 
 ## Melee combat
 
-Warriors fight as in Gothic: they strike in combos, circle the enemy, step back and jump away. A squad breaks up in
-battle. When no enemies are left nearby, it returns to formation after a few seconds. There are three levels of
-training, with stances and strikes from the original game:
+Warriors fight as in Gothic: they strike in combos, circle the enemy, step back and jump away. A squad approaches in
+formation and breaks up only when it is close to the enemy. When no enemies are left nearby, it returns to formation
+after a few seconds. There are three levels of training, with stances and strikes from the original game:
 
 - Novice: combos of two strikes, rarely jumps back. Light infantry starts here.
 - Trained: combos of two or three strikes. Heavy infantry, barracks elites and heroes start here.
 - Master: combos of three or four strikes, jumps away from enemy strikes most often.
 
 A squad reaches the next level after its second promotion, a hero after the third.
+
+A warrior who is hit staggers and loses the strike: humans briefly, orcs longer, zombies longest. Right after that
+they cannot be staggered for a moment, and giants and heroes stagger less often. Arrows stagger only on a critical
+hit. Wild creatures stagger after almost every solid hit, and giants finish the swing they have started first. Damage
+works as in Gothic 1: weapon and strength minus armour. Weak strikes lose the most against heavy armour, while arrows
+and spells pass through it easily. A critical hit counts the weapon twice: 10% chance for a novice, 20% when trained,
+35% for a master. Animals never score critical hits. Teeth and claws cannot be blocked with a weapon, only dodged.
+Jumping back avoids any strike from the front.
 
 ## Residents and guards
 
@@ -278,6 +293,7 @@ Lurkers, swampsharks and bloodflies live near water.
 - There is an ore boulder near every flag, so it is worth building a mine there.
 - Select your flag and press `U` to turn it into another fortress for 900 ore and 700 wood.
 - A destroyed fortress leaves a neutral flag behind.
+- Without a fortress you cannot put up new buildings, but you can rebuild it from a flag with U.
 
 ![Capturing an outpost](zrzuty/posterunek.jpg)
 
@@ -286,9 +302,33 @@ Lurkers, swampsharks and bloodflies live near water.
 | Faction | Levels | What you get |
 |---|---|---|
 | Old Camp | 3 | Per level: 200 ore and 130 wood a minute, training 6% faster |
-| New Camp | 3 | Per level: the whole army deals 15% more damage |
+| New Camp | 3 | Per level: the whole army deals 10% more damage |
 | Swamp Camp | 3 | Per level: a barrier worth 10% of health. It regenerates after 6 seconds without a hit |
 | Orcs | 1 | Nine diggers in the fortress instead of three |
+
+## Defensive walls
+
+Select a stronghold and click the wall icon: 1200 ore and 900 wood, up to 50 seconds to build. The wall rises at the
+edge of the building zone and goes around rocks, flags and settlements. The Old Camp has a palisade, the New Camp
+stone.
+
+- Only your troops and allies can pass the gates. Enemies must break a gate or a wall.
+- Two towers stand by every gate, with archers on the walls. They shoot on their own.
+- The same button rebuilds destroyed parts and you pay only for what is missing. If the stronghold falls, its walls
+  vanish.
+- Two neighbouring fortresses (yours or an ally's) share one wall: where their circles overlap there is none. If one
+  falls, a repair closes the other.
+
+## Mines and foresters
+
+- A mine has two upgrades: bigger sacks (more ore per trip, 150 ore and 100 wood), then ore crates (twice the gain,
+  300 ore and 200 wood). Diggers carry them on their backs. Gain from sacks and crates, wood too: Old Camp and orcs
+  +25% per step, Swamp Camp +15%, New Camp +10%.
+- A mine has two more upgrades: extra diggers (+2, 300 ore and 200 wood) and better pickaxes (they chip ore twice as
+  fast, 200 ore and 100 wood).
+- The forester's hut has upgrades too: wood crates (two steps) and a tree nursery (saplings grow twice as fast).
+- Each faction has a free mine trait. Old Camp: two guards with crossbows. New Camp: the water mages add 10 ore per
+  minute. Swamp Camp: diggers carry ore faster. Orcs: 2 extra slaves.
 
 ## Smithy
 
@@ -303,6 +343,7 @@ to buy upgrades. They work for the whole army, including the squads you already 
 | New Camp | Runic Weapons: infantry, mercenaries and their captains deal +35% damage |
 | Swamp Camp | Swampweed Trade: +60 ore and +40 wood every 30 seconds |
 | Orcs | Fury: every hit has an 8% chance to deal double damage |
+| Orcs, after Fury | Boulder Throwing: trolls hurl boulders at buildings and walls from afar, but still fight troops up close. Upgraded trolls carry a boulder in hand. |
 
 ## Powers
 
@@ -377,7 +418,8 @@ camp lands have abandoned settlements with a palisade. The palisade stops troops
 them facing the road.
 
 A garrison guards each settlement. After beating it you have 45 seconds to choose: 500 ore and 250 wood, or a trained
-guard squad. A settlement whose flag you hold sends 15 ore and 10 wood every 15 seconds.
+guard squad. A settlement whose flag you hold sends 15 ore and 10 wood every 15 seconds. A settlement has a low
+pennant with a rune sign: it cannot become a stronghold.
 
 ## Selection panel
 
@@ -393,6 +435,7 @@ settlements and hunting on the map. The game names your opponents' characters at
 
 - Change the volume, game speed, camera, resolution and windowed mode in Options, from the main menu or after pressing
   `Esc`.
+- Options, Display: full screen, a normal window or a borderless window in the chosen resolution.
 - By default the music is dynamic: every faction has its own tracks, and a battle track plays during a fight. The
   start of a battle is announced by your faction's signal: a trumpet, drums, the Sleeper's voice or an orc roar. In
   Options you can choose one fixed track instead.

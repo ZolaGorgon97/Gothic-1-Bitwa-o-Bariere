@@ -187,7 +187,7 @@ static bool wykonaj(World&W, int o, const Roz&r) {
     case R_ODBADAJ:
         return r.a >= 0 && r.a<NUP && W.odbadaj(o, r.a);
     case R_ULEPSZ:
-        return bud(r.a) && W.ulepsz(o, r.a);
+        return bud(r.a) && (r.b == 1 ? W.stawMury(o, r.a) : r.b == 2 || r.b == 3 ? W.ulepszDod(o, r.a, r.b-1) : W.ulepsz(o, r.a));
     case R_BUDUJ:
         return r.a >= 0 && r.a<NB && W.startB(o, r.a, r.b);
     case R_COFNIJ:
@@ -322,7 +322,7 @@ struct Gniazdo {
 static const int NKOL = 14;  /* kolory graczy do wyboru, wieksza liczba niz miejsc */
 // wiadomosc albo sygnal na mapie; nie wplywa na zasady gry
 struct Miejsce{u8 czlowiek = 0, fac = 0, team = 0, kol = 0;};
-struct Lobby{u32 mapa = 0; int tryb = 0, diff = 1, tempo = 1; Miejsce s[GRM];};
+struct Lobby{u32 mapa = 0; int tryb = 0, diff = 1, tempo = 1, bez = 0; Miejsce s[GRM];};
 // przepustka goscia: pozwala wrocic do meczu po zerwanym polaczeniu
 struct Przepustka{std::string adr; u32 seed = 0, z1 = 0, z2 = 0; int slot = 0;};
 struct Klient {
@@ -536,6 +536,7 @@ struct Sesja {
             lb.tryb = p.tryb;
             lb.diff = p.diff;
             lb.tempo = p.tempo;
+            lb.bez = p.bez;
             slot = p.ja;
             nikG[slot&7] = nik;
             for (int i = 0; i<GRM; i++) lb.s[i] = {(u8)(i == slot), (u8)p.fac[i], (u8)p.team[i], (u8)p.kol[i]};
@@ -577,6 +578,7 @@ struct Sesja {
         z.b(lb.tryb);
         z.b(lb.diff);
         z.b(lb.tempo);
+        z.b(lb.bez);
         for (auto&m : lb.s) z.b(m.czlowiek), z.b(m.fac), z.b(m.team), z.b(m.kol);
         z.b(zZap);
         z.i(zZap ? zp.p.seed : 0);
@@ -595,6 +597,7 @@ struct Sesja {
         lb.tryb = std::min(o.b(), 2);
         lb.diff = std::min(o.b(), 2);
         lb.tempo = std::min(o.b(), 2);
+        lb.bez = o.b()&3;
         for (auto&m : lb.s) m.czlowiek = o.b()&1, m.fac = o.b()&3, m.team = o.b()&7, m.kol = std::min(o.b(), NKOL-1);
         bool z = o.b() != 0;
         u32 sd = o.i(), kr = o.i();
@@ -786,6 +789,7 @@ struct Sesja {
         p.tryb = lb.tryb;
         p.diff = lb.diff;
         p.tempo = lb.tempo;
+        p.bez = lb.bez;
         p.siec = 1;
         p.ja = slot;
         p.ludzie = 0;

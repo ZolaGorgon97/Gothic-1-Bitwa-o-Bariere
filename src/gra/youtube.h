@@ -329,8 +329,9 @@ static void opcjeBlok(float x, float&y, float w) {
     }
     y += 48*K;
     etyk(x, y+8*K, "Obraz", 22*K, 0xFFFFE8B0, 182*K);
-    if (button(x+190*K, y, 221*K, 42*K, "Pełny ekran", !gOkn)) gOkn = 0;
-    if (button(x+419*K, y, 221*K, 42*K, "W oknie", gOkn)) gOkn = 1;
+    if (button(x+190*K, y, 146*K, 42*K, "Pełny ekran", !gOkn)) gOkn = 0;
+    if (button(x+342*K, y, 146*K, 42*K, "W oknie", gOkn == 1)) gOkn = 1;
+    if (button(x+494*K, y, 146*K, 42*K, "Bez ramki", gOkn == 2)) gOkn = 2;
     y += 56*K;
 }
 

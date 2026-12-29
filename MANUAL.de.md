@@ -6,7 +6,8 @@ Anleitung für Version 4.0. So installierst du die Mod: [Installation](INSTALL.d
 
 ## Ziel
 
-Zerstöre die Festungen aller Gegner. Du verlierst, wenn deine letzte Festung fällt.
+Zerstöre alle Basen der Gegner. Verlierst du deine letzte Basis, hast du verloren. Eine Basis ist eine Festung oder
+eine eroberte Fahne mit mindestens einem eigenen Gebäude daneben. Die Aufgaben (Tab) zeigen, wie viele noch stehen.
 
 ## Die ersten Minuten
 
@@ -49,13 +50,19 @@ Zerstöre die Festungen aller Gegner. Du verlierst, wenn deine letzte Festung f�
 | `M` | Musik an/aus |
 | `~` | Konsole |
 
+Jede Fraktion hat ihren eigenen Mauszeiger: Schwert, Erzkristall, Sumpfkrautblatt oder Orkmesser. Das Symbol daneben
+zeigt, was ein Klick bewirkt: Angriff, Bau, Zauber, Patrouille, Sammelpunkt, Einnahme. Rot heißt Feind oder verboten.
+
 ## Spielmodi
 
 | | |
 |---|---|
-| **Vernichtung** | normale Partie: zerstöre die Festungen aller Gegner |
+| **Vernichtung** | normale Partie: zerstöre alle Basen der Gegner |
 | **Herr des Turms** | In der Kartenmitte steht der Turm des Xardas, bewacht von Golems und Dämonen. Besiege die Wachen, besetze den Turm mit Truppen und halte ihn 8 Minuten. Auch die Vernichtung aller Gegner bringt den Sieg. |
 | **Verteidigung** | Du spielst allein oder mit Freunden gegen 16 Wellen von Kreaturen, je zwei Wellen pro Art: Molerats, Scavenger, Goblins, Snapper, Minecrawler, Minecrawler-Krieger, Razor und untote Orks. Der Schläfer führt die letzte Welle. Die erste kommt nach 150 Sekunden. |
+
+Unter "Spielregeln" vor der Partie kannst du Mauern (niemand kann sie bauen) und Nebenaufgaben (Konvois und große
+Bestien) abschalten. Online entscheidet der Gastgeber für alle.
 
 ## Kampagne
 
@@ -150,7 +157,7 @@ belegt, tauschen beide Aktionen die Taste.
 Auf Karten ab 3 Spielern kannst du vor der Partie Teams festlegen. Klicke im Menü "Gefecht" auf das
 Nummernfeld bei dir und den Computergegnern: gleiche Nummer heißt Bündnis, ein Strich heißt allein.
 Verbündete bekämpfen sich nicht, teilen die Sicht auf der Karte, heilen und verteidigen einander und gewinnen
-gemeinsam. Rohstoffe und Bau bleiben getrennt. Verlierst du deine letzte Festung, hast du verloren, auch wenn
+gemeinsam. Rohstoffe und Bau bleiben getrennt. Verlierst du deine letzte Basis, hast du verloren, auch wenn
 ein Verbündeter noch kämpft.
 
 ## Spielerfarben
@@ -216,15 +223,24 @@ Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind
 
 ## Nahkampf
 
-Krieger kämpfen wie in Gothic: Sie schlagen in Serien, umkreisen den Gegner, weichen zurück und springen weg. In der
-Schlacht löst sich der Trupp auf. Sind keine Feinde mehr in der Nähe, kehrt er nach ein paar Sekunden in die Formation
-zurück. Es gibt drei Ausbildungsstufen mit Haltungen und Schlägen aus dem Originalspiel:
+Krieger kämpfen wie in Gothic: Sie schlagen in Serien, umkreisen den Gegner, weichen zurück und springen weg. Ein
+Trupp rückt in Formation vor und löst sie erst kurz vor dem Feind auf. Sind keine Feinde mehr in der Nähe, kehrt er
+nach ein paar Sekunden in die Formation zurück. Es gibt drei Ausbildungsstufen mit Haltungen und Schlägen aus dem
+Originalspiel:
 
 - Anfänger: Serien aus zwei Schlägen, springt selten zurück. So beginnt die leichte Infanterie.
 - Ausgebildet: Serien aus zwei oder drei Schlägen. So beginnen schwere Infanterie, Elite und Helden.
 - Meister: Serien aus drei oder vier Schlägen, weicht Schlägen am häufigsten aus.
 
 Ein Trupp erreicht die nächste Stufe nach der zweiten Beförderung, ein Held nach der dritten.
+
+Wer getroffen wird, taumelt und verliert seinen Hieb: Menschen kurz, Orks länger, Zombies am längsten. Danach ist er
+kurz davor geschützt; Riesen und Helden taumeln seltener. Pfeile bringen nur bei kritischen Treffern ins Taumeln.
+Wilde Kreaturen taumeln nach fast jedem kräftigen Hieb, und Riesen führen einen begonnenen Schlag erst zu Ende. Der
+Schaden wird wie in Gothic 1 berechnet: Waffe und Stärke minus Rüstung. Schwache Hiebe verlieren an schwerer Rüstung
+am meisten, Pfeile und Zauber durchdringen sie leicht. Ein kritischer Treffer zählt die Waffe doppelt: 10% Chance beim
+Anfänger, 20% beim Ausgebildeten, 35% beim Meister. Tiere treffen nie kritisch. Zähne und Klauen kann man nicht mit
+der Waffe abwehren, nur ausweichen. Ein Sprung zurück schützt vor jedem Hieb von vorn.
 
 ## Bewohner und Wachen
 
@@ -284,6 +300,7 @@ Am Wasser leben Lurker, Sumpfhaie und Blutfliegen.
 - Nahe jeder Fahne liegt ein Erzbrocken, dort lohnt sich also eine Mine.
 - Wähle deine Fahne aus und drücke `U`, um sie für 900 Erz und 700 Holz zu einer weiteren Festung auszubauen.
 - Eine zerstörte Festung hinterlässt eine neutrale Fahne.
+- Ohne Festung kannst du nichts Neues bauen, sie aber mit U aus einer Fahne wieder errichten.
 
 ![Eroberung eines Postens](zrzuty/posterunek.jpg)
 
@@ -292,9 +309,33 @@ Am Wasser leben Lurker, Sumpfhaie und Blutfliegen.
 | Fraktion | Stufen | Was du bekommst |
 |---|---|---|
 | Altes Lager | 3 | Pro Stufe: 200 Erz und 130 Holz pro Minute, Ausbildung 6% schneller |
-| Neues Lager | 3 | Pro Stufe: Die ganze Armee verursacht 15% mehr Schaden |
+| Neues Lager | 3 | Pro Stufe: Die ganze Armee verursacht 10% mehr Schaden |
 | Sumpflager | 3 | Pro Stufe: eine Barriere im Wert von 10% des Lebens. Sie erneuert sich nach 6 Sekunden ohne Treffer |
 | Orks | 1 | Neun Buddler in der Festung statt drei |
+
+## Verteidigungsmauern
+
+Wähle eine Festung und klicke auf das Mauersymbol: 1200 Erz und 900 Holz, bis zu 50 Sekunden Bauzeit. Die Mauer steht
+am Rand der Bauzone und umgeht Felsen, Flaggen und Siedlungen. Das Alte Lager hat eine Palisade, das Neue Lager Stein.
+
+- Durch die Tore gehen nur deine Truppen und Verbündete. Gegner müssen Tor oder Mauer einreißen.
+- An jedem Tor stehen zwei Türme, auf den Mauern Schützen. Sie schießen von selbst.
+- Derselbe Knopf baut zerstörte Teile wieder auf, du zahlst nur das Fehlende. Fällt die Festung, verschwinden die
+  Mauern.
+- Zwei benachbarte Festungen (deine oder die eines Verbündeten) teilen sich eine Mauer: Wo sich die Kreise überlappen,
+  steht keine. Fällt eine, schließt eine Reparatur die andere.
+
+## Minen und Förster
+
+- Eine Mine lässt sich zweimal ausbauen: größere Säcke (mehr Erz pro Gang, 150 Erz und 100 Holz), dann Erzkisten
+  (doppelter Gewinn, 300 Erz und 200 Holz). Die Buddler tragen sie auf dem Rücken. Gewinn durch Säcke und Kisten, auch
+  bei Holz: Altes Lager und Orks +25% pro Stufe, Sumpflager +15%, Neues Lager +10%.
+- Die Mine hat zwei weitere Ausbauten: zusätzliche Buddler (+2, 300 Erz und 200 Holz) und bessere Spitzhacken (doppelt
+  so schnell, 200 Erz und 100 Holz).
+- Auch die Försterhütte lässt sich ausbauen: Holzkisten (zwei Stufen) und eine Baumschule (Setzlinge wachsen doppelt
+  so schnell).
+- Jede Fraktion hat eine kostenlose Eigenschaft der Mine. Altes Lager: zwei Gardisten mit Armbrust. Neues Lager: die
+  Wassermagier geben 10 Erz pro Minute dazu. Sumpflager: Buddler tragen Erz schneller. Orks: 2 zusätzliche Sklaven.
 
 ## Schmiede
 
@@ -309,6 +350,7 @@ den Armee-Reiter, um Upgrades zu kaufen. Sie gelten für die ganze Armee, auch f
 | Neues Lager | Runenwaffen: Infanterie, Söldner und ihre Anführer verursachen +35% Schaden |
 | Sumpflager | Sumpfkrauthandel: alle 30 Sekunden +60 Erz und +40 Holz |
 | Orks | Raserei: jeder Treffer hat 8% Chance auf doppelten Schaden |
+| Orks, nach Raserei | Felswurf: Trolle werfen aus der Ferne Felsen auf Gebäude und Mauern, Truppen schlagen sie weiter im Nahkampf. Der Troll trägt den Felsen dann in der Hand. |
 
 ## Kräfte
 
@@ -385,7 +427,8 @@ Verzierungen. In Ork- und Lagergebieten stehen verlassene Siedlungen mit Palisad
 hinein geht es durch zwei Tore, eines davon zeigt zur Straße.
 
 Jede Siedlung hat eine Besatzung. Nach dem Sieg hast du 45 Sekunden zur Wahl: 500 Erz und 250 Holz oder ein
-ausgebildeter Gardetrupp. Eine Siedlung, deren Flagge du hältst, schickt alle 15 Sekunden 15 Erz und 10 Holz.
+ausgebildeter Gardetrupp. Eine Siedlung, deren Flagge du hältst, schickt alle 15 Sekunden 15 Erz und 10 Holz. Du
+erkennst sie am niedrigen Wimpel mit Runenzeichen: sie wird nie zur Festung.
 
 ## Auswahlfeld
 
@@ -400,6 +443,7 @@ sich mehr um Siedlungen und Beute. Das Spiel nennt die Charaktere zu Beginn.
 ## Optionen und eigene Musik
 
 - Lautstärke, Tempo, Kamera, Auflösung und Fenstermodus änderst du in den Optionen, im Hauptmenü oder nach `Esc`.
+- Optionen, Bild: Vollbild, Fenster oder randloses Fenster in der gewählten Auflösung.
 - Die Musik ist standardmäßig dynamisch: Jede Fraktion hat eigene Stücke, und im Kampf läuft ein Kampfstück. Den
   Beginn einer Schlacht kündigt das Signal deiner Fraktion an: Trompete, Trommeln, die Stimme des Schläfers oder
   Orkgebrüll. In den Optionen kannst du stattdessen ein festes Stück wählen.

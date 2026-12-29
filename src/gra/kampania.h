@@ -222,6 +222,7 @@ static void kampUstaw(int m) {
     S.lb.tryb = q.tryb;
     S.lb.diff = q.tr<2 ? 0 : q.tr<6 ? 1 : 2;
     S.lb.tempo = tempoSel;
+    S.lb.bez = 0;
     for (int i = 1; i<GRM; i++) {
         S.kfac[i] = q.f[std::max(0, i-2)%std::max(1, wrogowK(q))];
         S.kteam[i] = q.razem ? 2 : 0;

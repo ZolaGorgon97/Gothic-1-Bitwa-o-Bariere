@@ -16,7 +16,7 @@ static bool belt(const Proj&p) {
     return f == 3 || f == 0;
 }
 
-struct PJ{int id; void*v; bool seen; void*sl = 0;};
+struct PJ{int id; void*v; bool seen; void*sl = 0; bool z = 0; float dx = 0, dy = 0, dz = 0;};
 static std::vector<PJ>pjs;
 static float SMX, SMZ;
 static std::vector<LV>ogV;  // ogien na plonacych jednostkach
@@ -142,7 +142,12 @@ static void snd(const char*n, V p, float vol, bool ui, int hz) {
         vol *= std::max(0.f, 1-d/(R*1.6f));
         pan = std::max(-.8f, std::min(.8f, ((p.x-SCX)*cr.x+(p.z-SCZ)*cr.z)/R));
     }
-    if (vol<.05f || !gDzw) return;
+    if (vol<.05f) return;
+    if (TST) {
+        static std::map<std::string, int>gr;
+        if (!gr[n]++) lg("gra dzwiek %s %.3f", n, vol);
+    }
+    if (!gDzw) return;
     vol *= gDzw*.01f*ODZW*(!ui && dzwWalki(n) ? OWAL : 1);
     e->l = t;
     T_<int>(0x4E3220, sys, e->f, 0, hz, vol, pan);

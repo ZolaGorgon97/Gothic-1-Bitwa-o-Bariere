@@ -80,7 +80,7 @@ Tu nie można budować | You can't build here | Hier kann nicht gebaut werden | 
 Posterunek przejęty: możesz wokół niego budować | Outpost captured: you can build around it | Posten erobert: Du kannst dort bauen | Пост захвачен: вокруг него можно строить | Пост захоплено: навколо нього можна будувати
 Straciłeś posterunek! | You lost an outpost! | Posten verloren! | Вы потеряли пост! | Ви втратили пост!
 Dostawa od króla: +%d rudy, +%d drewna | King's delivery: +%d ore, +%d wood | Lieferung vom König: +%d Erz, +%d Holz | Поставка от короля: +%d руды, +%d древесины | Постачання від короля: +%d руди, +%d деревини
-Twierdza ulepszona: całe wojsko +15% obrażeń | Fortress upgraded: whole army +15% damage | Festung ausgebaut: alle Truppen +15% Schaden | Крепость улучшена: всё войско +15% урона | Фортецю покращено: усе військо +15% шкоди
+Twierdza ulepszona: całe wojsko +10% obrażeń | Fortress upgraded: whole army +10% damage | Festung ausgebaut: alle Truppen +10% Schaden | Крепость улучшена: всё войско +10% урона | Фортецю покращено: усе військо +10% шкоди
 Król zwiększa dostawy, wojsko szkoli się szybciej | The king sends more supplies, troops train faster | Der König liefert mehr, Truppen werden schneller ausgebildet | Король увеличивает поставки, войска обучаются быстрее | Король збільшує постачання, військо навчається швидше
 Świątynia ulepszona: silniejsza bariera wojowników | Temple upgraded: stronger warrior barrier | Tempel ausgebaut: stärkere Barriere der Krieger | Храм улучшен: барьер воинов сильнее | Храм покращено: бар'єр воїнів сильніший
 Twierdza ulepszona: przybędzie 6 kopaczy | Fortress upgraded: 6 more diggers are coming | Festung ausgebaut: 6 weitere Buddler kommen | Крепость улучшена: придут ещё 6 рудокопов | Фортецю покращено: прийдуть ще 6 рудокопів
@@ -89,7 +89,7 @@ Budynek gotowy:~ | Building ready:~ | Gebäude fertig:~ | Здание гото�
 Za mało surowców | Not enough resources | Zu wenig Rohstoffe | Не хватает ресурсов | Бракує ресурсів
 Limit populacji - zbuduj dom | Population limit - build a house | Bevölkerungslimit - baue ein Haus | Лимит населения - постройте дом | Ліміт населення - збудуйте дім
 Jesteśmy atakowani! (%s - pokaż) | We are under attack! (%s - show) | Wir werden angegriffen! (%s - zeigen) | Нас атакуют! (%s - показать) | Нас атакують! (%s - показати)
-~- Twoja kwatera padła | ~- your headquarters has fallen | ~- Dein Hauptquartier ist gefallen | ~- ваш штаб пал | ~- ваш штаб упав
+~- Tracisz ostatnią bazę | ~- you lose your last base | ~- Du verlierst Deine letzte Basis | ~- потеряна последняя база | ~- втрачено останню базу
 ~- wyeliminowani! | ~- eliminated! | ~- ausgeschaltet! | ~- уничтожены! | ~- знищені!
 ~dołącza do walki | ~joins the fight | ~zieht in den Kampf | ~вступает в бой | ~вступає в бій
 Dostawa zza Bariery: +400 rudy, +300 drewna | Delivery from beyond the Barrier: +400 ore, +300 wood | Lieferung von jenseits der Barriere: +400 Erz, +300 Holz | Поставка из-за Барьера: +400 руды, +300 древесины | Постачання з-за Бар'єра: +400 руди, +300 деревини
@@ -155,6 +155,7 @@ Rozdzielczość | Resolution | Auflösung | Разрешение | Розділ�
 Obraz | Display | Anzeige | Экран | Екран
 Pełny ekran | Full screen | Vollbild | Полный экран | Повний екран
 W oknie | Windowed | Fenster | В окне | У вікні
+Bez ramki | Borderless | Randlos | Без рамки | Без рамки
 Zastosuj | Apply | Anwenden | Применить | Застосувати
 obecna | current | aktuell | текущее | поточна
 Język | Language | Sprache | Язык | Мова
@@ -442,7 +443,7 @@ kliknij, aby zmienić | click to change | klicken zum Ändern | нажмите, 
 Mała mapa | Small map | Kleine Karte | Малая карта | Мала мапа
 Średnia mapa | Medium map | Mittlere Karte | Средняя карта | Середня мапа
 Duża mapa | Large map | Große Karte | Большая карта | Велика мапа
-Zniszcz twierdze wszystkich wrogów | Destroy every enemy stronghold | Zerstöre alle feindlichen Festungen | Разрушьте крепости всех врагов | Зруйнуйте фортеці всіх ворогів
+Zniszcz wszystkie bazy wrogów | Destroy every enemy base | Zerstöre alle feindlichen Basen | Уничтожьте все базы врагов | Знищте всі бази ворогів
 Zajmij Wieżę Xardasa i utrzymaj ją 8 minut | Take Xardas' Tower and hold it for 8 minutes | Erobere Xardas' Turm und halte ihn 8 Minuten | Займите Башню Ксардаса и удержите её 8 минут | Захопіть Вежу Ксардаса й утримайте її 8 хвилин
 Odeprzyj szesnaście fal stworów | Hold off sixteen waves of creatures | Wehre sechzehn Wellen von Kreaturen ab | Отбейте шестнадцать волн существ | Відбийте шістнадцять хвиль істот
 Ten sam numer oznacza sojusz, kreska grę samemu | Same number means an alliance, a dash means playing alone | Gleiche Nummer heißt Bündnis, Strich heißt allein | Одинаковый номер - союз, черта - игра в одиночку | Однаковий номер - союз, риска - гра наодинці
@@ -822,7 +823,9 @@ Główne | Main | Hauptziel | Главное | Головне
 Opcjonalne | Optional | Optional | Дополнительные | Додаткові
 Odparte fale: %d z %d | Waves beaten: %d of %d | Abgewehrte Wellen: %d von %d | Отбито волн: %d из %d | Відбито хвиль: %d з %d
 Niczyja | Nobody | Niemand | Никто | Ніхто
-Pozostało twierdz: %d | Strongholds left: %d | Verbleibende Festungen: %d | Осталось крепостей: %d | Залишилося фортець: %d
+Pozostało baz: %d | Bases left: %d | Verbleibende Basen: %d | Осталось баз: %d | Залишилося баз: %d
+Twierdza padła! Zaznacz flagę i naciśnij U, żeby zbudować nową | Your stronghold has fallen! Select a flag and press U to build a new one | Deine Festung ist gefallen! Wähle eine Fahne und drücke U, um eine neue zu bauen | Крепость пала! Выберите флаг и нажмите U, чтобы построить новую | Фортеця впала! Виберіть прапор і натисніть U, щоб збудувати нову
+%s: twierdza zniszczona, zostały bazy: %d | %s: stronghold destroyed, bases left: %d | %s: Festung zerstört, verbleibende Basen: %d | %s: крепость разрушена, осталось баз: %d | %s: фортецю зруйновано, залишилося баз: %d
 Nagroda: %d rudy i %d drewna | Reward: %d ore and %d wood | Belohnung: %d Erz und %d Holz | Награда: %d руды и %d дерева | Нагорода: %d руди і %d дерева
 W tym meczu nie ma zadań opcjonalnych | This match has no optional objectives | In diesem Spiel gibt es keine optionalen Aufgaben | В этом матче нет дополнительных заданий | У цьому матчі немає додаткових завдань
 Następne zadanie za %d:%02d | Next objective in %d:%02d | Nächste Aufgabe in %d:%02d | Следующее задание через %d:%02d | Наступне завдання через %d:%02d
@@ -838,7 +841,7 @@ Kampania we dwóch | Campaign for two | Kampagne zu zweit | Кампания в�
 Zakładający grę wybiera miejsce i bonusy. Premie działają na Was obu. | The host picks places and bonuses. They work for both of you. | Der Gastgeber wählt Orte und Boni. Sie gelten für euch beide. | Создатель игры выбирает места и бонусы. Они действуют на вас обоих. | Засновник гри вибирає місця й бонуси. Вони діють на вас обох.
 Wspólne zwycięstwo: +%d rudy na Twoje ulepszenia | Shared victory: +%d ore for your upgrades | Gemeinsamer Sieg: +%d Erz für Deine Verbesserungen | Общая победа: +%d руды на ваши улучшения | Спільна перемога: +%d руди на ваші поліпшення
 Wspólna porażka: +%d rudy na Twoje ulepszenia | Shared defeat: +%d ore for your upgrades | Gemeinsame Niederlage: +%d Erz für Deine Verbesserungen | Общее поражение: +%d руды на ваши улучшения | Спільна поразка: +%d руди на ваші поліпшення
-Twoja twierdza padła, ale sojusznik walczy dalej | Your stronghold has fallen, but your ally fights on | Deine Festung ist gefallen, aber Dein Verbündeter kämpft weiter | Ваша крепость пала, но союзник сражается дальше | Ваша фортеця впала, але союзник б'ється далі
+Tracisz ostatnią bazę, ale sojusznik walczy dalej | You lose your last base, but your ally fights on | Du verlierst Deine letzte Basis, aber Dein Verbündeter kämpft weiter | Вы потеряли последнюю базу, но союзник сражается дальше | Ви втратили останню базу, але союзник б'ється далі
 Królowa pełzaczy | Minecrawler queen | Minecrawler-Königin | Королева ползунов | Королева повзунів
 Nowe zadanie: królowa pełzaczy (%s - zadania) | New objective: minecrawler queen (%s - objectives) | Neue Aufgabe: Minecrawler-Königin (%s - Aufgaben) | Новое задание: королева ползунов (%s - задания) | Нове завдання: королева повзунів (%s - завдання)
 Królowa pełzaczy pokonana: +%d rudy, +%d drewna | Minecrawler queen defeated: +%d ore, +%d wood | Minecrawler-Königin besiegt: +%d Erz, +%d Holz | Королева ползунов побеждена: +%d руды, +%d дерева | Королеву повзунів здолано: +%d руди, +%d дерева
@@ -878,7 +881,7 @@ Kliknij, aby zostawić tylko ten rodzaj | Click to keep only this type | Klicken
 Gotowy: kliknij i wskaż miejsce | Ready: click and pick a place | Fertig: klicken und Ort wählen | Готово: нажмите и укажите место | Готово: натисніть і вкажіть місце
 Zbuduj twierdzę | Build a stronghold | Festung bauen | Построить крепость | Збудувати фортецю
 Kwatera w miejscu flagi | A headquarters where the flag stands | Ein Hauptquartier an der Flagge | Штаб на месте флага | Штаб на місці прапора
-+15% obrażeń całego wojska | +15% damage for the whole army | +15% Schaden für die ganze Armee | +15% урона всему войску | +15% шкоди всьому війську
++10% obrażeń całego wojska | +10% damage for the whole army | +10% Schaden für die ganze Armee | +10% урона всему войску | +10% шкоди всьому війську
 Stałe dostawy króla i szybsze szkolenie | Regular royal supplies and faster training | Ständige Lieferungen und schnellere Ausbildung | Поставки короля и быстрое обучение | Поставки короля та швидше навчання
 Magiczna bariera całego wojska | Magic barrier for the whole army | Magische Barriere für die ganze Armee | Магический барьер всему войску | Магічний бар'єр усьому війську
 +6 kopaczy | +6 diggers | +6 Buddler | +6 рудокопов | +6 рудокопів
@@ -950,3 +953,39 @@ Elitarna straż świątynna wchodzi do służby | The elite temple guard enters 
 Potężny demon pali wrogów wokół siebie przez 60 sekund | A mighty demon burns enemies around it for 60 seconds | Ein mächtiger Dämon verbrennt 60 Sekunden lang Feinde um sich | Могучий демон 60 секунд жжёт врагов вокруг | Могутній демон 60 секунд палить ворогів довкола
 Twój nick | Your nickname | Dein Spitzname | Ваш ник | Ваш нік
 Kliknij i wpisz nick | Click and type a nickname | Klicken und Namen eingeben | Нажмите и введите ник | Натисніть і введіть нік
+Mury obronne | Defensive walls | Verteidigungsmauern | Оборонительные стены | Оборонні мури
+Napraw mury | Repair walls | Mauern reparieren | Починить стены | Полагодити мури
+Mury stoją | Walls are standing | Die Mauern stehen | Стены стоят | Мури стоять
+Mury obronne gotowe | Defensive walls completed | Verteidigungsmauern fertig | Оборонительные стены готовы | Оборонні мури готові
+Bramy dla swoich, baszty i strzelcy na murach | Gates for your side, towers and archers on the walls | Tore für die eigenen Truppen, Türme und Schützen | Ворота для своих, башни и стрелки на стенах | Брами для своїх, вежі й стрільці на мурах
+Mur | Wall | Mauer | Стена | Мур
+Brama | Gate | Tor | Ворота | Брама
+Baszta | Wall tower | Mauerturm | Башня | Вежа муру
+Ciskanie głazów | Boulder Throwing | Felswurf | Метание валунов | Метання валунів
+Trolle rzucają głazami w budynki z daleka | Trolls hurl boulders at buildings from afar | Trolle werfen aus der Ferne Felsen auf Gebäude | Тролли издалека бросают валуны в здания | Тролі здалеку кидають валуни в будівлі
+Większe worki | Bigger sacks | Größere Säcke | Большие мешки | Більші мішки
+Skrzynie na rudę | Ore crates | Erzkisten | Ящики для руды | Скрині для руди
+Kopacze przyniosą +%d%% rudy z kursu | Diggers will bring +%d%% ore per trip | Buddler bringen +%d%% Erz pro Gang | Рудокопы принесут +%d%% руды за ходку | Рудокопи принесуть +%d%% руди за ходку
+Kopalnia ulepszona: kopacze noszą więcej rudy | Mine upgraded: diggers carry more ore | Mine ausgebaut: Buddler tragen mehr Erz | Шахта улучшена: рудокопы носят больше руды | Шахту покращено: рудокопи носять більше руди
+Zasady meczu | Match rules | Spielregeln | Правила матча | Правила матчу
+Poziom: %s | Level: %s | Stufe: %s | Уровень: %s | Рівень: %s
+Tempo: %s | Speed: %s | Tempo: %s | Скорость: %s | Швидкість: %s
+Mury: %s | Walls: %s | Mauern: %s | Стены: %s | Мури: %s
+Zadania dodatkowe: %s | Side tasks: %s | Nebenaufgaben: %s | Доп. задания: %s | Дод. завдання: %s
+nie | off | nein | нет | ні
+Leśnicy przyniosą +%d%% drewna z kursu | Foresters will bring +%d%% wood per trip | Förster bringen +%d%% Holz pro Gang | Лесники принесут +%d%% древесины за ходку | Лісники принесуть +%d%% деревини за ходку
+Skrzynie na drewno | Wood crates | Holzkisten | Ящики для древесины | Скрині для деревини
+Szkółka leśna | Tree nursery | Baumschule | Лесной питомник | Лісовий розсадник
+Dodatkowi kopacze | Extra diggers | Zusätzliche Buddler | Дополнительные рудокопы | Додаткові рудокопи
+Lepsze kilofy | Better pickaxes | Bessere Spitzhacken | Лучшие кирки | Кращі кирки
+Sadzonki wokół chaty rosną dwa razy szybciej | Saplings around the hut grow twice as fast | Setzlinge um die Hütte wachsen doppelt so schnell | Саженцы вокруг хижины растут вдвое быстрее | Саджанці навколо хатини ростуть удвічі швидше
++2 kopaczy w tej kopalni | +2 diggers in this mine | +2 Buddler in dieser Mine | +2 рудокопа в этой шахте | +2 рудокопи в цій шахті
+Kopacze dwa razy szybciej odkuwają rudę | Diggers chip ore twice as fast | Buddler schlagen Erz doppelt so schnell ab | Рудокопы откалывают руду вдвое быстрее | Рудокопи відколюють руду вдвічі швидше
+Chata ulepszona: leśnicy noszą więcej drewna | Hut upgraded: foresters carry more wood | Hütte ausgebaut: Förster tragen mehr Holz | Хижина улучшена: лесники носят больше древесины | Хатину покращено: лісники носять більше деревини
+Do kopalni idzie 2 nowych kopaczy | 2 new diggers are going to the mine | 2 neue Buddler gehen zur Mine | В шахту идут 2 новых рудокопа | До шахти йдуть 2 нові рудокопи
+Kopacze dostali lepsze kilofy | Diggers got better pickaxes | Buddler haben bessere Spitzhacken | Рудокопы получили лучшие кирки | Рудокопи отримали кращі кирки
+Szkółka gotowa: sadzonki rosną szybciej | Nursery ready: saplings grow faster | Baumschule fertig: Setzlinge wachsen schneller | Питомник готов: саженцы растут быстрее | Розсадник готовий: саджанці ростуть швидше
+Magowie: +%d rudy/min | Mages: +%d ore/min | Magier: +%d Erz/Min | Маги: +%d руды/мин | Маги: +%d руди/хв
+Niewolnicy: +2 kopaczy | Slaves: +2 diggers | Sklaven: +2 Buddler | Рабы: +2 рудокопа | Раби: +2 рудокопи
+Ziele: szybszy marsz z rudą | Weed: faster ore carrying | Kraut: Erz schneller tragen | Трава: быстрее носят | Трава: швидше носять
+Strażnicy bronią kopalni | Guards defend the mine | Gardisten schützen Mine | Шахту стерегут стражи | Шахту стережуть вартові

@@ -341,10 +341,14 @@ static void zadOkno() {
             1)) SCX = b.p.x, SCZ = b.p.z;
     } else {
         int n = 0, f = -1;
+        V c{-1, 0};  // wrog bez twierdzy: pokazujemy jego baze, zeby nie szukac jej po calej mapie
         for (auto&b : W.B)
-            if (b.on && b.type == HQ && W.wr(b.own, me)) n++, f = f<0 ? W.pl[b.own].fac : f;
-        sprintf(t, TL("Pozostało twierdz: %d"), n);
-        zadPoz(X, Y, m, bic(f<0 ? 3 : f, HQ), "Zniszcz twierdze wszystkich wrogów", t, -1, 0);
+            if (W.baza(b) && W.wr(b.own, me)) {
+                n++, f = f<0 ? W.pl[b.own].fac : f;
+                if (W.pl[b.own].bezTw && c.x<0) c = b.p;
+            }
+        sprintf(t, TL("Pozostało baz: %d"), n);
+        if (zadPoz(X, Y, m, bic(f<0 ? 3 : f, HQ), "Zniszcz wszystkie bazy wrogów", t, -1, c.x >= 0)) SCX = c.x, SCZ = c.z;
     }
     Y += 94*K;
     text(X, Y, "Opcjonalne", 20*K, 0xFFFFC860);
@@ -359,7 +363,7 @@ static void zadOkno() {
         sprintf(t, TL("Nagroda: %d rudy i %d drewna"), W.zadR(W.zadT+1), W.zadD(W.zadT+1));
         if (zadPoz(X, Y, m, uiZad(), W.zadT == 4 ? "Wielki cieniostwór" : W.zadT == 3 ? "Królowa pełzaczy" : "Wielki troll", t, h, 1)) SCX = W.zadP.x, SCZ = W.zadP.z;
     } else {
-        bool br = W.tryb == 2 || W.nauka || W.wolna || !W.zadOn;
+        bool br = W.tryb == 2 || W.nauka || W.wolna || !W.zadOn || W.BEZZ;
         int s = std::max(0, (int)ceilf(W.zadC/TV[tempoSel]));
         if (br) strcpy(t, TL("W tym meczu nie ma zadań opcjonalnych"));
         else sprintf(t, TL("Następne zadanie za %d:%02d"), s/60, s%60);
@@ -368,6 +372,8 @@ static void zadOkno() {
     Y += 90*K;
     if (W.zadT) text(X+m/2, Y, "Kliknij zadanie, aby zobaczyć miejsce", 16*K, 0xFFA89878, 1);
 }
+
+static void kursorRys();
 
 static void ui() {
     VW = F(rnd(), 0xC, int);
@@ -407,6 +413,10 @@ static void ui() {
             texI3 = C_<void*>(0x5C8AF0, &c, 0);
         }
         {
+            ZS c("RTS_ICO4.TGA");
+            texI4 = C_<void*>(0x5C8AF0, &c, 0);
+        }
+        {
             struct {
                 void**t;
                 const char*n;
@@ -418,7 +428,7 @@ static void ui() {
                 {&tMapa, "MAP_WORLD_ORC.TGA"}, {&tTyt[0], "RTS_TYT0.TGA"}, {&tTyt[1], "RTS_TYT1.TGA"}, {&tTyt[2], "RTS_TYT2.TGA"},
                 {&tTyt[3], "RTS_TYT3.TGA"}, {&tTyt[4], "RTS_TYT4.TGA"}, {&texB[0], "RTS_ICB0.TGA"},
                 {&texB[1], "RTS_ICB1.TGA"}, {&texB[2], "RTS_ICB2.TGA"}, {&texB[3], "RTS_ICW.TGA"},
-                {&texKa, "RTS_KAMP.TGA"}, {&texPo, "RTS_POZ.TGA"}};
+                {&texKa, "RTS_KAMP.TGA"}, {&texPo, "RTS_POZ.TGA"}, {&texKu, "RTS_KUR.TGA"}};
             for (auto&q : Q) {
                 if (q.t == &texB[3] && NMAP<=GOT) continue;
                 ZS n(q.n);
@@ -606,7 +616,7 @@ static void ui() {
     K = KB;
     if (S.rola) czatRys();
     odtwarzacz();
-    icon(63, (float)mx, (float)my, 44*K, amoveMode ? 0xFFFF6050 : 0xFFFFFFFF);
+    kursorRys();
     int d0 = 0, z1 = 1, lt = 2;
     T_<>(0x719F40, r, &d0);
     T_<>(0x719E60, r, &lt);

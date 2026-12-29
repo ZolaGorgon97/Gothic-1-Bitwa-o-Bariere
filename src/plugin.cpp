@@ -82,6 +82,7 @@ static HWND hwnd() {return G(HWND, 0x86F4B8);}
 #include "gra/zapisy.h"
 #include "gra/kampania.h"
 #include "gra/samouczek.h"
+#include "gra/kursor.h"
 #include "gra/wejscie.h"
 #include "gra/muzyka.h"
 #include "gra/petla.h"
