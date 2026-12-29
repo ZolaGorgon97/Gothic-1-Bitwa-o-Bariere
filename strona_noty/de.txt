@@ -1,0 +1,177 @@
+1|<strong>Verteidigungsmauern:</strong> ein Festungsausbau mit Toren, Türmen und Schützen. Das Alte Lager bekommt eine Palisade, das Neue Lager Stein. Benachbarte verbündete Festungen teilen sich eine Mauer.
+2|<strong>Du verlierst erst, wenn alle Basen gefallen sind,</strong> nicht schon mit der ersten Festung. Das Aufgabenfenster (Tab) zeigt, wie viele übrig sind, und an einer Fahne lässt sich die Festung neu errichten.
+3|<strong>Kampf näher an Gothic 1:</strong> Krieger und Monster taumeln bei Treffern. Schaden ist Waffe plus Stärke minus Rüstung, dazu kommen kritische Treffer. Trupps bleiben in Formation, bis sie nah am Gegner sind.
+4|<strong>Ausbau für Minen und Försterhütten:</strong> größere Säcke und Kisten, die man auf dem Rücken der Buddler sieht, zusätzliche Buddler, bessere Spitzhacken und eine Baumschule.
+5|<strong>Ein kostenloser Minenvorteil für jede Fraktion:</strong> Wachen im Alten Lager, zusätzliches Erz im Neuen Lager, schnelleres Tragen im Sumpflager und zusätzliche Sklaven bei den Orks.
+6|<strong>Felswurf:</strong> ein Ausbau der Orks, mit dem Trolle Felsen auf Gebäude und Mauern schleudern.
+7|<strong>Spielregeln:</strong> Mauern oder Nebenaufgaben lassen sich vor der Partie abschalten.
+8|<strong>Angriffs- und Schmerzlaute</strong> für Wölfe und Monster, aus deinem eigenen Gothic.
+9|<strong>Neues Aussehen:</strong> eigene Mauszeiger für jede Fraktion, eine neue Fahne für Siedlungen und Fesseln an den Trollen der Orks.
+10|<strong>Bild:</strong> randloses Fenster und Wahl der Auflösung. Die Musik ist leiser, die Einheiten sind lauter.
+11|<strong>Schnellere Installation:</strong> bis zu dreimal so schnell auf Computern mit wenig freiem Speicher (88 statt 308 Sekunden in unserem Test).
+12|<strong>Balance:</strong> alle vier Fraktionen nach diesen Änderungen angepasst.
+14|<strong>Nahkampf im Stil von Gothic:</strong> Krieger umkreisen den Gegner, weichen zurück, springen weg und schlagen Kombos, mit den Animationen aus Gothic. Nach dem Kampf kehrt ein Trupp von selbst in die Formation zurück.
+15|<strong>Drei Ausbildungsstufen:</strong> Anfänger, geübt und Meister. Jede hat eine eigene Haltung, längere Kombos und mehr Ausweichschritte. Trupps und Helden steigen durch Beförderungen auf.
+16|<strong>Schmiede:</strong> ein neues Gebäude mit drei Stufen Waffen und Rüstungen für die ganze Armee.
+17|<strong>Ein eigener Ausbau für jede Fraktion:</strong> Tribut für Gomez, Runenwaffen, Sumpfkrauthandel und die Raserei der Orks.
+18|<strong>Neue Fraktionskräfte</strong> statt Feuerregen und Armee der Toten: Burgbeschuss, Gnade Innos', Gewittersturm, Eisgolems, Y'Berions Wache, Pyrokinese, Sturmfaust, Ruf der Ahnen und Schrecken des Schläfers.
+19|<strong>Stärkerer Dämon,</strong> der alle Gegner um sich herum verletzt und verbrennt.
+20|<strong>Siedlungen:</strong> Besiege die Besatzung und wähle Erz und Holz oder einen Wachtrupp. Eine gehaltene Siedlung schickt Vorräte.
+21|<strong>Neues Auswahlfeld</strong> unten rechts mit Gesundheit, Ausbau und Befehlen. Jede Fraktion hat eigene Befehlssymbole.
+22|<strong>Befehlskette und Patrouille:</strong> Mit Umschalt reihst du Befehle aneinander, mit K schickst du auf Patrouille.
+23|<strong>Computergegner mit Charakter:</strong> Angreifer, Baumeister und Jäger spielen unterschiedlich.
+24|<strong>Multiplayer:</strong> eigener Spielername in den Optionen und Rückkehr in die Partie nach einem Verbindungsabbruch.
+25|<strong>Flüssigere große Schlachten</strong> dank einfacherer Modelle in großen Mengen und schnellerer Spielregeln.
+26|<strong>Balance:</strong> alle vier Fraktionen nach den Änderungen am Kampf angepasst.
+28|<strong>Dynamische Musik:</strong> Jede Fraktion hat eigene Stücke aus deinem Gothic, und im Kampf läuft Kampfmusik. In den Optionen kannst du stattdessen ein festes Stück wählen.
+29|<strong>Kampfsignal für jede Fraktion:</strong> Trompete für das Alte Lager, Trommeln für das Neue Lager, die Stimme des Schläfers für das Sumpflager und Gebrüll für die Orks.
+30|<strong>Landschaften auf den Karten:</strong> Ork-, Sumpf-, Wald-, Friedhofs- und Lagergebiete, jeweils mit eigenem Boden, Bäumen und Schmuck.
+31|<strong>Verlassene Siedlungen</strong> in Ork- und Lagergebieten. Die Palisade hält Truppen auf, hinein geht es durch zwei Tore.
+32|<strong>Mehr Bäume:</strong> 12 Arten aus deinem Gothic statt 4.
+33|<strong>Bauen:</strong> Du kannst rund um die Basen deiner Verbündeten bauen, auch auf Bäumen und Setzlingen, die das Gebäude dann zerstört.
+34|<strong>Heilung:</strong> Magier, Gurus und Schamanen heilen nur außerhalb des Kampfes, 5 Sekunden nach dem letzten Schlag.
+35|<strong>Ton:</strong> Klickgeräusche im Menü, insgesamt leiser, ruhigere Kämpfe.
+36|<strong>Balance:</strong> Trupps des Alten Lagers und der Orks schlagen etwas härter zu, die des Neuen Lagers etwas schwächer.
+38|<strong>Schnellere Installation:</strong> auf unserem Testcomputer etwa eine Minute statt drei, bei viel weniger Speicherbedarf. Auch die Aktualisierung ist schneller.
+39|<strong>Karteneditor für alle:</strong> Er gehört jetzt zum Installationsprogramm. Im Netzwerkspiel wird deine Karte an die anderen Spieler geschickt, die sie mit einem Knopf bauen.
+40|<strong>Verteidigung und Kampagne zu zweit:</strong> Übersteht gemeinsam die Wellen oder bestreitet den ganzen Feldzug mit einem Freund.
+41|<strong>Aufgaben auf der Karte (Tab):</strong> ein Erzkonvoi, der Riesentroll, die Minecrawler-Königin und der riesige Schattenläufer, jeweils mit Belohnung.
+42|<strong>Monsterlager:</strong> Wolfshöhlen, Blutfliegenstöcke, Sumpfhainester und mehr. Zerstöre sie für Erz.
+43|<strong>Eigene Tastenkürzel</strong> in den Optionen.
+44|<strong>Balance:</strong> Bogenschützen sind ein billiges Mittel gegen Eliten, Helden gewinnen 7 % statt 10 % pro Stufe, und der schwächere Spieler bildet Truppen schneller aus und bekommt etwas Erz für Gefallene zurück.
+45|<strong>Stufen als Abzeichen</strong> neben Helden und Anführern: Eine Münze ist eine Stufe, ein Stern sind fünf.
+46|<strong>Neue Zeichen auf der Kampagnenkarte</strong> und Fraktionsfahnen in der Lobby.
+47|<strong>Behoben:</strong> Erzbarone halten ihre Waffen, und Trupps tragen keine Bögen mehr, die sie nie benutzen.
+49|<strong>Eine Oberfläche für jede Fraktion</strong> aus ihrer Rüstung: Gomez' Gewand und Nietenleder für das Alte Lager, Fell und blaue Nietenriemen für das Neue Lager, Novizenrobe und schwarze Templerplatten für das Sumpflager. Die Orks behalten die ursprüngliche.
+50|<strong>Neue Fahnen</strong> aus abgenutztem Stoff mit gemalten Lagerzeichen: das ganze Alte Lager, der Erzhaufen, Sumpfkraut und ein gehörnter Orkschädel. Freie Posten haben ein eigenes Zeichen.
+51|<strong>Truppbanner</strong> zeigen die Art des Trupps statt der Fraktion, in der Farbe des Spielers, und wehen über dem Kopf des Anführers.
+52|<strong>Arbeiter tragen ihre Last:</strong> einen Sack Erz oder eine Kiste Holz auf dem Rücken, in langsamem Schritt. Jeder Gang bringt etwas mehr, die Lager der Menschen verdienen also so viel wie zuvor.
+53|<strong>Wölfe und Orkhunde</strong> zeigen jetzt ihren ganzen Biss mit Sprung nach vorn.
+54|<strong>Gebäudesymbole</strong> passen in ihre Felder.
+56|<strong>Neuer Hintergrund im Hauptmenü:</strong> der Schläfer auf seinem Altar mit einem Heer aus Orks, Minecrawlern und Dämonen.
+57|<strong>Neuer Ladebildschirm:</strong> Das Alte Lager kämpft unter dem Kopf des Schläfers gegen das Neue Lager.
+58|<strong>Eliten</strong> sind jetzt gegen alles außer Helden gut: +50 % Schaden gegen Einheiten und +30 % gegen Gebäude. Erzbarone und ihre Gegenstücke behalten ihren stärkeren Bonus gegen Magier und Golems.
+59|<strong>Rudelführer:</strong> Wolfsrudel führt ein größerer grauer Wolf, Orkhunde ein größerer schwarzer Hund, beide mit roten Augen. Sie ersetzen den menschlichen Abrichter.
+60|<strong>Die Mod-Version</strong> steht in der Ecke des Hauptmenüs.
+62|<strong>Kampagne:</strong> ein Feldzug durch die Kolonie, vom Austauschplatz bis zur Orkstadt. Wähle deinen Weg, nimm vor jeder Schlacht einen von drei Boni und kaufe mit erbeutetem Erz dauerhafte Verbesserungen.
+63|<strong>Speichern und Laden,</strong> auch im Multiplayer. Das Spiel speichert alle 5 Minuten von selbst.
+64|<strong>Stufen:</strong> Helden bis Stufe 10 (je +10 % Schaden und Gesundheit), Flächenangriffe ab Stufe 5 und zwei Fähigkeiten auf <code>R</code> und <code>Y</code>. Trupps haben 5 Stufen.
+65|<strong>Chat und Signale</strong> für Verbündete im Multiplayer.
+66|<strong>Einführung</strong> in 13 kurzen Schritten.
+67|<strong>Aufzeichnungen</strong> jeder Partie, mit bis zu 8-facher Geschwindigkeit.
+68|„Einzelspieler“ heißt jetzt „Gefecht“. Die Fraktionen wurden neu ausbalanciert.
+69|Behoben: Das Abbrechen einer Einheit in der Warteschlange konnte eine Multiplayer-Partie zerstören.
+71|Behoben
+72|Feuerregen und andere Effekte verschwinden nicht mehr nach ein paar Sekunden.
+73|Bolzen und Pfeile sind im Flug sichtbar, mit der Spur aus Gothic.
+74|Explosionen erscheinen an den getroffenen Einheiten, nicht neben den Magiern.
+75|Einheiten stehen auf dem Boden in ihren Kreisen, statt darüber zu schweben.
+76|Die Gardisten des Alten Lagers halten Armbrüste, keine Bögen.
+77|Kampf
+78|Jeder Schütze, Magier und Schamane eines Trupps zielt auf einen anderen Gegner. Ein Ziel teilen sie nur, wenn zu wenige Gegner in Reichweite sind.
+79|Trupps schieben sich weniger, und eine von drei Gegnern umringte Einheit lässt sich nicht wegschieben.
+80|Aussehen und Tempo
+81|Neue Fahnen aus Grafiken von Gothic 1: der zerrissene Stoff der ursprünglichen Fahne des Alten Lagers mit Schwert hinter einem Schild (Altes Lager), gekreuzte Spitzhacken (Neues Lager), das Götzenbild des Schläfers (Sumpflager), ein Zeichen aus dem Orktempel (Orks) und ein gehörnter Schädel (neutrale Posten). Der Stoff nimmt die Farbe des Spielers an.
+82|Die für Version 4.1 gemachten Angriffseffekte (Strahlen, Spuren, Explosionsringe) sind durch Originaleffekte aus Gothic 1 ersetzt.
+83|Die Mod lädt etwa viermal so schnell (4,9 statt 20,5 Sekunden auf dem Testcomputer).
+84|Aktualisierung
+85|Eine Verknüpfung auf dem Desktop, die auf GitHub nach einer neueren Version sucht, sie herunterlädt, die Datei prüft und mit deiner Zustimmung installiert.
+86|Kampf
+87|Krieger schlagen in Serien von zwei oder drei Hieben, umkreisen den Gegner und suchen eine Lücke. Treffer von der Seite und von hinten schmerzen mehr.
+88|Soldaten parieren mit den Animationen aus Gothic. Eliteeinheiten können es am besten.
+89|Höchstens 3 Gegner kämpfen im Nahkampf gegen einen Soldaten.
+90|Trupps im Nahkampf vermischen und schieben sich, und der stärkere drängt den schwächeren zurück.
+91|Bogenschützen, Armbrustschützen, Magier und Schamanen benutzen die Schuss- und Zauberanimationen aus Gothic.
+92|Verteidigung der Basis
+93|3 bis 6 Krieger leben um jedes Haus, jede Hütte und jede Jurte und verteidigen sie von selbst.
+94|Jeder Wachturm hat 3 Wachen. Für 250 Erz und 100 Holz kommt ein Magier, Guru oder Schamane dazu.
+95|Türme haben Leitern, und die Häuser der Festung des Neuen Lagers haben ihre Dächer.
+96|Einheiten und Kräfte
+97|Golems gehen in Dreiertrupps: Stein, Feuer und Eis.
+98|Der Dämon trifft eine größere Fläche und setzt Gegner in Brand.
+99|Der Schläfer ist größer, läuft, schleudert mit dem Kopf einen Feuersturm und wird von Minecrawlern bewacht.
+100|Der Feuerregen deckt die dreifache Fläche ab, und endlich sieht man ihn.
+101|Steuerung und Aussehen
+102|Umschalt + Rechtsklick bei gewähltem Gebäude setzt den Sammelpunkt aller deiner Gebäude.
+103|Die Kreise unter den Einheiten sind in der Farbe des Spielers gut sichtbar.
+104|Pfeilspuren, magische Strahlen und Ringe, die die Reichweite von Flächenangriffen zeigen.
+105|Bodentexturen flimmern nicht mehr, wenn sich die Kamera bewegt.
+106|Gemeinsam spielen
+107|Multiplayer über eine IP-Adresse für 2 bis 8 Personen. Freie Plätze übernimmt der Computer.
+108|Eine neue Lobby für Einzelspieler und Multiplayer, mit Bündnissen.
+109|14 Spielerfarben zur Auswahl. Anführer tragen ein Banner in der Farbe ihres Spielers.
+110|Neue Karten: Fünf Pfade (5 Spieler), Sechs Hügel (6), Sieben Quellen (7) und Minental (8).
+111|Neue Spielmodi
+112|Herr des Turms: Erobere den Turm des Xardas und halte ihn 8 Minuten.
+113|Verteidigung: 16 Wellen von Monstern, am Ende der Schläfer.
+114|Schlacht und Basis
+115|Jede Festung, Kaserne und jeder Magierturm hat eine eigene Warteschlange.
+116|Halte die rechte Maustaste, um eine Formation zu ziehen.
+117|Ein ausgebauter Erzhaufen ruft den Anführer deiner Fraktion. Neue Katapulte und Trolle der Orks.
+118|Einheiten haben klare Stärken und Schwächen gegeneinander.
+119|Die Welt
+120|Harpyien am Himmel, mehr Pflanzen, Hütten und andere Details, und Kreaturen, die sich wie in Gothic verhalten.
+121|Jede Fraktion hat ihren eigenen Boden unter den Gebäuden.
+122|Der Karteneditor unterstützt bis zu 8 Basen und eine riesige Kartengröße.
+123|<strong>Korrektur am Installationsprogramm.</strong> Auf manchen Computern blieb die Installation von 3.7 beim Schritt mit dem Menütitel stehen. Ließ sich die Mod bei dir nicht installieren, nimm diese Version.
+124|<strong>Das Installationsprogramm spricht fünf Sprachen:</strong> Englisch, Deutsch, Russisch, Ukrainisch und Polnisch. Es richtet sich nach der Sprache von Windows.
+125|<strong>Beim Entfernen</strong> steht jetzt klar da, wenn die Mod gar nicht installiert war.
+126|<strong>Englische Seiten auf GitHub:</strong> Beschreibung, <a href="https://github.com/ZolaGorgon97/Gothic-1-Bitwa-o-Bariere/blob/main/MANUAL.md">Spielanleitung</a> und <a href="https://github.com/ZolaGorgon97/Gothic-1-Bitwa-o-Bariere/blob/main/BUILDING.md">Bauanleitung</a>.
+127|Die Mod selbst ist dieselbe wie in 3.7. Wenn 3.7 bei dir schon läuft, musst du nichts tun.
+128|<strong>Superwaffe: Erzhaufen.</strong> Ein neues Gebäude im Reiter Magie (700 Erz und 400 Holz). Alle 4 Minuten gibt es dir eine gewaltige Explosion magischen Erzes auf einer gewählten Fläche. Alle Fraktionen haben es, und auch der Computer nutzt es.
+129|<strong>Magische Kreise im Stil von Gothic.</strong> Heldenauren, Kräfte, Reichweiten und die Superwaffe nutzen jetzt Runenbänder und Siegel aus Grafiken des Spiels.
+130|<strong>YouTube im Spiel.</strong> Das Video läuft in einem kleinen Fenster neben der Minikarte, mit Zeitleiste und Lautstärke. Nötig sind Internet und die Windows-Komponente WebView2 (in Windows 11 enthalten).
+131|<strong>Fenster oder Vollbild.</strong> Wählbar in den Optionen, das Spiel merkt es sich.
+132|<strong>Viel leiser.</strong> 100 % am Regler sind jetzt 40 % der früheren Musiklautstärke und 7,5 % der früheren Lautstärke von Geräuschen und Stimmen. Ist etwas zu leise, schiebe den Regler höher.
+133|<strong>Neues Desktop-Symbol.</strong>
+134|<strong>Ein Installationsprogramm ohne Spieldateien.</strong> Es baut die Mod auf deinem Computer aus deinem eigenen Gothic, deshalb dauert die Installation einige Minuten. Python ist enthalten, sonst muss nichts installiert werden.
+135|<strong>Klarere Meldungen,</strong> wenn das Zip nicht entpackt ist, Spieldateien fehlen oder nur der Code geladen wurde.
+136|<strong>Eine zuverlässigere Verknüpfung auf dem Desktop</strong> und ein gründlicheres Entfernen der Mod.
+137|Die Mod selbst ist weiterhin Version 3.6.
+138|<strong>Fünf Textsprachen:</strong> Englisch, Deutsch, Russisch, Ukrainisch und Polnisch, wählbar in den Optionen. Die Stimmen sind die aus deinem Gothic. Noch hat kein Muttersprachler die Übersetzungen geprüft, du kannst sie in <a href="https://github.com/ZolaGorgon97/Gothic-1-Bitwa-o-Bariere/blob/main/jezyki.txt">jezyki.txt</a> verbessern.
+139|<strong>Musik per Link:</strong> Ein direkter Link zu einer mp3-Datei oder einem Webradio läuft im Spiel. Ein YouTube-Video öffnet sich im Browser. Das Spiel speichert die Musik nicht auf der Festplatte.
+140|<strong>Neuer Menütitel:</strong> steinerne Buchstaben im Stil des Gothic-Logos, in jeder der fünf Sprachen.
+141|<strong>Hinweis bei anderer Spielversion:</strong> Die Mod läuft mit <code>GothicMod.exe</code> 1.08k_mod von Steam. Bei einer anderen Datei zeigt sie eine Meldung auf Englisch und startet nicht.
+142|<strong>Karteneditor im Spiel.</strong> Er öffnet sich aus dem Hauptmenü, ohne Browser.
+143|<strong>Zeichnen:</strong> Land, Wasser, Berge, Straßen mit Brücken, Basen, Erz, Posten und Wälder, mit Rückgängig und einem Spiegelmodus, der alles symmetrisch setzt.
+144|<strong>Drei Kartengrößen:</strong> klein, mittel und groß.
+145|<strong>Bauen mit einem Knopf.</strong> Das Spiel schließt sich, baut die Karte und startet von selbst neu.
+146|<strong>Schnelleres Bauen:</strong> etwa 26 s statt 90 nach der Änderung einer Karte (auf dem Computer des Autors), weil nur die Änderungen berechnet werden.
+147|Karteneditor
+148|Zeichne das Gelände, setze Basen, Erz, Posten, Wälder und Straßen und baue die Karte mit einem Knopf
+149|Das Spiel fasst 3 eigene Karten
+150|Der Editor läuft auf einem Computer, auf dem die Mod aus dem Quellcode gebaut wird
+151|Spielablauf
+152|Buddler bauen nur Erz ab, Holz holen die Förster aus der Försterhütte
+153|Neben jedem Posten liegt ein Erzbrocken
+154|Orks bilden zwei Trupps gleichzeitig aus
+155|Die Bevölkerungsgrenze des Spielers reicht bis 300, die des Computers bis 100
+156|Das Neue Lager hat einen kleineren Schadensbonus: 46 % statt 56 %
+157|Korrekturen
+158|„Weiterspielen“ nach einem Sieg funktioniert
+159|Ein neues Hauptmenü, ein Bildschirm „Neues Spiel“ mit Bildern von Karten und Fraktionen und ein kurzes Esc-Menü mit eigenen Optionen
+160|Aufgefrischtes Seitenfeld, Minikarte, Kräfteleiste, Knöpfe und Regler, alles im Stil von Gothic und mit seiner Schrift
+161|Neue Symbole für Gebäude, Einheiten, Helden und Kräfte, von Skripten aus den Modellen deines Spiels gerendert
+162|Diagramme nach der Partie: Armee, Rohstoffe, Abschüsse und Gebäude, jeder Spieler in seiner Farbe
+163|„Weiterspielen“: Nach einem Sieg kannst du auf der Karte bleiben
+164|Änderungen
+165|Die Fahnen an Gebäuden sind weg. Fahnen stehen nur noch an Posten
+166|Posten: Fahnen auf jeder Karte, von Truppen in 10 Sekunden erobert. Rund um deine eigene Fahne kannst du bauen
+167|Ein Posten lässt sich zur zweiten Festung ausbauen (900 Erz, 700 Holz), und eine zerstörte Festung hinterlässt eine neutrale Fahne
+168|Du verlierst erst, wenn deine letzte Festung fällt
+169|Auch der Computer erobert Fahnen und baut dort Festungen
+170|Balken für Gesundheit, Barrieren und das Fällen von Bäumen im Stil von Gothic, mit einer Linie in der Farbe des Spielers
+171|Korrekturen
+172|Ork-Armbrustschützen halten ihre Armbrüste, zielen, schießen und laden nach
+173|Sumpfhai und Blutfliege haben eigene Porträts im Seitenfeld
+174|Ausgeglichene Fraktionen: kleinere Lieferungen des Königs, etwas weniger Gesundheit für Orks, härtere Treffer des Neuen Lagers, etwas stärkere Krieger des Sumpflagers
+175|Ein eigener Punkt „Optionen“ im Hauptmenü, mit denselben Einstellungen wie unter Esc
+176|Wahl der Auflösung: Sie wechselt sofort und kehrt nach 15 Sekunden zurück, wenn du sie nicht bestätigst
+177|Ein fertiges Paket wird mit einer einzigen bat-Datei installiert und entfernt, die Gothic von Steam selbst findet
+178|Letzte Änderungen (2.3-2.7)
+179|Buddler schlagen Erz mit Spitzhacken aus dem Brocken, und der Magierturm schaltet Kräfte frei
+180|Orks: kleinere Trupps mächtigerer Krieger
+181|Sumpflager: die größten Trupps, die Große Anrufung und eine nachwachsende Barriere
+182|Neues Lager: hoher Schaden, wenig Gesundheit, Ausbau des Schadens
+183|Altes Lager: Lieferungen des Königs und schnellere Ausbildung
+184|Magier, Gurus und Schamanen heilen Verwundete
