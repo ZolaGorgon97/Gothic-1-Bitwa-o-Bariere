@@ -314,6 +314,7 @@ if __name__=='__main__':
     shutil.copy('moddb/ikona.png',D+'img/ikona.png'); Image.open('moddb/miniatura.jpg').convert('RGB').resize((1200,675),Image.LANCZOS).crop((0,0,1200,630)).save(D+'img/udostepnij.jpg',quality=85)
     open(D+'styl.css','w',encoding='utf-8',newline='\n').write(CSS.lstrip()+''.join(f':root:lang({j}){{--nap:url(img/napisy-{j}.webp)}}\n' for j in S)); open(D+'strona.js','w',encoding='utf-8',newline='\n').write(JS); open(D+'.nojekyll','w').close()
     for j in S: open(D+adres(j)+'index.html','w',encoding='utf-8',newline='\n').write(strona(j,W,ROZ))
+    open(D+'sitemap.xml','w',encoding='utf-8',newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{URL+adres(j)}</loc></url>\n' for j in S)+'</urlset>\n') # mapa strony dla wyszukiwarek
     for r in W: print(r['tag_name'],[zmiany(r['body'],j).count('<li>') for j in('en','pl')],end='  ')
     if SJ.BRAK: print('\nBEZ TLUMACZENIA:',*SJ.BRAK,sep='\n  ')
     print('\nrazem KB',sum(os.path.getsize(os.path.join(a,f)) for a,_,c in os.walk(D) for f in c)//1024,ROZ['flaga0'])
