@@ -175,3 +175,13 @@
 182|Neues Lager: hoher Schaden, wenig Gesundheit, Ausbau des Schadens
 183|Altes Lager: Lieferungen des Königs und schnellere Ausbildung
 184|Magier, Gurus und Schamanen heilen Verwundete
+185|<strong>Ein Computer, der kontert:</strong> Auf Normal und Schwer wählt er seine Einheiten gegen die Truppen, die er gesehen hat, auf Schwer stärker. Was weit von seinen Trupps und Gebäuden steht, sieht er nicht: Eine neue Armee überrascht ihn.
+186|<strong>Klarere Konter:</strong> Wölfe und Orkhunde schlagen jetzt Magier, Bogenschützen schlagen Erzbarone und Eliten, und Erzbarone sind schwächer gegen Infanterie und Bestien.
+187|<strong>Heilung außerhalb des Kampfes:</strong> Nach 5 Sekunden ohne Kampf erhalten Helden und Trupps ab Stufe 2 pro Sekunde 1% Leben zurück.
+188|<strong>Helden behalten ihre Stufe:</strong> Ein gefallener Held kehrt nach erneuter Ausbildung mit derselben Stufe zurück.
+189|<strong>Gemeinsame Ausbauten:</strong> Ausbauten für Häuser, Minen und Försterhütten kaufst du einmal, sie gelten für alle diese Gebäude, auch für neue. Dafür kosten sie mehr.
+190|<strong>Wachen:</strong> 4 an jeder Kaserne und 3 an jedem Magierturm.
+191|<strong>Orks ohne Mauern:</strong> Stattdessen verteidigen 8 Krieger ihre Festung, und mit dem neuen Ausbau Ausdauer verletzen Schüsse Ork-Krieger 40% weniger.
+192|<strong>Mauern halten Abstand:</strong> Eine Mauer kreuzt nie eine feindliche Mauer. Sie weicht aus, bleibt geschlossen, und dazwischen bleibt ein Durchgang.
+193|<strong>Arbeiter zählen nicht</strong> zum Bevölkerungslimit.
+194|<strong>Balance:</strong> Alle vier Fraktionen wurden nach diesen Änderungen neu abgestimmt.

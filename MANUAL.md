@@ -146,9 +146,11 @@ the two swap.
 ## Hero and squad levels
 
 - Heroes gain experience for beaten enemies, up to level 10. Every level gives +7% damage and health.
+- A fallen hero returns at the same level when trained again.
 - From level 2 a hero has an ability on `R`. At level 5 his attacks hit an area and he gets a second, mighty
   ability on `Y`.
 - Squads have 5 levels, each giving +8% damage and health.
+- After 5 seconds without fighting, heroes and squads from level 2 up heal by themselves: 1% of health per second.
 - Marks next to the name and in the panel on the right show the level: a coin is one level, a star is five.
 
 ## Alliances
@@ -190,10 +192,10 @@ grow with the number of players, and the game ends only when every camp has fall
 | | |
 |---|---|
 | **Scouts** | wolves, dogs and wild creatures |
-| **Wolves and orc dogs** | archers |
-| **Archers** | warriors (guards) and elites |
+| **Wolves and orc dogs** | archers and mages |
+| **Archers** | warriors (guards), most of all ore barons and elites |
 | **Warriors (guards)** | scouts |
-| **Ore barons and elites** | everything but heroes, most of all mages and golems; archers are a cheap answer to them |
+| **Ore barons and elites** | guards, mages and golems; weaker against scouts and wolves, and archers are a cheap answer to them |
 | **Golems, catapults, trolls** | buildings |
 
 Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
@@ -249,6 +251,11 @@ and strikes whole groups of enemies.
 The Sleeper is surrounded by crawlers that patrol and defend him on their own.
 
 Golems walk in threes: the stone one has 40% more health, the fire one burns enemies, the ice one slows them.
+
+Barracks have 4 permanent guards, a mage tower 3, and an orc stronghold 8 warriors.
+
+A house can be upgraded (the button below it or the U key) for 250 ore and 450 wood. It works for all your houses, new
+ones too.
 
 ## Catapult and troll
 
@@ -318,14 +325,20 @@ stone.
   vanish.
 - Two neighbouring fortresses (yours or an ally's) share one wall: where their circles overlap there is none. If one
   falls, a repair closes the other.
+- A wall never crosses an enemy wall: it goes around it, stays complete, and leaves a passage between them.
+- Orcs do not build walls. 8 warriors defend their stronghold.
+- Endurance (orcs, 400 ore and 200 wood, in the stronghold): shots hurt orc warriors 40% less.
 
 ## Mines and foresters
 
-- A mine has two upgrades: bigger sacks (more ore per trip, 150 ore and 100 wood), then ore crates (twice the gain,
-  300 ore and 200 wood). Diggers carry them on their backs. Gain from sacks and crates, wood too: Old Camp and orcs
+- Workers are either diggers or foresters. They appear by themselves and for free, and take no room in the population
+  limit.
+- A mine has two upgrades: bigger sacks (more ore per trip, 300 ore and 200 wood), then ore crates (twice the gain,
+  600 ore and 400 wood). Diggers carry them on their backs. Gain from sacks and crates, wood too: Old Camp and orcs
   +25% per step, Swamp Camp +15%, New Camp +10%.
-- A mine has two more upgrades: extra diggers (+2, 300 ore and 200 wood) and better pickaxes (they chip ore twice as
-  fast, 200 ore and 100 wood).
+- A mine has two more upgrades: extra diggers (+2, 600 ore and 400 wood) and better pickaxes (they chip ore twice as
+  fast, 400 ore and 200 wood).
+- Mine and forester's hut upgrades are bought once: they work for all such buildings, including ones built later.
 - The forester's hut has upgrades too: wood crates (two steps) and a tree nursery (saplings grow twice as fast).
 - Each faction has a free mine trait. Old Camp: two guards with crossbows. New Camp: the water mages add 10 ore per
   minute. Swamp Camp: diggers carry ore faster. Orcs: 2 extra slaves.
@@ -430,6 +443,9 @@ troops selected, click a tile to keep only that kind. Each faction has its own o
 
 The attacker strikes early with smaller forces, the builder gathers a bigger army, and the hunter is keener on
 settlements and hunting on the map. The game names your opponents' characters at the start.
+
+On normal and hard the computer picks units to counter the troops it has seen, more strongly on hard. It does not see
+what stands far from its squads and buildings, so changing your army will surprise it.
 
 ## Options and your own music
 

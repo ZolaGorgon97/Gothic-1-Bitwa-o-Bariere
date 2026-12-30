@@ -16,6 +16,9 @@ int main(int c, char**v) {
     if (c>8) sim::AURK[2] = atof(v[7]), sim::AURK[3] = atof(v[8]);
     if (getenv("FR"))
         for (int i = 0; i<4; i++) f[i] = getenv("FR")[i]-48;
+    if (getenv("DOBN")) sim::World::DOBN = atof(getenv("DOBN"));
+    if (getenv("DOBK")) sim::World::DOBK = atof(getenv("DOBK"));
+    if (getenv("BEZDOB")) sim::World::BEZDOB = atoi(getenv("BEZDOB"));
     if (getenv("TRYB")) w.tryb = atoi(getenv("TRYB"));
     if (getenv("SOJ"))
         for (int i = 0; i<8 && getenv("SOJ")[i]; i++) w.tm[i] = getenv("SOJ")[i]-48;

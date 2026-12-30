@@ -461,7 +461,8 @@ static int bic(int f, int b, int var = 0) {
 
 // ikony mocy: runy i zwoje z gry; ikony ulepszen: trzeci atlas
 static int mocIk(int k) {return k == PW_SUPER ? IKOP : k == PW_GWARD ? 205 : k >= PW_OSTRZ ? 112+k-PW_OSTRZ : 89+k;}
-static int ulIk(int k) {return k<UP_BRON ? 201+k : k<UP_PANC ? 245 : k<UP_HARACZ ? 246 : 247+k-UP_HARACZ;}
+static int uic(int f, int t);
+static int ulIk(int k) {return k == UP_WYTRW ? uic(3, GUARD) : k<UP_BRON ? 201+k : k<UP_PANC ? 245 : k<UP_HARACZ ? 246 : 247+k-UP_HARACZ;}
 static const char*ulWym(int k) {
     return UPS[k].typ<0 ? UPS[k].po >= 0 && W.has(me, KUZ) ? "Najpierw poprzedni stopień" : "Wymaga kuźni" : k == UP_AMUN ? "Wymaga koszar"
         : k == UP_MAGN ? "Wymaga Gomeza w służbie" : "Wymaga Bezimiennego w służbie";

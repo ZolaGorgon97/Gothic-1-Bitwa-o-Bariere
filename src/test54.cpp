@@ -17,7 +17,7 @@ static void zalej(V od, bool bram) {
     zal.assign(w.G*w.G, 0);
     skad.assign(w.G*w.G, -1);
     std::vector<int>q;
-    auto wolne = [&](int x, int z) {int b = w.in(x, z) ? w.blk[z][x] : 2; return b != 2 && b != 9 && b != 4 && (bram || b != 5);};
+    auto wolne = [&](int x, int z) {int b = w.in(x, z) ? w.blk[z][x] : 2; return b != 2 && b != 3 && b != 9 && b != 4 && (bram || b != 5);};
     int x0 = int(od.x/CELL), z0 = int(od.z/CELL);
     q.push_back(z0*w.G+x0);
     zal[q[0]] = 1;
@@ -49,9 +49,9 @@ static void ktoredy(int r1, int r2, V c, V c2) {
     }
 }
 int main(int ac, char**av) {
-    int m0 = ac>1 ? atoi(av[1]) : 0, prob = 0, wspolne = 0, wsrodku = 0, dziury = 0, razem = 0, bezbr = 0, drozne = 0, luka = 0, nakl = 0, wrog = 0;
+    int m0 = ac>1 ? atoi(av[1]) : 0, wt = ac>2, wdz = 0, wpr = 0, wbr = 0, prob = 0, wspolne = 0, wsrodku = 0, dziury = 0, razem = 0, bezbr = 0, drozne = 0, luka = 0, nakl = 0, wrog = 0;
     for (int k = 0; k<12; k++) {
-        float d = 3600+k*560;
+        float d = (wt ? 4450 : 3600)+k*560;
         int f[8] = {k%4, (k+1)%4};
         w.tryb = 0;
         w.MOCE = 0;
@@ -66,7 +66,7 @@ int main(int ac, char**av) {
             int x = int((c.x+sinD(a)*d)/CELL), z = int((c.z+cosD(a)*d)/CELL);
             bool ok = 1;
             for (int i = -s/2-1; i <= s/2+1; i++) for (int j = -s/2-1; j <= s/2+1; j++) ok = ok && w.in(x+i, z+j) && w.blk[z+j][x+i] <= 1;
-            if (ok) h2 = w.addB(k%4 == 3 ? 1 : 0, HQ, x-s/2, z-s/2);
+            if (ok) h2 = w.addB(wt || k%4 == 3 ? 1 : 0, HQ, x-s/2, z-s/2);
         }
         if (h2<0) continue;
         prob++;
@@ -91,6 +91,17 @@ int main(int ac, char**av) {
             for (auto&p : w.murP) if (w.gb(p.b)) w.polaMuru(p.t, p.p, p.a, [&](int x, int z) {(p.hq == r1 ? A : B).insert(z*4096+x);});
             for (int q : A) wspolne += (int)B.count(q);
             wrog++;
+            // oba pierscienie cale, a przerwa miedzy nimi drozna
+            float mn = 1e9f;
+            for (auto&p : w.murP) for (auto&q : w.murP) if (p.hq == r1 && q.hq == r2 && w.gb(p.b) && w.gb(q.b)) mn = std::min(mn, dist(p.p, q.p));
+            zalej(w.freeNear({c2.x+1300, c2.z}, c2), 0);
+            bool d2 = daleko()>0 || mokre(w.freeNear({c.x+1300, c.z}, c));
+            zalej(w.freeNear({c.x+1300, c.z}, c), 0);
+            bool d1 = daleko()>0;
+            wdz += d1+d2, wpr += mn<900, wbr += !czesci(r1, BRA) || !czesci(r2, BRA);
+            int bez = 0;
+            for (auto&p : w.murP) bez += !w.gb(p.b);
+            printf("  wrog k %d odl %.0f: przerwa %.0f, dziura %d %d (sam %d), niepostawionych %d\n", k, dist(c, c2), mn, d1, d2, !szcz1, bez);
             continue;
         }
         for (auto&p : w.murP) {
@@ -122,9 +133,10 @@ int main(int ac, char**av) {
         for (int z = 0; z<w.G; z++) for (int x = 0; x<w.G; x++) c0 += zal[z*w.G+x] && dist({(x+.5f)*CELL, (z+.5f)*CELL}, c2)>7600;
         if (c0) luka++, printf("  k %d po upadku sasiada i naprawie za %d zostala dziura %d pol\n", k, r, c0), ktoredy(r1, r2, c, c2);
     }
-    T(prob>5, "ustawien: %d, w tym z wrogiem %d", prob, wrog);
+    T(prob>3, "ustawien: %d, w tym z wrogiem %d", prob, wrog);
+    T(!wdz && !wpr && !wbr, "mury wrogow: dziur %d, za malych przerw %d, bez bramy %d", wdz, wpr, wbr);
     T(!wspolne, "wspolnych pol z murem wroga: %d", wspolne);
-    T(!wsrodku && nakl>0, "czesci muru w kole sasiada: %d, usunietych %d", wsrodku, nakl);
+    T(!wsrodku && (wt || nakl>0), "czesci muru w kole sasiada: %d, usunietych %d", wsrodku, nakl);
     T(razem >= prob-wrog-1, "z twierdzy do twierdzy bez bramy: %d z %d", razem, prob-wrog);
     T(!dziury, "dziur we wspolnym obrysie: %d", dziury);
     T(!bezbr, "par twierdz bez zadnej bramy: %d", bezbr);

@@ -227,7 +227,7 @@ int main() {
         {ARCH, 0, GUARD, INF, 1.6f, "lucznik: wojownik/zwiadowca"},
         {GUARD, 0, INF, ARCH, 1.6f, "wojownik: zwiadowca/lucznik"},
         {LORD, 0, MAGE, HERO0, 1.8f, "elita: mag/bohater"},
-        {LORD, 0, INF, HERO0, 1.3f, "elita: zwiadowca/bohater"}, {LORD, 0, GUARD, HERO0, 1.3f, "elita: wojownik/bohater"},
+        {LORD, 0, GUARD, INF, 1.3f, "elita: wojownik/zwiadowca"}, {BEAST, 0, MAGE, INF, 1.6f, "wilk: mag/zwiadowca"}, {ARCH, 0, LORD, INF, 1.6f, "lucznik: magnat/zwiadowca"}, {LORD, 0, GUARD, HERO0, 1.3f, "elita: wojownik/bohater"},
         {ELITA, 2, BEAST, HERO0, 1.3f, "elitarna straz: wilk/bohater"}, {GOMEZ, 0, HERO0, INF, 2.4f, "Gomez: bohater/zwiadowca"},
         {HERO0, 1, GOMEZ, INF, 2.f, "Bezimienny: bohater/zwiadowca"}};
     for (auto&k : K) {

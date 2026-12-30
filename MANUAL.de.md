@@ -147,9 +147,11 @@ belegt, tauschen beide Aktionen die Taste.
 ## Stufen von Helden und Trupps
 
 - Helden sammeln Erfahrung für besiegte Feinde, bis Stufe 10. Jede Stufe gibt +7% Schaden und Leben.
+- Ein gefallener Held kehrt nach erneuter Ausbildung mit derselben Stufe zurück.
 - Ab Stufe 2 hat ein Held eine Fähigkeit auf `R`. Auf Stufe 5 treffen seine Angriffe eine Fläche, und er bekommt
   eine zweite, mächtige Fähigkeit auf `Y`.
 - Trupps haben 5 Stufen, jede gibt +8% Schaden und Leben.
+- Nach 5 Sekunden ohne Kampf heilen sich Helden und Trupps ab Stufe 2 von selbst: 1% Leben pro Sekunde.
 - Zeichen neben dem Namen und rechts in der Leiste zeigen die Stufe: Eine Münze ist eine Stufe, ein Stern sind fünf.
 
 ## Bündnisse
@@ -194,10 +196,10 @@ endet erst, wenn alle Lager gefallen sind.
 | | |
 |---|---|
 | **Späher** | Wölfe, Hunde und wilde Kreaturen |
-| **Wölfe und Orkhunde** | Bogenschützen |
-| **Bogenschützen** | Krieger (Gardisten) und Eliten |
+| **Wölfe und Orkhunde** | Bogenschützen und Magier |
+| **Bogenschützen** | Krieger (Gardisten), vor allem Erzbarone und Eliten |
 | **Krieger (Gardisten)** | Späher |
-| **Erzbarone und Eliten** | alles außer Helden, vor allem Magier und Golems; Bogenschützen sind das billige Mittel gegen sie |
+| **Erzbarone und Eliten** | Gardisten, Magier und Golems; schwächer gegen Späher und Wölfe, Bogenschützen sind das billige Mittel gegen sie |
 | **Golems, Katapulte, Trolle** | Gebäude |
 
 Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
@@ -255,6 +257,11 @@ und trifft ganze Gruppen von Feinden.
 Den Schläfer umgeben Minecrawler, die von selbst patrouillieren und ihn verteidigen.
 
 Golems gehen zu dritt: Der steinerne hat 40% mehr Leben, der feurige verbrennt, der eisige verlangsamt Gegner.
+
+Die Kaserne hat 4 ständige Wachen, der Magierturm 3, die Orkfestung 8 Krieger.
+
+Ein Haus lässt sich für 250 Erz und 450 Holz ausbauen, das gilt für alle Häuser, auch für neue (Knopf darunter oder
+Taste U).
 
 ## Katapult und Troll
 
@@ -324,14 +331,22 @@ am Rand der Bauzone und umgeht Felsen, Flaggen und Siedlungen. Das Alte Lager ha
   Mauern.
 - Zwei benachbarte Festungen (deine oder die eines Verbündeten) teilen sich eine Mauer: Wo sich die Kreise überlappen,
   steht keine. Fällt eine, schließt eine Reparatur die andere.
+- Eine Mauer kreuzt nie eine feindliche Mauer: Sie weicht aus, bleibt geschlossen, und dazwischen bleibt ein
+  Durchgang.
+- Orks bauen keine Mauern. Ihre Festung verteidigen 8 Krieger.
+- Ausdauer (Orks, 400 Erz und 200 Holz, in der Festung): Schüsse verletzen Ork-Krieger 40% weniger.
 
 ## Minen und Förster
 
-- Eine Mine lässt sich zweimal ausbauen: größere Säcke (mehr Erz pro Gang, 150 Erz und 100 Holz), dann Erzkisten
-  (doppelter Gewinn, 300 Erz und 200 Holz). Die Buddler tragen sie auf dem Rücken. Gewinn durch Säcke und Kisten, auch
+- Arbeiter sind entweder Buddler oder Förster. Sie erscheinen von selbst und kostenlos und zählen nicht zum
+  Bevölkerungslimit.
+- Eine Mine lässt sich zweimal ausbauen: größere Säcke (mehr Erz pro Gang, 300 Erz und 200 Holz), dann Erzkisten
+  (doppelter Gewinn, 600 Erz und 400 Holz). Die Buddler tragen sie auf dem Rücken. Gewinn durch Säcke und Kisten, auch
   bei Holz: Altes Lager und Orks +25% pro Stufe, Sumpflager +15%, Neues Lager +10%.
-- Die Mine hat zwei weitere Ausbauten: zusätzliche Buddler (+2, 300 Erz und 200 Holz) und bessere Spitzhacken (doppelt
-  so schnell, 200 Erz und 100 Holz).
+- Die Mine hat zwei weitere Ausbauten: zusätzliche Buddler (+2, 600 Erz und 400 Holz) und bessere Spitzhacken (doppelt
+  so schnell, 400 Erz und 200 Holz).
+- Ausbauten der Mine und der Försterhütte kaufst du einmal: Sie gelten für alle diese Gebäude, auch für später
+  gebaute.
 - Auch die Försterhütte lässt sich ausbauen: Holzkisten (zwei Stufen) und eine Baumschule (Setzlinge wachsen doppelt
   so schnell).
 - Jede Fraktion hat eine kostenlose Eigenschaft der Mine. Altes Lager: zwei Gardisten mit Armbrust. Neues Lager: die
@@ -439,6 +454,9 @@ Truppenarten wählt ein Klick auf eine Kachel nur diese Art. Jede Fraktion hat e
 
 Der Angreifer schlägt früh mit kleineren Kräften zu, der Baumeister sammelt eine größere Armee, und der Jäger kümmert
 sich mehr um Siedlungen und Beute. Das Spiel nennt die Charaktere zu Beginn.
+
+Auf Normal und Schwer wählt der Computer Einheiten gegen die Truppen, die er gesehen hat, auf Schwer stärker. Was weit
+von seinen Trupps und Gebäuden steht, sieht er nicht: Eine neue Armee überrascht ihn.
 
 ## Optionen und eigene Musik
 

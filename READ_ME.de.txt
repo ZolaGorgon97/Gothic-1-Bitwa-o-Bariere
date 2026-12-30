@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 5.1 "Bis die Mauern fallen"
+Version 5.2 "Bis die Mauern fallen"
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -118,9 +118,11 @@ schon belegt, tauschen beide Aktionen die Taste.
 
 STUFEN VON HELDEN UND TRUPPS
 - Helden sammeln Erfahrung für besiegte Feinde, bis Stufe 10. Jede Stufe gibt +7% Schaden und Leben.
+- Ein gefallener Held kehrt nach erneuter Ausbildung mit derselben Stufe zurück.
 - Ab Stufe 2 hat ein Held eine Fähigkeit auf R. Auf Stufe 5 treffen seine Angriffe eine Fläche, und
   er bekommt eine zweite, mächtige Fähigkeit auf Y.
 - Trupps haben 5 Stufen, jede gibt +8% Schaden und Leben.
+- Nach 5 Sekunden ohne Kampf heilen sich Helden und Trupps ab Stufe 2 von selbst: 1% Leben pro Sekunde.
 - Zeichen neben dem Namen und rechts in der Leiste zeigen die Stufe: Eine Münze ist eine Stufe, ein Stern sind fünf.
 
 BÜNDNISSE
@@ -153,10 +155,10 @@ Spiel endet erst, wenn alle Lager gefallen sind.
 
 WER IST GUT GEGEN WEN
 Späher                   Wölfe, Hunde und wilde Kreaturen
-Wölfe und Orkhunde       Bogenschützen
-Bogenschützen            Krieger (Gardisten) und Eliten
+Wölfe und Orkhunde       Bogenschützen und Magier
+Bogenschützen            Krieger (Gardisten), vor allem Erzbarone und Eliten
 Krieger (Gardisten)      Späher
-Erzbarone und Eliten     alles außer Helden, vor allem Magier und Golems; Bogenschützen sind das billige Mittel gegen sie
+Erzbarone und Eliten     Gardisten, Magier und Golems; schwächer gegen Späher und Wölfe, Bogenschützen sind das billige Mittel gegen sie
 Golems, Katapulte, Trolle  Gebäude
 Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
 
@@ -181,6 +183,7 @@ KAMPF
 BEWOHNER UND WACHEN
 Rund um jedes Haus, jede Hütte und jede Jurte leben 3 bis 6 Krieger. Sie verteidigen die Umgebung, nehmen aber
 keine Befehle an und belegen keinen Platz im Limit. Gefallene werden nach einiger Zeit ersetzt.
+Die Kaserne hat 4 ständige Wachen, der Magierturm 3, die Orkfestung 8 Krieger.
 Auf jedem Wachturm stehen 3 Wachen, die auf Feinde schießen.
 Für 250 Erz und 100 Holz baust du einen Turm aus (Taste U): Ein Magier, Guru oder Schamane stellt sich dazu
 und trifft ganze Gruppen von Feinden.
@@ -308,7 +311,7 @@ Eine Karte kann klein, mittel, groß oder riesig sein. Die rechte Maustaste entf
 GEBÄUDE
 Ein Klick auf ein Gebäude öffnet seinen Reiter: Kaserne - Truppen, Magierturm - Magie,
 Hauptquartier - Helden (bei Orks Truppen), die übrigen - Gebäude.
-Ein Haus lässt sich für 100 Erz und 200 Holz ausbauen (Knopf darunter oder Taste U).
+Ein Haus lässt sich für 250 Erz und 450 Holz ausbauen, das gilt für alle Häuser, auch für neue (Knopf darunter oder Taste U).
 Ausgebaut erhöht es das Bevölkerungslimit um 30 statt um 10.
 Auch die Festung lässt sich ausbauen: auswählen und den Knopf klicken oder U drücken.
 - Neues Lager (3 Stufen): jede gibt der ganzen Armee +10% Schaden.
@@ -364,6 +367,9 @@ Rand der Bauzone und umgeht Felsen, Flaggen und Siedlungen. Das Alte Lager hat e
 - An jedem Tor stehen zwei Türme, auf den Mauern Schützen. Sie schießen von selbst.
 - Derselbe Knopf baut zerstörte Teile wieder auf, du zahlst nur das Fehlende. Fällt die Festung, verschwinden die Mauern.
 - Zwei benachbarte Festungen (deine oder die eines Verbündeten) teilen sich eine Mauer: Wo sich die Kreise überlappen, steht keine. Fällt eine, schließt eine Reparatur die andere.
+- Eine Mauer kreuzt nie eine feindliche Mauer: Sie weicht aus, bleibt geschlossen, und dazwischen bleibt ein Durchgang.
+- Orks bauen keine Mauern. Ihre Festung verteidigen 8 Krieger.
+- Ausdauer (Orks, 400 Erz und 200 Holz, in der Festung): Schüsse verletzen Ork-Krieger 40% weniger.
 
 KRÄFTE
 Sie sind kostenlos, müssen sich aber aufladen. Der Magierturm schaltet sie frei (Kammer der Magier,
@@ -391,15 +397,16 @@ pomoc                    Liste der Befehle
 REGELN
 - Jeder Spieler beginnt mit einer Festung. Weitere entstehen nur aus eroberten Posten.
 - Das Hauptquartier jeder Fraktion ist auch Raffinerie, bestimmt die Bauzone und bildet Helden aus.
-- Arbeiter sind entweder Buddler oder Förster. Sie erscheinen von selbst und kostenlos, auch über das
-  Bevölkerungslimit hinaus.
+- Arbeiter sind entweder Buddler oder Förster. Sie erscheinen von selbst und kostenlos
+  und zählen nicht zum Bevölkerungslimit.
 - Unter "Spielregeln" vor der Partie kannst du Mauern (niemand kann sie bauen) und Nebenaufgaben (Konvois und große Bestien) abschalten. Online entscheidet der Gastgeber für alle.
 - Jedes Hauptquartier und jede Mine hat eine eigene Zone und 3 Buddler, die nur Erz abbauen.
   Sie schlagen es mit der Spitzhacke direkt aus dem Brocken aus magischem Erz.
   Die Zone siehst du beim Platzieren einer Mine und wenn du sie auswählst.
-- Eine Mine lässt sich zweimal ausbauen: größere Säcke (mehr Erz pro Gang, 150 Erz und 100 Holz), dann Erzkisten (doppelter Gewinn, 300 Erz und 200 Holz). Die Buddler tragen sie auf dem Rücken.
+- Eine Mine lässt sich zweimal ausbauen: größere Säcke (mehr Erz pro Gang, 300 Erz und 200 Holz), dann Erzkisten (doppelter Gewinn, 600 Erz und 400 Holz). Die Buddler tragen sie auf dem Rücken.
   Gewinn durch Säcke und Kisten, auch bei Holz: Altes Lager und Orks +25% pro Stufe, Sumpflager +15%, Neues Lager +10%.
-- Die Mine hat zwei weitere Ausbauten: zusätzliche Buddler (+2, 300 Erz und 200 Holz) und bessere Spitzhacken (doppelt so schnell, 200 Erz und 100 Holz).
+- Die Mine hat zwei weitere Ausbauten: zusätzliche Buddler (+2, 600 Erz und 400 Holz) und bessere Spitzhacken (doppelt so schnell, 400 Erz und 200 Holz).
+- Ausbauten der Mine und der Försterhütte kaufst du einmal: Sie gelten für alle diese Gebäude, auch für später gebaute.
 - Auch die Försterhütte lässt sich ausbauen: Holzkisten (zwei Stufen) und eine Baumschule (Setzlinge wachsen doppelt so schnell).
 - Jede Fraktion hat eine kostenlose Eigenschaft der Mine. Altes Lager: zwei Gardisten mit Armbrust. Neues Lager: die Wassermagier geben 10 Erz pro Minute dazu.
   Sumpflager: Buddler tragen Erz schneller. Orks: 2 zusätzliche Sklaven.
@@ -452,6 +459,8 @@ eigene Befehlssymbole.
 CHARAKTERE DES COMPUTERS
 Der Angreifer schlägt früh mit kleineren Kräften zu, der Baumeister sammelt eine größere Armee, und
 der Jäger kümmert sich mehr um Siedlungen und Beute. Das Spiel nennt die Charaktere zu Beginn.
+Auf Normal und Schwer wählt der Computer Einheiten gegen die Truppen, die er gesehen hat, auf Schwer stärker.
+Was weit von seinen Trupps und Gebäuden steht, sieht er nicht: Eine neue Armee überrascht ihn.
 
 BAUEN
 Du kannst auch rund um die Festungen und Außenposten deiner Verbündeten bauen. Bauen geht auch auf

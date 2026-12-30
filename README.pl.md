@@ -6,7 +6,7 @@ Nieoficjalny, fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczyw
 rudę, budujesz bazę, prowadzisz oddziały z dowódcami i bohaterami, a na końcu burzysz twierdze wrogów.
 Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych Barierą.
 
-**Aktualna wersja: 5.1 „Aż runą mury”** · [co nowego](../../releases/tag/v5.1) · **[Strona internetowa moda](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/pl/)** · **[Strona moda na ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
+**Aktualna wersja: 5.2 „Aż runą mury”** · [co nowego](../../releases/tag/v5.2) · **[Strona internetowa moda](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/pl/)** · **[Strona moda na ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
@@ -28,7 +28,7 @@ Starsze filmy: [wersja 4.5](https://youtu.be/MCSaOEln3p8) (62 sekundy, po angiel
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
 i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-1. Pobierz **[Bitwa-o-Bariere-5.1-instalator.exe](../../releases/download/v5.1/Bitwa-o-Bariere-5.1-instalator.exe)** (36 MB).
+1. Pobierz **[Bitwa-o-Bariere-5.2-instalator.exe](../../releases/download/v5.2/Bitwa-o-Bariere-5.2-instalator.exe)** (36 MB).
 2. Uruchom go. Plik nie ma płatnego podpisu cyfrowego, więc Windows może ostrzec przed nieznanym wydawcą. Wybierz wtedy „Więcej informacji” i „Uruchom mimo to”.
 3. Sprawdź folder Gothica 1. Instalator sam znajduje wersję ze Steama, a w oknie możesz wybrać język.
 4. Kliknij **Zainstaluj** i poczekaj. Mod powstaje z plików Twojej własnej gry, co trwa od jednej do kilku minut.
@@ -36,7 +36,7 @@ i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji języ
 
 **Aktualizacja:** mod (od wersji 4.1) dodaje na pulpicie skrót **Bitwa o Bariere - aktualizacja**. Sprawdza on na GitHubie, czy jest
 nowsza wersja, i instaluje ją, gdy się zgodzisz. Jeśli masz wersję 4.0 lub starszą, pobierz aktualizator:
-**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v5.1/Aktualizuj-Bitwa-o-Bariere.exe)**.
+**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v5.2/Aktualizuj-Bitwa-o-Bariere.exe)**.
 
 Okno instalatora i gra same wybierają język Windows. Żeby usunąć moda, uruchom ponownie instalator i kliknij **Usuń mod**. Zwykły Gothic i jego zapisy zostają bez zmian.
 
@@ -65,7 +65,7 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
   walką i stałymi ulepszeniami za rudę, samemu albo we dwóch ([jak to działa](INSTRUKCJA.md#kampania))
 - **Zapisy, powtórki i samouczek:** także zapisy meczów multiplayer oraz powtórki w tempie do 8x
 - **Walka wręcz jak w Gothicu:** wojownicy krążą, cofają się, odskakują i biją seriami, a ich wyszkolenie rośnie z awansami
-- **Mury obronne:** ulepszenie twierdzy z bramami, basztami i strzelcami. Stary Obóz ma palisadę, Nowy Obóz kamień
+- **Mury obronne:** ulepszenie twierdzy z bramami, basztami i strzelcami. Stary Obóz ma palisadę, Nowy Obóz kamień. Orkowie zamiast murów mają 8 wojowników na straży
 - **Ulepszane kopalnie i chaty leśniczego:** większe worki i skrzynie, dodatkowi kopacze, lepsze kilofy i szkółka leśna, a do tego darmowa cecha kopalni każdej frakcji
 - **Kuźnia:** lepsza broń i pancerze dla całego wojska oraz jedno ulepszenie tylko dla danej frakcji
 - **Moce frakcji:** każdy obóz ma własne, na przykład Ostrzał z zamku, Burzę piorunów, Pirokinezę albo Zew przodków
@@ -79,7 +79,8 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 - **Sojusze i 14 kolorów graczy:** ustawiasz je przed meczem
 - **Oddziały w szyku:** ustawiasz je myszą, a każdy prowadzi dowódca ze sztandarem w kolorze gracza
 - **Walka wręcz jak w Gothicu:** serie dwóch lub trzech ciosów, bloki, ciosy z boku i w plecy, oddziały spychające się nawzajem
-- **Obrona bazy:** wokół domów mieszkają wojownicy, a na wieżach stoją strażnicy i może stanąć mag
+- **Jednostki, które się kontrują:** łucznicy biją magnatów, bestie magów, a komputer dobiera armię pod wojsko, które zobaczył
+- **Obrona bazy:** wokół domów mieszkają wojownicy, koszar i wież magów pilnuje straż, a na wieżach stoją strażnicy i może stanąć mag
 - **Bohaterowie:** ich aury wzmacniają wojsko w pobliżu i się sumują
 - **Przywódcy frakcji i machiny wojenne:** Gomez, Saturas i Lee, Y'Berion, Śniący, katapulty i trolle
 - **Moce:** przyzwanie demona i moce własne każdej frakcji

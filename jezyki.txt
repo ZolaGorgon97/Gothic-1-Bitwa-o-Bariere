@@ -387,10 +387,10 @@ Saturas i Lee | Saturas and Lee | Saturas und Lee | Сатурас и Ли | С�
 Wielkość panelu | Panel size | Panelgröße | Размер панели | Розмір панелі
 Zdobądź Wieżę Xardasa i utrzymaj ją przez 8 minut! | Take Xardas' Tower and hold it for 8 minutes! | Erobere den Turm des Xardas und halte ihn 8 Minuten! | Захватите башню Ксардаса и удерживайте её 8 минут! | Захопіть вежу Ксардаса й утримуйте її 8 хвилин!
 Dobrzy na wilki i bestie | Good against wolves and beasts | Gut gegen Wölfe und Bestien | Хороши против волков и зверей | Добрі проти вовків і звірів
-Dobrzy na wojowników | Good against warriors | Gut gegen Krieger | Хороши против воинов | Добрі проти воїнів
-Dobre na łuczników | Good against archers | Gut gegen Bogenschützen | Хороши против лучников | Добрі проти лучників
+Dobrzy na strażników i magnatów | Good against guards and barons | Gut gegen Gardisten und Barone | Хороши против стражи и баронов | Добрі проти варти й баронів
+Dobre na łuczników i magów | Good against archers and mages | Gut gegen Schützen und Magier | Хороши против лучников и магов | Добрі проти лучників і магів
 Dobrzy na zwiadowców | Good against scouts | Gut gegen Späher | Хороши против разведчиков | Добрі проти розвідників
-Dobrzy na wszystko oprócz bohaterów | Good against everything but heroes | Gut gegen alles außer Helden | Хороши против всех, кроме героев | Добрі проти всіх, крім героїв
+Dobrzy na strażników, magów i golemy | Good against guards, mages and golems | Gut gegen Garde, Magier und Golems | Хороши против стражи, магов и големов | Добрі проти варти, магів і големів
 Ranią obszarowo i leczą oddziały | Area damage, heal squads | Flächenschaden, heilen Trupps | Бьют по площади и лечат отряды | Б'ють по площі й лікують загони
 Kamienny, ognisty i lodowy: podpalają i spowalniają | Stone, fire and ice: they burn and slow | Stein, Feuer und Eis: verbrennen und verlangsamen | Каменный, огненный, ледяной: жгут и замедляют | Кам'яний, вогняний, крижаний: палять і сповільнюють
 Wymaga ulepszonego kopca rudy | Needs an upgraded ore mound | Benötigt verbesserten Erzhügel | Нужен улучшенный рудный курган | Потрібен покращений рудний курган
@@ -885,7 +885,7 @@ Kwatera w miejscu flagi | A headquarters where the flag stands | Ein Hauptquarti
 Stałe dostawy króla i szybsze szkolenie | Regular royal supplies and faster training | Ständige Lieferungen und schnellere Ausbildung | Поставки короля и быстрое обучение | Поставки короля та швидше навчання
 Magiczna bariera całego wojska | Magic barrier for the whole army | Magische Barriere für die ganze Armee | Магический барьер всему войску | Магічний бар'єр усьому війську
 +6 kopaczy | +6 diggers | +6 Buddler | +6 рудокопов | +6 рудокопів
-Limit populacji +30 zamiast +10 | Population limit +30 instead of +10 | Bevölkerungslimit +30 statt +10 | Лимит населения +30 вместо +10 | Ліміт населення +30 замість +10
+Każda chata: limit populacji +30 zamiast +10 | Every house: population limit +30 instead of +10 | Jedes Haus: Bevölkerungslimit +30 statt +10 | Каждый дом: лимит населения +30 вместо +10 | Кожен дім: ліміт населення +30 замість +10
 Osada | Settlement | Siedlung | Поселение | Поселення
 Garnizon: %d | Garrison: %d | Garnison: %d | Гарнизон: %d | Гарнізон: %d
 +%d rudy i +%d drewna na minutę | +%d ore and +%d wood per minute | +%d Erz und +%d Holz pro Minute | +%d руды и +%d дерева в минуту | +%d руди і +%d дерева за хвилину
@@ -978,8 +978,8 @@ Skrzynie na drewno | Wood crates | Holzkisten | Ящики для древеси
 Szkółka leśna | Tree nursery | Baumschule | Лесной питомник | Лісовий розсадник
 Dodatkowi kopacze | Extra diggers | Zusätzliche Buddler | Дополнительные рудокопы | Додаткові рудокопи
 Lepsze kilofy | Better pickaxes | Bessere Spitzhacken | Лучшие кирки | Кращі кирки
-Sadzonki wokół chaty rosną dwa razy szybciej | Saplings around the hut grow twice as fast | Setzlinge um die Hütte wachsen doppelt so schnell | Саженцы вокруг хижины растут вдвое быстрее | Саджанці навколо хатини ростуть удвічі швидше
-+2 kopaczy w tej kopalni | +2 diggers in this mine | +2 Buddler in dieser Mine | +2 рудокопа в этой шахте | +2 рудокопи в цій шахті
+Sadzonki wokół chat rosną dwa razy szybciej | Saplings around the huts grow twice as fast | Setzlinge um die Hütten wachsen doppelt so schnell | Саженцы вокруг хижин растут вдвое быстрее | Саджанці навколо хатин ростуть удвічі швидше
++2 kopaczy w każdej kopalni | +2 diggers in every mine | +2 Buddler in jeder Mine | +2 рудокопа в каждой шахте | +2 рудокопи в кожній шахті
 Kopacze dwa razy szybciej odkuwają rudę | Diggers chip ore twice as fast | Buddler schlagen Erz doppelt so schnell ab | Рудокопы откалывают руду вдвое быстрее | Рудокопи відколюють руду вдвічі швидше
 Chata ulepszona: leśnicy noszą więcej drewna | Hut upgraded: foresters carry more wood | Hütte ausgebaut: Förster tragen mehr Holz | Хижина улучшена: лесники носят больше древесины | Хатину покращено: лісники носять більше деревини
 Do kopalni idzie 2 nowych kopaczy | 2 new diggers are going to the mine | 2 neue Buddler gehen zur Mine | В шахту идут 2 новых рудокопа | До шахти йдуть 2 нові рудокопи
@@ -989,3 +989,5 @@ Magowie: +%d rudy/min | Mages: +%d ore/min | Magier: +%d Erz/Min | Маги: +%d
 Niewolnicy: +2 kopaczy | Slaves: +2 diggers | Sklaven: +2 Buddler | Рабы: +2 рудокопа | Раби: +2 рудокопи
 Ziele: szybszy marsz z rudą | Weed: faster ore carrying | Kraut: Erz schneller tragen | Трава: быстрее носят | Трава: швидше носять
 Strażnicy bronią kopalni | Guards defend the mine | Gardisten schützen Mine | Шахту стерегут стражи | Шахту стережуть вартові
+Wytrwałość | Endurance | Ausdauer | Стойкость | Витривалість
+Orkowi wojownicy: strzały ranią ich o 40% słabiej | Orc warriors: shots hurt them 40% less | Ork-Krieger: Schüsse verletzen sie 40% weniger | Воины орков: выстрелы ранят их на 40% слабее | Воїни орків: постріли ранять їх на 40% слабше

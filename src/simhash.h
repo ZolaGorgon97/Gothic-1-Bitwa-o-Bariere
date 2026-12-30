@@ -1,1 +1,1 @@
-static const unsigned SIMH=0xdfff6c67u;
+static const unsigned SIMH=0x61406a27u;

@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 5.1 "Until the Walls Fall"
+Version 5.2 "Until the Walls Fall"
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -113,9 +113,11 @@ key, the two swap.
 
 HERO AND SQUAD LEVELS
 - Heroes gain experience for beaten enemies, up to level 10. Every level gives +7% damage and health.
+- A fallen hero returns at the same level when trained again.
 - From level 2 a hero has an ability on R. At level 5 his attacks hit an area and he gets a second,
   mighty ability on Y.
 - Squads have 5 levels, each giving +8% damage and health.
+- After 5 seconds without fighting, heroes and squads from level 2 up heal by themselves: 1% of health per second.
 - Marks next to the name and in the panel on the right show the level: a coin is one level, a star is five.
 
 ALLIANCES
@@ -146,10 +148,10 @@ waves grow with the number of players, and the game ends only when every camp ha
 
 WHO IS GOOD AGAINST WHOM
 Scouts                   wolves, dogs and wild creatures
-Wolves and orc dogs      archers
-Archers                  warriors (guards) and elites
+Wolves and orc dogs      archers and mages
+Archers                  warriors (guards), most of all ore barons and elites
 Warriors (guards)        scouts
-Ore barons and elites    everything but heroes, most of all mages and golems; archers are a cheap answer to them
+Ore barons and elites    guards, mages and golems; weaker against scouts and wolves, and archers are a cheap answer to them
 Golems, catapults, trolls  buildings
 Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
 
@@ -173,6 +175,7 @@ COMBAT
 RESIDENTS AND GUARDS
 3 to 6 warriors live around every house, hut and yurt. They defend the area, but you cannot give them orders
 and they take no room in the population limit. The fallen are replaced after a while.
+Barracks have 4 permanent guards, a mage tower 3, and an orc stronghold 8 warriors.
 Every watchtower has 3 guards who shoot at enemies.
 For 250 ore and 100 wood you can upgrade a tower (U key): a mage, guru or shaman joins the guards
 and strikes whole groups of enemies.
@@ -298,7 +301,7 @@ The map appears in the "Skirmish" menu. The game holds at most 6 maps of your ow
 BUILDINGS
 Clicking a building opens its tab: barracks - Army, mage tower - Magic,
 headquarters - Heroes (Army for orcs), the others - Buildings.
-A house can be upgraded (the button below it or the U key) for 100 ore and 200 wood.
+A house can be upgraded (the button below it or the U key) for 250 ore and 450 wood. It works for all your houses, new ones too.
 An upgraded one adds 30 to the population limit instead of 10.
 A fortress can be upgraded too: select it and click the button or press U.
 - New Camp (3 levels): each gives the whole army +10% damage.
@@ -354,6 +357,9 @@ edge of the building zone and goes around rocks, flags and settlements. The Old 
 - Two towers stand by every gate, with archers on the walls. They shoot on their own.
 - The same button rebuilds destroyed parts and you pay only for what is missing. If the stronghold falls, its walls vanish.
 - Two neighbouring fortresses (yours or an ally's) share one wall: where their circles overlap there is none. If one falls, a repair closes the other.
+- A wall never crosses an enemy wall: it goes around it, stays complete, and leaves a passage between them.
+- Orcs do not build walls. 8 warriors defend their stronghold.
+- Endurance (orcs, 400 ore and 200 wood, in the stronghold): shots hurt orc warriors 40% less.
 
 POWERS
 They are free but need time to recharge. The mage tower unlocks them (Mages' Chamber, Guru Hut).
@@ -380,15 +386,16 @@ pomoc                    list of commands
 RULES
 - Every player starts with one fortress. More can be made only from captured outposts.
 - The headquarters of every faction is also a refinery, sets the building zone and trains heroes.
-- Workers are either diggers or foresters. They appear by themselves and for free, even above the
-  population limit.
+- Workers are either diggers or foresters. They appear by themselves and for free,
+  and take no room in the population limit.
 - "Match rules" before a match let you turn off walls (nobody can build them) and side tasks (convoys and great beasts). Online, the host decides for everyone.
 - Every headquarters and mine has its own zone and 3 diggers, who mine only ore.
   They chip it straight off the boulder of magic ore with pickaxes.
   You can see the zone while placing a mine and after selecting it.
-- A mine has two upgrades: bigger sacks (more ore per trip, 150 ore and 100 wood), then ore crates (twice the gain, 300 ore and 200 wood). Diggers carry them on their backs.
+- A mine has two upgrades: bigger sacks (more ore per trip, 300 ore and 200 wood), then ore crates (twice the gain, 600 ore and 400 wood). Diggers carry them on their backs.
   Gain from sacks and crates, wood too: Old Camp and orcs +25% per step, Swamp Camp +15%, New Camp +10%.
-- A mine has two more upgrades: extra diggers (+2, 300 ore and 200 wood) and better pickaxes (they chip ore twice as fast, 200 ore and 100 wood).
+- A mine has two more upgrades: extra diggers (+2, 600 ore and 400 wood) and better pickaxes (they chip ore twice as fast, 400 ore and 200 wood).
+- Mine and forester's hut upgrades are bought once: they work for all such buildings, including ones built later.
 - The forester's hut has upgrades too: wood crates (two steps) and a tree nursery (saplings grow twice as fast).
 - Each faction has a free mine trait. Old Camp: two guards with crossbows. New Camp: the water mages add 10 ore per minute.
   Swamp Camp: diggers carry ore faster. Orcs: 2 extra slaves.
@@ -441,6 +448,8 @@ icons.
 COMPUTER CHARACTERS
 The attacker strikes early with smaller forces, the builder gathers a bigger army, and the hunter is
 keener on settlements and hunting on the map. The game names your opponents' characters at the start.
+On normal and hard the computer picks units to counter the troops it has seen, more strongly on hard.
+It does not see what stands far from its squads and buildings, so changing your army will surprise it.
 
 BUILDING
 You can also build around your allies' strongholds and outposts. You can build on trees and

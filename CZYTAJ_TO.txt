@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 5.1 "Aż runą mury"
+Wersja 5.2 "Aż runą mury"
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
@@ -103,9 +103,11 @@ inną czynność zamienia się miejscami.
 
 POZIOMY BOHATERÓW I ODDZIAŁÓW
 - Bohaterowie zdobywają doświadczenie za pokonanych wrogów, do 10. poziomu. Każdy poziom daje +7% obrażeń i zdrowia.
+- Poległy bohater wraca po ponownym szkoleniu z tym samym poziomem.
 - Od 2. poziomu bohater ma zdolność pod R. Na 5. poziomie jego ataki rażą obszar i dostaje drugą,
   potężną zdolność pod Y.
 - Oddziały mają 5 poziomów, każdy daje +8% obrażeń i zdrowia.
+- Po 5 sekundach bez walki bohaterowie i oddziały od 2. poziomu same się leczą: 1% zdrowia na sekundę.
 - Poziom pokazują znaki przy imieniu i w panelu po prawej: moneta to jeden poziom, gwiazda to pięć.
 
 SOJUSZE
@@ -136,10 +138,10 @@ z liczbą graczy, a grę kończy dopiero upadek wszystkich obozów.
 
 KTO JEST DOBRY NA KOGO
 Zwiadowcy                wilki, psy i dzikie stwory
-Wilki i orcze psy        łucznicy
-Łucznicy                 wojownicy (strażnicy) i elity
+Wilki i orcze psy        łucznicy i magowie
+Łucznicy                 wojownicy (strażnicy), a najbardziej magnaci i elity
 Wojownicy (strażnicy)    zwiadowcy
-Magnaci i elity          wszystko oprócz bohaterów, najbardziej magowie i golemy; tania kontra na nie to łucznicy
+Magnaci i elity          strażnicy, magowie i golemy; słabsi na zwiadowców i wilki, a tania kontra na nich to łucznicy
 Golemy, katapulty, trolle  budynki
 Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
 
@@ -163,6 +165,7 @@ WALKA
 MIESZKAŃCY I STRAŻNICY
 Wokół każdego domu, chaty i jurty kręci się od 3 do 6 wojowników. Bronią okolicy, ale nie można im wydawać
 rozkazów i nie zajmują miejsc w limicie. Poległych po pewnym czasie zastępują nowi.
+Koszary mają stałą straż 4 strażników, wieża magów 3, a twierdza orków 8 wojowników.
 Na każdej wieży strażniczej stoi 3 strażników, którzy strzelają do wrogów.
 Za 250 rudy i 100 drewna ulepszysz wieżę (klawisz U): stanie na niej mag, guru albo szaman,
 który razi całe grupy wrogów.
@@ -286,7 +289,7 @@ Mapa pojawi się w menu "Potyczka". W grze mieści się najwyżej 6 własnych ma
 BUDYNKI
 Kliknięcie budynku otwiera jego zakładkę: koszary - Wojsko, wieża magów - Magia,
 kwatera - Bohaterowie (u orków Wojsko), pozostałe - Budynki.
-Chatę można ulepszyć (przycisk pod nią albo klawisz U) za 100 rudy i 200 drewna.
+Chatę można ulepszyć (przycisk pod nią albo klawisz U) za 250 rudy i 450 drewna. Działa to na wszystkie chaty, także nowe.
 Ulepszona daje 30 do limitu populacji zamiast 10.
 Twierdzę też można ulepszyć: zaznacz ją i kliknij przycisk albo naciśnij U.
 - Nowy Obóz (3 poziomy): każdy daje całemu wojsku +10% obrażeń.
@@ -341,6 +344,9 @@ i sam omija skały, flagi oraz osady. Stary Obóz ma palisadę, Nowy Obóz kamie
 - Przy każdej bramie stoją dwie baszty, a na murach strzelcy. Strzelają sami.
 - Zniszczone części odbudujesz tym samym przyciskiem, płacisz tylko za braki. Gdy twierdza padnie, mury znikają.
 - Dwie twierdze obok siebie (Twoje albo sojusznika) mają wspólny mur: tam, gdzie koła się nakładają, muru nie ma. Gdy jedna padnie, naprawa domknie drugą.
+- Mur nie przechodzi przez mur wroga: omija go, zostaje cały, a między nimi jest przejście.
+- Orkowie nie budują murów. Ich twierdzy broni 8 wojowników.
+- Wytrwałość (orkowie, 400 rudy i 200 drewna, w twierdzy): strzały ranią orkowych wojowników o 40% słabiej.
 
 MOCE
 Są darmowe, ale się odnawiają. Odblokowuje je wieża magów (Komnata Magów, Chata Guru). Gdy ją
@@ -366,15 +372,16 @@ pomoc                    lista komend
 ZASADY
 - Każdy gracz zaczyna z jedną twierdzą. Następne powstają tylko z przejętych posterunków.
 - Kwatera każdej frakcji jest też rafinerią, wyznacza strefę budowy i szkoli bohaterów.
-- Robotnicy dzielą się na kopaczy i leśników. Pojawiają się sami i za darmo, także ponad limit
-  populacji.
+- Robotnicy dzielą się na kopaczy i leśników. Pojawiają się sami i za darmo,
+  i nie zajmują miejsca w populacji.
 - Przed meczem w "Zasadach meczu" wyłączysz mury (nikt ich nie zbuduje) i zadania dodatkowe (konwoje i wielkie potwory). W grze sieciowej ustawia to zakładający, a wybór dotyczy wszystkich.
 - Każda kwatera i kopalnia ma własną strefę oraz 3 kopaczy, którzy wydobywają tylko rudę.
   Rudę odkuwają kilofem prosto z bryły magicznej rudy.
   Strefę widać przy stawianiu kopalni i po jej zaznaczeniu.
-- Kopalnię ulepszysz dwa razy: większe worki (więcej rudy z kursu, 150 rudy i 100 drewna), potem skrzynie na rudę (dwa razy tyle, 300 rudy i 200 drewna). Kopacze noszą je na plecach.
+- Kopalnię ulepszysz dwa razy: większe worki (więcej rudy z kursu, 300 rudy i 200 drewna), potem skrzynie na rudę (dwa razy tyle, 600 rudy i 400 drewna). Kopacze noszą je na plecach.
   Zysk z worków i skrzyń, także na drewno: Stary Obóz i orkowie +25% za stopień, Bagno +15%, Nowy Obóz +10%.
-- Kopalnia ma jeszcze dwa ulepszenia: dodatkowi kopacze (+2, 300 rudy i 200 drewna) i lepsze kilofy (odkuwają dwa razy szybciej, 200 rudy i 100 drewna).
+- Kopalnia ma jeszcze dwa ulepszenia: dodatkowi kopacze (+2, 600 rudy i 400 drewna) i lepsze kilofy (odkuwają dwa razy szybciej, 400 rudy i 200 drewna).
+- Ulepszenia kopalni i chaty leśniczego kupujesz raz: działają na wszystkie takie budynki, także te postawione później.
 - Chatę leśniczego też ulepszysz: skrzynie na drewno (dwa stopnie) i szkółka leśna (sadzonki rosną dwa razy szybciej).
 - Każda frakcja ma darmową cechę kopalni. Stary Obóz: dwaj strażnicy z kuszami. Nowy Obóz: magowie wody dokładają 10 rudy na minutę.
   Obóz na Bagnie: kopacze szybciej niosą rudę. Orkowie: 2 dodatkowych niewolników.
@@ -423,6 +430,8 @@ ikony rozkazów.
 CHARAKTERY KOMPUTERA
 Napastnik atakuje wcześnie mniejszymi siłami, budowniczy zbiera większą armię, a łowca chętniej zajmuje
 osady i poluje na mapie. Charaktery przeciwników gra podaje na początku meczu.
+Na normalnym i trudnym komputer dobiera jednostki pod wojsko, które u Ciebie zobaczył, na trudnym mocniej.
+Nie widzi tego, co stoi daleko od jego oddziałów i budynków, więc zmiana składu armii go zaskoczy.
 
 BUDOWANIE
 Budynki postawisz też wokół twierdz i posterunków sojuszników. Możesz budować na drzewach i

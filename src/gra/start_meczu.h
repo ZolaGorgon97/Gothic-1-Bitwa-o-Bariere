@@ -693,12 +693,17 @@ static void scenaStart(bool nowy) {
         SCZ = c.z-300;
         memset(W.fog, 2, sizeof W.fog);
     }
+    if (cfgWalka == 133) {  // zaznaczona twierdza gracza: przyciski ulepszen i straz
+        for (auto&p : W.pl) p.ore = p.wood = 20000;
+        for (size_t h = 0; h<W.B.size(); h++)
+            if (W.B[h].on && W.B[h].type == HQ && !W.B[h].own) sel = {W.bref((int)h)};
+    }
     if (cfgWalka == 130) {  // mury: MW=0 wlasna brama, 1 troll rzuca w mur wroga, 2 osada; ustawia kamere
         auto ev = [](const char*n, float d) {const char*v = getenv(n); return v ? (float)atof(v) : d;};
         int mw = (int)ev("MW", 0), o = mw == 1;
         for (auto&p : W.pl) p.ore = p.wood = 20000;
         for (size_t h = 0; h<W.B.size(); h++)
-            if (W.B[h].on && W.B[h].type == HQ && W.B[h].own == o) {
+            if (W.B[h].on && W.B[h].type == HQ && W.B[h].own == o && !getenv("OW")) {
                 W.budujMury((int)h);
                 break;
             }
@@ -707,17 +712,18 @@ static void scenaStart(bool nowy) {
             for (size_t h = 0; h<W.B.size(); h++)
                 if (h1<0 && W.B[h].on && W.B[h].type == HQ && !W.B[h].own) h1 = (int)h;
             V c = W.B[h1].p;
-            for (int q = 0; q<400 && h2<0; q++) {
-                float a = q*.31f, d = 6000+q*4.f;
+            for (int q = 0; q<900 && h2<0; q++) {
+                float a = q*.31f, d = ev("OD", 6000)+q*4.f;
                 int x = int((c.x+sinD(a)*d)/CELL), z = int((c.z+cosD(a)*d)/CELL);
                 bool ok = 1;
                 for (int i = -s/2-1; i <= s/2+1; i++)
                     for (int j = -s/2-1; j <= s/2+1; j++) ok = ok && W.in(x+i, z+j) && W.blk[z+j][x+i] <= 1;
-                if (ok) h2 = W.addB(0, HQ, x-s/2, z-s/2);
+                if (ok) h2 = W.addB((int)ev("OW", 0), HQ, x-s/2, z-s/2);
             }
             if (h2 >= 0) {
                 W.B[h2].hp = W.B[h2].maxhp;
                 W.budujMury(h2);
+                if (getenv("OW")) W.budujMury(h1);
                 int n = 0, r = 0;
                 V m[2]{}, g = W.B[h2].p;
                 for (auto&p : W.murP) {
@@ -726,6 +732,7 @@ static void scenaStart(bool nowy) {
                 }
                 lg("dwie twierdze: usunietych czesci %d, rogow %d", n, r);
                 V w = ev("RG", 0) == 1 ? m[0] : ev("RG", 0) == 2 ? m[1] : V{(c.x+g.x)*.5f, (c.z+g.z)*.5f};
+                if (ev("ZM", 0)>0) zoom = ev("ZM", 0);
                 SCX = w.x;
                 SCZ = w.z;
                 memset(W.fog, 2, sizeof W.fog);

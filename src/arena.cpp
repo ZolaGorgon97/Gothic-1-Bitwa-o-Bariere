@@ -59,6 +59,9 @@ static float bitwa(int f0, int t0, int n0, int f1, int t1, int n1, int s, int po
     return h[0]/m[0]-h[1]/m[1];
 }
 int main(int c, char**v) {
+    if (getenv("KBM")) KBM = atof(getenv("KBM"));
+    if (getenv("KLM")) KLM = atof(getenv("KLM"));
+    if (getenv("KLP")) KLP = atof(getenv("KLP"));
     if (v[1][0] == 'd') {
         for (int n : {1, 2, 4, 8, 12}) {
             bitwa(0, atoi(v[2]), 1, 0, atoi(v[3]), n, 5, atoi(v[4]));
@@ -82,6 +85,17 @@ int main(int c, char**v) {
         return 0;
     }
     int f = atoi(v[1]), B = atoi(v[2]);
+    if (c>3) {  // tylko pary zmienianych kontr
+        printf("f%d KBM %.1f KLM %.1f KLP %.1f:", f, KBM, KLM, KLP);
+        for (auto&q : {std::pair<int, int>{BEAST, MAGE}, {ARCH, LORD}, {LORD, INF}, {LORD, BEAST}, {LORD, GUARD}}) {
+            int a = q.first, b = q.second, n = std::max(1, int(float(B)/kos[a]+.5f)), m = std::max(1, int(float(n*kos[a])/kos[b]+.5f));
+            float r = 0;
+            for (int s = 0; s<3; s++) r += (bitwa(f, a, n, f, b, m, s*7+3)-bitwa(f, b, m, f, a, n, s*5+2))*100/6;
+            printf(" %s-%s %4.0f", N[a], N[b], r);
+        }
+        puts("");
+        return 0;
+    }
     printf("f%d koszt:", f);
     for (int t = 1; t<9; t++) printf(" %s %d", N[t], kos[t]);
     puts("");

@@ -142,9 +142,11 @@ czynność zamienia się miejscami.
 ## Poziomy bohaterów i oddziałów
 
 - Bohaterowie zdobywają doświadczenie za pokonanych wrogów, do 10. poziomu. Każdy poziom daje +7% obrażeń i zdrowia.
+- Poległy bohater wraca po ponownym szkoleniu z tym samym poziomem.
 - Od 2. poziomu bohater ma zdolność pod `R`. Na 5. poziomie jego ataki rażą obszar i dostaje drugą, potężną
   zdolność pod `Y`.
 - Oddziały mają 5 poziomów, każdy daje +8% obrażeń i zdrowia.
+- Po 5 sekundach bez walki bohaterowie i oddziały od 2. poziomu same się leczą: 1% zdrowia na sekundę.
 - Poziom pokazują znaki przy imieniu i w panelu po prawej: moneta to jeden poziom, gwiazda to pięć.
 
 ## Sojusze
@@ -186,10 +188,10 @@ liczbą graczy, a grę kończy dopiero upadek wszystkich obozów.
 | | |
 |---|---|
 | **Zwiadowcy** | wilki, psy i dzikie stwory |
-| **Wilki i orcze psy** | łucznicy |
-| **Łucznicy** | wojownicy (strażnicy) i elity |
+| **Wilki i orcze psy** | łucznicy i magowie |
+| **Łucznicy** | wojownicy (strażnicy), a najbardziej magnaci i elity |
 | **Wojownicy (strażnicy)** | zwiadowcy |
-| **Magnaci i elity** | wszystko oprócz bohaterów, najbardziej magowie i golemy; tania kontra na nie to łucznicy |
+| **Magnaci i elity** | strażnicy, magowie i golemy; słabsi na zwiadowców i wilki, a tania kontra na nich to łucznicy |
 | **Golemy, katapulty, trolle** | budynki |
 
 Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
@@ -245,6 +247,11 @@ który razi całe grupy wrogów.
 Śniącego otaczają pełzacze: same patrolują i go bronią.
 
 Golemy chodzą po trzy: kamienny ma o 40% więcej zdrowia, ognisty podpala, a lodowy spowalnia wrogów.
+
+Koszary mają stałą straż 4 strażników, wieża magów 3, a twierdza orków 8 wojowników.
+
+Chatę można ulepszyć (przycisk pod nią albo klawisz U) za 250 rudy i 450 drewna. Działa to na wszystkie chaty, także
+nowe.
 
 ## Katapulta i troll
 
@@ -312,14 +319,20 @@ i sam omija skały, flagi oraz osady. Stary Obóz ma palisadę, Nowy Obóz kamie
 - Zniszczone części odbudujesz tym samym przyciskiem, płacisz tylko za braki. Gdy twierdza padnie, mury znikają.
 - Dwie twierdze obok siebie (Twoje albo sojusznika) mają wspólny mur: tam, gdzie koła się nakładają, muru nie ma. Gdy
   jedna padnie, naprawa domknie drugą.
+- Mur nie przechodzi przez mur wroga: omija go, zostaje cały, a między nimi jest przejście.
+- Orkowie nie budują murów. Ich twierdzy broni 8 wojowników.
+- Wytrwałość (orkowie, 400 rudy i 200 drewna, w twierdzy): strzały ranią orkowych wojowników o 40% słabiej.
 
 ## Kopalnie i leśnicy
 
-- Kopalnię ulepszysz dwa razy: większe worki (więcej rudy z kursu, 150 rudy i 100 drewna), potem skrzynie na rudę (dwa
-  razy tyle, 300 rudy i 200 drewna). Kopacze noszą je na plecach. Zysk z worków i skrzyń, także na drewno: Stary Obóz
+- Robotnicy dzielą się na kopaczy i leśników. Pojawiają się sami i za darmo, i nie zajmują miejsca w populacji.
+- Kopalnię ulepszysz dwa razy: większe worki (więcej rudy z kursu, 300 rudy i 200 drewna), potem skrzynie na rudę (dwa
+  razy tyle, 600 rudy i 400 drewna). Kopacze noszą je na plecach. Zysk z worków i skrzyń, także na drewno: Stary Obóz
   i orkowie +25% za stopień, Bagno +15%, Nowy Obóz +10%.
-- Kopalnia ma jeszcze dwa ulepszenia: dodatkowi kopacze (+2, 300 rudy i 200 drewna) i lepsze kilofy (odkuwają dwa razy
-  szybciej, 200 rudy i 100 drewna).
+- Kopalnia ma jeszcze dwa ulepszenia: dodatkowi kopacze (+2, 600 rudy i 400 drewna) i lepsze kilofy (odkuwają dwa razy
+  szybciej, 400 rudy i 200 drewna).
+- Ulepszenia kopalni i chaty leśniczego kupujesz raz: działają na wszystkie takie budynki, także te postawione
+  później.
 - Chatę leśniczego też ulepszysz: skrzynie na drewno (dwa stopnie) i szkółka leśna (sadzonki rosną dwa razy szybciej).
 - Każda frakcja ma darmową cechę kopalni. Stary Obóz: dwaj strażnicy z kuszami. Nowy Obóz: magowie wody dokładają 10
   rudy na minutę. Obóz na Bagnie: kopacze szybciej niosą rudę. Orkowie: 2 dodatkowych niewolników.
@@ -424,6 +437,9 @@ wojska kliknij kafelek, aby wybrać tylko ten rodzaj. Każda frakcja ma własne 
 
 Napastnik atakuje wcześnie mniejszymi siłami, budowniczy zbiera większą armię, a łowca chętniej zajmuje osady i poluje
 na mapie. Charaktery przeciwników gra podaje na początku meczu.
+
+Na normalnym i trudnym komputer dobiera jednostki pod wojsko, które u Ciebie zobaczył, na trudnym mocniej. Nie widzi
+tego, co stoi daleko od jego oddziałów i budynków, więc zmiana składu armii go zaskoczy.
 
 ## Opcje i własna muzyka
 
