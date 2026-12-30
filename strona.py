@@ -314,6 +314,14 @@ if __name__=='__main__':
     shutil.copy('moddb/ikona.png',D+'img/ikona.png'); Image.open('moddb/miniatura.jpg').convert('RGB').resize((1200,675),Image.LANCZOS).crop((0,0,1200,630)).save(D+'img/udostepnij.jpg',quality=85)
     open(D+'styl.css','w',encoding='utf-8',newline='\n').write(CSS.lstrip()+''.join(f':root:lang({j}){{--nap:url(img/napisy-{j}.webp)}}\n' for j in S)); open(D+'strona.js','w',encoding='utf-8',newline='\n').write(JS); open(D+'.nojekyll','w').close()
     for j in S: open(D+adres(j)+'index.html','w',encoding='utf-8',newline='\n').write(strona(j,W,ROZ))
+    # znacznik wersji w adresach plikow, zeby po wydaniu nikt nie widzial starych napisow z pamieci przegladarki
+    def wersje(p,wz):
+        import re,hashlib
+        t=open(p,encoding='utf-8').read(); k=os.path.dirname(p)
+        t=re.sub(wz,lambda m:m[0]+'?v='+hashlib.md5(open(os.path.join(k,m[0]),'rb').read()).hexdigest()[:8],t); open(p,'w',encoding='utf-8',newline='\n').write(t)
+    OBR=r'(?<=["(])((?:\.\./)?img/[\w-]+\.(?:webp|png|jpg))(?=[")])'
+    wersje(D+'styl.css',OBR)
+    for j in S: wersje(D+adres(j)+'index.html',OBR+r'|(?<=")((?:\.\./)?(?:styl\.css|strona\.js))(?=")')
     open(D+'sitemap.xml','w',encoding='utf-8',newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{URL+adres(j)}</loc></url>\n' for j in S)+'</urlset>\n') # mapa strony dla wyszukiwarek
     for r in W: print(r['tag_name'],[zmiany(r['body'],j).count('<li>') for j in('en','pl')],end='  ')
     if SJ.BRAK: print('\nBEZ TLUMACZENIA:',*SJ.BRAK,sep='\n  ')
