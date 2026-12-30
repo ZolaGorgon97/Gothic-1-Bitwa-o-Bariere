@@ -122,16 +122,21 @@ static void input(float dt) {
         lb = 0;
         for (int i = 0; s && *s && t>0; i++) {
             float a = 0, b = 0;
-            int kl = 0;  // trzecia liczba: klawisz
-            sscanf(s, "%f,%f,%d", &a, &b, &kl);
+            int kl = 0, tr = 0;  // trzecia liczba: klawisz, czwarta: trzymany przez caly krok
+            sscanf(s, "%f,%f,%d,%d", &a, &b, &kl, &tr);
             if (i == n) {
                 mx = int(a*VW);
                 my = int(b*VH);
                 lb = t-n*.6f>.3f && !kl;
                 memcpy(keyP, keyD, 256);
                 memset(keyD, 0, 256);
-                if (kl) keyD[kl] = t-n*.6f>.3f;
+                if (kl) keyD[kl] = tr || t-n*.6f>.3f;
                 if (kl) skLapie();
+                if (kl && nikP) {
+                    size_t d = nikT.size();
+                    nikKlawisze();
+                    if (nikT.size() != d) lg("nick: %s", nikT.c_str());
+                }
             }
             s = strchr(s, ';');
             if (s) s++;

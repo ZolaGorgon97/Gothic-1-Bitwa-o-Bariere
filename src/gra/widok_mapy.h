@@ -404,8 +404,14 @@ static void syncScene(float dt) {
             stz[i].f = 0;
             v.an = -1;
             animate(v, w == 2 ? 0 : w, wygT(u), 1);
-        } else if (w == 3 && u.type == WORK && !u.fores && u.ord != PLANT) {
-            int f = u.work<W.RUDT*.4f ? 0 : 1;
+        } else if (w == 3 && u.type == WORK && u.ord != PLANT) {
+            int f = u.work<(u.fores ? 1.f : W.RUDT)*.4f ? 0 : 1;
+            if (TST && u.fores) {  // proba LESX: kamera przy pierwszym rabiacym lesniczym
+                static const bool lx = getenv("LESX");
+                static int kt = -1;
+                if (lx && kt<0) kt = (int)i;
+                if (lx && kt == (int)i) SCX = u.p.x, SCZ = u.p.z;
+            }
             v.an = 3;
             v.run = 0;
             v.lf = -1;  // zamach zgrany z uderzeniem: ludzie oburacz, orkowie znad glowy jedna reka, jak w Gothicu
@@ -655,6 +661,7 @@ static void syncScene(float dt) {
         TreeV&v = tv[i];
         bool up = t.wood>0 || t.grow<1;
         float x = ox+t.p.x, z = t.p.z, yaw = z*.013f+t.p.x*.01f, sc = .9f+.0008f*(int(z)%400);
+        if (TST && getenv("LESX")) sc = .22f;  // proba: male drzewa nie zaslaniaja lesniczego
         if (v.gen != t.gen) {
             rmVob(v.v);
             v = TreeV();

@@ -50,8 +50,9 @@ której stoi choć jeden Twój budynek. Zadania (Tab) pokazują, ile baz został
 | `M` | Muzyka włącz/wyłącz |
 | `~` | Konsola |
 
-Kursor myszy każdej frakcji jest inny: miecz, kryształ rudy, liść ziela albo orkowy nóż. Symbol obok pokazuje, co
-zrobi kliknięcie: atak, budowę, czar, patrol, punkt zbiórki, zajęcie flagi. Czerwony znaczy wróg albo zakaz.
+Kursor myszy to ucięta dłoń w stroju Twojej frakcji, a u orków łapa z pazurami. Symbol pod nią pokazuje, co zrobi
+kliknięcie: atak, budowę, czar, patrol, punkt zbiórki, zajęcie flagi. Czerwony znaczy wróg albo zakaz. Dwa skrzyżowane
+miecze to atak, a u orków dwa tasaki.
 
 ## Tryby gry
 
@@ -316,6 +317,11 @@ i sam omija skały, flagi oraz osady. Stary Obóz ma palisadę, Nowy Obóz kamie
 
 - Przez bramy przechodzą tylko Twoje oddziały i sojusznicy. Wróg musi zburzyć bramę albo mur.
 - Przy każdej bramie stoją dwie baszty, a na murach strzelcy. Strzelają sami.
+- Mur sam się naprawia: gdy w pobliżu nie ma wrogów, uszkodzone części odzyskują zdrowie, a zburzone wracają po jednej
+  co 10 sekund, za darmo.
+- Własną bramę zrobisz z odcinka muru: zaznacz go i kliknij ikonę bramy (120 rudy i 100 drewna). Po obu stronach muszą
+  stać odcinki muru albo baszty. Sąsiednie odcinki staną się basztami.
+- Katapulty biją mury, bramy, baszty i wieże strażnicze najmocniej. Pozostali zadają im o 25% mniej obrażeń.
 - Zniszczone części odbudujesz tym samym przyciskiem, płacisz tylko za braki. Gdy twierdza padnie, mury znikają.
 - Dwie twierdze obok siebie (Twoje albo sojusznika) mają wspólny mur: tam, gdzie koła się nakładają, muru nie ma. Gdy
   jedna padnie, naprawa domknie drugą.
@@ -455,7 +461,8 @@ tego, co stoi daleko od jego oddziałów i budynków, więc zmiana składu armii
 - „Otwórz link” gra w samej grze film z YouTube, plik mp3 albo radio internetowe. Film widać w małym odtwarzaczu obok
   minimapy, z paskiem do przewijania i głośnością. Potrzebny jest internet i składnik Windows WebView2 (Windows 11 ma go
   od razu), a gra łączy się wtedy z YouTube. Filmu nie zapisuje. Muzykę gry włączysz z powrotem klawiszem `M`.
-- Język napisów: polski, angielski, niemiecki, rosyjski albo ukraiński. Głosy postaci są takie jak w Twoim Gothicu.
+- Język napisów: polski, angielski, niemiecki, rosyjski albo ukraiński. Głosy postaci są takie jak w Twoim Gothicu. Język głosów zmienisz w Steam:
+  Gothic 1, Właściwości, Język. Steam ma głosy polskie, angielskie, niemieckie i rosyjskie.
 
 ## Konsola
 

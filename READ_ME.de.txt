@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 5.3 "Bis die Mauern fallen"
+Version 5.4 "Bis die Mauern fallen"
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -25,6 +25,8 @@ und Musik bleiben erhalten.
 SPRACHE
 Optionen, Zeile "Sprache": Deutsch, Englisch, Russisch, Ukrainisch und Polnisch. Beim ersten Start
 übernimmt die Mod die Sprache von Windows. Die Stimmen sind die aus deinem Gothic.
+Die Sprache der Stimmen änderst du in Steam: Gothic 1, Eigenschaften, Sprache. Steam bietet deutsche,
+englische, polnische und russische Stimmen.
 
 AUFLÖSUNG
 Hauptmenü, Optionen (oder Esc und Optionen im Spiel): mit den Pfeilen auswählen und "Anwenden" klicken.
@@ -357,14 +359,18 @@ Orks                     Raserei: jeder Treffer hat 8% Chance auf doppelten Scha
 Orks, nach Raserei       Felswurf: Trolle werfen aus der Ferne Felsen auf Gebäude und Mauern, Truppen schlagen sie weiter im Nahkampf
                         Der Troll trägt den Felsen dann in der Hand.
 
-Jede Fraktion hat ihren eigenen Mauszeiger: Schwert, Erzkristall, Sumpfkrautblatt oder Orkmesser. Das Symbol daneben
-zeigt, was ein Klick bewirkt: Angriff, Bau, Zauber, Patrouille, Sammelpunkt, Einnahme. Rot heißt Feind oder verboten.
+Der Mauszeiger ist eine abgetrennte Hand in der Kleidung deiner Fraktion, bei den Orks eine Pranke mit Krallen.
+Das Symbol darunter zeigt, was ein Klick bewirkt: Angriff, Bau, Zauber, Patrouille, Sammelpunkt, Einnahme. Rot heißt Feind oder verboten.
+Zwei gekreuzte Schwerter bedeuten Angriff, bei den Orks zwei Hackmesser.
 
 VERTEIDIGUNGSMAUERN
 Wähle eine Festung und klicke auf das Mauersymbol: 1200 Erz und 900 Holz, bis zu 50 Sekunden Bauzeit. Die Mauer steht am
 Rand der Bauzone und umgeht Felsen, Flaggen und Siedlungen. Das Alte Lager hat eine Palisade, das Neue Lager Stein.
 - Durch die Tore gehen nur deine Truppen und Verbündete. Gegner müssen Tor oder Mauer einreißen.
 - An jedem Tor stehen zwei Türme, auf den Mauern Schützen. Sie schießen von selbst.
+- Mauern reparieren sich selbst: Sind keine Gegner in der Nähe, erholen sich beschädigte Teile, und zerstörte kehren alle 10 Sekunden einzeln zurück, kostenlos.
+- Ein eigenes Tor entsteht aus einem Mauerstück: Wähle es aus und klicke auf das Torsymbol (120 Erz und 100 Holz). Auf beiden Seiten muss ein Mauerstück oder ein Turm stehen. Die Nachbarstücke werden zu Türmen.
+- Katapulte sind am besten gegen Mauern, Tore, Türme und Wachtürme. Alle anderen richten daran 25% weniger Schaden an.
 - Derselbe Knopf baut zerstörte Teile wieder auf, du zahlst nur das Fehlende. Fällt die Festung, verschwinden die Mauern.
 - Zwei benachbarte Festungen (deine oder die eines Verbündeten) teilen sich eine Mauer: Wo sich die Kreise überlappen, steht keine. Fällt eine, schließt eine Reparatur die andere.
 - Eine Mauer kreuzt nie eine feindliche Mauer: Sie weicht aus, bleibt geschlossen, und dazwischen bleibt ein Durchgang.

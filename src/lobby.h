@@ -393,7 +393,7 @@ static void mpMenu() {
             mpAdr += (char)c;
     if ((hit(VK_OEM_PERIOD) || hit(VK_DECIMAL) || hit(VK_OEM_COMMA)) && mpAdr.size()<22) mpAdr += '.';
     if (hit(VK_OEM_1) && keyD[VK_SHIFT] && mpAdr.size()<22) mpAdr += ':';
-    if (hit(VK_BACK) && !mpAdr.empty()) mpAdr.pop_back();
+    if (hitR(VK_BACK) && !mpAdr.empty()) mpAdr.pop_back();
     if (button(lx+lw-164*K, ly+54*K, 144*K, 44*K, "Wklej") || (keyD[VK_CONTROL] && hit('V'))) {
         std::string a;
         for (char c : schowek())

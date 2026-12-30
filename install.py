@@ -24,7 +24,7 @@ try: _j=int(re.search(r'(?m)^jezyk=(\d)',open(S+'GothicRTS_opcje.ini').read())[1
 except Exception: _j=0
 start_exe.zrob(_j if _j<5 else 0) # wlasna kopia programu z obrazkiem startowym moda
 t=open(S+'GothicGame.ini',encoding='latin1').read()
-t=re.sub(r'(?m)^Title=.*','Title=Bitwa o Bariere',t); t=re.sub(r'(?m)^Version=.*','Version=5.3',t); t=re.sub(r'(?m)^Authors=.*','Authors=ZolaGorgon97',t); t=re.sub(r'(?m)^Description=.*','Description=Tryb strategiczny',t)
+t=re.sub(r'(?m)^Title=.*','Title=Bitwa o Bariere',t); t=re.sub(r'(?m)^Version=.*','Version=5.4',t); t=re.sub(r'(?m)^Authors=.*','Authors=ZolaGorgon97',t); t=re.sub(r'(?m)^Description=.*','Description=Tryb strategiczny',t)
 t=re.sub(r'(?mi)^vdf=.*','vdf=GothicRTS.mod',t); t=re.sub(r'(?m)^world=.*','world=RTSWORLD.3DS',t); open(N[1],'w',encoding='latin1').write(t)
 T=len(sys.argv)>1 # tryb testowy
 if 1:

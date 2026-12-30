@@ -3,10 +3,10 @@
 **English** · [Polski](README.pl.md) · Installation guide: [Deutsch](INSTALL.de.md) · [Русский](INSTALL.ru.md) · [Українська](INSTALL.uk.md)
 
 An unofficial fan mod that turns Gothic 1 into a real-time strategy game. You gather magic ore, build a base,
-lead squads with their leaders and heroes, and finally tear down the enemy fortresses. You play alone
+lead squads with their leaders and heroes, and finally tear down the enemy strongholds. You play alone
 or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
-**Current version: 5.3 "Until the Walls Fall"** · [what is new](../../releases/tag/v5.3) · **[Mod website](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/)** · **[Mod page on ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
+**Current version: 5.4 "Until the Walls Fall"** · [what is new](../../releases/tag/v5.4) · **[Mod website](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/)** · **[Mod page on ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
@@ -29,7 +29,7 @@ Older videos: [version 4.5](https://youtu.be/MCSaOEln3p8) (62 seconds) · [versi
 message and does not run, and the game itself stays unchanged. Other releases and language versions have not been
 tested yet.
 
-1. Download **[Bitwa-o-Bariere-5.3-instalator.exe](../../releases/download/v5.3/Bitwa-o-Bariere-5.3-instalator.exe)** (39 MB).
+1. Download **[Bitwa-o-Bariere-5.4-instalator.exe](../../releases/download/v5.4/Bitwa-o-Bariere-5.4-instalator.exe)** (39 MB).
 2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
 3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
 4. Click **Install** and wait. Setup builds the mod from your own game, which takes from one to a few minutes.
@@ -52,7 +52,7 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 
 ## Factions
 
-| Faction | Play style | Fortress upgrade |
+| Faction | Play style | Stronghold upgrade |
 |---|---|---|
 | **Old Camp** | Strong economy | Ore and wood deliveries from the king, faster training |
 | **New Camp** | Hard hits, low health | More damage for the whole army |
@@ -67,7 +67,7 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
   bonuses before each battle and permanent upgrades bought with ore, alone or for two ([how it works](MANUAL.md#campaign))
 - **Saves, replays and a tutorial:** also saves of multiplayer matches, and replays at up to 8x speed
 - **Melee combat in the style of Gothic:** warriors circle, step back, jump away and strike in combos, and their skill grows with promotions
-- **Defensive walls:** a fortress upgrade with gates, towers and archers. The Old Camp has a palisade, the New Camp stone. Orcs have 8 warriors on guard instead
+- **Defensive walls:** a stronghold upgrade with gates, towers and archers. The Old Camp has a palisade, the New Camp stone. Orcs have 8 warriors on guard instead
 - **Mines and forester's huts to upgrade:** bigger sacks and crates, extra diggers, better pickaxes and a tree nursery, plus a free mine trait for each faction
 - **Smithy:** better weapons and armour for the whole army, plus one upgrade unique to each faction
 - **Faction powers:** each camp has its own, such as Castle Bombardment, Thunderstorm, Pyrokinesis or Call of the Ancestors
@@ -88,7 +88,7 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 - **Powers:** Summon Demon and powers unique to each faction
 - **Superweapon:** every 4 minutes the Ore Mound gives you a huge magic ore blast. The computer uses it too
 - **Lands on the maps:** orc, swamp, forest, graveyard and camp lands, with settlements behind palisades: beat the garrison and choose a reward
-- **Outposts:** capture flags, build around them and turn them into more fortresses
+- **Outposts:** capture flags, build around them and turn them into more strongholds
 - **A living world:** fog of war, rivers with bridges, wild creatures whose lairs you can destroy for ore, and harpies in the sky
 - **Map editor:** draw your own map and play on it ([how it works](MANUAL.md#map-editor)). The installer includes it, and in a network game your map is sent to the other players
 - **Dynamic music:** every faction has its own tracks from your Gothic, battle music and a signal at the start of a fight

@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 5.3 "Until the Walls Fall"
+Version 5.4 "Until the Walls Fall"
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -24,6 +24,8 @@ and it downloads the installer, verifies it and starts it. Your settings, own ma
 LANGUAGE
 Options, the "Language" row: English, German, Russian, Ukrainian and Polish. On first launch the mod
 takes the language from Windows. The voices are the ones from your copy of Gothic.
+You can change the voice language in Steam: Gothic 1, Properties, Language. Steam has English, German,
+Polish and Russian voices.
 
 RESOLUTION
 Main menu, Options (or Esc and Options in a match): choose with the arrows and click "Apply".
@@ -31,7 +33,7 @@ It changes at once. Unless you confirm it, the previous one returns after 15 sec
 Options, Display: full screen, a normal window or a borderless window in the chosen resolution.
 
 GOAL
-Destroy all enemy bases. If you lose your last base, you lose the match. A base is a fortress, or a
+Destroy all enemy bases. If you lose your last base, you lose the match. A base is a stronghold, or a
 captured flag with at least one of your buildings next to it. The task window (Tab) shows how many are left.
 
 GAME MODES
@@ -210,9 +212,9 @@ OUTPOSTS
 There are flags on every map. Keep troops at one for 10 seconds and it is yours (diggers and
 summoned creatures cannot capture it). While two sides stand at the flag, capturing waits.
 There is an ore boulder near every flag, so it is worth building a mine there.
-You can build around your own flag. Select it and press U to turn it into a second fortress for
-900 ore and 700 wood. If the enemy captures the flag, construction stops. A destroyed fortress
-leaves a neutral flag. You lose only after your last base falls. Without a fortress you cannot
+You can build around your own flag. Select it and press U to turn it into a second stronghold for
+900 ore and 700 wood. If the enemy captures the flag, construction stops. A destroyed stronghold
+leaves a neutral flag. You lose only after your last base falls. Without a stronghold you cannot
 put up new buildings, but you can rebuild it from a flag with U.
 
 BARS
@@ -230,7 +232,7 @@ G                        stop
 Shift + order            adds the order to the queue; the squad carries them out in turn
 K                        patrol between chosen places (Shift adds more)
 I                        queue orders without holding Shift
-L / O                    hold position / fight freely
+L / O                    hold position / fight at will
 Q                        whole army (twice quickly: camera to the army)
 E                        all heroes (twice quickly: camera to them)
 J                        next squad
@@ -304,7 +306,7 @@ Clicking a building opens its tab: barracks - Army, mage tower - Magic,
 headquarters - Heroes (Army for orcs), the others - Buildings.
 A house can be upgraded (the button below it or the U key) for 250 ore and 450 wood. It works for all your houses, new ones too.
 An upgraded one adds 30 to the population limit instead of 10.
-A fortress can be upgraded too: select it and click the button or press U.
+A stronghold can be upgraded too: select it and click the button or press U.
 - New Camp (3 levels): each gives the whole army +10% damage.
 - Old Camp (3 levels): every minute the king sends 200 ore and 130 wood per level,
   and troops train 6% faster per level.
@@ -348,16 +350,20 @@ Orcs                     Fury: every hit has an 8% chance to deal double damage
 Orcs, after Fury         Boulder Throwing: trolls hurl boulders at buildings and walls from afar, but still fight troops up close
                          Upgraded trolls carry a boulder in hand.
 
-Every faction has its own mouse cursor: a sword, an ore crystal, a swampweed leaf or an orc knife. The symbol next
-to it shows what a click will do: attack, build, cast, patrol, rally or capture. Red means an enemy or not allowed.
+The mouse cursor is a severed hand in the clothes of your faction, or a clawed paw for the orcs. The symbol
+below it shows what a click will do: attack, build, cast, patrol, rally or capture. Red means an enemy or not allowed.
+Two crossed swords mean attack; for the orcs, two cleavers.
 
 DEFENSIVE WALLS
 Select a stronghold and click the wall icon: 1200 ore and 900 wood, up to 50 seconds to build. The wall rises at the
 edge of the building zone and goes around rocks, flags and settlements. The Old Camp has a palisade, the New Camp stone.
 - Only your troops and allies can pass the gates. Enemies must break a gate or a wall.
 - Two towers stand by every gate, with archers on the walls. They shoot on their own.
+- Walls repair themselves: with no enemies nearby, damaged parts recover their health and destroyed ones return one by one every 10 seconds, free of charge.
+- Make your own gate from a wall section: select it and click the gate icon (120 ore and 100 wood). It needs a wall section or a tower on each side. The neighbouring sections become towers.
+- Catapults are the best against walls, gates, towers and watchtowers. Everyone else deals 25% less damage to them.
 - The same button rebuilds destroyed parts and you pay only for what is missing. If the stronghold falls, its walls vanish.
-- Two neighbouring fortresses (yours or an ally's) share one wall: where their circles overlap there is none. If one falls, a repair closes the other.
+- Two neighbouring strongholds (yours or an ally's) share one wall: where their circles overlap there is none. If one falls, a repair closes the other.
 - A wall never crosses an enemy wall: it goes around it, stays complete, and leaves a passage between them.
 - Orcs do not build walls. 8 warriors defend their stronghold.
 - Endurance (orcs, 400 ore and 200 wood, in the stronghold): shots hurt orc warriors 40% less.
@@ -385,11 +391,11 @@ gomez                    +50 to the population limit, up to 300 (or e.g. gomez 2
 pomoc                    list of commands
 
 RULES
-- Every player starts with one fortress. More can be made only from captured outposts.
+- Every player starts with one stronghold. More can be made only from captured outposts.
 - The headquarters of every faction is also a refinery, sets the building zone and trains heroes.
 - Workers are either diggers or foresters. They appear by themselves and for free,
   and take no room in the population limit.
-- "Match rules" before a match let you turn off walls (nobody can build them) and side tasks (convoys and great beasts). Online, the host decides for everyone.
+- "Match rules" before a match let you turn off walls (nobody can build them) and optional objectives (convoys and great beasts). Online, the host decides for everyone.
 - Every headquarters and mine has its own zone and 3 diggers, who mine only ore.
   They chip it straight off the boulder of magic ore with pickaxes.
   You can see the zone while placing a mine and after selecting it.

@@ -684,7 +684,11 @@ static void scenaStart(bool nowy) {
             }
         }
         if (getenv("LESX")) {
-            V q = W.freeNear({c.x-400, c.z-1300}, c);
+            V q{c.x-400, c.z-1300};  // chata przy najblizszym drzewie
+            float naj = 1e9f;
+            for (auto&t : W.T)
+                if (t.wood>0 && dist(t.p, c)>900 && dist(t.p, c)<naj) naj = dist(t.p, c), q = t.p;
+            q = W.freeNear({q.x+(c.x-q.x)*500/dist(q, c), q.z+(c.z-q.z)*500/dist(q, c)}, c);
             kop = W.addB(0, LES, int(q.x/CELL)-1, int(q.z/CELL)-1);
             W.B[kop].hp = W.B[kop].maxhp;
         }
@@ -761,6 +765,17 @@ static void scenaStart(bool nowy) {
             if (mw == 2 && ev("MO", 0)) b.own = 0;
             break;
         }
+        if (mw == 5)  // odcinek muru zamieniony w brame: MB=0 tylko zaznaczony, MB=1 zamieniony
+            for (size_t h = 0; h<W.B.size(); h++) {
+                int m[3];
+                if (!W.B[h].on || W.B[h].type != MUR || W.B[h].own != o || W.mozeBrama(o, (int)h, m) || m[1]<0 || m[2]<0) continue;
+                SCX = W.B[h].p.x;
+                SCZ = W.B[h].p.z;
+                W.pl[o].ore = W.pl[o].wood = 5000;
+                if (ev("MB", 0)>0) lg("w brame: %d", W.wBrame(o, (int)h));
+                sel = {W.bref((int)h)};
+                break;
+            }
         if (mw == 3)
             for (size_t h = 0; h<W.B.size(); h++)
                 if (W.B[h].on && W.B[h].type == HQ && !W.B[h].own) {

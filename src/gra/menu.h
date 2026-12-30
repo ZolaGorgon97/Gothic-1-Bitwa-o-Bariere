@@ -302,7 +302,7 @@ static void konsolaKlawisze() {
     for (int c = '0'; c <= '9'; c++)
         if ((hit(c) || hit(VK_NUMPAD0+c-'0')) && conT.size()<24) conT += char(c);
     if (hit(VK_SPACE) && conT.size()<24) conT += ' ';
-    if (hit(VK_BACK) && !conT.empty()) conT.pop_back();
+    if (hitR(VK_BACK) && !conT.empty()) conT.pop_back();
     if (hit(VK_UP)) conT = conH;
     if (hit(VK_RETURN) && !conT.empty()) {
         conH = conT;

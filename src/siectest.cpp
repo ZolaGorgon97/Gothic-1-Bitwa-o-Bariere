@@ -214,7 +214,7 @@ int main(int c, char**v) {
                 r.u = u;
                 break;
             case 11:
-                if (!b.empty()) r.typ = R_ULEPSZ, r.a = b[rand()%b.size()];
+                if (!b.empty()) r.typ = R_ULEPSZ, r.a = rand()%2 ? rand()%300 : b[rand()%b.size()], r.b = rand()%5;
             }
             if (r.typ) {
                 S.rozkaz(r);

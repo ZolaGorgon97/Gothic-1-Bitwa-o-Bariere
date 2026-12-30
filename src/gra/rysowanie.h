@@ -547,12 +547,14 @@ static void*tGlow, *tStart, *tMask, *tPos;  // pozycja menu jak w Gothicu: sam n
 static bool button(float x, float y, float w, float h, const char*t, bool on = 0) {
     bool o = over(x, y, w, h);
     float e = h*.62f;
-    rect(x+4*K, y+3*K, w-8*K, h-6*K, 0xD00C0907);
+    // tlo tylko w otworze ramki: okucia po bokach sa zwezane, wiec prostokat do krawedzi wystawalby za nie
+    float tx = x+e*.88f, tw_ = w-e*1.76f, ty = y+h*.06f, th = h*.88f;
+    rect(tx, ty, tw_, th, 0xD00C0907);
     if (on || o)
         for (int i = 0; i<6; i++) {
             static const unsigned C1[6] = {0x5C1C10, 0x6E2414, 0x742816, 0x662010, 0x50180C, 0x3C1008},
                 C2[6] = {0x2E2418, 0x382C1C, 0x3C301E, 0x34281A, 0x2A2014, 0x201810};
-            rect(x+5*K, y+4*K+i*(h-8*K)/6, w-10*K, (h-8*K)/6+.5f, 0xF0000000|(on ? C1 : C2)[i]);
+            rect(tx, ty+i*th/6, tw_, th/6+(i<5 ? .5f : 0), 0xF0000000|(on ? C1 : C2)[i]);
         }
     unsigned r = on ? 0xFFFFE0B0 : o ? 0xFFFFFFFF : 0xFFC4C0B8;
     tile(tBtn, x, y, e, h, 0, 0, .155f, 1, r);

@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 5.3 "Aż runą mury"
+Wersja 5.4 "Aż runą mury"
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
@@ -335,14 +335,18 @@ Orkowie                  Furia: każdy cios ma 8% szansy na podwójne obrażenia
 Orkowie, po Furii        Ciskanie głazów: trolle rzucają głazami w budynki i mury z daleka, wojsko nadal biją z bliska
                          Po ulepszeniu troll nosi głaz w dłoni.
 
-Kursor myszy każdej frakcji jest inny: miecz, kryształ rudy, liść ziela albo orkowy nóż. Symbol obok pokazuje,
+Kursor myszy to ucięta dłoń w stroju Twojej frakcji, a u orków łapa z pazurami. Symbol pod nią pokazuje,
 co zrobi kliknięcie: atak, budowę, czar, patrol, punkt zbiórki, zajęcie flagi. Czerwony znaczy wróg albo zakaz.
+Dwa skrzyżowane miecze to atak, a u orków dwa tasaki.
 
 MURY OBRONNE
 Zaznacz twierdzę i kliknij ikonę muru: 1200 rudy i 900 drewna, do 50 sekund budowy. Mur staje na skraju strefy budowy
 i sam omija skały, flagi oraz osady. Stary Obóz ma palisadę, Nowy Obóz kamień.
 - Przez bramy przechodzą tylko Twoje oddziały i sojusznicy. Wróg musi zburzyć bramę albo mur.
 - Przy każdej bramie stoją dwie baszty, a na murach strzelcy. Strzelają sami.
+- Mur sam się naprawia: gdy w pobliżu nie ma wrogów, uszkodzone części odzyskują zdrowie, a zburzone wracają po jednej co 10 sekund, za darmo.
+- Własną bramę zrobisz z odcinka muru: zaznacz go i kliknij ikonę bramy (120 rudy i 100 drewna). Po obu stronach muszą stać odcinki muru albo baszty. Sąsiednie odcinki staną się basztami.
+- Katapulty biją mury, bramy, baszty i wieże strażnicze najmocniej. Pozostali zadają im o 25% mniej obrażeń.
 - Zniszczone części odbudujesz tym samym przyciskiem, płacisz tylko za braki. Gdy twierdza padnie, mury znikają.
 - Dwie twierdze obok siebie (Twoje albo sojusznika) mają wspólny mur: tam, gdzie koła się nakładają, muru nie ma. Gdy jedna padnie, naprawa domknie drugą.
 - Mur nie przechodzi przez mur wroga: omija go, zostaje cały, a między nimi jest przejście.
@@ -459,6 +463,8 @@ Muzykę gry włączysz z powrotem klawiszem M.
 JĘZYK
 Opcje, wiersz "Język": polski, angielski, niemiecki, rosyjski i ukraiński. Przy pierwszym uruchomieniu
 mod bierze język z Windowsa. Głosy postaci są takie jak w Twoim Gothicu.
+Język głosów zmienisz w Steam: Gothic 1, Właściwości, Język. Steam ma głosy polskie, angielskie,
+niemieckie i rosyjskie.
 
 GŁOSY
 Jednostki odzywają się przy zaznaczeniu, rozkazie i ataku nagraniami z Twojej gry.

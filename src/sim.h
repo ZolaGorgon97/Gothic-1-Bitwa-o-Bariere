@@ -38,14 +38,15 @@ static const BDef BD[NB] = {{"Kwatera główna", 3200, 10, 900, 700, 60, 0, "Raf
     {"Kopalnia", 1200, 6, 100, 150, 18, 2, "3 kopaczy wydobywa rudę w strefie"},
     {"Koszary", 1500, 6, 180, 220, 25, 3, "Piechota, łucznicy, bestie, straż"},
     {"Wieża magów", 1000, 4, 350, 250, 32, 4, "Magowie, golemy i moce"}, {"Chata leśniczego", 700, 5, 80, 0, 14, 5,
-    "Jedyne źródło drewna: 3 leśników"}, {"Wieża strażnicza", 550, 3, 120, 160, 18, 6, "Strzela do 3 wrogów naraz"},
+    "Jedyne źródło drewna: 3 leśników"}, {"Wieża strażnicza", 850, 3, 120, 160, 18, 6, "Strzela do 3 wrogów naraz"},
     {"Posterunek", 1000, 4, 0, 0, 0, 7, "Strefa budowy wokół flagi"}, {"Kopiec rudy", 1500, 6, 700, 400, 45, 8,
     "Superbroń: eksplozja magicznej rudy"}, {"Wieża Xardasa", 5000, 6, 0, 0, 0, 9, "Utrzymaj ją 8 minut"},
     {"Legowisko", 1000, 5, 0, 0, 0, 9, "Zniszcz je, a stwory przestaną tu wracać"},
     {"Kuźnia", 1100, 5, 220, 200, 24, 10, "Lepsza broń, pancerze i ulepszenie frakcji"},
-    {"Mur", 700, 3, 0, 0, 0, 9, "Zatrzymuje wrogów"}, {"Brama", 850, 3, 0, 0, 0, 9, "Przepuszcza tylko swoich i sojuszników"},
-    {"Baszta", 750, 3, 0, 0, 0, 6, "Strzela do wrogów"}};
+    {"Mur", 1100, 3, 0, 0, 0, 9, "Zatrzymuje wrogów"}, {"Brama", 1400, 3, 0, 0, 0, 9, "Przepuszcza tylko swoich i sojuszników"},
+    {"Baszta", 1200, 3, 0, 0, 0, 6, "Strzela do wrogów"}};
 inline bool murow(int b) {return b >= MUR;}
+static float WYTM = .75f;  // mury, bramy, baszty i wieze straznicze: ulamek obrazen od wszystkiego poza katapultami
 // ulepszenia chat, kopalni i chat lesniczego kupuje sie raz: dzialaja na wszystkie takie budynki gracza, takze nowe
 inline bool ogolny(int b) {return b == DOM || b == KOP || b == LES;}
 
@@ -469,6 +470,7 @@ struct Bld {
     float kat = 0;  // mury: kierunek na zewnatrz
     int hq = 0;  // mury: twierdza, do ktorej naleza
     float murT = -1;  // twierdza: trwa budowa murow
+    float murA = 0;  // twierdza: czas do samoczynnej odbudowy kolejnego odcinka
 };
 
 static const int ULR = 250, ULD = 450, DOMP = 10;  // ulepszenie chat dziala na wszystkie chaty gracza
@@ -1916,18 +1918,28 @@ struct World {
         r = (MURK*b+c-1)/c;
         d = (MURD*b+c-1)/c;
     }
-    void budujMury(int h) {
+    static constexpr float MURSP = 2500, MURSC = 10;  // samoczynna odbudowa: promien bez wrogow, sekundy na odcinek
+    bool spokojnie(V p, int o) {
+        for (auto&u : U)
+            if (u.on && u.own<np && wr(u.own, o) && dist(u.p, p)<MURSP) return 0;
+        return 1;
+    }
+    void budujMury(int h, bool sam = 0) {  // sam: jeden brakujacy odcinek, za darmo i tylko z dala od wrogow
         const int q = bref(h);
         const V c = B[h].p;
         bool byl = 0;
         for (auto&m : murP) byl |= m.hq == q;
+        if (!byl && sam) return;
         if (!byl) planMuru(h);
         const size_t stare = wspolnyObrys();
+        bool dosc = 0;
         for (int bramy = 1; bramy >= 0; bramy--)  // najpierw bramy, zeby zaden mur nie zajal przejscia
             for (size_t j = 0; j<murP.size(); j++) {
                 MurP&m = murP[j];
-                if ((m.hq != q && j<stare) || m.pom || !gb(m.hq) || gb(m.b) || (m.t == BRA) != bramy || nachodzi(m)) continue;
+                if (dosc || (m.hq != q && (sam || j<stare)) || m.pom || !gb(m.hq) || gb(m.b) || (m.t == BRA) != bramy || nachodzi(m)) continue;
                 const int o = gb(m.hq)->own;
+                if (sam && !spokojnie(m.p, o)) continue;
+                dosc = sam;
                 int i = 0;
                 while (i<(int)B.size() && B[i].on) i++;
                 if (i >= 4000) return;
@@ -1940,6 +1952,7 @@ struct World {
                 b.type = m.t;
                 b.own = o;
                 b.hp = b.maxhp = BD[m.t].hp+BD[m.t].hp/100*pl[o].mo[M_MUR];
+                if (sam) b.hp = b.maxhp/3;  // reszte zdrowia odzyska z czasem
                 b.p = m.p;
                 b.cx = int(floorf(m.p.x/CELL))-1;
                 b.cz = int(floorf(m.p.z/CELL))-1;
@@ -1990,12 +2003,110 @@ struct World {
         B[h].mcd = std::max(8.f, MURC*r/MURK);
         return 1;
     }
+    // ---------- odcinek muru zamieniony w brame: oba sasiednie odcinki w ciagu staja sie basztami ----------
+    static const int BRMR = 120, BRMD = 100;  // koszt: ruda i drewno
+    // 0: mozna, 1: brak odcinkow muru po obu stronach, 2: przejscie zastawione, 3: to nie jest wlasny mur; m: srodek, lewy, prawy
+    int mozeBrama(int own, int i, int m[3]) {
+        if (i<0 || i >= (int)B.size() || !B[i].on || B[i].type != MUR || B[i].own != own) return 3;
+        const int r = bref(i);
+        m[0] = m[1] = m[2] = -1;
+        for (size_t j = 0; j<murP.size(); j++) if (murP[j].b == r) m[0] = (int)j;
+        if (m[0]<0) return 3;
+        const MurP s = murP[m[0]];
+        const V n{sinD(s.a), cosD(s.a)}, t{cosD(s.a), -sinD(s.a)};
+        float naj[2] = {1e9f, 1e9f};
+        for (size_t j = 0; j<murP.size(); j++) {
+            const MurP&q = murP[j];
+            const Bld*b = gb(q.b);
+            if ((int)j == m[0] || !b || b->own != own || q.hq != s.hq) continue;
+            const float x = (q.p.x-s.p.x)*t.x+(q.p.z-s.p.z)*t.z, y = (q.p.x-s.p.x)*n.x+(q.p.z-s.p.z)*n.z;
+            if (fabsf(x)>760 || fabsf(y)>420) continue;
+            if (fabsf(x)<440) return 1;  // krotki odcinek na zakladke: brama by go zasypala
+            const int k = x>0;
+            if (q.t == BAS) m[1+k] = -2;  // baszta juz tam stoi
+            else if (m[1+k] != -2 && q.t == MUR && fabsf(x)<naj[k] && sinD(q.a)*n.x+cosD(q.a)*n.z>.6f) naj[k] = fabsf(x), m[1+k] = (int)j;
+        }
+        if (m[1] == -1 || m[2] == -1) return 1;
+        const MurP g{s.hq, BRA, s.p, s.a, 0, 0};
+        for (int u = -1; u<2; u++)
+            for (int v = -4; v<5; v++) {
+                V e{s.p.x+t.x*u*180+n.x*v*150, s.p.z+t.z*u*180+n.z*v*150};
+                const int x = int(floorf(e.x/CELL)), z = int(floorf(e.z/CELL));
+                bool swoj = 0;
+                if (in(x, z) && mur[z][x]) for (int k = 0; k<3; k++) swoj |= m[k] >= 0 && mur[z][x]-1 == (murP[m[k]].b&0xFFF);
+                if (!swoj && !polMur(x, z)) return 2;
+            }
+        return nachodzi(g) ? 2 : 0;
+    }
+    bool wBrame(int own, int i) {
+        int m[3];
+        if (own<0 || own >= np || BEZM || !pl[own].alive || mozeBrama(own, i, m)) return 0;
+        Player&p = pl[own];
+        if (p.ore<BRMR || p.wood<BRMD) {
+            ev(EV_NOMONEY, p.start, own);
+            return 0;
+        }
+        p.ore -= BRMR;
+        p.wood -= BRMD;
+        for (int k = 0; k<3; k++) {
+            if (m[k]<0) continue;
+            MurP&q = murP[m[k]];
+            const int j = q.b&0xFFF;
+            const float zd = B[j].hp/(float)B[j].maxhp;  // uszkodzony mur daje tak samo uszkodzona brame
+            std::vector<std::pair<int, int>>pola;
+            for (int z = std::max(0, B[j].cz-4); z<std::min(G, B[j].cz+8); z++)
+                for (int x = std::max(0, B[j].cx-4); x<std::min(G, B[j].cx+8); x++)
+                    if (mur[z][x] == j+1) pola.push_back({x, z});
+            const Bld s = B[j];
+            Bld&b = B[j];
+            b = Bld();
+            b.gen = s.gen+1;
+            b.on = 1;
+            b.type = q.t = k ? BAS : BRA;
+            b.own = own;
+            b.hp = b.maxhp = BD[b.type].hp+BD[b.type].hp/100*p.mo[M_MUR];
+            b.hp = std::max(1, int(b.maxhp*zd));
+            if (k) q.p = {q.p.x-sinD(q.a)*70, q.p.z-cosD(q.a)*70};
+            b.p = q.p;
+            b.cx = int(floorf(b.p.x/CELL))-1;
+            b.cz = int(floorf(b.p.z/CELL))-1;
+            b.kat = q.a;
+            b.hq = q.hq;
+            b.var = q.var = 0;
+            q.b = bref(j);
+            for (auto&c : pola) blk[c.second][c.first] = k ? 4 : 5;  // te same pola, wiec mur dalej jest szczelny
+            polaMuru(q.t, q.p, q.a, [&](int x, int z) {
+                if (!polMur(x, z)) return;
+                blk[z][x] = k ? 4 : 5;
+                mur[z][x] = short(j+1);
+            });
+        }
+        for (auto&u : U) {
+            if (!u.on) continue;
+            chO = u.own;
+            if (!fr(int(u.p.x/CELL), int(u.p.z/CELL))) u.p = freeNear(u.p, u.p), u.path.clear();
+        }
+        chO = -1;
+        ev(EV_ULEP, B[i].p, own, BRA);
+        return 1;
+    }
     void muryKrok(float dt) {
         for (size_t i = 0; i<B.size(); i++)
             if (B[i].on && B[i].type == HQ && B[i].murT >= 0 && (B[i].murT += dt) >= B[i].mcd) {
                 B[i].murT = -1;
                 budujMury((int)i);
                 ev(EV_ULEP, B[i].p, B[i].own, MUR);
+            }
+        if (BEZM) return;  // komputer odbudowuje tylko do 25. minuty, zeby oblezenia sie konczyly
+        for (size_t i = 0; i<B.size(); i++)
+            if (B[i].on && B[i].type == HQ && B[i].murT<0 && B[i].own>=0 && B[i].own<np && pl[B[i].own].fac != 3 && (pl[B[i].own].human || time<1500) && (B[i].murA += dt) >= MURSC) {
+                B[i].murA = 0;
+                int r, d, q = bref((int)i);
+                bool sa = 0;
+                for (auto&m : murP) sa |= m.hq == q;
+                if (!sa) continue;
+                murKoszt((int)i, r, d);
+                if (r+d>0) budujMury((int)i, 1);
             }
     }
     // twierdza pada: mury rozsypuja sie razem z nia
@@ -3434,6 +3545,10 @@ struct World {
                 recount(own);
             }
         } else if (auto*b = gb(r)) {
+            if (murow(b->type) || b->type == WIE) {
+                auto*a = gu(src);
+                if (!a || a->type != KATA) d = std::max(1, int(d*WYTM+.5f));
+            }
             b->hp -= d;
             b->hurt = 3;
             if (b->type == GNI && src)

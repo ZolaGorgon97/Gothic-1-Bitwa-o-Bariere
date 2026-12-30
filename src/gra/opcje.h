@@ -74,8 +74,9 @@ static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kt
             *wm = d.wm = F(it, 0x138, int)&(1<<16|1<<17) ? 4 : 3;
         }  /* styl walki do prawdziwej broni: jednoreczna w stylu dwurecznym nie trafiala do reki */
     }
-    if (type == WORK && !d.wm && inst("ITMWPICKAXE") >= 0) {
-        ZS s("ITMWPICKAXE");
+    const char*narz = type<0 ? fac == 3 ? "ITMW2HORCAXE01" : "ITMW_1H_AXE_OLD_01" : "ITMWPICKAXE";  // type<0: lesniczy
+    if ((type == WORK || type<0) && !d.wm && inst(narz) >= 0) {
+        ZS s(narz);
         void*it = T_<void*>(0x6A5230, n, &s, 1);
         if (it) {
             ZS r("ZS_RIGHTHAND");
@@ -83,11 +84,11 @@ static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kt
             T_<>(0x6A5940, n, &r, it, 1);
         }
         static int l = 0;
-        if (TST && l++<4) {
+        if (TST && (type<0 || l++<4)) {
             ZS r("ZS_RIGHTHAND");
-            lg("kilof: %p, w rece %p", it, T_<void*>(0x68F450, n, &r));
+            lg("narzedzie %s: %p, w rece %p", narz, it, T_<void*>(0x68F450, n, &r));
         }
-    }  // kilof w rece
+    }  // kilof albo topor w rece
     if (kto<0 && type == BEAST) {  // przewodnik stada: ten sam model z szara (wilk) albo czarna (pies) siercia (wariant V1 tekstury z archiwum moda)
         ZS b(fac == 3 ? "Dog_Body" : "Wol_Body"), g("");
         T_<>(0x694EF0, n, &b, 1, 0, &g, 0, 0, -1);

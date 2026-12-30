@@ -193,3 +193,11 @@
 200|<strong>Balance:</strong> Neues Lager, Sumpflager und Altes Lager sind etwas stärker. In 416 Testspielen zwischen Computern war das die ausgeglichenste der erprobten Versionen.
 201|<strong>Neues Startbild:</strong> das Gesicht des Schläfers und der Titel der Mod in deiner Sprache. Das normale Gothic behält sein eigenes Bild.
 202|<strong>Eigene Programmdatei:</strong> Die Mod startet jetzt über <code>GothicRTS.exe</code>, eine Kopie deines Spielprogramms mit dem neuen Bild. Windows fragt vielleicht noch einmal wegen der Firewall.
+203|<strong>Stärkere Verteidigung:</strong> Mauern, Tore, Türme und Wachtürme haben mehr Leben, und alle außer Katapulten richten an ihnen 25% weniger Schaden an.
+204|<strong>Mauern reparieren sich selbst:</strong> Sind keine Feinde in der Nähe, kehren zerstörte Abschnitte kostenlos zurück, einer alle 10 Sekunden. Der Computer kann das nur in den ersten 25 Minuten einer Partie.
+205|<strong>Eigenes Tor:</strong> Wähle einen Mauerabschnitt und klicke auf das Torsymbol (120 Erz und 100 Holz). Die Abschnitte auf beiden Seiten werden zu Türmen.
+206|<strong>Neue Mauszeiger:</strong> eine abgetrennte Hand in der Kleidung deiner Fraktion, bei den Orks eine Klauenpranke. Die Aktionssymbole sind jetzt echte Gegenstände aus Gothic.
+207|<strong>Förster fällen Bäume mit Äxten</strong>, nicht mehr mit bloßen Händen.
+208|<strong>Besseres Englisch:</strong> über 30 verbesserte Texte, vor allem bei den Tastenkürzeln.
+209|<strong>Kleinere Korrekturen:</strong> Gedrückt gehaltene Rücktaste löscht mehrere Buchstaben, Schaltflächen bleiben in ihrem Rahmen und fehlende Übersetzungen sind ergänzt.
+210|<strong>Sprache der Stimmen:</strong> Die Optionen erklären jetzt, wie du sie in Steam änderst.

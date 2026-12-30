@@ -6,7 +6,7 @@ Nieoficjalny, fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczyw
 rudę, budujesz bazę, prowadzisz oddziały z dowódcami i bohaterami, a na końcu burzysz twierdze wrogów.
 Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych Barierą.
 
-**Aktualna wersja: 5.3 „Aż runą mury”** · [co nowego](../../releases/tag/v5.3) · **[Strona internetowa moda](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/pl/)** · **[Strona moda na ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
+**Aktualna wersja: 5.4 „Aż runą mury”** · [co nowego](../../releases/tag/v5.4) · **[Strona internetowa moda](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/pl/)** · **[Strona moda na ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
@@ -28,7 +28,7 @@ Starsze filmy: [wersja 4.5](https://youtu.be/MCSaOEln3p8) (62 sekundy, po angiel
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
 i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-1. Pobierz **[Bitwa-o-Bariere-5.3-instalator.exe](../../releases/download/v5.3/Bitwa-o-Bariere-5.3-instalator.exe)** (39 MB).
+1. Pobierz **[Bitwa-o-Bariere-5.4-instalator.exe](../../releases/download/v5.4/Bitwa-o-Bariere-5.4-instalator.exe)** (39 MB).
 2. Uruchom go. Plik nie ma płatnego podpisu cyfrowego, więc Windows może ostrzec przed nieznanym wydawcą. Wybierz wtedy „Więcej informacji” i „Uruchom mimo to”.
 3. Sprawdź folder Gothica 1. Instalator sam znajduje wersję ze Steama, a w oknie możesz wybrać język.
 4. Kliknij **Zainstaluj** i poczekaj. Mod powstaje z plików Twojej własnej gry, co trwa od jednej do kilku minut.

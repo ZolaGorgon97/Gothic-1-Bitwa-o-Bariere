@@ -50,8 +50,9 @@ eine eroberte Fahne mit mindestens einem eigenen Gebäude daneben. Die Aufgaben 
 | `M` | Musik an/aus |
 | `~` | Konsole |
 
-Jede Fraktion hat ihren eigenen Mauszeiger: Schwert, Erzkristall, Sumpfkrautblatt oder Orkmesser. Das Symbol daneben
-zeigt, was ein Klick bewirkt: Angriff, Bau, Zauber, Patrouille, Sammelpunkt, Einnahme. Rot heißt Feind oder verboten.
+Der Mauszeiger ist eine abgetrennte Hand in der Kleidung deiner Fraktion, bei den Orks eine Pranke mit Krallen. Das
+Symbol darunter zeigt, was ein Klick bewirkt: Angriff, Bau, Zauber, Patrouille, Sammelpunkt, Einnahme. Rot heißt Feind
+oder verboten. Zwei gekreuzte Schwerter bedeuten Angriff, bei den Orks zwei Hackmesser.
 
 ## Spielmodi
 
@@ -327,6 +328,11 @@ am Rand der Bauzone und umgeht Felsen, Flaggen und Siedlungen. Das Alte Lager ha
 
 - Durch die Tore gehen nur deine Truppen und Verbündete. Gegner müssen Tor oder Mauer einreißen.
 - An jedem Tor stehen zwei Türme, auf den Mauern Schützen. Sie schießen von selbst.
+- Mauern reparieren sich selbst: Sind keine Gegner in der Nähe, erholen sich beschädigte Teile, und zerstörte kehren
+  alle 10 Sekunden einzeln zurück, kostenlos.
+- Ein eigenes Tor entsteht aus einem Mauerstück: Wähle es aus und klicke auf das Torsymbol (120 Erz und 100 Holz). Auf
+  beiden Seiten muss ein Mauerstück oder ein Turm stehen. Die Nachbarstücke werden zu Türmen.
+- Katapulte sind am besten gegen Mauern, Tore, Türme und Wachtürme. Alle anderen richten daran 25% weniger Schaden an.
 - Derselbe Knopf baut zerstörte Teile wieder auf, du zahlst nur das Fehlende. Fällt die Festung, verschwinden die
   Mauern.
 - Zwei benachbarte Festungen (deine oder die eines Verbündeten) teilen sich eine Mauer: Wo sich die Kreise überlappen,
@@ -473,7 +479,8 @@ von seinen Trupps und Gebäuden steht, sieht er nicht: Eine neue Armee überrasc
   Player neben der Minikarte, mit Leiste zum Spulen und Lautstärke. Nötig sind Internet und die Windows-Komponente
   WebView2 (in Windows 11 enthalten), und das Spiel verbindet sich dann mit YouTube. Das Video wird nicht gespeichert. Die
   Spielmusik schaltest du mit `M` wieder ein.
-- Textsprache: Deutsch, Englisch, Russisch, Ukrainisch oder Polnisch. Die Stimmen sind die aus deinem Gothic.
+- Textsprache: Deutsch, Englisch, Russisch, Ukrainisch oder Polnisch. Die Stimmen sind die aus deinem Gothic. Ihre
+  Sprache änderst du in Steam: Gothic 1, Eigenschaften, Sprache. Steam bietet deutsche, englische, polnische und russische Stimmen.
 
 ## Konsole
 

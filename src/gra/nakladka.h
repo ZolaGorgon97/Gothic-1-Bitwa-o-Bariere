@@ -493,7 +493,7 @@ static void events() {
             break;
         case EV_ULEP:
             if (e.a == me && !cfgSpec) {
-                say(e.b == MUR ? "Mury obronne gotowe" : e.b == KOP ? "Kopalnia ulepszona: kopacze noszą więcej rudy" :
+                say(e.b == BRA ? "Brama gotowa, po bokach stanęły baszty" : e.b == MUR ? "Mury obronne gotowe" : e.b == KOP ? "Kopalnia ulepszona: kopacze noszą więcej rudy" :
                     e.b == LES ? "Chata ulepszona: leśnicy noszą więcej drewna" : e.b == (KOP|1<<8) ? "Do kopalni idzie 2 nowych kopaczy" :
                     e.b == (KOP|2<<8) ? "Kopacze dostali lepsze kilofy" : e.b == (LES|1<<8) ? "Szkółka gotowa: sadzonki rosną szybciej" : e.b == WIE ? (W.pl[me].fac == 3 ? "Na wieży stanął szaman" : W.pl[me].fac == 2
                     ? "Na wieży stanął guru" : "Na wieży stanął mag") : e.b == SUP

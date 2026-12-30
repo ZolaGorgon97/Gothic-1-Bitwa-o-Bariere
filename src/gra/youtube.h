@@ -204,7 +204,7 @@ static void linOkno(float cx, float cy) {
         if (keyD[VK_CONTROL]) {
             if (hit('V')) linT = schowek(), linK = "", linB = 0;
         } else {
-            if (hit(VK_BACK) && !linT.empty()) linT.pop_back(), linK = "", linB = 0;
+            if (hitR(VK_BACK) && !linT.empty()) linT.pop_back(), linK = "", linB = 0;
             BYTE st[256] = {};
             if (keyD[VK_SHIFT]) st[VK_SHIFT] = 0x80;
             for (int v = 0x20; v<0xE0; v++)
@@ -282,6 +282,10 @@ static void opcjeBlok(float x, float&y, float w) {
     if (suwak(1, x, y, w, "Dźwięki", gDzw)) snd("BOWSHOOT", {0, 0}, .6f, 1);
     y += 44*K;
     if (suwak(2, x, y, w, "Głosy postaci", gGlos) && gGlos) powiedz(W.pl[me].fac, INF, 0);
+    {
+        const char*o = TL("Język głosów zmienisz w Steam: Gothic, Właściwości, Język");
+        text(x+190*K, y+28*K, o, mies(o, 15*K, 450*K), 0xFFA89880);
+    }
     y += 44*K;
     suwak(3, x, y, w, "Szybkość kamery", gPrz);
     y += 42*K;

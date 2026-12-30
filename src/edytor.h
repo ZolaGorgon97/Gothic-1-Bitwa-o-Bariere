@@ -383,7 +383,7 @@ static void eKlaw() {
         ePis = 0;
         return;
     }
-    if (hit(VK_BACK) && !eM.naz.empty()) {
+    if (hitR(VK_BACK) && !eM.naz.empty()) {
         do {
             u8 c = eM.naz.back();
             eM.naz.pop_back();

@@ -39,7 +39,7 @@ def zmiany(body,j):
             out.append('<p>'+wiersz(n[1:])+'</p>' if n[0]=='\0' else '<h4>'+esc(n)+'</h4>')
     if ul: out.append('</ul>')
     return ''.join(out)
-NAZWY={'v5.3':('Aż runą mury','Until the Walls Fall'),'v5.2':('Aż runą mury','Until the Walls Fall'),'v5.1':('Aż runą mury','Until the Walls Fall'),'v5.0':('Stal i Krew','Steel and Blood'),'v4.0':('Wieża Xardasa',"Xardas' Tower")}
+NAZWY={'v5.4':('Aż runą mury','Until the Walls Fall'),'v5.3':('Aż runą mury','Until the Walls Fall'),'v5.2':('Aż runą mury','Until the Walls Fall'),'v5.1':('Aż runą mury','Until the Walls Fall'),'v5.0':('Stal i Krew','Steel and Blood'),'v4.0':('Wieża Xardasa',"Xardas' Tower")}
 MIES='stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia'.split()
 MON='January February March April May June July August September October November December'.split()
 def data(s,j):
@@ -98,14 +98,14 @@ def wstaw(h,j): # wszystkie slowa strony w jednym obrazku
 S={
 'en':dict(lang='en',inny='pl/',innyn='Polski',baza='',tytul='Gothic: Battle for the Barrier',pod='Until the Walls Fall',
  opis='A free, open-source fan mod that turns Gothic 1 into a real-time strategy game. For 2 to 8 players, alone or online.',
- lead='A free fan mod that turns Gothic 1 into a real-time strategy game. Mine magic ore, build a camp, lead squads and heroes, and tear down the enemy fortresses.',
+ lead='A free fan mod that turns Gothic 1 into a real-time strategy game. Mine magic ore, build a camp, lead squads and heroes, and tear down the enemy strongholds.',
  nav=[('films','Videos'),('factions','Factions'),('screens','Screenshots'),('versions','Versions'),('install','Install'),('licence','Open source')],
  pobierz='Download version %s',pobierz2='Windows, 36 MB. You need Gothic 1 from Steam.',zobacz='Watch the trailer',conowego='What is new',
  filmyh='Watch it in motion',nowy='Trailer 5.1: Until the Walls Fall',nowyd='The whole mod in under two minutes.',namd='Plays on ModDB',nayt='Plays from YouTube',graj='Play',ytinfo='Videos load from YouTube only after you click them.',kanal='All videos on YouTube',
  frh='Four camps, four ways to win',
- fr=[('Old Camp','A strong economy. The king sends ore and wood, and troops train faster.'),('New Camp','Hard hits, low health. A fortress upgrade adds damage to the whole army.'),('Swamp Camp','The largest squads, protected by a barrier that grows back.'),('Orcs','Few warriors, but very strong ones, with trolls that hurl boulders at walls.')],
+ fr=[('Old Camp','A strong economy. The king sends ore and wood, and troops train faster.'),('New Camp','Hard hits, low health. A stronghold upgrade adds damage to the whole army.'),('Swamp Camp','The largest squads, protected by a barrier that grows back.'),('Orcs','Few warriors, but very strong ones, with trolls that hurl boulders at walls.')],
  grh='A strategy game that still feels like Gothic',
- gr=[('mury','Build it, wall it, hold it','Houses, mines, barracks, mage towers, smithies and watchtowers. Walls come with gates, towers and archers. Capture outposts and turn them into new fortresses: you lose only when every base is gone.'),
+ gr=[('mury','Build it, wall it, hold it','Houses, mines, barracks, mage towers, smithies and watchtowers. Walls come with gates, towers and archers. Capture outposts and turn them into new strongholds: you lose only when every base is gone.'),
      ('demon','Blows with weight','Warriors circle, step back, parry and strike in combos with Gothic’s own animations, and stagger when hit. Squads march behind a leader with a banner and grow with experience.'),
      ('superbron','Magic that changes the battle','Every faction has its own powers, such as Thunderstorm, Pyrokinesis or Call of the Ancestors. The Ore Mound adds a superweapon every four minutes.')],
  trh='Ways to play',tr=[('Skirmish','Against the computer in three modes: destroy the enemy, hold Xardas’ Tower for 8 minutes, or survive 16 waves of creatures.'),('Campaign','A roguelike expedition from the exchange place to the Orc City, alone or for two.'),('Multiplayer','2 to 8 people over an IP address, with alliances and computer players in empty slots.'),('Map editor','Draw your own map and play on it. Online, it is sent to the other players.')],

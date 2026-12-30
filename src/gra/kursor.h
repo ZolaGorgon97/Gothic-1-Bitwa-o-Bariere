@@ -84,7 +84,8 @@ static void kursorRys() {
         icon(63, (float)mx, (float)my, 44*K, amoveMode ? 0xFFFF6050 : 0xFFFFFFFF);
         return;
     }
-    float s = 68*K, d = pole == KU_CEL ? s/2 : 2*K, e = .5f/1024;
+    bool sr = pole == KU_CEL || pole == KU_ATAK || pole == KU_MARSZ;  // te znaki celuja srodkiem, dlon czubkiem palca
+    float s = (sr ? 68 : 88)*K, d = sr ? s/2 : 4*K, e = .5f/1024;
     int f = mode == 1 || mode == 2 ? W.pl[me].fac : facSel;
     if (f<0 || f>3) f = 0;
     float u = f%2*.5f+pole%4*.125f, v = f/2*.5f+pole/4*.125f;

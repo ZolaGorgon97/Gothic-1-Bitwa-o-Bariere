@@ -6,14 +6,14 @@ Manual for version 4.0.
 
 ## Goal
 
-Destroy all enemy bases. If you lose your last base, you lose the match. A base is a fortress, or a captured flag with
-at least one of your buildings next to it. The task window (Tab) shows how many are left.
+Destroy all enemy bases. If you lose your last base, you lose the match. A base is a stronghold, or a captured flag
+with at least one of your buildings next to it. The task window (Tab) shows how many are left.
 
 ## The first minutes
 
 1. **Build a forester's hut** (Buildings tab, `Z`) close to a forest. It costs only 80 ore, and its three foresters
    plant and cut trees. This is your main source of wood.
-2. **Diggers mine ore.** The fortress has three of them, and every mine with ore in its zone gives three more.
+2. **Diggers mine ore.** The stronghold has three of them, and every mine with ore in its zone gives three more.
    They walk back more slowly with a load on their backs, so build mines close to the ore.
 3. **Build a house.** It raises the population limit by 10, or by 30 once upgraded. Your limit can reach 300, the
    computer's 100.
@@ -35,23 +35,24 @@ at least one of your buildings next to it. The task window (Tab) shows how many 
 | Shift + order | Adds the order to the queue; the squad carries them out in turn |
 | `K` | Patrol between chosen places (Shift adds more) |
 | `I` | Queue orders without holding Shift |
-| `L` / `O` | Hold position / fight freely |
+| `L` / `O` | Hold position / fight at will |
 | `Q` / `E` / `J` | Whole army / all heroes / next squad |
 | `Tab` | Main and optional objectives |
 | `Ctrl`+`1`-`9`, then `1`-`9` | Save and select a group |
 | `Z` `X` `C` `V` | Tabs: Buildings, Army, Magic, Heroes |
 | `B` / `N` | Next barracks / next mage tower |
-| `U` | Upgrade a house, fortress or outpost |
+| `U` | Upgrade a house, stronghold or outpost |
 | `F1`-`F7` | Powers and the superweapon, then left-click a place |
-| `H` or space / `T` | Camera to the fortress / to the last attack |
+| `H` or space / `T` | Camera to the stronghold / to the last attack |
 | `WASD`, arrows, screen edges | Move the camera |
 | Wheel, `PageUp` / `PageDown` | Zoom |
 | `P` / `Esc` | Pause, during which you can still give orders / menu and options |
 | `M` | Music on/off |
 | `~` | Console |
 
-Every faction has its own mouse cursor: a sword, an ore crystal, a swampweed leaf or an orc knife. The symbol next to
-it shows what a click will do: attack, build, cast, patrol, rally or capture. Red means an enemy or not allowed.
+The mouse cursor is a severed hand in the clothes of your faction, or a clawed paw for the orcs. The symbol below it
+shows what a click will do: attack, build, cast, patrol, rally or capture. Red means an enemy or not allowed. Two
+crossed swords mean attack; for the orcs, two cleavers.
 
 ## Game modes
 
@@ -63,8 +64,8 @@ it shows what a click will do: attack, build, cast, patrol, rally or capture. Re
   scavengers, goblins, snappers, minecrawlers, minecrawler warriors, razors and undead orcs. The Sleeper leads the
   last wave. The first one comes after 150 seconds. |
 
-"Match rules" before a match let you turn off walls (nobody can build them) and side tasks (convoys and great beasts).
-Online, the host decides for everyone.
+"Match rules" before a match let you turn off walls (nobody can build them) and optional objectives (convoys and great
+beasts). Online, the host decides for everyone.
 
 ## Campaign
 
@@ -298,20 +299,20 @@ Lurkers, swampsharks and bloodflies live near water.
 - Keep troops at a flag for 10 seconds and it is yours. Diggers and summoned creatures cannot capture it.
 - While two sides stand at the flag, capturing waits.
 - There is an ore boulder near every flag, so it is worth building a mine there.
-- Select your flag and press `U` to turn it into another fortress for 900 ore and 700 wood.
-- A destroyed fortress leaves a neutral flag behind.
-- Without a fortress you cannot put up new buildings, but you can rebuild it from a flag with U.
+- Select your flag and press `U` to turn it into another stronghold for 900 ore and 700 wood.
+- A destroyed stronghold leaves a neutral flag behind.
+- Without a stronghold you cannot put up new buildings, but you can rebuild it from a flag with U.
 
 ![Capturing an outpost](zrzuty/posterunek.jpg)
 
-## Fortress upgrades
+## Stronghold upgrades
 
 | Faction | Levels | What you get |
 |---|---|---|
 | Old Camp | 3 | Per level: 200 ore and 130 wood a minute, training 6% faster |
 | New Camp | 3 | Per level: the whole army deals 10% more damage |
 | Swamp Camp | 3 | Per level: a barrier worth 10% of health. It regenerates after 6 seconds without a hit |
-| Orcs | 1 | Nine diggers in the fortress instead of three |
+| Orcs | 1 | Nine diggers in the stronghold instead of three |
 
 ## Defensive walls
 
@@ -321,9 +322,14 @@ stone.
 
 - Only your troops and allies can pass the gates. Enemies must break a gate or a wall.
 - Two towers stand by every gate, with archers on the walls. They shoot on their own.
+- Walls repair themselves: with no enemies nearby, damaged parts recover their health and destroyed ones return one by
+  one every 10 seconds, free of charge.
+- Make your own gate from a wall section: select it and click the gate icon (120 ore and 100 wood). It needs a wall
+  section or a tower on each side. The neighbouring sections become towers.
+- Catapults are the best against walls, gates, towers and watchtowers. Everyone else deals 25% less damage to them.
 - The same button rebuilds destroyed parts and you pay only for what is missing. If the stronghold falls, its walls
   vanish.
-- Two neighbouring fortresses (yours or an ally's) share one wall: where their circles overlap there is none. If one
+- Two neighbouring strongholds (yours or an ally's) share one wall: where their circles overlap there is none. If one
   falls, a repair closes the other.
 - A wall never crosses an enemy wall: it goes around it, stays complete, and leaves a passage between them.
 - Orcs do not build walls. 8 warriors defend their stronghold.
@@ -462,7 +468,8 @@ what stands far from its squads and buildings, so changing your army will surpri
 - "Open link" plays a YouTube video, an mp3 file or web radio inside the game. The video is shown in a small player next
   to the minimap, with a seek bar and volume. It needs the internet and the Windows WebView2 component (included in
   Windows 11), and the game then connects to YouTube. The video is not saved. Press `M` to turn the game music back on.
-- Text language: English, German, Russian, Ukrainian or Polish. The voices are the ones from your copy of Gothic.
+- Text language: English, German, Russian, Ukrainian or Polish. The voices are the ones from your copy of Gothic. You can
+  change the voice language in Steam: Gothic 1, Properties, Language. Steam has English, German, Polish and Russian voices.
 
 ## Console
 

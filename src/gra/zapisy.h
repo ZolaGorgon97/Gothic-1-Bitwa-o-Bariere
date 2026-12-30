@@ -550,7 +550,7 @@ static void znakiMapy() {
 
 // dopisuje do t znaki z klawiatury (uklad gracza, takze polskie litery i cyrylica); ile = najwiecej bajtow
 static void wpisuj(std::string&t, size_t ile) {
-    if (hit(VK_BACK) && !t.empty()) {
+    if (hitR(VK_BACK) && !t.empty()) {
         while (!t.empty() && ((u8)t.back()&0xC0) == 0x80) t.pop_back();
         if (!t.empty()) t.pop_back();
     }

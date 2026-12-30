@@ -412,6 +412,22 @@ static void dolPanel(float X, float M, int wy) {
             zlec(q);
         }
     }
+    if (db && db->own == me && db->type == MUR && !W.BEZM) {  // odcinek muru w brame, sasiednie w baszty
+        int m[3];
+        const int co = W.mozeBrama(me, sel[0]&0xFFF, m);
+        float x = miej();
+        bool k = pole(x, Y, uw, uh, bic(p.fac, BRA), !co, 0, -1);
+        if (over(x, Y, uw, uh))
+            tipU(TL("Zamień w bramę"), TL(co == 1 ? "Po obu stronach muszą stać odcinki muru" : co ? "Przejście jest zastawione"
+                : "Sąsiednie odcinki muru staną się basztami"), World::BRMR, World::BRMD);
+        if (k && !co) {
+            net::Roz q;
+            q.typ = net::R_ULEPSZ;
+            q.a = sel[0]&0xFFF;
+            q.b = 4;
+            zlec(q);
+        }
+    }
     auto bad = [&](int k) {
         if (n>2 || !W.upFr(me, k)) return;
         bool m = p.upM[k], tr = p.upT[k] >= 0 && !m;

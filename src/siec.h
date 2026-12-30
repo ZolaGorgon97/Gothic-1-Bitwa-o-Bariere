@@ -187,7 +187,7 @@ static bool wykonaj(World&W, int o, const Roz&r) {
     case R_ODBADAJ:
         return r.a >= 0 && r.a<NUP && W.odbadaj(o, r.a);
     case R_ULEPSZ:
-        return bud(r.a) && (r.b == 1 ? W.stawMury(o, r.a) : r.b == 2 || r.b == 3 ? W.ulepszDod(o, r.a, r.b-1) : W.ulepsz(o, r.a));
+        return bud(r.a) && (r.b == 1 ? W.stawMury(o, r.a) : r.b == 4 ? W.wBrame(o, r.a) : r.b == 2 || r.b == 3 ? W.ulepszDod(o, r.a, r.b-1) : W.ulepsz(o, r.a));
     case R_BUDUJ:
         return r.a >= 0 && r.a<NB && W.startB(o, r.a, r.b);
     case R_COFNIJ:

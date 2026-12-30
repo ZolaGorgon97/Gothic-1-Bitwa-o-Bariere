@@ -17,6 +17,8 @@ for q in ['src/plugin.cpp','src/edytor.h','src/sim.h','src/teren.h','src/lobby.h
 for t in K-L: print('nie ma w kodzie:',t)
 for t in sorted(L-K):
     if re.search('[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]',t) and len(t)<200: print('bez tlumaczenia:',t)
+for m in re.finditer(r'\{"([^"]+)", "\w+", (?:VK_|\')',open('src/gra/skroty.h',encoding='utf-8').read()): # nazwy skrotow takze bez polskich liter
+    if m[1] not in K: print('skrot bez tlumaczenia:',m[1]); zle=1
 ZN=set(''.join(x for t in T for x in t)); G=set(map(int,re.findall(r'\{(\d+),\d+,\d+,\d+\}',open('src/font.h').read())))
 if ZN-set(map(chr,G)): print('brak w czcionce:',''.join(sorted(ZN-set(map(chr,G)))))
 e=lambda s:'"'+s.replace('\\','\\\\').replace('"','\\"')+'"'

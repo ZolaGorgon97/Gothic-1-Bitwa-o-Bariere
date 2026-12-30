@@ -131,6 +131,20 @@ static bool conO = 0;
 static std::string conT, conH;
 static std::vector<std::string>conL;
 static bool hit(int k) {return keyD[k] && !keyP[k];}
+// jak hit, ale przytrzymany klawisz po chwili sam sie powtarza (kasowanie tekstu)
+static bool hitR(int k) {
+    static int kl = 0;
+    static DWORD nast = 0;
+    DWORD t = GetTickCount();
+    if (hit(k)) {
+        kl = k;
+        nast = t+400;
+        return 1;
+    }
+    if (!keyD[k] || kl != k || (int)(t-nast)<0) return 0;
+    nast = t+35;
+    return 1;
+}
 static int menuT = 0;  // ekran menu: 0 glowny, 1 opcje, 2 nowa gra, 4-5 siec, 6-8 listy plikow
 static int zdS = -1;  // zdolnosc bohatera czekajaca na wskazanie miejsca
 struct Znak{V p; int typ, kto; float t;};
