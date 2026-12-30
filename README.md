@@ -6,7 +6,7 @@ An unofficial fan mod that turns Gothic 1 into a real-time strategy game. You ga
 lead squads with their leaders and heroes, and finally tear down the enemy fortresses. You play alone
 or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
-**Current version: 5.2 "Until the Walls Fall"** · [what is new](../../releases/tag/v5.2) · **[Mod website](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/)** · **[Mod page on ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
+**Current version: 5.3 "Until the Walls Fall"** · [what is new](../../releases/tag/v5.3) · **[Mod website](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/)** · **[Mod page on ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
@@ -29,7 +29,7 @@ Older videos: [version 4.5](https://youtu.be/MCSaOEln3p8) (62 seconds) · [versi
 message and does not run, and the game itself stays unchanged. Other releases and language versions have not been
 tested yet.
 
-1. Download **[Bitwa-o-Bariere-5.2-instalator.exe](../../releases/download/v5.2/Bitwa-o-Bariere-5.2-instalator.exe)** (39 MB).
+1. Download **[Bitwa-o-Bariere-5.3-instalator.exe](../../releases/download/v5.3/Bitwa-o-Bariere-5.3-instalator.exe)** (39 MB).
 2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
 3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
 4. Click **Install** and wait. Setup builds the mod from your own game, which takes from one to a few minutes.

@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 5.2 "Bis die Mauern fallen"
+Version 5.3 "Bis die Mauern fallen"
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -148,18 +148,18 @@ Spiel endet erst, wenn alle Lager gefallen sind.
 - Alle brauchen dieselbe Mod-Version. Eine eigene Karte des Gastgebers schickt das Spiel den anderen von selbst.
 - Über das Internet geht es am einfachsten mit einem Programm für ein gemeinsames Netzwerk, z. B. Radmin VPN:
   tretet einem Netzwerk bei und nehmt die Adresse daraus. Im Heimnetz genügt die normale Adresse des Computers.
-- Fragt Windows wegen der Firewall für GothicMod.exe, erlaube den Zugriff. Das Spiel nutzt TCP-Port 27610.
+- Fragt Windows wegen der Firewall für GothicRTS.exe, erlaube den Zugriff. Das Spiel nutzt TCP-Port 27610.
 - Spiele nur mit Leuten, denen du vertraust: Die Verbindung ist unverschlüsselt und hat kein Passwort.
 - Es gibt keine Pause. Geht jemand, übernimmt der Computer das Lager. Geht der Gastgeber, spielt jeder die
   Partie allein mit dem Computer zu Ende.
 
 WER IST GUT GEGEN WEN
-Späher                   Wölfe, Hunde und wilde Kreaturen
-Wölfe und Orkhunde       Bogenschützen und Magier
-Bogenschützen            Krieger (Gardisten), vor allem Erzbarone und Eliten
-Krieger (Gardisten)      Späher
+Späher                   Wölfe, Hunde und wilde Kreaturen; schwach gegen Gardisten
+Wölfe und Orkhunde       Magier, aber auch Bogenschützen; schwach gegen Späher
+Bogenschützen            Krieger (Gardisten), vor allem Erzbarone und Eliten; schwach gegen Wölfe und Hunde
+Krieger (Gardisten)      Späher; schwach gegen Bogenschützen und Erzbarone
 Erzbarone und Eliten     Gardisten, Magier und Golems; schwächer gegen Späher und Wölfe, Bogenschützen sind das billige Mittel gegen sie
-Golems, Katapulte, Trolle  Gebäude
+Golems, Katapulte, Trolle  Gebäude; Golems sind schwach gegen Erzbarone, Katapulte gegen Truppen
 Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
 
 KAMPF
@@ -265,7 +265,7 @@ Golems gehen zu dritt: Der steinerne hat 40% mehr Leben, der feurige verbrennt, 
 Orks sind weniger: 9 Späher, 7 Armbrustschützen, 6 Krieger, 5 Hunde, 4 Elite-Orks und 4 Schamanen.
 Dafür ist jeder von ihnen mehr als doppelt so stark und hat 45% mehr Leben.
 Das Sumpflager hat die größten Trupps: 22 Novizen, 17 Bogenschützen, 15 Templer, 13 Wölfe,
-9 Templermeister und 9 Gurus. Der einzelne Krieger ist dafür 13% schwächer.
+9 Templermeister und 9 Gurus. Jeder Krieger ist außerdem 7% stärker und zäher.
 Ein Trupp steht und marschiert in geraden Reihen. Vorn geht ein Anführer mit dem Banner der Fraktion:
 Er hat doppelt so viel Leben und schlägt härter zu. Fällt er, hebt ein anderer Soldat das Banner auf.
 Wolfsrudel führt ein größerer grauer Wolf, Orkhunde ein schwarzer Hund. Sie tragen kein Banner.
@@ -273,7 +273,7 @@ Magier, Gurus und Schamanen heilen außerhalb des Kampfes selbst: jeder etwa all
 in der Nähe.
 An Gebäuden und Bäumen sucht ein Trupp Platz für die ganze Formation und wird bei Enge schmaler.
 Trupps des Neuen Lagers schlagen 20% härter zu, haben aber 33% weniger Leben. Trupps des Alten Lagers
-schlagen 26% härter zu.
+schlagen 61% härter zu.
 Ein Klick auf einen Soldaten wählt den ganzen Trupp aus. Mehrere Trupps stellen sich in einer Linie auf,
 Bogenschützen und Magier hinter der Infanterie. Der Balken über dem Banner zeigt das Leben des Trupps.
 
@@ -404,7 +404,7 @@ REGELN
   Sie schlagen es mit der Spitzhacke direkt aus dem Brocken aus magischem Erz.
   Die Zone siehst du beim Platzieren einer Mine und wenn du sie auswählst.
 - Eine Mine lässt sich zweimal ausbauen: größere Säcke (mehr Erz pro Gang, 300 Erz und 200 Holz), dann Erzkisten (doppelter Gewinn, 600 Erz und 400 Holz). Die Buddler tragen sie auf dem Rücken.
-  Gewinn durch Säcke und Kisten, auch bei Holz: Altes Lager und Orks +25% pro Stufe, Sumpflager +15%, Neues Lager +10%.
+  Gewinn durch Säcke und Kisten, auch bei Holz: Altes Lager und Orks +25% pro Stufe, Sumpflager und Neues Lager +15%.
 - Die Mine hat zwei weitere Ausbauten: zusätzliche Buddler (+2, 600 Erz und 400 Holz) und bessere Spitzhacken (doppelt so schnell, 400 Erz und 200 Holz).
 - Ausbauten der Mine und der Försterhütte kaufst du einmal: Sie gelten für alle diese Gebäude, auch für später gebaute.
 - Auch die Försterhütte lässt sich ausbauen: Holzkisten (zwei Stufen) und eine Baumschule (Setzlinge wachsen doppelt so schnell).
@@ -465,6 +465,8 @@ Was weit von seinen Trupps und Gebäuden steht, sieht er nicht: Eine neue Armee 
 BAUEN
 Du kannst auch rund um die Festungen und Außenposten deiner Verbündeten bauen. Bauen geht auch auf
 Bäumen und Setzlingen: Das Gebäude zerstört sie, solche Felder sind beim Platzieren orange.
+Um jedes Gebäude bleibt ein Durchgang frei, deine Truppen kommen also immer zwischen den Gebäuden durch.
+Direkt an ein anderes Gebäude, Erz, eine Mauer oder einen Felsen kannst du nicht bauen: Solche Felder sind rot.
 
 MUSIK
 Die Musik ist standardmäßig dynamisch: Jede Fraktion hat eigene Stücke, und im Kampf läuft ein

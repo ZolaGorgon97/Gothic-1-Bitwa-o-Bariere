@@ -81,6 +81,13 @@ for s,k,v in(('INFO','Title','Bitwa o Bariere'),('INFO','Version','@WERSJA@'),('
 open(PL+'/system/GothicRTS.ini','w',encoding='latin1').write(t); t=czyt('GOTHIC.INI')
 for s,k,v in(('GAME','playLogoVideos',0),('SOUND','musicEnabled',1),('SOUND','musicVolume',0),('RENDERER_D3D','zFogDisabled',1),('VIDEO','zVidResFullscreenX',1920),('VIDEO','zVidResFullscreenY',1080),('VIDEO','zStartupWindowed',1)): t=ust(t,s,k,v)
 open(PL+'/system/GothicRTS_ust.ini','w',encoding='latin1').write(t)
-open(PL+'/Bitwa o Bariere.bat','w',newline='\r\n').write('@echo off\ncd /d "%~dp0system"\nstart "" GothicMod.exe -game:GothicRTS.ini -ini:GothicRTS_ust.ini\n')
+# wlasna kopia programu gry z obrazkiem startowym moda (zasob 169, 500x200, 24 bity); oryginal zostaje bez zmian
+from PIL import Image
+b=bytearray(open(os.path.join(GRA,'system','GothicMod.exe'),'rb').read()); gl=bytes.fromhex('28000000f4010000c80000000100180000000000')
+if b.count(gl)==1:
+    m=Image.open(TU+'/skrypty/start%d.jpg'%(int(os.environ.get('BOB_JEZ','0')) if os.environ.get('BOB_JEZ','0') in list('01234') else 0)).convert('RGB'); a=b.index(gl)+40; b[a:a+300000]=m.transpose(Image.FLIP_TOP_BOTTOM).tobytes('raw','BGR')
+else: LOG.write('obrazek startowy: nie ma czego podmienic\n')
+open(PL+'/system/GothicRTS.exe','wb').write(b)
+open(PL+'/Bitwa o Bariere.bat','w',newline='\r\n').write('@echo off\ncd /d "%~dp0system"\nstart "" GothicRTS.exe -game:GothicRTS.ini -ini:GothicRTS_ust.ini\n')
 shutil.copy(TU+'/gotowe/Usun Bitwa o Bariere.bat',PL+'/Usun Bitwa o Bariere.bat')
 m=round(time.time()-T0); LOG.write('razem %d s, pracownikow %d\n'%(m,N)); print(NAP('Mod złożony w %d min %d s.')%(m//60,m%60),flush=True)

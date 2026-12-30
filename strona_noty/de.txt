@@ -186,3 +186,9 @@
 193|<strong>Arbeiter zählen nicht</strong> zum Bevölkerungslimit.
 194|<strong>Balance:</strong> Alle vier Fraktionen wurden nach diesen Änderungen neu abgestimmt.
 195|<strong>Ein Programm für alles:</strong> Installieren, Aktualisieren und Entfernen der Mod erledigt jetzt ein Programm im Stil des Spielmenüs. Beim Öffnen sucht es auf GitHub nach einer neueren Version und bietet sie an.
+196|<strong>Keine blockierten Einheiten mehr:</strong> Um jedes Gebäude bleibt immer ein Durchgang frei, bei dir und beim Computer. Zu enge Felder sind rot, und Bäume direkt an einem neuen Gebäude verschwinden.
+197|<strong>Große Einheiten kommen besser um Ecken:</strong> Golems, Trolle und Dämonen verkeilen sich nicht mehr zwischen den Gebäuden.
+198|<strong>Mauern gehen um deine Gebäude herum</strong>, wenn genug Platz ist.
+199|<strong>Klarere Einheitenbeschreibungen:</strong> Zeige auf das Symbol einer Einheit und du siehst, wogegen sie gut ist und wovor sie sich hüten muss. Auch das Handbuch nennt die Schwächen.
+200|<strong>Balance:</strong> Neues Lager, Sumpflager und Altes Lager sind etwas stärker. In 416 Testspielen zwischen Computern war das die ausgeglichenste der erprobten Versionen.
+201|<strong>Neues Startbild:</strong> das Gesicht des Schläfers und der Titel der Mod in deiner Sprache. Das normale Gothic behält sein eigenes Bild.

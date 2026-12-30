@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 5.2 "Until the Walls Fall"
+Version 5.3 "Until the Walls Fall"
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -142,18 +142,18 @@ waves grow with the number of players, and the game ends only when every camp ha
 - Everyone needs the same mod version. The game sends the host's own map to the others by itself.
 - Over the internet the easiest way is a program that makes a shared network, such as Radmin VPN: join one
   network and use the address from that program. At home the computer's normal address is enough.
-- If Windows asks about the firewall for GothicMod.exe, allow access. The game uses TCP port 27610.
+- If Windows asks about the firewall for GothicRTS.exe, allow access. The game uses TCP port 27610.
 - Only play with people you trust: the connection is not encrypted and has no password.
 - There is no pause. If someone leaves, the computer takes over their camp. If the host leaves, everyone
   finishes the match alone with the computer.
 
 WHO IS GOOD AGAINST WHOM
-Scouts                   wolves, dogs and wild creatures
-Wolves and orc dogs      archers and mages
-Archers                  warriors (guards), most of all ore barons and elites
-Warriors (guards)        scouts
+Scouts                   wolves, dogs and wild creatures; weak against guards
+Wolves and orc dogs      mages, and also archers; weak against scouts
+Archers                  warriors (guards), most of all ore barons and elites; weak against wolves and dogs
+Warriors (guards)        scouts; weak against archers and ore barons
 Ore barons and elites    guards, mages and golems; weaker against scouts and wolves, and archers are a cheap answer to them
-Golems, catapults, trolls  buildings
+Golems, catapults, trolls  buildings; golems are weak against ore barons, catapults against troops
 Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
 
 COMBAT
@@ -257,14 +257,14 @@ Golems walk in threes: the stone one has 40% more health, the fire one burns ene
 There are fewer orcs: 9 scouts, 7 crossbowmen, 6 warriors, 5 hounds, 4 elite orcs and 4 shamans.
 In return each of them is more than twice as strong and has 45% more health.
 The Swamp Camp has the largest squads: 22 novices, 17 archers, 15 templars, 13 wolves,
-9 templar masters and 9 gurus. A single warrior is 13% weaker, though.
+9 templar masters and 9 gurus. Each warrior is also 7% stronger and healthier.
 A squad stands and marches in even rows. A leader with the faction banner goes first, has twice
 the health and hits harder. When the leader falls, another soldier picks up the banner.
 Wolf packs are led by a larger grey wolf and orc dogs by a black dog. They carry no banner.
 Mages, gurus and shamans heal on their own when out of combat: about every 8 s each heals the most badly wounded
 ally nearby.
 Near buildings and trees a squad looks for room for the whole formation and narrows if needed.
-New Camp squads hit 20% harder but have 33% less health. Old Camp squads hit 26% harder.
+New Camp squads hit 20% harder but have 33% less health. Old Camp squads hit 61% harder.
 Clicking one soldier selects the whole squad. Several squads line up side by side, with archers
 and mages behind the infantry. The bar above the banner shows the health of the whole squad.
 
@@ -394,7 +394,7 @@ RULES
   They chip it straight off the boulder of magic ore with pickaxes.
   You can see the zone while placing a mine and after selecting it.
 - A mine has two upgrades: bigger sacks (more ore per trip, 300 ore and 200 wood), then ore crates (twice the gain, 600 ore and 400 wood). Diggers carry them on their backs.
-  Gain from sacks and crates, wood too: Old Camp and orcs +25% per step, Swamp Camp +15%, New Camp +10%.
+  Gain from sacks and crates, wood too: Old Camp and orcs +25% per step, Swamp Camp and New Camp +15%.
 - A mine has two more upgrades: extra diggers (+2, 600 ore and 400 wood) and better pickaxes (they chip ore twice as fast, 400 ore and 200 wood).
 - Mine and forester's hut upgrades are bought once: they work for all such buildings, including ones built later.
 - The forester's hut has upgrades too: wood crates (two steps) and a tree nursery (saplings grow twice as fast).
@@ -455,6 +455,8 @@ It does not see what stands far from its squads and buildings, so changing your 
 BUILDING
 You can also build around your allies' strongholds and outposts. You can build on trees and
 saplings: the building destroys them, and such squares are orange while you place it.
+A passage always stays open around every building, so your troops can walk between them. You can't put
+a building right against another building, ore, a wall or a rock: such squares are red.
 
 MUSIC
 By default the music is dynamic: every faction has its own tracks, and a battle track plays during a

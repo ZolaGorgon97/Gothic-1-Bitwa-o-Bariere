@@ -378,7 +378,7 @@ inline int szer(int t) {
 }
 
 // ulepszenia twierdzy po 3 poziomy: Nowy Oboz +UND obrazen calego wojska, Stary Oboz stale dostawy od krola
-static float HARTD = 1.18f, HARTH = .67f;  // szklana armata: obrazenia i zdrowie
+static float HARTD = 1.20f, HARTH = .67f;  // szklana armata: obrazenia i zdrowie
 static float LECZ = 60;
 static const float WALT = 5;  // tyle sekund po ciosie trwa walka: magowie wtedy nie lecza ani nie sa leczeni
 static const float LECT = 8, LECR = 1000;  // leczenie: zdrowie na maga (razy jego sila), co ile sekund, zasieg
@@ -396,7 +396,7 @@ static const float UPT = 35, KROLT = 60;
 // Bagno: najliczniejsze oddzialy w grze, pojedynczy wojownik troche slabszy
 static float ORKS = 2.04f, ORKH = 1.45f;  // sila, zdrowie
 static float KBM = 3.f, KLM = 2.6f, KLP = .9f;  // kontry: bestie na magow, lucznicy na magnatow, magnaci na piechote i bestie
-static float BAGS = 1.04f, STAS = 1.53f;
+static float BAGS = 1.07f, STAS = 1.61f;
 inline int ileF(int f, int t) {
     static const int Q[2][7] = {{1, 22, 17, 13, 15, 9, 9}, {1, 9, 7, 5, 6, 4, 4}};
     return f>1 && f<4 && t <= MAGE ? Q[f-2][t] : ile(t);
@@ -479,7 +479,7 @@ static const float UTT = 45;  // ulepszenie twierdzy orkow: koszt, czas
 static const int WMR = 250, WMD = 100;
 // ulepszenie kopalni: wieksze worki, potem skrzynie na rude; o ile procent wiecej rudy z kursu za kazdy poziom, wedlug frakcji
 static const int KOPU = 2, WORKI_R[KOPU] = {300, 600}, WORKI_D[KOPU] = {200, 400};
-static int WORP[4] = {25, 10, 15, 25};
+static int WORP[4] = {25, 15, 15, 25};
 static const int SKR_R[KOPU] = {200, 400}, SKR_D[KOPU] = {200, 500};  // chata lesniczego: skrzynie na drewno
 // dodatkowe ulepszenia: kopalnia 1 dwaj kopacze, 2 lepsze kilofy; chata lesniczego 1 szkolka lesna
 static const int KOPD_ = 2, DKO_R = 600, DKO_D = 400, DKI_R = 400, DKI_D = 200, DSZ_R = 200, DSZ_D = 300;
@@ -1712,6 +1712,10 @@ struct World {
             int x = int(floorf(p.x/CELL)), z = int(floorf(p.z/CELL));
             if (!in(x, z)) return 0.f;
             float w = blk[z][x] == 2 ? 12.f : blk[z][x] == 3 ? 6.f : blk[z][x] == 4 || blk[z][x] == 5 ? 4.f : blk[z][x] == 9 ? .5f : 0.f;
+            bool przy = 0;  // mur nie przylega do budynku, gdy moze przejsc dalej
+            for (int b = -2; b <= 2 && w<12; b++)
+                for (int a = -2; a <= 2; a++) przy |= in(x+a, z+b) && blk[z+b][x+a] == 2;
+            if (przy) w += 5;
             for (int i : fl)
                 if (dist(B[i].p, p)<(B[i].type == HQ ? 1700.f : 1000.f)) w += 40;
             for (V e : fz)
@@ -2271,8 +2275,18 @@ struct World {
     float RUDR = 440, RUDT = 1.f;
     int RUDW = 5;  // kopanie: odleglosc od srodka bryly, czas uderzenia, ruda z uderzenia
     bool drz(int x, int z) const {return blk[z][x] == 1;}  // na polu rosnie drzewo albo sadzonka
+    // Wokol kazdego budynku zostaje przejscie: 2 wolne pola do rudy i murow, 1 pole do innych budynkow i przeszkod terenu
+    bool ciasno(int x, int z) const {
+        for (int b = -2; b <= 2; b++)
+            for (int a = -2; a <= 2; a++) {
+                if (x+a<0 || z+b<0 || x+a >= G || z+b >= G) continue;
+                int v = blk[z+b][x+a];
+                if (v >= 2 && ((abs(a)<2 && abs(b)<2) || (v >= 3 && v <= 5))) return 1;
+            }
+        return 0;
+    }
     bool cellOk(int own, int type, int x, int z) {
-        if (x<1 || z<1 || x>G-2 || z>G-2 || (blk[z][x] && !drz(x, z)) || ter(x, z)) return 0;
+        if (x<1 || z<1 || x>G-2 || z>G-2 || (blk[z][x] && !drz(x, z)) || ter(x, z) || ciasno(x, z)) return 0;
         for (auto&b : B)
             if (b.on && (wPlacu(b, x, z) || (b.type == XAR && x >= b.cx-2 && x<b.cx+8 && z >= b.cz-2 && z<b.cz+8)))
                 return 0;
@@ -2297,11 +2311,11 @@ struct World {
                 return 0;
         return 1;
     }
-    void wytnij(int cx, int cz, int s) {  // budynek niszczy drzewa i sadzonki, na ktorych staje
+    void wytnij(int cx, int cz, int s) {  // budynek niszczy drzewa i sadzonki, na ktorych staje, i te, ktore stykaja sie ze sciana
         V m{(cx+s*.5f)*CELL, (cz+s*.5f)*CELL};
         for (auto&t : T) {
             int x = int(t.p.x/CELL), z = int(t.p.z/CELL);
-            if ((t.wood>0 || t.grow<1) && x >= cx && x<cx+s && z >= cz && z<cz+s) cut(t, t.wood, m);
+            if ((t.wood>0 || t.grow<1) && x >= cx-1 && x <= cx+s && z >= cz-1 && z <= cz+s) cut(t, t.wood, m);
         }
     }
     bool place(int own, int cx, int cz, int t = -1) {
@@ -2671,6 +2685,29 @@ struct World {
         }
         return 1;
     }
+    // Jednostka zamknieta miedzy budynkami, ruda i drzewami (stare zapisy, nowe mury) wychodzi na najblizsze pole poza ta pulapka.
+    // cl: pola, do ktorych moze dojsc sama
+    bool wyjdz(Unit&u, const int*cl, int stamp) {
+        const int R = 14, x0 = int(u.p.x/CELL), z0 = int(u.p.z/CELL);
+        std::vector<char>d((2*R+1)*(2*R+1), 0);
+        std::vector<int>q{R*(2*R+1)+R};
+        d[q[0]] = 1;
+        for (size_t i = 0; i<q.size(); i++) {
+            int a = q[i]%(2*R+1), b = q[i]/(2*R+1), x = x0+a-R, z = z0+b-R;
+            if (fr(x, z) && cl[z*G+x] != stamp) {
+                u.p = {(x+.5f)*CELL, (z+.5f)*CELL};
+                return 1;
+            }
+            for (int k = 0; k<4; k++) {
+                int na = a+(k == 0)-(k == 1), nb = b+(k == 2)-(k == 3), nx = x0+na-R, nz = z0+nb-R;
+                if (na<0 || nb<0 || na>2*R || nb>2*R || d[nb*(2*R+1)+na] || !in(nx, nz)) continue;
+                if (!fr(nx, nz) && (blk[nz][nx]>3 || !blk[nz][nx])) continue;  // nie przez mury i przeszkody terenu
+                d[nb*(2*R+1)+na] = 1;
+                q.push_back(nb*(2*R+1)+na);
+            }
+        }
+        return 0;
+    }
     bool path(Unit&u, V to) {
         if (pathBudget <= 0) return 0;
         pathBudget--;
@@ -2725,6 +2762,7 @@ struct World {
                 }
             }
         }
+        if (best != ei && it<300 && q.empty() && wyjdz(u, cl, stamp)) return 0;
         std::vector<V>r;
         for (int c = best; c != -1; c = from[c]) r.push_back({(c%G+.5f)*CELL, (c/G+.5f)*CELL});
         std::reverse(r.begin(), r.end());
@@ -2845,7 +2883,8 @@ struct World {
         float dx = t.x-u.p.x, dz = t.z-u.p.z, l = len(dx, dz), sp = (spokoj(u) ? chod(u.type) : u.type == WAZ ? 175.f
             : UD[u.type].speed)*dt*(u.szal>0 ? 1.35f : 1)*(u.zim>0 ? .6f : 1)*tempoOd(u)*(niesie(u) ? pl[u.own].fac == 3 ? NIESO : NIES*(ziele(u) ? CECHB : 1) : 1)*(terP(u.p) == 1
             && u.type != TOPI && u.type != WAZ && u.type != KRWIO ? .65f : 1);
-        if (l <= sp+20) {
+        // skret w tloku: duzej jednostce wystarczy byc blisko i widziec nastepny punkt drogi, inaczej duze odpychaja sie od niego nawzajem
+        if (l <= sp+20 || (l<220 && duzy(u.type) && u.pi+1<u.path.size() && los(u.p, u.path[u.pi+1]))) {
             u.pi++;
             if (u.pi >= u.path.size()) {
                 u.path.clear();

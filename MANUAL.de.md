@@ -180,7 +180,7 @@ endet erst, wenn alle Lager gefallen sind.
 - Alle brauchen dieselbe Mod-Version. Eine eigene Karte des Gastgebers schickt das Spiel den anderen von selbst.
 - Über das Internet geht es am einfachsten mit einem Programm für ein gemeinsames Netzwerk, z. B. Radmin VPN:
   tretet einem Netzwerk bei und nehmt die Adresse daraus. Im Heimnetz genügt die normale Adresse des Computers.
-- Fragt Windows wegen der Firewall für GothicMod.exe, erlaube den Zugriff. Das Spiel nutzt TCP-Port 27610.
+- Fragt Windows wegen der Firewall für GothicRTS.exe, erlaube den Zugriff. Das Spiel nutzt TCP-Port 27610.
 - Spiele nur mit Leuten, denen du vertraust: Die Verbindung ist unverschlüsselt und hat kein Passwort.
 - Es gibt keine Pause. Geht jemand, übernimmt der Computer das Lager. Geht der Gastgeber, spielt jeder die
   Partie allein mit dem Computer zu Ende.
@@ -195,12 +195,12 @@ endet erst, wenn alle Lager gefallen sind.
 
 | | |
 |---|---|
-| **Späher** | Wölfe, Hunde und wilde Kreaturen |
-| **Wölfe und Orkhunde** | Bogenschützen und Magier |
-| **Bogenschützen** | Krieger (Gardisten), vor allem Erzbarone und Eliten |
-| **Krieger (Gardisten)** | Späher |
+| **Späher** | Wölfe, Hunde und wilde Kreaturen; schwach gegen Gardisten |
+| **Wölfe und Orkhunde** | Magier, aber auch Bogenschützen; schwach gegen Späher |
+| **Bogenschützen** | Krieger (Gardisten), vor allem Erzbarone und Eliten; schwach gegen Wölfe und Hunde |
+| **Krieger (Gardisten)** | Späher; schwach gegen Bogenschützen und Erzbarone |
 | **Erzbarone und Eliten** | Gardisten, Magier und Golems; schwächer gegen Späher und Wölfe, Bogenschützen sind das billige Mittel gegen sie |
-| **Golems, Katapulte, Trolle** | Gebäude |
+| **Golems, Katapulte, Trolle** | Gebäude; Golems sind schwach gegen Erzbarone, Katapulte gegen Truppen |
 
 Golems, Katapulte, Trolle und Magier treffen mehrere Ziele zugleich. Magier sind stärker, aber viel teurer.
 
@@ -342,7 +342,7 @@ am Rand der Bauzone und umgeht Felsen, Flaggen und Siedlungen. Das Alte Lager ha
   Bevölkerungslimit.
 - Eine Mine lässt sich zweimal ausbauen: größere Säcke (mehr Erz pro Gang, 300 Erz und 200 Holz), dann Erzkisten
   (doppelter Gewinn, 600 Erz und 400 Holz). Die Buddler tragen sie auf dem Rücken. Gewinn durch Säcke und Kisten, auch
-  bei Holz: Altes Lager und Orks +25% pro Stufe, Sumpflager +15%, Neues Lager +10%.
+  bei Holz: Altes Lager und Orks +25% pro Stufe, Sumpflager und Neues Lager +15%.
 - Die Mine hat zwei weitere Ausbauten: zusätzliche Buddler (+2, 600 Erz und 400 Holz) und bessere Spitzhacken (doppelt
   so schnell, 400 Erz und 200 Holz).
 - Ausbauten der Mine und der Försterhütte kaufst du einmal: Sie gelten für alle diese Gebäude, auch für später
@@ -402,6 +402,9 @@ Sie sind kostenlos, müssen sich aber aufladen. Verlierst du deinen Magierturm, 
 - Du kannst auch rund um die Festungen und Außenposten deiner Verbündeten bauen. Bauen geht auch auf Bäumen und
   Setzlingen: Das Gebäude zerstört sie, solche Felder sind beim Platzieren orange.
 - Ein Wachturm schießt auf drei Gegner gleichzeitig.
+
+Um jedes Gebäude bleibt ein Durchgang frei, deine Truppen kommen also immer zwischen den Gebäuden durch. Direkt an ein
+anderes Gebäude, Erz, eine Mauer oder einen Felsen kannst du nicht bauen: Solche Felder sind rot.
 
 ## Balken
 

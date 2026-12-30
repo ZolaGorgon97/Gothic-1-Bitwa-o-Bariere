@@ -24,13 +24,13 @@ def run(a):
     while i<len(a):
         k=a[i]; i+=1
         if k=='start':
-            p=subprocess.Popen([S+'GothicMod.exe','-game:GothicRTS.ini','-ini:GothicRTS_ust.ini']+['-zwindow','-rtstest'],cwd=S); open(PF,'w').write(str(p.pid)); print('pid',p.pid)
-        elif k=='pelny': p=subprocess.Popen([S+'GothicMod.exe','-game:GothicRTS.ini','-ini:GothicRTS_ust.ini','-rtstest'],cwd=S); open(PF,'w').write(str(p.pid)); print('pid',p.pid)
+            p=subprocess.Popen([S+'GothicRTS.exe','-game:GothicRTS.ini','-ini:GothicRTS_ust.ini']+['-zwindow','-rtstest'],cwd=S); open(PF,'w').write(str(p.pid)); print('pid',p.pid)
+        elif k=='pelny': p=subprocess.Popen([S+'GothicRTS.exe','-game:GothicRTS.ini','-ini:GothicRTS_ust.ini','-rtstest'],cwd=S); open(PF,'w').write(str(p.pid)); print('pid',p.pid)
         elif k=='bat':
             os.startfile('D:/Steam/steamapps/common/Gothic/Bitwa o Bariere.bat'); t=time.time()
             while time.time()-t<8:
-                r=subprocess.run(['tasklist','/FI','IMAGENAME eq GothicMod.exe','/FO','CSV','/NH'],capture_output=True,text=True).stdout
-                if 'GothicMod' in r: open(PF,'w').write(r.split('","')[1]); print('pid',r.split('","')[1]); break
+                r=subprocess.run(['tasklist','/FI','IMAGENAME eq GothicRTS.exe','/FO','CSV','/NH'],capture_output=True,text=True).stdout
+                if 'GothicRTS' in r: open(PF,'w').write(r.split('","')[1]); print('pid',r.split('","')[1]); break
                 time.sleep(.3)
         elif k=='sleep': time.sleep(float(a[i])); i+=1
         elif k=='shot':

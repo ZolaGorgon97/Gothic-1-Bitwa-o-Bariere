@@ -571,6 +571,28 @@ static void frameStep() {
             lg("test: zapisane %dx%d", VW, VH);
         }
     }
+    if (static bool raz = 1; TST && mode == 1 && raz && getenv("GESTO")) {  // proba przejsc: gesta baza i wojsko idace przez nia
+        raz = 0;
+        for (size_t i = 0; i<W.B.size(); i++) {
+            if (!W.B[i].on || W.B[i].own != me || W.B[i].type != HQ) continue;
+            const V c = W.B[i].p;
+            static const int BU[] = {DOM, KOP, KOS, MAG, LES, KUZ, DOM, DOM};
+            srand(5);
+            for (int k = 0; k<6000; k++) {
+                int t = BU[rand()%8], x = int(c.x/CELL)-22+rand()%40, z = int(c.z/CELL)-22+rand()%40;
+                if (!W.canPlace(me, t, x, z)) continue;
+                W.wytnij(x, z, BD[t].size);
+                int n = W.addB(me, t, x, z);
+                W.B[n].hp = W.B[n].maxhp;
+                W.B[n].age = 99;
+            }
+            V a = W.freeNear({c.x-3400, c.z-1500}, c), e = W.freeNear({c.x+3400, c.z-1500}, c);
+            for (int k = 0; k<24; k++) W.order(W.addU(me, k%6 ? INF : GOLEM, W.freeNear({a.x+k%6*100.f, a.z+k/6*100.f}, a)), MOVE, e);
+            SCX = c.x;
+            SCZ = c.z-1500;
+            break;
+        }
+    }
     if (TST && mode == 1 && getenv("DUCH"))  // proba podgladu budowy na drzewach
         for (auto&b : W.B)
             if (b.on && b.own == me && b.type == HQ) b.bJob = plB = DOM, b.bReady = placing = 1;

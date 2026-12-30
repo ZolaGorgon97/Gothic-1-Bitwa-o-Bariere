@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 5.2 "Aż runą mury"
+Wersja 5.3 "Aż runą mury"
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
@@ -132,18 +132,18 @@ z liczbą graczy, a grę kończy dopiero upadek wszystkich obozów.
 - Wszyscy muszą mieć tę samą wersję moda. Własną mapę zakładającego gra sama wysyła pozostałym.
 - Przez internet najprościej użyć programu tworzącego wspólną sieć, np. Radmin VPN: wejdźcie do jednej sieci
   i podajcie adres z tego programu. W jednej sieci domowej wystarczy zwykły adres komputera.
-- Gdy Windows zapyta o zaporę dla GothicMod.exe, zezwól na dostęp. Gra używa portu TCP 27610.
+- Gdy Windows zapyta o zaporę dla GothicRTS.exe, zezwól na dostęp. Gra używa portu TCP 27610.
 - Zakładaj grę i dołączaj tylko z osobami, którym ufasz: połączenie nie jest szyfrowane i nie ma hasła.
 - W meczu nie ma pauzy. Gdy ktoś wyjdzie, jego obóz przejmuje komputer. Gdy wyjdzie zakładający, każdy
   dokańcza mecz sam z komputerem.
 
 KTO JEST DOBRY NA KOGO
-Zwiadowcy                wilki, psy i dzikie stwory
-Wilki i orcze psy        łucznicy i magowie
-Łucznicy                 wojownicy (strażnicy), a najbardziej magnaci i elity
-Wojownicy (strażnicy)    zwiadowcy
+Zwiadowcy                wilki, psy i dzikie stwory; słabi na strażników
+Wilki i orcze psy        magowie, a także łucznicy; słabe na zwiadowców
+Łucznicy                 wojownicy (strażnicy), a najbardziej magnaci i elity; słabi na wilki i psy
+Wojownicy (strażnicy)    zwiadowcy; słabi na łuczników i magnatów
 Magnaci i elity          strażnicy, magowie i golemy; słabsi na zwiadowców i wilki, a tania kontra na nich to łucznicy
-Golemy, katapulty, trolle  budynki
+Golemy, katapulty, trolle  budynki; golemy są słabe na magnatów, a katapulta na wojsko
 Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
 
 WALKA
@@ -247,13 +247,13 @@ Golemy chodzą po trzy: kamienny ma o 40% więcej zdrowia, ognisty podpala, a lo
 Orków jest mniej: 9 zwiadowców, 7 kuszników, 6 wojowników, 5 psów, 4 elitarnych i 4 szamanów.
 Za to każdy z nich jest ponad 2 razy silniejszy i ma o 45% więcej zdrowia.
 Obóz na Bagnie ma największe oddziały: 22 nowicjuszy, 17 łuczników, 15 strażników, 13 wilków,
-9 mistrzów straży i 9 guru. Pojedynczy wojownik jest za to o 13% słabszy.
+9 mistrzów straży i 9 guru. Pojedynczy wojownik jest też o 7% silniejszy i zdrowszy.
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
 Stado wilków prowadzi większy szary wilk, a orkowe psy czarny pies. Nie noszą banera.
 Magowie, guru i szamani sami leczą: poza walką każdy co około 8 s najciężej rannego sojusznika w pobliżu.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
-Oddziały Nowego Obozu biją o 20% mocniej, ale mają o 33% mniej zdrowia. Oddziały Starego Obozu biją o 26% mocniej.
+Oddziały Nowego Obozu biją o 20% mocniej, ale mają o 33% mniej zdrowia. Oddziały Starego Obozu biją o 61% mocniej.
 Kliknięcie jednego żołnierza zaznacza cały oddział. Kilka oddziałów ustawia się w linii,
 łucznicy i magowie za piechotą. Pasek nad banerem pokazuje zdrowie całego oddziału.
 
@@ -380,7 +380,7 @@ ZASADY
   Rudę odkuwają kilofem prosto z bryły magicznej rudy.
   Strefę widać przy stawianiu kopalni i po jej zaznaczeniu.
 - Kopalnię ulepszysz dwa razy: większe worki (więcej rudy z kursu, 300 rudy i 200 drewna), potem skrzynie na rudę (dwa razy tyle, 600 rudy i 400 drewna). Kopacze noszą je na plecach.
-  Zysk z worków i skrzyń, także na drewno: Stary Obóz i orkowie +25% za stopień, Bagno +15%, Nowy Obóz +10%.
+  Zysk z worków i skrzyń, także na drewno: Stary Obóz i orkowie +25% za stopień, Bagno i Nowy Obóz +15%.
 - Kopalnia ma jeszcze dwa ulepszenia: dodatkowi kopacze (+2, 600 rudy i 400 drewna) i lepsze kilofy (odkuwają dwa razy szybciej, 400 rudy i 200 drewna).
 - Ulepszenia kopalni i chaty leśniczego kupujesz raz: działają na wszystkie takie budynki, także te postawione później.
 - Chatę leśniczego też ulepszysz: skrzynie na drewno (dwa stopnie) i szkółka leśna (sadzonki rosną dwa razy szybciej).
@@ -437,6 +437,8 @@ Nie widzi tego, co stoi daleko od jego oddziałów i budynków, więc zmiana sk�
 BUDOWANIE
 Budynki postawisz też wokół twierdz i posterunków sojuszników. Możesz budować na drzewach i
 sadzonkach: budynek je zniszczy, a takie pola są przy ustawianiu pomarańczowe.
+Wokół każdego budynku zostaje przejście, więc wojsko zawsze przejdzie między budynkami. Nie postawisz
+budynku na styk z innym budynkiem, rudą, murem ani skałą: takie pola są czerwone.
 
 MUZYKA
 Domyślnie muzyka jest dynamiczna: każda frakcja ma własne utwory, a w bitwie gra utwór bojowy.

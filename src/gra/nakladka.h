@@ -236,9 +236,13 @@ static void placeGhost() {
         else if (plB == LES) lesZone(c);
         else if (plB == WIE) ring(c, W.TRANGE, 0xFFFF9060, 80);
     }
-    for (int z = 0; z<s; z++)
-        for (int x = 0; x<s; x++) {
-            bool ok = W.cellOk(me, plB, cx+x, cz+z);
+    bool ciasno = 0;  // za malo miejsca na przejscie obok budynku, rudy albo muru
+    for (int z = -1; z <= s; z++)
+        for (int x = -1; x <= s; x++) {
+            const bool obok = x<0 || z<0 || x == s || z == s;  // dookola widac tylko drzewa, ktore budynek zniszczy
+            if (obok && (!W.in(cx+x, cz+z) || !W.drz(cx+x, cz+z))) continue;
+            bool ok = obok || W.cellOk(me, plB, cx+x, cz+z);
+            if (!ok) ciasno |= W.in(cx+x, cz+z) && W.fr(cx+x, cz+z) && W.ciasno(cx+x, cz+z);
             V2 q[4];
             static const float U[4] = {.06f, .94f, .94f, .06f}, H[4] = {.06f, .06f, .94f, .94f};
             bool v = 1;
@@ -254,7 +258,7 @@ static void placeGhost() {
                 for (int k = 0; k<4; k++)
                     pfx("STOMPERDUST", {(cx+(k&1 ? s : 0))*200.f, (cz+(k&2 ? s : 0))*200.f}, 20, 1.5f);
                 snd("HAMMER", g, 1, 1);
-            } else say("Tu nie można budować", 0xFFFF8070);
+            } else say(ciasno ? "Zostaw przejście obok budynku" : "Tu nie można budować", 0xFFFF8070);
         }
         if (rb && !prb) placing = 0;
     }

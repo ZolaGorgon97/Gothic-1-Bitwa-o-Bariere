@@ -687,9 +687,10 @@ int main() {
         int ax = -1, az = 0;
         auto szukaj = [&](int t) {
             ax = -1;
-            for (int r = 7; r<20 && ax<0; r++)
+            for (int r = 7; r<26 && ax<0; r++)
                 for (int a = -r; a <= r && ax<0; a++)
-                    if (w.canPlace(0, t, int(h.x/CELL)+a, int(h.z/CELL)-r)) ax = int(h.x/CELL)+a, az = int(h.z/CELL)-r;
+                    {if (w.canPlace(0, t, int(h.x/CELL)+a, int(h.z/CELL)-r)) ax = int(h.x/CELL)+a, az = int(h.z/CELL)-r;
+                    else if (w.canPlace(0, t, int(h.x/CELL)-r, int(h.z/CELL)+a)) ax = int(h.x/CELL)-r, az = int(h.z/CELL)+a;}
             return ax >= 0;
         };
         T(!szukaj(DOM), "przy bazie wroga nie mozna budowac");

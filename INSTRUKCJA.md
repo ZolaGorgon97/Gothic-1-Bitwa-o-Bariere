@@ -173,7 +173,7 @@ liczbą graczy, a grę kończy dopiero upadek wszystkich obozów.
 - Wszyscy muszą mieć tę samą wersję moda. Własną mapę zakładającego gra sama wysyła pozostałym.
 - Przez internet najprościej użyć programu tworzącego wspólną sieć, np. Radmin VPN: wejdźcie do jednej sieci
   i podajcie adres z tego programu. W jednej sieci domowej wystarczy zwykły adres komputera.
-- Gdy Windows zapyta o zaporę dla GothicMod.exe, zezwól na dostęp. Gra używa portu TCP 27610.
+- Gdy Windows zapyta o zaporę dla GothicRTS.exe, zezwól na dostęp. Gra używa portu TCP 27610.
 - Zakładaj grę i dołączaj tylko z osobami, którym ufasz: połączenie nie jest szyfrowane i nie ma hasła.
 - W meczu nie ma pauzy. Gdy ktoś wyjdzie, jego obóz przejmuje komputer. Gdy wyjdzie zakładający, każdy
   dokańcza mecz sam z komputerem.
@@ -187,12 +187,12 @@ liczbą graczy, a grę kończy dopiero upadek wszystkich obozów.
 
 | | |
 |---|---|
-| **Zwiadowcy** | wilki, psy i dzikie stwory |
-| **Wilki i orcze psy** | łucznicy i magowie |
-| **Łucznicy** | wojownicy (strażnicy), a najbardziej magnaci i elity |
-| **Wojownicy (strażnicy)** | zwiadowcy |
+| **Zwiadowcy** | wilki, psy i dzikie stwory; słabi na strażników |
+| **Wilki i orcze psy** | magowie, a także łucznicy; słabe na zwiadowców |
+| **Łucznicy** | wojownicy (strażnicy), a najbardziej magnaci i elity; słabi na wilki i psy |
+| **Wojownicy (strażnicy)** | zwiadowcy; słabi na łuczników i magnatów |
 | **Magnaci i elity** | strażnicy, magowie i golemy; słabsi na zwiadowców i wilki, a tania kontra na nich to łucznicy |
-| **Golemy, katapulty, trolle** | budynki |
+| **Golemy, katapulty, trolle** | budynki; golemy są słabe na magnatów, a katapulta na wojsko |
 
 Golemy, katapulty, trolle i magowie ranią kilka celów naraz. Magowie są silniejsi, ale dużo drożsi.
 
@@ -328,7 +328,7 @@ i sam omija skały, flagi oraz osady. Stary Obóz ma palisadę, Nowy Obóz kamie
 - Robotnicy dzielą się na kopaczy i leśników. Pojawiają się sami i za darmo, i nie zajmują miejsca w populacji.
 - Kopalnię ulepszysz dwa razy: większe worki (więcej rudy z kursu, 300 rudy i 200 drewna), potem skrzynie na rudę (dwa
   razy tyle, 600 rudy i 400 drewna). Kopacze noszą je na plecach. Zysk z worków i skrzyń, także na drewno: Stary Obóz
-  i orkowie +25% za stopień, Bagno +15%, Nowy Obóz +10%.
+  i orkowie +25% za stopień, Bagno i Nowy Obóz +15%.
 - Kopalnia ma jeszcze dwa ulepszenia: dodatkowi kopacze (+2, 600 rudy i 400 drewna) i lepsze kilofy (odkuwają dwa razy
   szybciej, 400 rudy i 200 drewna).
 - Ulepszenia kopalni i chaty leśniczego kupujesz raz: działają na wszystkie takie budynki, także te postawione
@@ -386,6 +386,9 @@ Są darmowe, ale się odnawiają. Gdy stracisz wieżę magów, znów są zabloko
 - Budynki postawisz też wokół twierdz i posterunków sojuszników. Możesz budować na drzewach i sadzonkach: budynek je
   zniszczy, a takie pola są przy ustawianiu pomarańczowe.
 - Wieża strażnicza strzela do trzech wrogów naraz.
+
+Wokół każdego budynku zostaje przejście, więc wojsko zawsze przejdzie między budynkami. Nie postawisz budynku na styk
+z innym budynkiem, rudą, murem ani skałą: takie pola są czerwone.
 
 ## Paski
 

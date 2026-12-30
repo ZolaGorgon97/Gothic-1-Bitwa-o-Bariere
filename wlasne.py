@@ -108,7 +108,7 @@ def buduj():
         return o
     zapisz(MOD,f,przejdz(dr,[])); lg('map gracza: %d plikow'%len(nowe))
 def wlacz(): # wprost, bez pliku bat: inaczej skrypt konczy sie, zanim Windows zdazy uruchomic gre
-    S=os.path.join(GRA,'system'); p=subprocess.Popen([S+'\\GothicMod.exe','-game:GothicRTS.ini','-ini:GothicRTS_ust.ini'],cwd=S,creationflags=0x208,close_fds=True); lg('gra: pid %d'%p.pid); time.sleep(2)
+    S=os.path.join(GRA,'system'); p=subprocess.Popen([S+('\\GothicRTS.exe' if os.path.exists(S+'\\GothicRTS.exe') else '\\GothicMod.exe'),'-game:GothicRTS.ini','-ini:GothicRTS_ust.ini'],cwd=S,creationflags=0x208,close_fds=True); lg('gra: pid %d'%p.pid); time.sleep(2)
 if __name__=='__main__':
     ctypes.windll.kernel32.SetConsoleTitleW('Bitwa o Bariere')
     print('\n  '+t('Buduję Twoje mapy. Nie zamykaj tego okna, gra włączy się sama.')+'\n',flush=True); zle=0

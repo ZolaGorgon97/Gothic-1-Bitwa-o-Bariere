@@ -77,6 +77,7 @@ brak | none | keins | нет | немає
 Strefa leśniczych | Forester zone | Försterzone | Зона лесников | Зона лісників
 Drzewa: %d   Sadzonki: %d | Trees: %d   Saplings: %d | Bäume: %d   Setzlinge: %d | Деревья: %d   Саженцы: %d | Дерева: %d   Саджанці: %d
 Tu nie można budować | You can't build here | Hier kann nicht gebaut werden | Здесь нельзя строить | Тут не можна будувати
+Zostaw przejście obok budynku | Leave a passage next to the building | Lass einen Durchgang neben dem Gebäude | Оставьте проход рядом со зданием | Залиште прохід біля будівлі
 Posterunek przejęty: możesz wokół niego budować | Outpost captured: you can build around it | Posten erobert: Du kannst dort bauen | Пост захвачен: вокруг него можно строить | Пост захоплено: навколо нього можна будувати
 Straciłeś posterunek! | You lost an outpost! | Posten verloren! | Вы потеряли пост! | Ви втратили пост!
 Dostawa od króla: +%d rudy, +%d drewna | King's delivery: +%d ore, +%d wood | Lieferung vom König: +%d Erz, +%d Holz | Поставка от короля: +%d руды, +%d древесины | Постачання від короля: +%d руди, +%d деревини
@@ -386,19 +387,19 @@ Elitarny strażnik | Elite Guard | Elitewache | Элитный страж | Ел
 Saturas i Lee | Saturas and Lee | Saturas und Lee | Сатурас и Ли | Сатурас і Лі
 Wielkość panelu | Panel size | Panelgröße | Размер панели | Розмір панелі
 Zdobądź Wieżę Xardasa i utrzymaj ją przez 8 minut! | Take Xardas' Tower and hold it for 8 minutes! | Erobere den Turm des Xardas und halte ihn 8 Minuten! | Захватите башню Ксардаса и удерживайте её 8 минут! | Захопіть вежу Ксардаса й утримуйте її 8 хвилин!
-Dobrzy na wilki i bestie | Good against wolves and beasts | Gut gegen Wölfe und Bestien | Хороши против волков и зверей | Добрі проти вовків і звірів
-Dobrzy na strażników i magnatów | Good against guards and barons | Gut gegen Gardisten und Barone | Хороши против стражи и баронов | Добрі проти варти й баронів
-Dobre na łuczników i magów | Good against archers and mages | Gut gegen Schützen und Magier | Хороши против лучников и магов | Добрі проти лучників і магів
-Dobrzy na zwiadowców | Good against scouts | Gut gegen Späher | Хороши против разведчиков | Добрі проти розвідників
-Dobrzy na strażników, magów i golemy | Good against guards, mages and golems | Gut gegen Garde, Magier und Golems | Хороши против стражи, магов и големов | Добрі проти варти, магів і големів
-Ranią obszarowo i leczą oddziały | Area damage, heal squads | Flächenschaden, heilen Trupps | Бьют по площади и лечат отряды | Б'ють по площі й лікують загони
-Kamienny, ognisty i lodowy: podpalają i spowalniają | Stone, fire and ice: they burn and slow | Stein, Feuer und Eis: verbrennen und verlangsamen | Каменный, огненный, ледяной: жгут и замедляют | Кам'яний, вогняний, крижаний: палять і сповільнюють
+Dobrzy na wilki i dzikie stwory, uważaj na strażników | Good against wolves and wild beasts, beware of guards | Gut gegen Wölfe und wilde Bestien, Vorsicht vor Gardisten | Хороши против волков и диких зверей, берегите от стражи | Добрі проти вовків і диких звірів, бережіть від варти
+Dobrzy na strażników i magnatów, uważaj na wilki | Good against guards and barons, beware of wolves | Gut gegen Gardisten und Barone, Vorsicht vor Wölfen | Хороши против стражи и баронов, берегите от волков | Добрі проти варти й баронів, бережіть від вовків
+Dobre na magów i łuczników, uważaj na zwiadowców | Good against mages and archers, beware of scouts | Gut gegen Magier und Schützen, Vorsicht vor Spähern | Хороши против магов и лучников, берегите от разведчиков | Добрі проти магів і лучників, бережіть від розвідників
+Dobrzy na zwiadowców, uważaj na łuczników i magnatów | Good against scouts, beware of archers and barons | Gut gegen Späher, Vorsicht vor Schützen und Baronen | Хороши против разведчиков, берегите от лучников и баронов | Добрі проти розвідників, бережіть від лучників і баронів
+Dobrzy na strażników, magów i golemy, uważaj na łuczników | Good against guards, mages and golems, beware of archers | Gut gegen Garde, Magier und Golems, Vorsicht vor Schützen | Хороши против стражи, магов и големов, берегите от лучников | Добрі проти варти, магів і големів, бережіть від лучників
+Ranią obszarowo i leczą oddziały, uważaj na wilki i magnatów | Area damage, heal squads, beware of wolves and barons | Flächenschaden, heilen Trupps, Vorsicht vor Wölfen und Baronen | Бьют по площади и лечат отряды, берегите от волков и баронов | Б'ють по площі й лікують загони, бережіть від вовків і баронів
+Dobre na budynki, podpalają i spowalniają, uważaj na magnatów | Good against buildings, burn and slow, beware of barons | Gut gegen Gebäude, verbrennen und verlangsamen, Vorsicht vor Baronen | Хороши против зданий, жгут и замедляют, берегите от баронов | Добрі проти будівель, палять і сповільнюють, бережіть від баронів
 Wymaga ulepszonego kopca rudy | Needs an upgraded ore mound | Benötigt verbesserten Erzhügel | Нужен улучшенный рудный курган | Потрібен покращений рудний курган
 Zabójca bohaterów | Hero slayer | Heldentöter | Убийца героев | Убивця героїв
 Przyzywa elitarną straż na stałe | Summons elite guards for good | Ruft Elitewachen auf Dauer | Призывает элитную стражу навсегда | Прикликає елітну варту назавжди
 Przejmuje jednostki, nie rusza bohaterów | Takes over units, cannot touch heroes | Übernimmt Einheiten, aber keine Helden | Подчиняет войска, но не героев | Підкоряє військо, але не героїв
 Mag i wojownik, przychodzą razem | Mage and warrior, arrive together | Magier und Krieger, kommen zusammen | Маг и воин, приходят вместе | Маг і воїн, приходять разом
-Bardzo daleki strzał, dobra na budynki | Very long range, good against buildings | Sehr weite Schüsse, gut gegen Gebäude | Бьёт очень далеко, хороша против зданий | Б'є дуже далеко, добра проти будівель
+Bardzo daleki strzał, dobra na budynki, słaba na wojsko | Very long range, good against buildings, weak against troops | Sehr weite Schüsse, gut gegen Gebäude, schwach gegen Truppen | Бьёт очень далеко, хороша против зданий, слаба против войск | Б'є дуже далеко, добра проти будівель, слабка проти війська
 Rozrzuca wojsko i kruszy budynki | Scatters troops and breaks buildings | Schleudert Truppen, bricht Gebäude | Раскидывает войска и крушит здания | Розкидає військо й трощить будівлі
 Wymaga koszar | Needs barracks | Benötigt eine Kaserne | Нужны казармы | Потрібні казарми
 Wymaga Gomeza w służbie | Needs Gomez in service | Benötigt Gomez im Dienst | Нужен Гомез на службе | Потрібен Гомез на службі

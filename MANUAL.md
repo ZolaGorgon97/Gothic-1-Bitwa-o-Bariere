@@ -177,7 +177,7 @@ grow with the number of players, and the game ends only when every camp has fall
 - Everyone needs the same mod version. The game sends the host's own map to the others by itself.
 - Over the internet the easiest way is a program that makes a shared network, such as Radmin VPN: join one
   network and use the address from that program. At home the computer's normal address is enough.
-- If Windows asks about the firewall for GothicMod.exe, allow access. The game uses TCP port 27610.
+- If Windows asks about the firewall for GothicRTS.exe, allow access. The game uses TCP port 27610.
 - Only play with people you trust: the connection is not encrypted and has no password.
 - There is no pause. If someone leaves, the computer takes over their camp. If the host leaves, everyone
   finishes the match alone with the computer.
@@ -191,12 +191,12 @@ grow with the number of players, and the game ends only when every camp has fall
 
 | | |
 |---|---|
-| **Scouts** | wolves, dogs and wild creatures |
-| **Wolves and orc dogs** | archers and mages |
-| **Archers** | warriors (guards), most of all ore barons and elites |
-| **Warriors (guards)** | scouts |
+| **Scouts** | wolves, dogs and wild creatures; weak against guards |
+| **Wolves and orc dogs** | mages, and also archers; weak against scouts |
+| **Archers** | warriors (guards), most of all ore barons and elites; weak against wolves and dogs |
+| **Warriors (guards)** | scouts; weak against archers and ore barons |
 | **Ore barons and elites** | guards, mages and golems; weaker against scouts and wolves, and archers are a cheap answer to them |
-| **Golems, catapults, trolls** | buildings |
+| **Golems, catapults, trolls** | buildings; golems are weak against ore barons, catapults against troops |
 
 Golems, catapults, trolls and mages hurt several targets at once. Mages are stronger but much more expensive.
 
@@ -335,7 +335,7 @@ stone.
   limit.
 - A mine has two upgrades: bigger sacks (more ore per trip, 300 ore and 200 wood), then ore crates (twice the gain,
   600 ore and 400 wood). Diggers carry them on their backs. Gain from sacks and crates, wood too: Old Camp and orcs
-  +25% per step, Swamp Camp +15%, New Camp +10%.
+  +25% per step, Swamp Camp and New Camp +15%.
 - A mine has two more upgrades: extra diggers (+2, 600 ore and 400 wood) and better pickaxes (they chip ore twice as
   fast, 400 ore and 200 wood).
 - Mine and forester's hut upgrades are bought once: they work for all such buildings, including ones built later.
@@ -392,6 +392,9 @@ They are free but need time to recharge. If you lose your mage tower, they are l
 - You can also build around your allies' strongholds and outposts. You can build on trees and saplings: the building
   destroys them, and such squares are orange while you place it.
 - A watchtower shoots at three enemies at once.
+
+A passage always stays open around every building, so your troops can walk between them. You can't put a building
+right against another building, ore, a wall or a rock: such squares are red.
 
 ## Bars
 

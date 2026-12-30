@@ -46,6 +46,7 @@ zobacz [Instalacja](README.pl.md#instalacja).
    python ikonpost.py
    python czcionka.py
    python tytul.py
+   python startowy.py
    python osady.py
    python ikony38.py
    python ikonkop.py

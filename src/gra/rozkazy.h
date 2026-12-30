@@ -517,9 +517,9 @@ static void panel() {
     if (sel.size() == 1)
         if (auto*q = W.gb(sel[0]))
             if (q->own == me) wy = sel[0]&0xFFF;  // zaznaczony wlasny budynek pracuje na wlasnej kolejce
-    static const char*OU[] = {0, "Dobrzy na wilki i bestie", "Dobrzy na strażników i magnatów", "Dobre na łuczników i magów",
-        "Dobrzy na zwiadowców", "Dobrzy na strażników, magów i golemy", "Ranią obszarowo i leczą oddziały",
-        "Kamienny, ognisty i lodowy: podpalają i spowalniają"};
+    static const char*OU[] = {0, "Dobrzy na wilki i dzikie stwory, uważaj na strażników", "Dobrzy na strażników i magnatów, uważaj na wilki", "Dobre na magów i łuczników, uważaj na zwiadowców",
+        "Dobrzy na zwiadowców, uważaj na łuczników i magnatów", "Dobrzy na strażników, magów i golemy, uważaj na łuczników", "Ranią obszarowo i leczą oddziały, uważaj na wilki i magnatów",
+        "Dobre na budynki, podpalają i spowalniają, uważaj na magnatów"};
     bool l, r;
     int n = 0;
     auto unit = [&](int t) {
@@ -541,7 +541,7 @@ static void panel() {
             : lid && ok ? std::string(TL(t == GOMEZ ? "Zabójca bohaterów" : t == YBER
             ? "Przyzywa elitarną straż na stałe" : t == SNI ? "Przejmuje jednostki, nie rusza bohaterów"
             : "Mag i wojownik, przychodzą razem")) : t == KATA && ok
-            ? std::string(TL("Bardzo daleki strzał, dobra na budynki")) : t == TROLL && ok
+            ? std::string(TL("Bardzo daleki strzał, dobra na budynki, słaba na wojsko")) : t == TROLL && ok
             ? std::string(TL("Rozrzuca wojsko i kruszy budynki")) : t <= GOLEM && ok ? std::string(TL(OU[t]))
             : !W.has(me, b) ? std::string(TL("Wymaga: "))+TL(BN[p.fac][b]) : t >= HERO0 && !ok && !c
             ? std::string("Już w służbie") : t >= HERO0 ? TL("Aura: +")+std::to_string(auraA(t))+TL("% ataku, +")
