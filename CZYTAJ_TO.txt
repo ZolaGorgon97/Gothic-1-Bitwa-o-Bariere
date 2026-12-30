@@ -10,14 +10,15 @@ Uruchom instalator (plik exe), sprawdź folder Gothica i kliknij "Zainstaluj". I
 grę ze Steama i zrobi skróty na pulpicie i w menu Start. Język wybierzesz w jego oknie.
 Program nie ma płatnego podpisu cyfrowego, więc Windows może pokazać ostrzeżenie o nieznanym wydawcy.
 Mod usuniesz tym samym instalatorem (przycisk "Usuń mod"), z listy aplikacji w Ustawieniach Windows
-albo plikiem "Usun Bitwa o Bariere.exe" w folderze gry. Gra, zapisy i Twoja muzyka zostają.
+albo plikiem "Bitwa o Bariere - instalator.exe" w folderze gry. Gra, zapisy i Twoja muzyka zostają.
 
 URUCHOMIENIE
 Skrót "Bitwa o Bariere" na pulpicie. Jeśli go nie ma, uruchom "Bitwa o Bariere.bat" w folderze gry.
 
 AKTUALIZACJA
-Skrót "Bitwa o Bariere - aktualizacja" na pulpicie sprawdza, czy na GitHubie jest nowsza wersja. Po kliknięciu
-"Zaktualizuj" pobiera instalator, sprawdza go i uruchamia. Ustawienia, własne mapy i muzyka zostają.
+Instalator i aktualizator to jeden program. Po otwarciu sprawdza, czy na GitHubie jest nowsza wersja, i pozwala
+ją pobrać. W zainstalowanym modzie otwiera go skrót "Bitwa o Bariere - aktualizacja". Po kliknięciu
+"Pobierz i zainstaluj" pobiera instalator, sprawdza go i uruchamia. Ustawienia, własne mapy i muzyka zostają.
 
 ROZDZIELCZOŚĆ
 Menu główne, Opcje (albo Esc i Opcje w grze): wybierz strzałkami i kliknij "Zastosuj". Zmiana działa

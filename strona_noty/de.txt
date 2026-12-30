@@ -185,3 +185,4 @@
 192|<strong>Mauern halten Abstand:</strong> Eine Mauer kreuzt nie eine feindliche Mauer. Sie weicht aus, bleibt geschlossen, und dazwischen bleibt ein Durchgang.
 193|<strong>Arbeiter zählen nicht</strong> zum Bevölkerungslimit.
 194|<strong>Balance:</strong> Alle vier Fraktionen wurden nach diesen Änderungen neu abgestimmt.
+195|<strong>Ein Programm für alles:</strong> Installieren, Aktualisieren und Entfernen der Mod erledigt jetzt ein Programm im Stil des Spielmenüs. Beim Öffnen sucht es auf GitHub nach einer neueren Version und bietet sie an.

@@ -30,7 +30,7 @@ On first launch the mod follows the language of Windows. To change it, choose "O
 
 ## Updating and removing
 
-Use the **Bitwa o Bariere - aktualizacja** shortcut on your desktop: it checks GitHub for a newer version and installs it when you agree. Version 4.0 and older do not have it, so download **[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v5.2/Aktualizuj-Bitwa-o-Bariere.exe)** and run it. You can also install the new version over the old one yourself. To remove the mod, run the installer again and click **Remove mod**, or use the app list in Windows Settings. Gothic itself and your saves stay unchanged.
+Use the **Bitwa o Bariere - aktualizacja** shortcut on your desktop: it checks GitHub for a newer version and installs it when you agree. The installer does the same check when you open it, because the installer and the updater are one program. Version 4.0 and older do not have the shortcut: run the new installer over them. To remove the mod, run the installer again and click **Remove mod**, or use the app list in Windows Settings. Gothic itself and your saves stay unchanged.
 
 ## If something goes wrong
 

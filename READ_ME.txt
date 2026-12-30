@@ -10,14 +10,15 @@ Run the setup program (the exe file), check the Gothic folder and click "Install
 version by itself and makes shortcuts on the desktop and in the Start menu. You can pick the language there.
 The program has no paid digital signature, so Windows may warn about an unknown publisher.
 To remove the mod use the same setup ("Remove mod"), the app list in Windows Settings, or
-"Usun Bitwa o Bariere.exe" in the game folder. The game, your saves and your music stay.
+"Bitwa o Bariere - instalator.exe" in the game folder. The game, your saves and your music stay.
 
 STARTING THE GAME
 Use the "Bitwa o Bariere" shortcut on your desktop. If it is not there, run "Bitwa o Bariere.bat"
 in the game folder.
 
 UPDATING
-The "Bitwa o Bariere - aktualizacja" shortcut on the desktop checks GitHub for a newer version. Click "Update"
+The installer and the updater are one program. When opened, it checks GitHub for a newer version and offers it.
+Once the mod is installed, open it with the "Bitwa o Bariere - aktualizacja" shortcut. Click "Download and install"
 and it downloads the installer, verifies it and starts it. Your settings, own maps and music are kept.
 
 LANGUAGE

@@ -48,3 +48,11 @@ Nie mogę połączyć się z GitHubem. Sprawdź internet i spróbuj ponownie. | 
 W najnowszym wydaniu nie ma instalatora. Spróbuj później. | The latest release has no installer. Try again later. | Die neueste Veröffentlichung enthält kein Installationsprogramm. Versuche es später erneut. | В последнем выпуске нет установщика. Попробуйте позже. | В останньому випуску немає інсталятора. Спробуйте пізніше.
 Pobrany plik jest uszkodzony. Spróbuj jeszcze raz. | The downloaded file is damaged. Try again. | Die heruntergeladene Datei ist beschädigt. Versuche es erneut. | Загруженный файл повреждён. Попробуйте ещё раз. | Завантажений файл пошкоджено. Спробуйте ще раз.
 Twoje mapy zostały w folderze: {0} | Your maps were kept in this folder: {0} | Deine Karten bleiben in diesem Ordner: {0} | Ваши карты остались в папке: {0} | Ваші карти залишилися в папці: {0}
+Jest nowsza wersja moda: {0}. Ten plik ma wersję {1}. | A newer version of the mod is available: {0}. This file has version {1}. | Eine neuere Version der Mod ist verfügbar: {0}. Diese Datei enthält Version {1}. | Есть более новая версия мода: {0}. В этом файле версия {1}. | Є новіша версія мода: {0}. У цьому файлі версія {1}.
+Pobierz i zainstaluj {0} | Download and install {0} | {0} herunterladen und installieren | Скачать и установить {0} | Завантажити й установити {0}
+Zainstaluj {0} z tego pliku | Install {0} from this file | {0} aus dieser Datei installieren | Установить {0} из этого файла | Установити {0} із цього файлу
+Zainstaluj ponownie | Reinstall | Neu installieren | Переустановить | Перевстановити
+Sprawdź ponownie | Check again | Erneut prüfen | Проверить снова | Перевірити знову
+Tak | Yes | Ja | Да | Так
+Nie | No | Nein | Нет | Ні
+Wersja {0} | Version {0} | Version {0} | Версия {0} | Версія {0}

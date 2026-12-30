@@ -30,7 +30,7 @@ Beim ersten Start richtet sich die Mod nach der Sprache von Windows. Ändern kan
 
 ## Aktualisieren und entfernen
 
-Nutze die Verknüpfung **Bitwa o Bariere - aktualizacja** auf dem Desktop: Sie sucht auf GitHub nach einer neueren Version und installiert sie, wenn du zustimmst. Version 4.0 und ältere haben sie nicht. Lade dafür **[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v5.2/Aktualizuj-Bitwa-o-Bariere.exe)** herunter und starte die Datei. Du kannst eine neue Version auch selbst über die alte installieren. Zum Entfernen startest du das Installationsprogramm erneut und klickst auf **Mod entfernen**, oder du nimmst die App-Liste in den Windows-Einstellungen. Gothic selbst und deine Spielstände bleiben unverändert.
+Nutze die Verknüpfung **Bitwa o Bariere - aktualizacja** auf dem Desktop: Sie sucht auf GitHub nach einer neueren Version und installiert sie, wenn du zustimmst. Das Installationsprogramm prüft beim Öffnen dasselbe, denn Installation und Aktualisierung sind ein Programm. Version 4.0 und ältere haben die Verknüpfung nicht: Starte dafür das neue Installationsprogramm und installiere über die alte Version. Zum Entfernen startest du das Installationsprogramm erneut und klickst auf **Mod entfernen**, oder du nimmst die App-Liste in den Windows-Einstellungen. Gothic selbst und deine Spielstände bleiben unverändert.
 
 ## Wenn etwas nicht klappt
 

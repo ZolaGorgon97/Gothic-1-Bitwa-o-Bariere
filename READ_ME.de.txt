@@ -10,7 +10,7 @@ Starte das Installationsprogramm (die exe-Datei), prüfe den Gothic-Ordner und k
 Es findet Gothic von Steam selbst und legt Verknüpfungen auf dem Desktop und im Startmenü an. Die Sprache
 wählst du im Fenster. Das Programm hat keine bezahlte digitale Signatur, daher kann Windows vor einem
 unbekannten Herausgeber warnen. Entfernen kannst du die Mod mit demselben Programm ("Mod entfernen"),
-über die App-Liste in den Windows-Einstellungen oder mit "Usun Bitwa o Bariere.exe" im Spielordner.
+über die App-Liste in den Windows-Einstellungen oder mit "Bitwa o Bariere - instalator.exe" im Spielordner.
 Das Spiel, deine Spielstände und deine Musik bleiben erhalten.
 
 SPIEL STARTEN
@@ -18,8 +18,8 @@ Verknüpfung "Bitwa o Bariere" auf dem Desktop. Falls sie fehlt, starte "Bitwa o
 im Spielordner.
 
 AKTUALISIERUNG
-Die Verknüpfung "Bitwa o Bariere - aktualizacja" auf dem Desktop sucht auf GitHub nach einer neueren Version.
-Mit "Aktualisieren" wird das Installationsprogramm geladen, geprüft und gestartet. Einstellungen, eigene Karten
+Installation und Aktualisierung sind ein Programm. Beim Öffnen sucht es auf GitHub nach einer neueren Version.
+Ist die Mod installiert, öffnet es die Verknüpfung "Bitwa o Bariere - aktualizacja". Mit "herunterladen und installieren" wird das Installationsprogramm geladen, geprüft und gestartet. Einstellungen, eigene Karten
 und Musik bleiben erhalten.
 
 SPRACHE

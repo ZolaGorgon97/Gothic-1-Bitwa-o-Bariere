@@ -12,8 +12,11 @@ def zbuduj(wy,zas):
     z=['/resource:%s,%s'%(os.path.abspath(f),n) for f,n in zas]; a=[CSC,'/nologo','/target:winexe','/platform:anycpu','/optimize+','/codepage:65001','/win32icon:'+IK,'/win32manifest:'+os.path.normpath(T+'manifest.xml'),'/out:'+os.path.abspath(wy)]+['/r:System%s.dll'%x for x in('','.Core','.Drawing','.Windows.Forms','.IO.Compression')]+z+[D+'Setup.cs']
     r=subprocess.run(a,capture_output=True); s=(r.stdout+r.stderr).decode('cp852','replace')
     if r.returncode: print(s[:3000]); sys.exit(1)
+# tlo i tytuly z menu moda (tlo_menu.py, tytul.py): te same obrazy, ktore paczka i tak zawiera
+t=Image.open(R+'out/tlo_menu.png').convert('RGB'); w=round(t.height*960/600); t.crop(((t.width-w)//2,0,(t.width+w)//2,t.height)).resize((1440,900),Image.LANCZOS).save(D+'tlo.jpg',quality=86)
+OB=[(D+'tlo.jpg','tlo.jpg')]
+for i in range(5): t=Image.open(R+'out/tyt%d.png'%i).convert('RGBA'); t=t.crop(t.getchannel('A').point(lambda v:255*(v>12)).getbbox()); t.thumbnail((840,200),Image.LANCZOS); t.save(D+'tyt%d.png'%i,optimize=True); OB.append((D+'tyt%d.png'%i,'tyt%d.png'%i))
 RM=[(R+a,'readme_%s.txt'%k) for k,a in(('pl','CZYTAJ_TO.txt'),('en','READ_ME.txt'),('de','READ_ME.de.txt'),('ru','READ_ME.ru.txt'),('uk','READ_ME.uk.txt'))]
 if len(sys.argv)>4: RM=[(os.path.join(sys.argv[4],f),f) for f in os.listdir(sys.argv[4]) if f.endswith('.txt')]
-zbuduj(D+'usun.exe',[(T+'teksty.txt','teksty.txt')]); zbuduj(WY,[(T+'teksty.txt','teksty.txt'),(PACZKA,'paczka.zip'),(D+'usun.exe','usun.exe')]+RM)
-shutil.copy(D+'usun.exe',os.path.dirname(os.path.abspath(WY))+'/Aktualizuj-Bitwa-o-Bariere.exe') # aktualizator do osobnego pobrania
+Z=[(T+'teksty.txt','teksty.txt')]+OB; zbuduj(D+'program.exe',Z); zbuduj(WY,Z+[(PACZKA,'paczka.zip'),(D+'program.exe','program.exe')]+RM)
 shutil.rmtree(D); print(WY,round(os.path.getsize(WY)/1e6,1),'MB')

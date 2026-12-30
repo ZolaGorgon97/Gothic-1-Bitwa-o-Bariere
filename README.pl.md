@@ -28,15 +28,15 @@ Starsze filmy: [wersja 4.5](https://youtu.be/MCSaOEln3p8) (62 sekundy, po angiel
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
 i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-1. Pobierz **[Bitwa-o-Bariere-5.2-instalator.exe](../../releases/download/v5.2/Bitwa-o-Bariere-5.2-instalator.exe)** (36 MB).
+1. Pobierz **[Bitwa-o-Bariere-5.2-instalator.exe](../../releases/download/v5.2/Bitwa-o-Bariere-5.2-instalator.exe)** (39 MB).
 2. Uruchom go. Plik nie ma płatnego podpisu cyfrowego, więc Windows może ostrzec przed nieznanym wydawcą. Wybierz wtedy „Więcej informacji” i „Uruchom mimo to”.
 3. Sprawdź folder Gothica 1. Instalator sam znajduje wersję ze Steama, a w oknie możesz wybrać język.
 4. Kliknij **Zainstaluj** i poczekaj. Mod powstaje z plików Twojej własnej gry, co trwa od jednej do kilku minut.
 5. Uruchom grę skrótem **Bitwa o Bariere** na pulpicie.
 
 **Aktualizacja:** mod (od wersji 4.1) dodaje na pulpicie skrót **Bitwa o Bariere - aktualizacja**. Sprawdza on na GitHubie, czy jest
-nowsza wersja, i instaluje ją, gdy się zgodzisz. Jeśli masz wersję 4.0 lub starszą, pobierz aktualizator:
-**[Aktualizuj-Bitwa-o-Bariere.exe](../../releases/download/v5.2/Aktualizuj-Bitwa-o-Bariere.exe)**.
+nowsza wersja, i instaluje ją, gdy się zgodzisz. Instalator po otwarciu sprawdza to samo. Jeśli masz wersję 4.0
+lub starszą, uruchom na niej nowy instalator.
 
 Okno instalatora i gra same wybierają język Windows. Żeby usunąć moda, uruchom ponownie instalator i kliknij **Usuń mod**. Zwykły Gothic i jego zapisy zostają bez zmian.
 
