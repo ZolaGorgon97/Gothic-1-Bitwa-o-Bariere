@@ -140,15 +140,28 @@ static void cios(UV&v, int c, bool ork) {
     }
 }
 
+// przelozenie przedmiotu miedzy dlonia a plecami albo pasem; model jest ten sam, zmienia sie tylko miejsce
+static bool przeloz(void*n, const char*z, const char*na) {
+    ZS a(z), b(na);
+    void*it = T_<void*>(0x68F450, n, &a);
+    if (!it) return 0;
+    T_<void*>(0x6A5E80, n, &a, 0);
+    if (!T_<int>(0x6A5870, n, &b)) T_<>(0x6A5480, n, &b);
+    T_<>(0x6A5940, n, &b, it, 1);
+    return T_<void*>(0x68F450, n, &b) != 0;
+}
+static int preW(const UV&v) {return v.scho ? 0 : v.pre;}
+
 static void animate(UV&v, int want, int type, bool force) {
     // 0 stoi 1 biegnie 2 atak 3 praca 4 idzie 5 paruje 6-7 krazy 8 krok w tyl 9 odskok
     if (v.an == want && !force) return;
     char b[64];
     const char*p = PRE[v.pre];
-    if (want == 0) anSt(b, v.pre);
-    else if (want == 1) anBg(b, v.pre);
+    if (v.nies && (want == 0 || want == 1 || want == 4)) strcpy(b, "S_WALKWL");  // nakladka z nosz.py
+    else if (want == 0) anSt(b, preW(v));
+    else if (want == 1) anBg(b, preW(v));
     else if (want == 4) {
-        if (v.pre>1 && v.pre<5) sprintf(b, "S_%sWALKL", p);
+        if (v.pre>1 && !v.scho) sprintf(b, "S_%sWALKL", v.pre == 8 ? "2H" : p);
         else strcpy(b, "S_FISTWALKL");
     } else if (want == 5) sprintf(b, "T_%sPARADE_O", p);
     else if (want == 8) sprintf(b, "S_%sWALKBL", p);
@@ -238,7 +251,9 @@ struct Harpia{void*n = 0; V p, cel; float dir = 0, y = 900, ob = 0, chk = 0, gl 
 static std::vector<Harpia>HA;
 struct OzV{void*v = 0; float y = 0; bool off = 0;};
 static std::vector<OzV>ozV;  // zywe i martwe ozdoby mapy
+static void mieszCzysc();
 static void clearScene() {
+    mieszCzysc();
     for (auto&h : HA) rmVob(h.n);
     HA.clear();
     for (auto&o : ozV) rmVob(o.v);

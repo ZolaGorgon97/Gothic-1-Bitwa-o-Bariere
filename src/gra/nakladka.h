@@ -296,9 +296,40 @@ static void glosStwora(const Unit*u, int t, bool bol, V p) {
     snd((n+(bol ? "_HURT" : "_ATTACK")+(dwa && rand()&1 ? "_A1" : "")).c_str(), p, .8f);
 }
 
+// odglos broni zalezy od tego, czym i w co sie bije; wszystko to nagrania z Gothica
+static void dzwBroni(const Unit*kto, int t, bool bl, const Bld*b, const Unit*c, V p) {
+    if (!widac(p)) return;
+    static DWORD ost = 0;  // wielka bitwa: najwyzej 14 uderzen na sekunde, inaczej robi sie szum
+    const DWORD t0 = GetTickCount();
+    if (t0-ost<70) return;
+    ost = t0;
+    const int f = kto ? ufac(*kto) : 0, hz = 40000+rand()%9000;  // lekko rozna wysokosc, zeby ciosy sie nie powtarzaly
+    const bool palka = t == WORK || (f == 1 && t == INF), ciezka = f == 3 || t == LORD || t == ELITA || t >= HERO0;
+    auto los = [](std::initializer_list<const char*>L) {return L.begin()[rand()%L.size()];};
+    if (rand()%3 == 0) snd("WHOOSH", p, .35f, 0, ciezka ? 36000 : 46000);
+    if (bl) {
+        const int bf = b ? W.pl[b->own].fac : 0;
+        const bool kam = b && (b->type == MAG || b->type == HQ || (murow(b->type) && bf == 1));
+        snd(kam ? los({"CS_IHL_ME_ST", "CS_IHL_ST_ST"}) : los({"CS_IHL_ME_WO", "CS_IHO_ME_WO", "CS_IAO_ME_WO"}), p, .6f, 0, hz);
+        return;
+    }
+    if (c && (c->type == GOLEM || c->type == TROLL)) snd("CS_IHL_ME_ST", p, .6f, 0, hz);
+    else if (c && (c->type == GUARD || c->type == LORD || c->type == ELITA) && rand()%2)  // cios w pancerz
+        snd(los({"CS_IAI_ME_ME", "CS_IHO_ME_ME", "CS_IHL_ME_ME", "CS_IAO_ME_ME"}), p, .6f, 0, hz);
+    else snd(palka ? "CS_IAM_WO_FL" : "CS_IAM_ME_FL", p, .65f, 0, ciezka ? hz-7000 : hz);
+}
+
 static void events() {
     for (auto&e : W.E)
         switch (e.k) {
+        case EV_OGNJ:
+            if (e.b == me && !cfgSpec) {
+                char b[160];
+                sprintf(b, TL("Ognisty jaszczur pokonany: +%d rudy, złoże jest wolne"), e.a);
+                say(b, 0xFFFFC040);
+            }
+            pfx("MFX_FIREBALL_INVEST_BLAST", e.p, 90, 1.6f);
+            break;
         case EV_LECZ:
             if (e.b >= 0 && e.b<4100) leczL[e.b] = 1;
             if (widac(e.p)) {
@@ -411,7 +442,7 @@ static void events() {
             break;
         case EV_ZDOL:
             {
-                const ZDef&z = (e.a&1 ? ZD2 : ZD)[e.a>>1];
+                const ZDef&z = zdef(HERO0+(e.a>>2), e.a&3);
                 if (!widac(e.p)) break;
                 fx.push_back({e.p, .6f, 0xFFFFC040, z.r});
                 auto pole = [&](const char*n, int m, float zy) {
@@ -428,9 +459,9 @@ static void events() {
                 };
                 switch (z.typ) {
                 case Z_CIOS:
-                    pole("STOMPERDUST", e.a&1 ? 16 : 8, 1.4f);
+                    pole("STOMPERDUST", e.a&3 ? 16 : 8, 1.4f);
                     snd("GOL_STEPBOOM", e.p, .9f);
-                    if (e.a&1) trzes = std::max(trzes, .4f);
+                    if (e.a&3) trzes = std::max(trzes, .4f);
                     break;
                 case Z_KULA:
                     pole("MFX_FIRESTORM_INVESTBLAST4", 8, 1.4f);
@@ -475,13 +506,16 @@ static void events() {
                     snd("GOL_STEPBOOM", e.p, 1);
                 }
                 if (e.b == me && !cfgSpec) break;
-                if (W.wr(e.b, me) && !cfgSpec && e.a&1)
-                    say((std::string(TL(HN[e.a>>1]))+": "+TL(z.n)+"!").c_str(), 0xFFFF9060);
+                if (W.wr(e.b, me) && !cfgSpec && e.a&3)
+                    say((std::string(TL(HN[e.a>>2]))+": "+TL(z.n)+"!").c_str(), 0xFFFF9060);
             }
             break;
         case EV_BLOK:
             pfx("PFX_METALSPARKS", e.p, 170, .7f);
-            snd("CS_IAI_ME_ME", e.p, .55f);
+            {
+                static const char*B[4] = {"CS_IAI_ME_ME", "CS_IAO_ME_WO", "CS_IHO_ME_ME", "CS_IAO_ME_ME"};
+                snd(B[rand()%4], e.p, .55f, 0, 40000+rand()%9000);
+            }
             break;
         case EV_WALNIE:
             if (widac(e.p)) {
@@ -638,19 +672,20 @@ static void events() {
                 snd(MAGIC[f].sh, e.p, .8f);
             } else {
                 bool bl = 0;
+                const Bld*blB = 0;
                 for (auto&b : W.B)
-                    if (b.on && edgeB(b, e.p)) bl = 1;
+                    if (b.on && edgeB(b, e.p)) bl = 1, blB = &b;
                 pfx(bl ? "CPFX_STONE" : "PFX_BLOOD", e.p, 120, 1);
                 const Unit*kto = e.a != ARCH && e.b >= 0 && e.b<(int)W.U.size() ? &W.U[e.b] : 0;
-                glosStwora(kto, e.a, 0, e.p);
-                if (e.a != ARCH && !pazury(e.a))  // zwierzeta i demony nie maja broni: slychac tylko ich glos
-                    snd(bl ? "CS_IHL_ME_ST" : e.a == WORK ? "CS_IAI_ME_ME" : rand()&1
-                        ? "CS_IAM_ME_FL" : "CS_IAI_ME_ME", e.p, .6f);
-                if (!bl) {
-                    const Unit*c = 0;
-                    float naj = 160;
+                const Unit*c = 0;  // kto oberwal
+                float naj = 160;
+                if (!bl)
                     for (auto&u : W.U)
                         if (u.on && &u != kto && dist(u.p, e.p)<naj) naj = dist(u.p, e.p), c = &u;
+                glosStwora(kto, e.a, 0, e.p);
+                if (e.a != ARCH && !pazury(e.a))  // zwierzeta i demony nie maja broni: slychac tylko ich glos
+                    dzwBroni(kto, e.a, bl, blB, c, e.p);
+                if (!bl) {
                     if (c && rand()%3) glosStwora(c, c->type, 1, e.p);
                 }
             }

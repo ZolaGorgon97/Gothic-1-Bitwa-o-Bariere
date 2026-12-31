@@ -94,14 +94,15 @@ static bool suwak(int id, float x, float y, float w, const char*n, int&v) {
 }
 
 static void zdolSel(int nr, V p) {
-    bool byl = 0, maly = 0;
+    bool byl = 0, maly = 0, ma = 0;
     for (int r : sel) {
         Unit*u = W.gu(r);
-        if (!u || u->own != me || u->type<HERO0) continue;
+        if (!u || u->own != me || !maZd(u->type, nr)) continue;
+        ma = 1;
         if (W.zdolOk(*u, nr)) zlecA(net::R_ZDOL, r, nr, 0, p), byl = 1;
-        else maly |= u->poz<(nr ? POZ2 : 1);
+        else maly |= u->poz<World::zdPoz(nr);
     }
-    if (!byl)
+    if (!byl && (ma || nr<2))
         say(maly ? (nr ? "Ta zdolność wymaga 5. poziomu bohatera" : "Ta zdolność wymaga 2. poziomu bohatera")
             : "Ta zdolność jeszcze się odnawia", 0xFFFF8070);
 }
@@ -166,7 +167,7 @@ static void dolPanel(float X, float M, int wy) {
             barS += u->bar;
             barM += W.maxBar(*u);
             cnt++;
-            nm = u->zad == 5 ? "Wielki cieniostwór" : u->zad == 4 ? "Królowa pełzaczy" : u->zad == 3 ? "Wielki troll"
+            nm = u->ogn ? "Ognisty jaszczur" : u->zad == 5 ? "Wielki cieniostwór" : u->zad == 4 ? "Królowa pełzaczy" : u->zad == 3 ? "Wielki troll"
                 : uname(ufac(*u), u->type);
             one = ic = u->zad == 4 ? uic(0, PELW) : uic(ufac(*u), u->type);
             bool no = !u->od || std::find(so.begin(), so.end(), u->od) == so.end();
@@ -245,10 +246,10 @@ static void dolPanel(float X, float M, int wy) {
         }
         for (int i = 0; i<4; i++) {
             float a = X+(i%2)*(z+2*K), b = Y+(i/2)*(z+2*K);
-            if (hu && i<2) {
-                const ZDef&zd = (i ? ZD2 : ZD)[hu->type-HERO0];
-                float ct = i ? hu->zd2T : hu->zdT;
-                bool ma = hu->poz >= (i ? POZ2 : 1), moj = hu->own == me && !powt;
+            if (hu && maZd(hu->type, i)) {
+                const ZDef&zd = zdef(hu->type, i);
+                float ct = World::zdCz(*hu, i);
+                bool ma = hu->poz >= World::zdPoz(i), moj = hu->own == me && !powt;
                 bool k = pole(a, b, z, z, zd.ik, ma && ct <= 0, zdS == i && moj, ma && ct>0 ? 1-std::min(1.f, ct/zd.cd) : -1,
                     moj ? skNaz(KLW[SK_ZD1+i]).c_str() : 0);
                 if (ma && ct>0) textf(a+z/2, b+16*K, 20*K, 0xFFFFFFFF, 1, "%d", (int)ceilf(ct/TV[tempoSel]));
@@ -365,7 +366,7 @@ static void dolPanel(float X, float M, int wy) {
             const bool kop = db->type == KOP;
             sprintf(o, TL(kop ? "Kopacze przyniosą +%d%% rudy z kursu" : "Leśnicy przyniosą +%d%% drewna z kursu"),
                 WORP[p.fac&3]*std::min(db->lvl+1, KOPU));
-            tipU(TL(!kop ? "Skrzynie na drewno" : db->lvl ? "Skrzynie na rudę" : "Większe worki"), o, m || trw || tr ? -1 : cr, cd);
+            tipU(TL(!kop ? "Skrzynie na drewno" : db->lvl ? "Wielkie skrzynie" : "Większe skrzynie"), o, m || trw || tr ? -1 : cr, cd);
         } else if (over(x, Y, uw, uh))
             tipU(TL(m ? "Ulepszona" : fb ? "Zbuduj twierdzę" : "Ulepsz budynek"), TL(m && hq ? "" : fb ? "Kwatera w miejscu flagi"
                 : db->type == WIE ? (p.fac == 3 ? "Szaman razi grupy wrogów" : p.fac == 2 ? "Guru razi grupy wrogów"
@@ -555,7 +556,7 @@ static void panel() {
         bool lid = lider(t), ok = W.szkola(me, t) >= 0 && (t<HERO0 || W.heroOk(me, t));
         std::string d = lid && W.has(me, b) && W.szkola(me, t)<0 ? std::string(TL("Wymaga ulepszonego kopca rudy"))
             : lid && ok ? std::string(TL(t == GOMEZ ? "Zabójca bohaterów" : t == YBER
-            ? "Przyzywa elitarną straż na stałe" : t == SNI ? "Przejmuje jednostki, nie rusza bohaterów"
+            ? "Przyzywa elitarną straż na stałe" : t == SNI ? "Zdolnością przejmuje wojsko wroga"
             : "Mag i wojownik, przychodzą razem")) : t == KATA && ok
             ? std::string(TL("Bardzo daleki strzał, dobra na budynki, słaba na wojsko")) : t == TROLL && ok
             ? std::string(TL("Rozrzuca wojsko i kruszy budynki")) : t <= GOLEM && ok ? std::string(TL(OU[t]))
@@ -564,7 +565,7 @@ static void panel() {
             +std::to_string(auraO(t))+TL("% obrony") : std::string();
         slot(n++, x+pd, y, t == SATUR ? 199 : uic(p.fac, t),
             (t == SATUR ? std::string(TL("Saturas i Lee")) : ile(t)>1 ? std::string(TL(uname(p.fac, t)))
-            +" ×"+std::to_string(ileF(p.fac, t)) : std::string(TL(uname(p.fac, t)))).c_str(), kosR(t), kosD(t), pr, c,
+            +" ×"+std::to_string(W.ileW(p.fac, t)) : std::string(TL(uname(p.fac, t)))).c_str(), kosR(t), kosD(t), pr, c,
             ok || c, 0, d.c_str(), l, r);
         if (l && ok) zlecA(net::R_SZKOL, t, wy);
         if (r) zlecA(net::R_ODSZKOL, t, wy);

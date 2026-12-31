@@ -530,8 +530,8 @@ static void ui() {
         if (zdS >= 0) {
             for (int r : sel)
                 if (auto*u = W.gu(r))
-                    if (u->type >= HERO0 && u->own == me)
-                        ring(ground(mx, my), (zdS ? ZD2 : ZD)[u->type-HERO0].r, 0xFFFFC040);
+                    if (maZd(u->type, zdS) && u->own == me)
+                        ring(ground(mx, my), zdef(u->type, zdS).r, 0xFFFFC040);
             text((VW-PW())/2, VH-40*K, "Zdolność: wskaż miejsce, prawy przycisk anuluje", 24*K, 0xFFFFC080, 1);
         }
         if (amoveMode)

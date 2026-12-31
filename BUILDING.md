@@ -35,6 +35,9 @@ This page is for people who know Python and the command line. To just play, use 
    python modele38.py
    python kuznia.py
    python mury.py
+   python ruiny.py
+   python zycie.py
+   python nosz.py
    python baner.py
    python sniacy.py
    python gniazda.py

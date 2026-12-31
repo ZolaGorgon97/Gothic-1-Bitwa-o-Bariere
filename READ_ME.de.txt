@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 5.4 "Bis die Mauern fallen"
+Version 5.5 "Bis die Mauern fallen"
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -103,6 +103,22 @@ Moleratbau, Blutfliegenstock und Schattenläuferhöhle.
 - Die Zerstörung bringt 150 bis 800 Erz, und die Kreaturen kommen dort nie wieder.
 - Schattenläufer sind sehr stark: Greife sie nicht mit nur einem Trupp an.
 
+FEUERWARAN
+Die Erzvorkommen, die am weitesten von allen Lagern entfernt sind, bewacht ein Feuerwaran, einer bis vier pro Karte.
+- Er speit Feuer, das alle neben dem Ziel trifft und in Brand setzt. Meist besiegen ihn zwei oder drei Trupps,
+  am besten Bogenschützen und Magier. Fußvolk allein stirbt im Nahkampf schnell.
+- Der Sieg bringt 500 Erz, und das Vorkommen ist frei. Der Waran kommt nicht zurück. Im Wellenmodus gibt es ihn nicht.
+
+LEBEN IM LAGER
+Im friedlichen Lager sieht man Bewohner: Der Schmied arbeitet am Amboss, Gardisten sitzen auf Bänken, Novizen
+rauchen Wasserpfeife, Orks trommeln und sitzen am Boden, und am beschädigten Gebäude hämmert jemand.
+Sie verschwinden, wenn sich ein Feind nähert. Sie kämpfen nicht und zählen nicht zur Bevölkerung.
+
+GEHEN UND LAUFEN
+In den Kampf, auf dem Rückzug und auf langen Wegen laufen Einheiten, kurze Strecken und das Ende eines Marsches
+gehen sie. Gardisten tragen die Waffe auf dem Rücken oder am Gürtel und ziehen sie erst zum Kampf. Buddler und
+Holzfäller tragen Kisten mit beiden Händen vor sich, Orks schneller als Menschen.
+
 HILFE FÜR DEN SCHWÄCHEREN
 Hast du deutlich weniger Leute als dein stärkster Gegner, werden deine Trupps bis zu 50% schneller
 ausgebildet, und bis zu 35% des Erzes für Gefallene kommen zurück. Der Stärkere bekommt dann weniger
@@ -125,6 +141,7 @@ STUFEN VON HELDEN UND TRUPPS
   er bekommt eine zweite, mächtige Fähigkeit auf Y.
 - Trupps haben 5 Stufen, jede gibt +8% Schaden und Leben.
 - Nach 5 Sekunden ohne Kampf heilen sich Helden und Trupps ab Stufe 2 von selbst: 1% Leben pro Sekunde.
+- Ist ein solcher Trupp ganz geheilt, kehren die Gefallenen nacheinander bis zur vollen Stärke zurück, wenn Platz in der Bevölkerung ist.
 - Zeichen neben dem Namen und rechts in der Leiste zeigen die Stufe: Eine Münze ist eine Stufe, ein Stern sind fünf.
 
 BÜNDNISSE
@@ -175,7 +192,8 @@ KAMPF
   schwerer gelingt es.
 - Der Dämon verletzt alle in einem großen Umkreis und setzt sie 4 Sekunden lang in Brand.
 - Trupps im Nahkampf drängen gegeneinander, und der stärkere schiebt den schwächeren zurück.
-- Der Schläfer übernimmt abwechselnd Truppen und schleudert mit dem Kopf einen Feuersturm.
+- Der Schläfer schleudert mit dem Kopf einen Feuersturm und kann alle 40 Sekunden Macht über den Geist einsetzen (F8):
+  Du wählst einen Ort, und bis zu 8 Feinde wechseln dauerhaft zu dir. Helden sind immun, große Wesen zählen dreifach.
 - Ein von drei Feinden umstellter Kämpfer lässt sich nicht wegschieben.
 - Explosionen aus Gothic zeigen die Reichweite eines Flächenangriffs.
 - Jeder Schütze eines Trupps zielt auf einen anderen Feind; sind es zu wenige, teilen sie sich ein Ziel.
@@ -202,7 +220,7 @@ Baue einen Erzhaufen und verbessere ihn (800 Erz, 500 Holz). Dann kommt die mäc
 Gomez                    Heldentöter. Seine Verbesserung "Hieb der Erzbarone": Erzbarone treffen alle um das Ziel.
 Saturas und Lee          kommen zusammen für einen Preis
 Y'Berion                 ein mächtiger Magier, der alle um sein Ziel verletzt. Die Wache kommt auch ohne ihn.
-Der Schläfer             übernimmt dauerhaft feindliche Truppen, aber keine Helden. Er schlägt selten zu.
+Der Schläfer             schleudert Feuerstürme; seine Fähigkeit übernimmt dauerhaft bis zu 8 Feinde, aber keine Helden.
 Der Namenlose ist ein Heldentöter mit zwei Verbesserungen: Runenrüstung (halber Schaden)
 und Uriziel (+60 % Stärke, noch mehr gegen Helden).
 
@@ -267,14 +285,14 @@ Golems gehen zu dritt: Der steinerne hat 40% mehr Leben, der feurige verbrennt, 
 Orks sind weniger: 9 Späher, 7 Armbrustschützen, 6 Krieger, 5 Hunde, 4 Elite-Orks und 4 Schamanen.
 Dafür ist jeder von ihnen mehr als doppelt so stark und hat 45% mehr Leben.
 Das Sumpflager hat die größten Trupps: 22 Novizen, 17 Bogenschützen, 15 Templer, 13 Wölfe,
-9 Templermeister und 9 Gurus. Jeder Krieger ist außerdem 7% stärker und zäher.
+9 Templermeister und 9 Gurus. Jeder Krieger ist außerdem 3% stärker und zäher.
 Ein Trupp steht und marschiert in geraden Reihen. Vorn geht ein Anführer mit dem Banner der Fraktion:
 Er hat doppelt so viel Leben und schlägt härter zu. Fällt er, hebt ein anderer Soldat das Banner auf.
 Wolfsrudel führt ein größerer grauer Wolf, Orkhunde ein schwarzer Hund. Sie tragen kein Banner.
 Magier, Gurus und Schamanen heilen außerhalb des Kampfes selbst: jeder etwa alle 8 s den am schwersten verletzten Verbündeten
 in der Nähe.
 An Gebäuden und Bäumen sucht ein Trupp Platz für die ganze Formation und wird bei Enge schmaler.
-Trupps des Neuen Lagers schlagen 20% härter zu, haben aber 33% weniger Leben. Trupps des Alten Lagers
+Trupps des Neuen Lagers schlagen 20% härter zu, haben aber 24% weniger Leben. Trupps des Alten Lagers
 schlagen 61% härter zu.
 Ein Klick auf einen Soldaten wählt den ganzen Trupp aus. Mehrere Trupps stellen sich in einer Linie auf,
 Bogenschützen und Magier hinter der Infanterie. Der Balken über dem Banner zeigt das Leben des Trupps.
@@ -319,7 +337,7 @@ Auch die Festung lässt sich ausbauen: auswählen und den Knopf klicken oder U d
 - Neues Lager (3 Stufen): jede gibt der ganzen Armee +10% Schaden.
 - Altes Lager (3 Stufen): Der König schickt jede Minute 200 Erz und 130 Holz pro Stufe,
   und Truppen werden pro Stufe 6% schneller ausgebildet.
-- Sumpflager (3 Stufen): jede gibt Kriegern und Helden eine Barriere im Wert von 10% ihres Lebens.
+- Sumpflager (3 Stufen): jede gibt Kriegern und Helden eine Barriere im Wert von 13% ihres Lebens.
   Treffer verbrauchen zuerst die Barriere (blauer Balken). Nach 6 s ohne Treffer erneuert sie sich.
 - Orks: einmal, für 900 Erz und 700 Holz: 9 Buddler statt 3.
 Dein Bevölkerungslimit steigt höchstens auf 300, das des Computers auf 100.
@@ -405,16 +423,20 @@ REGELN
 - Das Hauptquartier jeder Fraktion ist auch Raffinerie, bestimmt die Bauzone und bildet Helden aus.
 - Arbeiter sind entweder Buddler oder Förster. Sie erscheinen von selbst und kostenlos
   und zählen nicht zum Bevölkerungslimit.
-- Unter "Spielregeln" vor der Partie kannst du Mauern (niemand kann sie bauen) und Nebenaufgaben (Konvois und große Bestien) abschalten. Online entscheidet der Gastgeber für alle.
+- Vor der Partie öffnet der Knopf "Weitere Optionen" eine Karte. Dort lassen sich Mauern und Nebenaufgaben abschalten sowie
+  Startrohstoffe, Bevölkerungslimit des Spielers (100-500) und Truppgröße (×1 bis ×5 zum gleichen Preis) einstellen.
+  Trupps ab ×3 belasten den PC in riesigen Schlachten stark. Online entscheidet der Gastgeber.
+- Gebäude und Mauern zerfallen: unter 2/3 und 1/3 Leben brechen Teile ab, es raucht und brennt, am Ende stürzen sie ein.
+  Reparaturen stellen das Aussehen wieder her. Die erste Partie nach der Installation lädt bis zu 8 Sekunden länger.
 - Jedes Hauptquartier und jede Mine hat eine eigene Zone und 3 Buddler, die nur Erz abbauen.
   Sie schlagen es mit der Spitzhacke direkt aus dem Brocken aus magischem Erz.
   Die Zone siehst du beim Platzieren einer Mine und wenn du sie auswählst.
-- Eine Mine lässt sich zweimal ausbauen: größere Säcke (mehr Erz pro Gang, 300 Erz und 200 Holz), dann Erzkisten (doppelter Gewinn, 600 Erz und 400 Holz). Die Buddler tragen sie auf dem Rücken.
-  Gewinn durch Säcke und Kisten, auch bei Holz: Altes Lager und Orks +25% pro Stufe, Sumpflager und Neues Lager +15%.
+- Eine Mine lässt sich zweimal ausbauen: größere Kisten (mehr Erz pro Gang, 300 Erz und 200 Holz), dann riesige Kisten (doppelter Gewinn, 600 Erz und 400 Holz). Die Buddler tragen sie vor sich.
+  Gewinn durch Kisten, auch bei Holz: Altes Lager und Orks +25% pro Stufe, Sumpflager und Neues Lager +15%.
 - Die Mine hat zwei weitere Ausbauten: zusätzliche Buddler (+2, 600 Erz und 400 Holz) und bessere Spitzhacken (doppelt so schnell, 400 Erz und 200 Holz).
 - Ausbauten der Mine und der Försterhütte kaufst du einmal: Sie gelten für alle diese Gebäude, auch für später gebaute.
 - Auch die Försterhütte lässt sich ausbauen: Holzkisten (zwei Stufen) und eine Baumschule (Setzlinge wachsen doppelt so schnell).
-- Jede Fraktion hat eine kostenlose Eigenschaft der Mine. Altes Lager: zwei Gardisten mit Armbrust. Neues Lager: die Wassermagier geben 10 Erz pro Minute dazu.
+- Jede Fraktion hat eine kostenlose Eigenschaft der Mine. Altes Lager: zwei Gardisten mit Armbrust. Neues Lager: die Wassermagier geben 20 Erz pro Minute dazu.
   Sumpflager: Buddler tragen Erz schneller. Orks: 2 zusätzliche Sklaven.
 - Ein Haus erhöht das Bevölkerungslimit um 10, ausgebaut um 30.
 - Jedes neue Haus sieht anders aus: Jede Fraktion hat 3 Varianten, die sich abwechseln.

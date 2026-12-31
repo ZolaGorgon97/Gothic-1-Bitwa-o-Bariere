@@ -19,6 +19,7 @@ int main(int c, char**v) {
     if (getenv("DOBN")) sim::World::DOBN = atof(getenv("DOBN"));
     if (getenv("DOBK")) sim::World::DOBK = atof(getenv("DOBK"));
     if (getenv("BEZDOB")) sim::World::BEZDOB = atoi(getenv("BEZDOB"));
+    if (getenv("OPC")) w.opcje(atoi(getenv("OPC")));
     if (getenv("TRYB")) w.tryb = atoi(getenv("TRYB"));
     if (getenv("SOJ"))
         for (int i = 0; i<8 && getenv("SOJ")[i]; i++) w.tm[i] = getenv("SOJ")[i]-48;

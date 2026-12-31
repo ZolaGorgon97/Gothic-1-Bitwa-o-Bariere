@@ -6,7 +6,7 @@ An unofficial fan mod that turns Gothic 1 into a real-time strategy game. You ga
 lead squads with their leaders and heroes, and finally tear down the enemy strongholds. You play alone
 or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
-**Current version: 5.4 "Until the Walls Fall"** · [what is new](../../releases/tag/v5.4) · **[Mod website](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/)** · **[Mod page on ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
+**Current version: 5.5 "Until the Walls Fall"** · [what is new](../../releases/tag/v5.5) · **[Mod website](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/)** · **[Mod page on ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
@@ -29,7 +29,7 @@ Older videos: [version 4.5](https://youtu.be/MCSaOEln3p8) (62 seconds) · [versi
 message and does not run, and the game itself stays unchanged. Other releases and language versions have not been
 tested yet.
 
-1. Download **[Bitwa-o-Bariere-5.4-instalator.exe](../../releases/download/v5.4/Bitwa-o-Bariere-5.4-instalator.exe)** (39 MB).
+1. Download **[Bitwa-o-Bariere-5.5-instalator.exe](../../releases/download/v5.5/Bitwa-o-Bariere-5.5-instalator.exe)** (39 MB).
 2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
 3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
 4. Click **Install** and wait. Setup builds the mod from your own game, which takes from one to a few minutes.
@@ -68,7 +68,7 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 - **Saves, replays and a tutorial:** also saves of multiplayer matches, and replays at up to 8x speed
 - **Melee combat in the style of Gothic:** warriors circle, step back, jump away and strike in combos, and their skill grows with promotions
 - **Defensive walls:** a stronghold upgrade with gates, towers and archers. The Old Camp has a palisade, the New Camp stone. Orcs have 8 warriors on guard instead
-- **Mines and forester's huts to upgrade:** bigger sacks and crates, extra diggers, better pickaxes and a tree nursery, plus a free mine trait for each faction
+- **Mines and forester's huts to upgrade:** bigger ore and wood crates, extra diggers, better pickaxes and a tree nursery, plus a free mine trait for each faction
 - **Smithy:** better weapons and armour for the whole army, plus one upgrade unique to each faction
 - **Faction powers:** each camp has its own, such as Castle Bombardment, Thunderstorm, Pyrokinesis or Call of the Ancestors
 - **Experience:** heroes reach level 10 and gain two abilities each, squads reach level 5

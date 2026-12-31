@@ -6,7 +6,7 @@ Nieoficjalny, fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczyw
 rudę, budujesz bazę, prowadzisz oddziały z dowódcami i bohaterami, a na końcu burzysz twierdze wrogów.
 Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych Barierą.
 
-**Aktualna wersja: 5.4 „Aż runą mury”** · [co nowego](../../releases/tag/v5.4) · **[Strona internetowa moda](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/pl/)** · **[Strona moda na ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
+**Aktualna wersja: 5.5 „Aż runą mury”** · [co nowego](../../releases/tag/v5.5) · **[Strona internetowa moda](https://zolagorgon97.github.io/Gothic-1-Bitwa-o-Bariere/pl/)** · **[Strona moda na ModDB](https://www.moddb.com/mods/gothic-battle-for-the-barrier-bitwa-o-barier)**
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
@@ -28,7 +28,7 @@ Starsze filmy: [wersja 4.5](https://youtu.be/MCSaOEln3p8) (62 sekundy, po angiel
 **Co jest potrzebne:** Windows i Gothic 1 ze Steama (wersja 1.08k_mod). Przy innej wersji mod pokaże komunikat
 i się nie uruchomi, a sama gra zostanie bez zmian. Innych wydań i wersji językowych nikt jeszcze nie testował.
 
-1. Pobierz **[Bitwa-o-Bariere-5.4-instalator.exe](../../releases/download/v5.4/Bitwa-o-Bariere-5.4-instalator.exe)** (39 MB).
+1. Pobierz **[Bitwa-o-Bariere-5.5-instalator.exe](../../releases/download/v5.5/Bitwa-o-Bariere-5.5-instalator.exe)** (39 MB).
 2. Uruchom go. Plik nie ma płatnego podpisu cyfrowego, więc Windows może ostrzec przed nieznanym wydawcą. Wybierz wtedy „Więcej informacji” i „Uruchom mimo to”.
 3. Sprawdź folder Gothica 1. Instalator sam znajduje wersję ze Steama, a w oknie możesz wybrać język.
 4. Kliknij **Zainstaluj** i poczekaj. Mod powstaje z plików Twojej własnej gry, co trwa od jednej do kilku minut.
@@ -66,7 +66,7 @@ Dla znających Pythona jest osobny [opis budowania](BUDOWANIE.md).
 - **Zapisy, powtórki i samouczek:** także zapisy meczów multiplayer oraz powtórki w tempie do 8x
 - **Walka wręcz jak w Gothicu:** wojownicy krążą, cofają się, odskakują i biją seriami, a ich wyszkolenie rośnie z awansami
 - **Mury obronne:** ulepszenie twierdzy z bramami, basztami i strzelcami. Stary Obóz ma palisadę, Nowy Obóz kamień. Orkowie zamiast murów mają 8 wojowników na straży
-- **Ulepszane kopalnie i chaty leśniczego:** większe worki i skrzynie, dodatkowi kopacze, lepsze kilofy i szkółka leśna, a do tego darmowa cecha kopalni każdej frakcji
+- **Ulepszane kopalnie i chaty leśniczego:** większe skrzynie na rudę i drewno, dodatkowi kopacze, lepsze kilofy i szkółka leśna, a do tego darmowa cecha kopalni każdej frakcji
 - **Kuźnia:** lepsza broń i pancerze dla całego wojska oraz jedno ulepszenie tylko dla danej frakcji
 - **Moce frakcji:** każdy obóz ma własne, na przykład Ostrzał z zamku, Burzę piorunów, Pirokinezę albo Zew przodków
 - **Doświadczenie:** bohaterowie dochodzą do 10. poziomu i mają po dwie zdolności, a oddziały do 5. poziomu

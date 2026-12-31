@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 5.4 "Aż runą mury"
+Wersja 5.5 "Aż runą mury"
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
@@ -88,6 +88,22 @@ węży błotnych, norę kretoszczurów, ul krwiopijców i legowisko cieniostwora
 - Za zniszczenie dostajesz od 150 do 800 rudy, a stwory już się tam nie pojawią.
 - Cieniostwory są bardzo silne: nie idź na nie jednym oddziałem.
 
+OGNISTY JASZCZUR
+Złóż rudy najdalszych od wszystkich obozów pilnuje ognisty jaszczur, od jednego do czterech na mapie.
+- Zieje ogniem, który obejmuje wszystkich obok celu i podpala. Zwykle pokonują go dwa albo trzy oddziały,
+  najlepiej łucznicy i magowie. Sama piechota w zwarciu szybko przy nim ginie.
+- Za pokonanie dostajesz 500 rudy, a złoże zostaje wolne. Jaszczur nie wraca. W trybie fal go nie ma.
+
+ŻYCIE W OBOZIE
+W spokojnym obozie widać mieszkańców: kowal kuje przy kowadle, strażnicy siedzą na ławkach, nowicjusze palą
+przy fajce wodnej, orkowie grają na bębnie i siedzą na ziemi, a przy uszkodzonym budynku ktoś stuka młotkiem.
+Znikają, gdy zbliża się wróg. Nie walczą i nie liczą się do populacji.
+
+CHÓD I BIEG
+Do walki, w odwrocie i na dalszą drogę jednostki biegną, a krótki odcinek i koniec marszu przechodzą krokiem.
+Strażnicy noszą broń na plecach albo przy pasie i dobywają jej dopiero do walki. Kopacze i leśnicy niosą
+skrzynie przed sobą w obu rękach, orkowie szybciej niż ludzie.
+
 POMOC DLA SŁABSZEGO
 Gdy masz wyraźnie mniej ludzi niż najsilniejszy wróg, Twoje oddziały szkolą się nawet o połowę szybciej,
 a za poległych wraca do 35% rudy. Silniejszy dostaje wtedy mniej doświadczenia. Pomoc znika, gdy siły
@@ -109,6 +125,7 @@ POZIOMY BOHATERÓW I ODDZIAŁÓW
   potężną zdolność pod Y.
 - Oddziały mają 5 poziomów, każdy daje +8% obrażeń i zdrowia.
 - Po 5 sekundach bez walki bohaterowie i oddziały od 2. poziomu same się leczą: 1% zdrowia na sekundę.
+- Gdy cały taki oddział jest zdrowy, polegli wracają po jednym, aż do pełnej liczebności, jeśli jest miejsce w populacji.
 - Poziom pokazują znaki przy imieniu i w panelu po prawej: moneta to jeden poziom, gwiazda to pięć.
 
 SOJUSZE
@@ -157,7 +174,8 @@ WALKA
   tym trudniej blokować.
 - Demon rani wszystkich na dużym obszarze i podpala ich na 4 sekundy.
 - Oddziały w zwarciu napierają na siebie, a silniejszy spycha słabszy do tyłu.
-- Śniący na przemian przejmuje wojsko i ciska głową burzę ognia.
+- Śniący ciska głową burzę ognia, a co 40 sekund może użyć Władzy nad umysłami (klawisz F8): wskazujesz miejsce,
+  a do 8 wrogów przechodzi na Twoją stronę na stałe. Bohaterów to nie dotyczy, wielkie stwory liczą się za trzech.
 - Wojownika otoczonego przez trzech wrogów nie da się zepchnąć.
 - Wybuchy z Gothica pokazują zasięg ataku obszarowego.
 - Każdy strzelec w oddziale celuje w innego wroga; dzielą się celem, gdy wrogów jest za mało. Kółko pod
@@ -183,7 +201,7 @@ Postaw Kopiec rudy i ulepsz go (800 rudy, 500 drewna). Wtedy przyjdzie najpotę�
 Gomez                    zabójca bohaterów. Jego ulepszenie "Cios magnatów": magnaci ranią wszystkich wokół celu.
 Saturas i Lee            przychodzą razem, za jedną cenę
 Y'Berion                 potężny mag, który rani wszystkich wokół celu. Straż wezwiesz też bez niego.
-Śniący                   przejmuje na stałe wrogie wojsko, ale nie bohaterów. Uderza rzadko.
+Śniący                   ciska burzę ognia; zdolnością przejmuje na stałe do 8 wrogów, ale nie bohaterów.
 Bezimienny jest zabójcą bohaterów i ma dwa ulepszenia: Pancerz runiczny (połowa obrażeń)
 i Uriziel (+60% siły, jeszcze mocniej przeciw bohaterom).
 
@@ -247,13 +265,13 @@ Golemy chodzą po trzy: kamienny ma o 40% więcej zdrowia, ognisty podpala, a lo
 Orków jest mniej: 9 zwiadowców, 7 kuszników, 6 wojowników, 5 psów, 4 elitarnych i 4 szamanów.
 Za to każdy z nich jest ponad 2 razy silniejszy i ma o 45% więcej zdrowia.
 Obóz na Bagnie ma największe oddziały: 22 nowicjuszy, 17 łuczników, 15 strażników, 13 wilków,
-9 mistrzów straży i 9 guru. Pojedynczy wojownik jest też o 7% silniejszy i zdrowszy.
+9 mistrzów straży i 9 guru. Pojedynczy wojownik jest też o 3% silniejszy i zdrowszy.
 Oddział stoi i maszeruje w równych szeregach. Przodem idzie dowódca z banerem frakcji:
 ma dwa razy więcej zdrowia i mocniej bije. Gdy padnie, baner podnosi inny żołnierz.
 Stado wilków prowadzi większy szary wilk, a orkowe psy czarny pies. Nie noszą banera.
 Magowie, guru i szamani sami leczą: poza walką każdy co około 8 s najciężej rannego sojusznika w pobliżu.
 Przy budynkach i drzewach oddział szuka miejsca dla całego szyku, a w ciasnocie zwęża się.
-Oddziały Nowego Obozu biją o 20% mocniej, ale mają o 33% mniej zdrowia. Oddziały Starego Obozu biją o 61% mocniej.
+Oddziały Nowego Obozu biją o 20% mocniej, ale mają o 24% mniej zdrowia. Oddziały Starego Obozu biją o 61% mocniej.
 Kliknięcie jednego żołnierza zaznacza cały oddział. Kilka oddziałów ustawia się w linii,
 łucznicy i magowie za piechotą. Pasek nad banerem pokazuje zdrowie całego oddziału.
 
@@ -296,7 +314,7 @@ Twierdzę też można ulepszyć: zaznacz ją i kliknij przycisk albo naciśnij U
 - Nowy Obóz (3 poziomy): każdy daje całemu wojsku +10% obrażeń.
 - Stary Obóz (3 poziomy): król przysyła co minutę 200 rudy i 130 drewna za każdy poziom,
   a wojsko szkoli się o 6% szybciej za każdy poziom.
-- Obóz na Bagnie (3 poziomy): każdy daje wojownikom i bohaterom barierę wartą 10% ich zdrowia.
+- Obóz na Bagnie (3 poziomy): każdy daje wojownikom i bohaterom barierę wartą 13% ich zdrowia.
   Ciosy zdejmują najpierw barierę (niebieski pasek). Po 6 s bez ciosów sama się odnawia.
 - Orkowie: raz, za 900 rudy i 700 drewna: 9 kopaczy zamiast 3.
 Twój limit populacji rośnie najwyżej do 300, a komputera do 100.
@@ -379,16 +397,20 @@ ZASADY
 - Kwatera każdej frakcji jest też rafinerią, wyznacza strefę budowy i szkoli bohaterów.
 - Robotnicy dzielą się na kopaczy i leśników. Pojawiają się sami i za darmo,
   i nie zajmują miejsca w populacji.
-- Przed meczem w "Zasadach meczu" wyłączysz mury (nikt ich nie zbuduje) i zadania dodatkowe (konwoje i wielkie potwory). W grze sieciowej ustawia to zakładający, a wybór dotyczy wszystkich.
+- Przed meczem przycisk "Opcje dodatkowe" otwiera kartę. Wyłączysz na niej mury i zadania dodatkowe oraz ustawisz
+  surowce na start, limit populacji gracza (100-500) i liczebność oddziałów (od ×1 do ×5, w tej samej cenie).
+  Oddziały ×3 i większe w wielkich bitwach mocno obciążają komputer. W grze sieciowej wybiera zakładający.
+- Budynki i mury niszczeją: poniżej 2/3 i 1/3 zdrowia odpadają z nich kawałki, pojawia się dym i ogień, a na końcu się walą.
+  Po naprawie wracają do dawnego wyglądu. Pierwszy mecz po instalacji może wczytywać się do 8 sekund dłużej.
 - Każda kwatera i kopalnia ma własną strefę oraz 3 kopaczy, którzy wydobywają tylko rudę.
   Rudę odkuwają kilofem prosto z bryły magicznej rudy.
   Strefę widać przy stawianiu kopalni i po jej zaznaczeniu.
-- Kopalnię ulepszysz dwa razy: większe worki (więcej rudy z kursu, 300 rudy i 200 drewna), potem skrzynie na rudę (dwa razy tyle, 600 rudy i 400 drewna). Kopacze noszą je na plecach.
-  Zysk z worków i skrzyń, także na drewno: Stary Obóz i orkowie +25% za stopień, Bagno i Nowy Obóz +15%.
+- Kopalnię ulepszysz dwa razy: większe skrzynie (więcej rudy z kursu, 300 rudy i 200 drewna), potem wielkie skrzynie (dwa razy tyle, 600 rudy i 400 drewna). Kopacze noszą je przed sobą.
+  Zysk ze skrzyń, także na drewno: Stary Obóz i orkowie +25% za stopień, Bagno i Nowy Obóz +15%.
 - Kopalnia ma jeszcze dwa ulepszenia: dodatkowi kopacze (+2, 600 rudy i 400 drewna) i lepsze kilofy (odkuwają dwa razy szybciej, 400 rudy i 200 drewna).
 - Ulepszenia kopalni i chaty leśniczego kupujesz raz: działają na wszystkie takie budynki, także te postawione później.
 - Chatę leśniczego też ulepszysz: skrzynie na drewno (dwa stopnie) i szkółka leśna (sadzonki rosną dwa razy szybciej).
-- Każda frakcja ma darmową cechę kopalni. Stary Obóz: dwaj strażnicy z kuszami. Nowy Obóz: magowie wody dokładają 10 rudy na minutę.
+- Każda frakcja ma darmową cechę kopalni. Stary Obóz: dwaj strażnicy z kuszami. Nowy Obóz: magowie wody dokładają 20 rudy na minutę.
   Obóz na Bagnie: kopacze szybciej niosą rudę. Orkowie: 2 dodatkowych niewolników.
 - Dom podnosi limit populacji o 10, a ulepszony o 30.
 - Każda kolejna chata wygląda inaczej: frakcja ma 3 odmiany, które się zmieniają po kolei.

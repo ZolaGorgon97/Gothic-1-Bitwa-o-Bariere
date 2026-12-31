@@ -1,10 +1,10 @@
 # zrob_instalator.py: robi plik exe z instalatorem, ktory sklada moda u gracza. W srodku nie ma plikow gry. Kod bierze z kopii na GitHub (bez wlasnych map).
 import os,re,shutil,subprocess,sys,tempfile,zipfile,zenkit
-R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='5.4'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
+R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='5.5'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
 B=T+'paczka/'; P=B+'program/'
 if os.path.isdir(B): shutil.rmtree(B)
 os.makedirs(P+'skrypty'); os.makedirs(P+'gotowe')
-for m in'wyt orkobj beben art mapa swiat bud teren zbiorka osady baner ikony ikonbud ikonpost czcionka pack czesci gen kaw komnata modele obozy wyglad zamek modele38 kuznia mury gniazda poziomy ikony38 ikonkop sniacy scena przewodnik znaki_obozow ikonroz ui_frakcje kursory kajdany znaki_kampanii czesci_ed wlasne'.split():
+for m in'wyt orkobj beben art mapa swiat bud teren zbiorka osady baner ikony ikonbud ikonpost czcionka pack czesci gen kaw komnata modele obozy wyglad zamek modele38 kuznia mury ruiny zycie nosz gniazda poziomy ikony38 ikonkop sniacy scena przewodnik znaki_obozow ikonroz ui_frakcje kursory kajdany znaki_kampanii czesci_ed wlasne'.split():
     s=open(H+m+'.py',encoding='utf-8').read()
     open(P+'skrypty/'+m+'.py','w',encoding='utf-8').write(s)
 shutil.copy(T+'voby.py',P+'skrypty/'); shutil.copy(T+'obrazy.py',P+'skrypty/'); from PIL import Image
@@ -18,7 +18,7 @@ shutil.copy(T+'ikona.py',P+'skrypty/'); shutil.copy(R+'Jak dodac muzyke.txt',P+'
 v=zenkit.Vfs(); v.mount_disk(CZ+'out/GothicRTS.mod'); L=[]
 def go(n):
     for c in n.children: go(c) if c.is_dir() else L.append(c.name.upper())
-go(v.root); L=sorted(set(L)|{'RTS_CIEN-C.TEX'}); open(P+'gotowe/spis.txt','w').write('\n'.join(sorted(L)))
+go(v.root); L=sorted(x for x in set(L)|{'RTS_CIEN-C.TEX'} if not(x.endswith('.MRM') and x[:-3]+'3DS' in L)); open(P+'gotowe/spis.txt','w').write('\n'.join(sorted(L)))
 i=open(H+'install.py',encoding='utf-8').read(); u=re.search(r"open\(G\+'Usun Bitwa o Bariere\.bat','w',newline='\\r\\n'\)\.write\((.*)\)\n",i)[1]; u=eval(u); assert '_compiled' in u
 open(P+'gotowe/Usun Bitwa o Bariere.bat','w',newline='\r\n').write(u)
 # Python z tego komputera, tylko potrzebne czesci

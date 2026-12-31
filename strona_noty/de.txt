@@ -201,3 +201,13 @@
 208|<strong>Besseres Englisch:</strong> über 30 verbesserte Texte, vor allem bei den Tastenkürzeln.
 209|<strong>Kleinere Korrekturen:</strong> Gedrückt gehaltene Rücktaste löscht mehrere Buchstaben, Schaltflächen bleiben in ihrem Rahmen und fehlende Übersetzungen sind ergänzt.
 210|<strong>Sprache der Stimmen:</strong> Die Optionen erklären jetzt, wie du sie in Steam änderst.
+211|<strong>Leben in den Lagern:</strong> Schmiede arbeiten am Amboss, Gardisten sitzen auf Bänken, Novizen rauchen Wasserpfeife, Orks trommeln, und an beschädigten Gebäuden hämmert jemand.
+212|<strong>Feuerwaran:</strong> Ein neues gefährliches Wesen bewacht die entferntesten Erzvorkommen. Der Sieg bringt 500 Erz und ein freies Vorkommen.
+213|<strong>Gehen und Laufen wie in Gothic:</strong> Einheiten laufen in den Kampf und auf langen Wegen, kurze Strecken gehen sie.
+214|<strong>Waffen und Kisten:</strong> Gardisten ziehen ihre Waffe erst zum Kampf. Buddler und Förster tragen Kisten mit beiden Händen vor sich.
+215|<strong>Gebäude zerfallen:</strong> Von beschädigten Gebäuden und Mauern brechen Teile ab, sie rauchen und brennen und stürzen am Ende ein.
+216|<strong>Mehr Spieloptionen:</strong> Startrohstoffe, ein Bevölkerungslimit von 100 bis 500 und bis zu 5-mal größere Trupps.
+217|<strong>Trupps erholen sich:</strong> Ab Stufe 2 heilen sie außerhalb des Kampfes, und Gefallene kehren nacheinander zurück. Auch Helden heilen.
+218|<strong>Die Gedankenkontrolle des Schläfers ist jetzt eine Fähigkeit:</strong> Drücke F8 und wähle den Ort.
+219|<strong>Größere Flächenangriffe</strong> von Magiern, Katapulten und Trollen sowie mehr originale Waffengeräusche.
+220|<strong>Balance:</strong> Das Sumpflager hat eine stärkere Barriere, das Neue Lager mehr Leben und Erz. In unseren Computerpartien gewinnen alle vier Fraktionen nun fast gleich oft.

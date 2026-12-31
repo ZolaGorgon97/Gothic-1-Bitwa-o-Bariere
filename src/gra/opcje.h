@@ -22,6 +22,7 @@ static void zakuj(void*n) {
     T_<>(0x694EF0, n, &b, 1, 0, &g, 0, 0, -1);
 }
 
+static const char*mieszN = 0;  // mieszkaniec obozu (zycie.h): postac wprost z nazwy, bez broni
 static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kto = 0, int wz = 0) {
     ND d = type == HARP ? HARPN : type<0 ? NL[fac] : type == SZKIEL || type == ZOMBI ? NU[type-SZKIEL] : dziki(type)
         ? NW[type-WILK] : type >= HERO0 ? NH[type-HERO0] : type >= KATA ? NX[type-KATA] : NI[fac][type];
@@ -40,6 +41,8 @@ static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kt
     if (kto>0 && inst(dowI(kto).i) >= 0) d.n = dowI(kto).i;
     else if (kto>0) lg("BRAK DOWODCY %s", dowI(kto).i);
     if (kto == -2) d.n = "MINECRAWLERQUEEN";
+    if (kto == -4) d.n = "FIREWARAN";
+    if (kto == -10 && mieszN) d = {mieszN, 0, 0};
     int i = inst(d.n);
     if (i<0) {
         lg("BRAK INSTANCJI %s", d.n);
@@ -101,7 +104,7 @@ static void*mkNpc(int fac, int type, float x, float z, float dir, int*wm, int kt
         }
     }
     {
-        float k = usc(type)*(kto == -3 ? 1.8f : kto<0 ? 1.4f : kto ? 1.1f : type >= HERO0 ? 1 : 1+((wz*37)%11-5)*(type == BEAST || fac == 3 ? .018f
+        float k = usc(type)*(kto == -3 ? 1.8f : kto == -4 ? 1.75f : kto == -10 ? 1.f : kto<0 ? 1.4f : kto ? 1.1f : type >= HERO0 ? 1 : 1+((wz*37)%11-5)*(type == BEAST || fac == 3 ? .018f
             : .008f));
         V3 q{k, k, k};
         T_<>(0x68B230, n, &q);
@@ -149,13 +152,14 @@ static void anBg(char*b, int pre) {
 }
 
 static bool stopP = 0;  // pauza pod P: walka stoi, kamera i rozkazy dzialaja
-static int tempoSel = 1, bezMur = 0, bezZad = 0;  // bez murow, bez zadan dodatkowych: wybor przed meczem
+static int tempoSel = 1, bezMur = 0, bezZad = 0, surSel = 0, limSel = 0, mnoSel = 0;  // bez murow, bez zadan dodatkowych: wybor przed meczem
 /* OGOL: muzyka i film, suwak 100 to 16% pelnej glosnosci; ODZW: dzwieki i glosy postaci, suwak 100 to 9%;
    OWAL: dzwieki walki sa jeszcze cichsze */
 static const float TV[3] = {.65f, 1, 1.5f};  // opcje gracza (0-100), zapisywane w system\\GothicRTS_opcje.ini
 static const float OGOL = .16f, ODZW = .09f, OWAL = .45f;
 static int gMus = 20, gDzw = 100, gGlos = 100, gPrz = 50, gKraw = 1;
 static std::string SYS;
+static int opcSel() {return opcZ({bezMur|bezZad<<1, surSel, limSel, mnoSel});}
 struct Opc{const char*n; int*v; int mx;};
 static void linStop();
 static int gJez = 0;
@@ -166,7 +170,8 @@ static bool musOn = 1, linC = 0, linO = 0;
 static int musI = 1, gOkn = 0;  // gOkn: 0 pelny ekran, 1 okno z ramka, 2 okno bez ramki
 // lista utworow: 0 nagranie z gry, 1 muzyka Gothica (DirectMusic), 2 plik gracza z folderu "Muzyka RTS", 3 dynamiczna
 static Opc OPC[] = {{"muzyka", &gMus, 100}, {"dzwieki", &gDzw, 100}, {"glosy", &gGlos, 100},
-    {"przewijanie", &gPrz, 100}, {"krawedzie", &gKraw, 1}, {"tempo", &tempoSel, 2}, {"bez_murow", &bezMur, 1}, {"bez_zadan", &bezZad, 1}, {"muzyka_wlaczona", &musI, 1},
+    {"przewijanie", &gPrz, 100}, {"krawedzie", &gKraw, 1}, {"tempo", &tempoSel, 2}, {"bez_murow", &bezMur, 1}, {"bez_zadan", &bezZad, 1},
+    {"surowce_na_start", &surSel, SURN-1}, {"limit_populacji", &limSel, LIMN-1}, {"mnoznik_oddzialow", &mnoSel, MNON-1}, {"muzyka_wlaczona", &musI, 1},
     {"jezyk", &gJez, 4}, {"okno", &gOkn, 2}, {"wielkosc_ui", &gUi, 100}};
 static const char*OPLIK() {return TST ? "GothicRTS_opcje_test.ini" : "GothicRTS_opcje.ini";}
 struct Utw{int typ; std::string id, naz; std::wstring plik;};

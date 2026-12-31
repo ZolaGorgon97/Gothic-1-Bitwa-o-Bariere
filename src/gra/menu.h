@@ -17,7 +17,7 @@ static void menu() {
             if (TST && cfgWalka == 63) menuT = getenv("MENUT") ? atoi(getenv("MENUT")) : 4;
             if (TST && (cfgWalka == 50 || cfgWalka == 52))
                 menuT = cfgWalka == 50 ? 2 : 0, mapSel = cfgMap ? cfgMap : 3, trybSel = 0, teamSel[0] = teamSel[1] =
-                    1, teamSel[2] = teamSel[3] = 2, palS = getenv("PALETA") ? atoi(getenv("PALETA")) : -1;
+                    1, teamSel[2] = teamSel[3] = 2, palS = getenv("PALETA") ? atoi(getenv("PALETA")) : -1, opcKar = getenv("KARTA") != 0;
             std::string c = GetCommandLineA();
             for (auto&z : c) z = (char)tolower((u8)z);
             if (c.find("-edytor") != std::string::npos && jestEd()) {
@@ -124,7 +124,7 @@ static void menu() {
         if (opcjeOkno(cx, VH*.5f)) menuT = 0;
         return;
     }
-    if (menuT == 2 && hit(VK_ESCAPE)) {
+    if (menuT == 2 && !opcKar && hit(VK_ESCAPE)) {
         menuT = 0;
         return;
     }

@@ -34,6 +34,9 @@ zobacz [Instalacja](README.pl.md#instalacja).
    python modele38.py
    python kuznia.py
    python mury.py
+   python ruiny.py
+   python zycie.py
+   python nosz.py
    python baner.py
    python sniacy.py
    python gniazda.py

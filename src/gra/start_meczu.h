@@ -32,7 +32,7 @@ static void startGame(bool siec = 0, bool nauka = 0, const net::Przebieg*got = 0
         p.tryb = trybSel;
         p.diff = diffSel;
         p.tempo = tempoSel;
-        p.bez = nauka ? 0 : bezMur|bezZad<<1;
+        p.bez = nauka ? 0 : opcSel();
         p.ludzie = !cfgSpec;
         p.nauka = nauka;
         for (int i = 0; i<GRM; i++) {
@@ -394,7 +394,7 @@ static void scenaStart(bool nowy) {
         }
         if (cfgWalka == 78) {
             zoom = 1300;
-            W.addU(0, SNI, {c.x-500, c.z+300});
+            sel = {W.uref(W.addU(0, SNI, {c.x-500, c.z+300}))};
             W.oddzial(1, GUARD, {c.x+900, c.z-300});
             W.oddzial(1, GUARD, {c.x+900, c.z+300});
             for (auto&u : W.U)
@@ -629,6 +629,44 @@ static void scenaStart(bool nowy) {
         W.kolDodaj(W.sklad(a), 0, {MOVE, W.freeNear({g.x-1800, g.z+500}, g), 0}, 0);
         if (s) W.kolDodaj(W.sklad(b), 0, {AMOVE, {q.x-900, q.z+500}, 0}, 1);
     }
+    if (cfgWalka == 136) {  // ognisty jaszczur: cztery oddzialy ida na niego
+        for (auto&u : W.U)
+            if (u.on && u.ogn) {
+                V c = u.p;
+                SCX = c.x, SCZ = c.z;
+                for (int k = 0; k<4; k++)
+                    for (int i : W.sklad(W.oddzial(0, k<2 ? GUARD : k == 2 ? ARCH : MAGE, {c.x+(k-1.5f)*420, c.z-1500})))
+                        W.order(i, AMOVE, c);
+                break;
+            }
+    }
+    if (cfgWalka == 134 || cfgWalka == 135) {  // niszczenie: budynki frakcji gracza traca zdrowie i walą sie (krok w gruzKrok)
+        V c = W.pl[0].start;
+        const int hx = int(c.x/CELL), hz = int(c.z/CELL), T8[8] = {DOM, KOS, KOP, KUZ, WIE, MAG, LES, DOM};
+        int k = 0;
+        for (auto&t : W.T) if (dist(t.p, c)<5000) t.wood = 0, t.grow = 1, t.dead = 99;
+        for (int r = 9; r<22 && k<8; r++)
+            for (int a = 0; a<24 && k<8; a++) {
+                const int s = BD[T8[k]].size, x = hx+int(sinf(a*.2618f)*r)-s/2, z = hz+int(cosf(a*.2618f)*r)-s/2;
+                bool ok = 1;
+                for (int i = -1; i <= s; i++)
+                    for (int j = -1; j <= s; j++) ok = ok && W.in(x+i, z+j) && !W.blk[z+j][x+i];
+                if (!ok) continue;
+                int h = W.addB(0, T8[k], x, z);
+                if (h >= 0) W.B[h].hp = W.B[h].maxhp, k++;
+            }
+        if (getenv("MUR"))
+            for (size_t h = 0; h<W.B.size(); h++)
+                if (W.B[h].on && W.B[h].type == HQ && !W.B[h].own) {
+                    W.budujMury((int)h);
+                    break;
+                }
+        SCX = c.x;
+        SCZ = c.z;
+        zoom = getenv("ZM") ? atof(getenv("ZM")) : 3600;
+        memset(W.fog, 2, sizeof W.fog);
+        lg("niszczenie: budynkow %d", k);
+    }
     if (cfgWalka == 133) {  // glosy stworow: kazdy gatunek walczy ze straznikiem
         static const int G[16] = {WILK, SCIER, KRETO, JASZ, ZEB, TOPI, CIEN, WAZ, KRWIO, GOBL, PELZ, ORKN, BEAST, GOLEM, DEMON, ZOMBI};
         V c = W.pl[0].start;
@@ -805,6 +843,7 @@ static void scenaStart(bool nowy) {
     if (cfgWalka)
         for (auto&x : W.pl[0].pcd) x = 0;
     fogKrok(9);
+    przygotujRuiny();
     mode = 1;
     tab = 0;
     placing = 0;

@@ -3,7 +3,7 @@
 // Kazda czynnosc ma jeden klawisz; zajety klawisz zamienia sie miejscami.
 // ==========================================================================
 enum{SK_GORA, SK_DOL, SK_LEWO, SK_PRAWO, SK_Z1, SK_Z2, SK_Z3, SK_Z4, SK_WOJSKO, SK_BOH, SK_ODDZ, SK_ZADANIA, SK_KOSZ, SK_WIEZA,
-    SK_TWIER, SK_WALKA, SK_STOJ, SK_PATROL, SK_KOLEJKA, SK_POZYCJA, SK_SWOBODA, SK_ZD1, SK_ZD2, SK_ULEPSZ, SK_ATAK, SK_PAUZA, SK_MUZ, SK_M1, SK_M2, SK_M3, SK_M4, SK_M5,
+    SK_TWIER, SK_WALKA, SK_STOJ, SK_PATROL, SK_KOLEJKA, SK_POZYCJA, SK_SWOBODA, SK_ZD1, SK_ZD2, SK_ZD3, SK_ULEPSZ, SK_ATAK, SK_PAUZA, SK_MUZ, SK_M1, SK_M2, SK_M3, SK_M4, SK_M5,
     SK_M6, NSK};
 struct Skrot{const char*n, *id; int d;};
 static const Skrot SKR[NSK] = {{"Kamera w górę", "gora", 'W'}, {"Kamera w dół", "dol", 'S'},
@@ -14,7 +14,7 @@ static const Skrot SKR[NSK] = {{"Kamera w górę", "gora", 'W'}, {"Kamera w dó�
     {"Następne koszary", "koszary", 'B'}, {"Następna wieża magów", "wieza", 'N'}, {"Pokaż twierdzę", "twierdza", 'H'},
     {"Idź i walcz", "walka", 'F'}, {"Zatrzymaj oddział", "stoj", 'G'}, {"Patrol", "patrol", 'K'},
     {"Kolejka rozkazów", "kolejka", 'I'}, {"Trzymaj pozycję", "pozycja", 'L'}, {"Walcz swobodnie", "swoboda", 'O'}, {"Pierwsza zdolność", "zdolnosc1", 'R'},
-    {"Druga zdolność", "zdolnosc2", 'Y'}, {"Ulepsz budynek", "ulepsz", 'U'}, {"Pokaż miejsce ataku", "atak", 'T'},
+    {"Druga zdolność", "zdolnosc2", 'Y'}, {"Trzecia zdolność", "zdolnosc3", VK_F8}, {"Ulepsz budynek", "ulepsz", 'U'}, {"Pokaż miejsce ataku", "atak", 'T'},
     {"Zatrzymaj czas", "pauza", 'P'}, {"Muzyka", "muzyka", 'M'}, {"Moc 1", "moc1", VK_F1}, {"Moc 2", "moc2", VK_F2},
     {"Moc 3", "moc3", VK_F3}, {"Moc 4", "moc4", VK_F4}, {"Moc 5", "moc5", VK_F5}, {"Moc 6", "moc6", VK_F6}};
 static int KLW[NSK];

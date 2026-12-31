@@ -52,6 +52,8 @@ struct UV {
     int gen = -1;
     int an = -1;
     int pre = 0;
+    bool scho = 0, nies = 0;  // bron schowana poza walka; niesie skrzynie oburacz
+    float wal = 0;
     int kf = -1;
     float chw = 0, traf = 0, trafT = 0;  // zachwianie i lekkie drgniecie po trafieniu
     int st = 0;  // zestaw animacji walki: 0 nowicjusz, 1 wyszkolony, 2 mistrz
@@ -70,13 +72,17 @@ struct UV {
 static int zleN = 0, zleSt = 0;
 static float zleMax = 0;
 static UV uv[4100];
+static const int NOG = 6;  // ile miejsc w budynku moze plonac
 struct BV {
     float h = 0;
     void*v = 0;
     bool up = 0;
     void*cz[3] = {0, 0, 0};
     void*flag = 0;
-    void*fire[3] = {0, 0, 0};
+    void*fire[NOG] = {};
+    int st = 0, typ = -1, frk = 0;  // stopien zniszczenia, rodzaj i frakcja: budynek znika z zasad, zanim sie zawali
+    float kat = 0, wiek = 0, ogT = 0;
+    V p{};
     int gen = -1;
     bool seen = 0;
     int wl = -1;

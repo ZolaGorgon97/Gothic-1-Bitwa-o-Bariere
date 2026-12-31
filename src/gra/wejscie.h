@@ -279,6 +279,7 @@ static void input(float dt) {
             if (i<6 && sk(SK_M1+i)) wybierzMoc(mocN(i));
     if (sk(SK_ZD1)) zdolSel(0, ground(mx, my));
     if (sk(SK_ZD2)) zdolSel(1, ground(mx, my));
+    if (sk(SK_ZD3)) zdolSel(2, ground(mx, my));
     if (placing || amoveMode) mocS = -1;
     if (placing || amoveMode || mocS >= 0 || sel.empty()) zdS = -1;
     bool ip = mx >= VW-PW() || (!powt && nadMoc()) || nadOdt() || nadZad() || nadPowt() || nadSam() || nadOsa() || nadPw();

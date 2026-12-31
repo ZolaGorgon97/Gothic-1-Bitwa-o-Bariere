@@ -64,8 +64,12 @@ crossed swords mean attack; for the orcs, two cleavers.
   scavengers, goblins, snappers, minecrawlers, minecrawler warriors, razors and undead orcs. The Sleeper leads the
   last wave. The first one comes after 150 seconds. |
 
-"Match rules" before a match let you turn off walls (nobody can build them) and optional objectives (convoys and great
-beasts). Online, the host decides for everyone.
+Before a match the "Extra options" button opens a card. There you can turn off walls and optional objectives and set
+starting resources, the player population limit (100-500) and squad size (×1 to ×5 at the same price). Squads of ×3
+and more are heavy on the PC in huge battles. Online, the host decides.
+
+Buildings and walls fall apart: below 2/3 and 1/3 of health pieces break off, smoke and fire appear, and finally they
+collapse. Repairs restore their looks. The first match after installing may load up to 8 seconds longer.
 
 ## Campaign
 
@@ -127,6 +131,26 @@ molerat burrow, a bloodfly hive and a shadowbeast lair.
 - Destroying it brings 150 to 800 ore, and the creatures never return there.
 - Shadowbeasts are very strong: do not go after one with a single squad.
 
+## Fire lizard
+
+The ore deposits farthest from all camps are guarded by a fire lizard, one to four per map.
+
+- It breathes fire that hits everyone next to its target and sets them ablaze. Two or three squads usually beat it,
+  archers and mages work best. Infantry alone dies quickly in close combat.
+- Killing it gives 500 ore and frees the deposit. The lizard does not come back. There is none in wave mode.
+
+## Life in the camp
+
+A peaceful camp has residents: a smith works at the anvil, guards sit on benches, novices smoke a water pipe, orcs
+play the drum and sit on the ground, and someone hammers away at a damaged building. They disappear when an enemy
+comes near. They do not fight and do not count towards population.
+
+## Walking and running
+
+Units run into battle, in retreat and on longer marches, and walk short distances and the end of a march. Guards carry
+their weapon on the back or at the belt and draw it only to fight. Diggers and foresters carry crates in front of them
+with both hands, orcs faster than humans.
+
 ## Help for the weaker side
 
 When you have clearly fewer people than your strongest enemy, your squads train up to 50% faster and up to 35%
@@ -152,6 +176,7 @@ the two swap.
   ability on `Y`.
 - Squads have 5 levels, each giving +8% damage and health.
 - After 5 seconds without fighting, heroes and squads from level 2 up heal by themselves: 1% of health per second.
+- Once such a squad is fully healed, its fallen return one by one up to full size, if there is room in the population.
 - Marks next to the name and in the panel on the right show the level: a coin is one level, a star is five.
 
 ## Alliances
@@ -213,7 +238,8 @@ Golems, catapults, trolls and mages hurt several targets at once. Mages are stro
   harder it is to parry.
 - The demon hurts everyone in a large area and sets them on fire for 4 seconds.
 - Squads in melee push against each other, and the stronger one drives the weaker one back.
-- The Sleeper takes turns taking over troops and hurling a firestorm with his head.
+- The Sleeper hurls a firestorm with his head, and every 40 seconds he can use Power over Minds (F8): you choose a
+  spot and up to 8 enemies join you for good. Heroes are immune, great beasts count as three.
 - A fighter surrounded by three enemies cannot be pushed.
 - Gothic's own explosions show the reach of an area attack.
 - Every shooter in a squad aims at a different enemy; they share one when there are too few. The circle under a
@@ -274,7 +300,7 @@ Build an Ore Mound and upgrade it (800 ore, 500 wood). Then the mightiest charac
 | **Gomez** | a hero killer. His "Barons' Strike" upgrade: ore barons hurt everyone around the target. |
 | **Saturas and Lee** | come together for one price |
 | **Y'Berion** | a mighty mage who wounds everyone around his target. The guard comes without him too. |
-| **The Sleeper** | takes over enemy troops for good, but not heroes. It strikes rarely. |
+| **The Sleeper** | hurls a firestorm; his ability takes over up to 8 enemies for good, but not heroes. |
 
 The Nameless Hero is a hero killer with two upgrades: Rune Armour (half damage)
 and Uriziel (+60% strength, even more against heroes).
@@ -311,7 +337,7 @@ Lurkers, swampsharks and bloodflies live near water.
 |---|---|---|
 | Old Camp | 3 | Per level: 200 ore and 130 wood a minute, training 6% faster |
 | New Camp | 3 | Per level: the whole army deals 10% more damage |
-| Swamp Camp | 3 | Per level: a barrier worth 10% of health. It regenerates after 6 seconds without a hit |
+| Swamp Camp | 3 | Per level: a barrier worth 13% of health. It regenerates after 6 seconds without a hit |
 | Orcs | 1 | Nine diggers in the stronghold instead of three |
 
 ## Defensive walls
@@ -339,14 +365,14 @@ stone.
 
 - Workers are either diggers or foresters. They appear by themselves and for free, and take no room in the population
   limit.
-- A mine has two upgrades: bigger sacks (more ore per trip, 300 ore and 200 wood), then ore crates (twice the gain,
-  600 ore and 400 wood). Diggers carry them on their backs. Gain from sacks and crates, wood too: Old Camp and orcs
-  +25% per step, Swamp Camp and New Camp +15%.
+- A mine has two upgrades: bigger crates (more ore per trip, 300 ore and 200 wood), then huge crates (twice the gain,
+  600 ore and 400 wood). Diggers carry them in front of them. Gain from crates, wood too: Old Camp and orcs +25% per
+  step, Swamp Camp and New Camp +15%.
 - A mine has two more upgrades: extra diggers (+2, 600 ore and 400 wood) and better pickaxes (they chip ore twice as
   fast, 400 ore and 200 wood).
 - Mine and forester's hut upgrades are bought once: they work for all such buildings, including ones built later.
 - The forester's hut has upgrades too: wood crates (two steps) and a tree nursery (saplings grow twice as fast).
-- Each faction has a free mine trait. Old Camp: two guards with crossbows. New Camp: the water mages add 10 ore per
+- Each faction has a free mine trait. Old Camp: two guards with crossbows. New Camp: the water mages add 20 ore per
   minute. Swamp Camp: diggers carry ore faster. Orcs: 2 extra slaves.
 
 ## Smithy

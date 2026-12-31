@@ -151,15 +151,14 @@ static void naPlecach(size_t i, Unit&u, UV&v, float ox, bool wid) {
         }
         float kr = std::min(1.f, v.sp/300), y = wid ? -6+7*kr*sinf(GetTickCount()*.012f+i) : -4000;
         setPos(v.ban, ox+v.p.x, y, v.p.z, v.dir+.05f*kr*sinf(GetTickCount()*.006f+i), 1.2f);
-    } else if (World::niesie(u)) {  // ladunek na plecach: worek rudy albo skrzynka z drewnem, modele z Gothica
-        Bld*kop = u.ctype ? 0 : W.gb(u.mine);
-        int pw = kop && kop->type == KOP ? kop->lvl : 0;  // ulepszona kopalnia: wiekszy worek, potem skrzynia
-        Bld*les = u.ctype ? W.gb(u.mine) : 0;
-        const float skr = .8f+(les && les->type == LES ? .14f*les->lvl : 0);
-        if (!v.ban) v.ban = vob(u.ctype || pw>1 ? "DT_CRATE_V1.3DS" : "OC_SACK_V01.3DS", ox+v.p.x, -4000, v.p.z, v.dir);
-        bool ork = ufac(u) == 3;
-        float b = ork ? 42 : 27, y = wid ? (ork ? 168 : 150)+2.5f*sinf(GetTickCount()*.0136f+i) : -4000;
-        setPos(v.ban, ox+v.p.x-sinf(v.dir)*b, y, v.p.z-cosf(v.dir)*b, v.dir, (u.ctype ? skr : pw>1 ? 1.05f : pw ? 1.3f : .86f)*(ork ? 1.2f : 1));
+    } else if (World::niesie(u)) {  // skrzynia z ruda albo drewnem, niesiona przed soba w obu rekach
+        Bld*b = W.gb(u.mine);
+        const int pw = b && b->type == (u.ctype ? LES : KOP) ? b->lvl : 0;  // ulepszony budynek: wieksza skrzynia
+        const bool ork = ufac(u) == 3;
+        const float sk = (ork ? 1.4f : .84f)*(1+.1f*pw), z = ork ? 98 : 60+3*pw;
+        if (!v.ban) v.ban = vob(u.ctype || (TST && getenv("DREWNO")) ? "RTS_SKR1.3DS" : "RTS_SKR0.3DS", ox+v.p.x, -4000, v.p.z, v.dir, sk);
+        const float y = wid ? (ork ? 166 : 164)-34*sk+2*sinf(GetTickCount()*.0136f+i) : -4000;
+        setPos(v.ban, ox+v.p.x+sinf(v.dir)*z, y, v.p.z+cosf(v.dir)*z, v.dir, sk);
     } else if (v.ban) rmVob(v.ban);
 }
 
@@ -194,9 +193,43 @@ static void zachowanie(Unit&u, UV&v, float dt, bool sp, int w) {
     }
 }
 
+// jak szybko niesie postac chod z plikow Gothica (cm/s w skali moda): z bronia w reku krok jest dluzszy
+static float chodG(const UV&v, bool ork) {
+    const int p = preW(v);
+    const bool br = p>1 && p != 7;
+    return 1.4f*(ork ? br ? 244 : p == 7 ? 169 : 165 : br ? 195 : 143);
+}
+
+// Straznicy nosza bron na plecach albo przy pasie, dobywaja jej do walki; robotnik ze skrzynia odklada narzedzie na plecy.
+static void rece(Unit&u, UV&v, float dt) {
+    if (u.type == GUARD && (v.pre == 3 || v.pre == 4)) {
+        const char*sch = v.pre == 3 ? "ZS_SWORD" : "ZS_LONGSWORD";
+        bool wal = u.tgt || u.atk>0 || u.walT>0 || u.hurt>0 || u.blok>0 || u.cof || u.okr || u.chw>0;
+        if (wal) v.wal = 3.5f;
+        else v.wal -= dt;
+        if (v.scho == (v.wal>0)) {
+            bool ok = v.scho ? przeloz(v.npc, sch, "ZS_RIGHTHAND") : przeloz(v.npc, "ZS_RIGHTHAND", sch);
+            if (TST) {
+                static int li = 0;
+                if (li++%10 == 0) lg("bron %s %s ok=%d frakcja %d", v.scho ? "dobyta z" : "schowana na", sch, ok, ufac(u));
+            }
+            v.scho = !v.scho;
+            if (ok && !v.scho && widac(u.p)) snd("DRAWSOUND_ME", u.p, .3f);
+            v.an = -1;
+        }
+    }
+    if (u.type == WORK && World::niesie(u) != v.nies) {
+        v.nies = !v.nies;
+        if (v.nies) przeloz(v.npc, "ZS_RIGHTHAND", "ZS_LONGSWORD");
+        else przeloz(v.npc, "ZS_LONGSWORD", "ZS_RIGHTHAND");
+        v.an = -1;
+    }
+}
+
 static void syncScene(float dt) {
     int ox = OX();
     ozdobyV(dt);
+    zycie(dt);
     harpie(dt);  // fale i blyskawice Bariery
     if (wodV) {
         DWORD n = GetTickCount();
@@ -252,10 +285,11 @@ static void syncScene(float dt) {
             v.fores = u.fores;
             v.prz = przew(u);
             v.zbr = zb;
-            v.npc = mkNpc(ufac(u), u.fores ? -1 : wygT(u), ox+u.p.x, u.p.z, u.dir, &v.pre, u.zad == 4 ? -2 : przew(u) || u.zad == 3 ? -1 : u.zad == 5 ? -3 : u.kto,
+            v.npc = mkNpc(ufac(u), u.fores ? -1 : wygT(u), ox+u.p.x, u.p.z, u.dir, &v.pre, u.zad == 4 ? -2 : przew(u) || u.zad == 3 ? -1 : u.zad == 5 ? -3 : u.ogn ? -4 : u.kto,
                 u.od || u.type == GOLEM ? u.wz : (int)i*3+u.gen);
             if (v.npc && u.type == TROLL && u.own<NEU && !u.fores) zakuj(v.npc);
             if (v.pre == 6 && ufac(u) == 3) v.pre = 8;
+            if (v.npc && u.type == WORK) nakladka(v.npc, ufac(u) == 3 ? "ORC_RTSN.MDS" : "HUMANS_RTSN.MDS");
             v.gen = u.gen;
             v.p = u.p;
             v.dir = u.dir;
@@ -301,6 +335,13 @@ static void syncScene(float dt) {
         }  // baner na plecach dowodcy, kolysze sie w marszu
         setPos(v.npc, ox+v.p.x, off[i]-(wid ? 0 : 4000), v.p.z, v.dir);
         naPlecach(i, u, v, ox, wid);
+        rece(u, v, dt);
+        if (TST && v.nies) {  // proba NIES: kamera przy niosacym skrzynie
+            static const char*nx = getenv("NIES");
+            static int kt = -1;
+            if (nx && (kt<0 || !W.U[kt].on || !World::niesie(W.U[kt])) && u.ctype == atoi(nx)) kt = (int)i;
+            if (nx && kt == (int)i) SCX = u.p.x, SCZ = u.p.z, zoom = 620;
+        }
         bool sp = World::spokoj(u);
         bool work = (u.ord == GORE || u.ord == GWOOD || u.ord == PLANT) && u.atk>0 && !u.moving;
         bool mv;
@@ -311,7 +352,7 @@ static void syncScene(float dt) {
         if (sp) mv = u.moving || (v.an == 4 && v.sp>25 && v.hold>0);
         if (World::niesie(u)) mv = u.moving || (v.sp>25 && v.hold>0);
         if (u.okr || u.cof || u.blok>0) mv = 0;
-        int w = mv ? (sp || u.type == WAZ || World::niesie(u) ? 4 : 1) : u.blok>0 ? 5 : (u.atk>0 ? (work ? 3 : 2) : 0);
+        int w = mv ? (sp || u.type == WAZ || World::niesie(u) || World::idzie(u) ? 4 : 1) : u.blok>0 ? 5 : (u.atk>0 ? (work ? 3 : 2) : 0);
         if (u.okr) v.kr = .15f, v.krS = u.okr;
         else v.kr -= dt;
         if (w == 0 && v.kr>0) w = v.krS>0 ? 6 : 7;
@@ -359,7 +400,8 @@ static void syncScene(float dt) {
             if (ch2[i] <= 0) {
                 ch2[i] = .8f;
                 char b[32];
-                anBg(b, v.pre);
+                anBg(b, preW(v));
+                if (v.nies) strcpy(b, "S_WALKWL");
                 re = !isAni(v.npc, b);
             }
         }  // spokojne stworzenie: skubie trawe, drapie sie, weszy, spi
@@ -440,12 +482,13 @@ static void syncScene(float dt) {
         if (w == 0 && u.chw <= 0 && !v.zach && v.an<12 && !(i<4100 && stz[i].f) && (v.chk -= dt) <= 0) {
             v.chk = .2f;
             char b[32];
-            anSt(b, v.pre);
+            anSt(b, preW(v));
+            if (v.nies) strcpy(b, "S_WALKWL");
             if (!isAni(v.npc, b)) ani(v.npc, b);
         }  // silnik czasem gubi przejscie do stania
         if (TST) {
             char b[32];
-            anBg(b, v.pre);
+            anBg(b, preW(v));
             float wg = 1;
             if (void*m = model(v.npc))
                 if (F(m, 0x34, int)>0)
@@ -458,8 +501,8 @@ static void syncScene(float dt) {
             if (w == 0 && v.an == 0) zleSt++;
         }
         if (void*m = model(v.npc)) {
-            float ks = krok(ufac(u), wygT(u), v.pre)*usc(u.type), ts = w == 4
-                ? std::max(.5f, std::min(1.9f, v.sp/World::chod(u.type))) : sp ? 1.f : w == 1
+            float ks = krok(ufac(u), wygT(u), preW(v))*usc(u.type), ts = w == 4
+                ? std::max(.5f, std::min(1.9f, v.sp/(v.nies ? ufac(u) == 3 ? 221.f : 190.f : World::idzie(u) && !sp ? chodG(v, ufac(u) == 3) : World::chod(u.type)))) : v.nies ? .02f : sp ? 1.f : w == 1
                 ? std::max(.35f, std::min(2.2f, v.sp/ks)) : w == 6 || w == 7
                 ? std::max(.5f, std::min(1.5f, v.sp/((ufac(u) == 3 ? 463 : 349)*usc(u.type)))) : w == 8
                 ? std::max(.6f, std::min(1.9f, v.sp/World::chod(u.type))) : w == 9 && v.pre == 4 && ufac(u) != 3
@@ -482,6 +525,7 @@ static void syncScene(float dt) {
         Bld&b = W.B[i];
         BV&v = bv[i];
         if (v.v && (!b.on || v.gen != b.gen)) {
+            zawalSie(b, v);
             rmVob(v.v);
             for (auto&c : v.cz) rmVob(c);
             rmVob(v.flag);
@@ -511,6 +555,7 @@ static void syncScene(float dt) {
             if (!murow(b.type)) wyrownaj(b);
             v.h = ml ? 0 : podest(b);
             v.v = vob(n, ox+b.p.x, v.h, b.p.z, b.kat);
+            v.typ = b.type, v.frk = W.pl[b.own].fac, v.kat = b.kat, v.p = b.p;
             if (b.type == HQ)
                 for (int k = 0; k<3; k++) {
                     sprintf(n, "RTS_HQ%d%c.3DS", W.pl[b.own].fac, 66+k);
@@ -524,7 +569,7 @@ static void syncScene(float dt) {
                     mlot[b.own] = GetTickCount();
                     V q{b.p.x-60, b.p.z-305};
                     pfx("MFX_THUNDERBALL_COLLIDE_SPARKS", q, v.h+130, .5f);
-                    snd(rand()%2 ? "ANVILHIT01" : "ANVILHIT02", q, .5f);
+                    snd(rand()%2 ? "FORGE_ANVIL" : "FORGE_ANVIL_A1", q, .5f);
                 }
             }
             if (b.type == HQ) {
@@ -553,17 +598,9 @@ static void syncScene(float dt) {
             }  // ziemia frakcji zostaje takze po zburzeniu
             v.gen = b.gen;
         }
-        {
-            float R = BD[b.type].size*45.f, q = b.hp/(float)b.maxhp;
-            for (int k = 0; k<(murow(b.type) ? 1 : 3); k++) {
-                bool w = q<.6f-.2f*k;
-                if (w && !v.fire[k]) {
-                    static const float ax[3] = {-.4f, .6f, 0}, az[3] = {-.5f, .1f, .6f};
-                    v.fire[k] = pfxVob(k == 0 ? "FIRE_SMOKE" : "FIRE_HOT", ox+b.p.x+ax[k]*R, k ? 160 : 260,
-                        b.p.z+az[k]*R);
-                } else if (!w && v.fire[k]) rmVob(v.fire[k]);
-            }
-        }
+        v.wiek += dt;
+        uszkodz(i, b, v);
+        plonie(b, v, dt);
         const bool mst = b.type == MUR, kst = W.straz2(b);  // kst: straznicy przy kopalni Starego Obozu
         if ((mst ? b.var != 0 : b.type == BAS || kst) && !widac(b.p)) {  // strzelcy na murach istnieja tylko w kadrze
             for (auto&f : v.str)
@@ -844,6 +881,7 @@ static void syncFx(float dt) {
         if (q.n%5 == 2) pfx("FIRE_SMOKE", q.p, 40, 9);
         if (q.n%4 == 0) snd("MFX_FIREBALL_COLLIDE4", q.p, .9f);
     }
+    gruzKrok(dt);
     for (size_t i = 0; i<odl.size();) {
         Odl&o = odl[i];
         o.t += dt;

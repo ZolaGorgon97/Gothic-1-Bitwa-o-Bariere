@@ -11,7 +11,7 @@ struct Przebieg {
     u32 mapa = 0, seed = 0;
     int tryb = 0, diff = 1, tempo = 1, ludzie = 1, ja = 0;
     bool siec = 0, nauka = 0;
-    int bez = 0;  // wylaczone przed meczem: 1 mury, 2 zadania dodatkowe
+    int bez = 0;  // opcje przed meczem, patrz Opcje
     int fac[GRM] = {}, team[GRM] = {}, kol[GRM] = {};
     int mo[2][NMO] = {};  // kampania: premie gracza i wrogow
     int kampS = 0, kampM = 0;  // kampania: numer wyprawy i miejsce na mapie+1
@@ -45,7 +45,7 @@ struct Przebieg {
         ja = o.i();
         siec = o.i() != 0;
         nauka = o.i() != 0;
-        bez = o.i()&3;
+        bez = opcZ(opcO(o.i()));
         for (int i = 0; i<GRM; i++) fac[i] = o.b()&3, team[i] = o.b()&7, kol[i] = o.b();
         for (auto&a : mo)
             for (int&v : a)
@@ -85,8 +85,7 @@ static void swiatOd(World&W, const Przebieg&p) {
     for (int i = 0; i<GRM; i++) W.tm[i] = p.tryb == 2 ? p.ludzie>>i&1 : MP[m]>2 && i<MP[m] ? p.team[i] : 0;
     W.tryb = p.tryb;
     W.nauka = p.nauka;
-    W.BEZM = p.bez&1;
-    W.BEZZ = p.bez>>1&1;
+    W.opcje(p.bez);
     memcpy(W.moG, p.mo, sizeof W.moG);
     W.ludzie = p.ludzie;
     Rowno r;

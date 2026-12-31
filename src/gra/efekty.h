@@ -54,7 +54,9 @@ static void pozar(V p, bool duzy) {
     }
 }
 
+static void gruzUsun();
 static void clearFx() {
+    gruzUsun();
     for (auto&q : pozV) rmVob(q.v);
     pozV.clear();
     for (auto&o : odl) rmVob(o.v);
@@ -89,7 +91,7 @@ static bool sndOk() {
 // uderzenia, bloki, czary i smierc: gdy walcza cale oddzialy, gra ich naraz wiele, wiec sa cichsze
 static bool dzwWalki(const char*n) {
     static const char*const D[] = {"CS_IA", "CS_IH", "MFX_", "WHOOSH", "BOW", "CROSSBOW", "PILLAR", "GOL_STEPBOOM",
-        "STEPBOOM", "PARAD"};
+        "STEPBOOM", "PARAD", "DRAWSOUND", "FIRE_"};
     if (!strncmp(n, "CS_IAL_ME_WO", 12) || !strncmp(n, "CS_IHO_WO_EA", 12)) return 0;  // siekiera i drzewo
     for (auto*d : D)
         if (!strncmp(n, d, strlen(d))) return 1;

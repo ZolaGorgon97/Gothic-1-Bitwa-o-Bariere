@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 5.4 "Until the Walls Fall"
+Version 5.5 "Until the Walls Fall"
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -100,6 +100,22 @@ a molerat burrow, a bloodfly hive and a shadowbeast lair.
 - Destroying it brings 150 to 800 ore, and the creatures never return there.
 - Shadowbeasts are very strong: do not go after one with a single squad.
 
+FIRE LIZARD
+The ore deposits farthest from all camps are guarded by a fire lizard, one to four per map.
+- It breathes fire that hits everyone next to its target and sets them ablaze. Two or three squads usually beat
+  it, archers and mages work best. Infantry alone dies quickly in close combat.
+- Killing it gives 500 ore and frees the deposit. The lizard does not come back. There is none in wave mode.
+
+LIFE IN THE CAMP
+A peaceful camp has residents: a smith works at the anvil, guards sit on benches, novices smoke a water pipe,
+orcs play the drum and sit on the ground, and someone hammers away at a damaged building.
+They disappear when an enemy comes near. They do not fight and do not count towards population.
+
+WALKING AND RUNNING
+Units run into battle, in retreat and on longer marches, and walk short distances and the end of a march.
+Guards carry their weapon on the back or at the belt and draw it only to fight. Diggers and foresters carry
+crates in front of them with both hands, orcs faster than humans.
+
 HELP FOR THE WEAKER SIDE
 When you have clearly fewer people than your strongest enemy, your squads train up to 50% faster and up
 to 35% of the ore for the fallen comes back. The stronger side then gains less experience. The help
@@ -121,6 +137,7 @@ HERO AND SQUAD LEVELS
   mighty ability on Y.
 - Squads have 5 levels, each giving +8% damage and health.
 - After 5 seconds without fighting, heroes and squads from level 2 up heal by themselves: 1% of health per second.
+- Once such a squad is fully healed, its fallen return one by one up to full size, if there is room in the population.
 - Marks next to the name and in the panel on the right show the level: a coin is one level, a star is five.
 
 ALLIANCES
@@ -169,7 +186,8 @@ COMBAT
   the harder it is to parry.
 - The demon hurts everyone in a large area and sets them on fire for 4 seconds.
 - Squads in melee push against each other, and the stronger one drives the weaker one back.
-- The Sleeper takes turns taking over troops and hurling a firestorm with his head.
+- The Sleeper hurls a firestorm with his head, and every 40 seconds he can use Power over Minds (F8): you choose a spot
+  and up to 8 enemies join you for good. Heroes are immune, great beasts count as three.
 - A fighter surrounded by three enemies cannot be pushed.
 - Gothic's own explosions show the reach of an area attack.
 - Every shooter in a squad aims at a different enemy; they share one when there are too few. The circle
@@ -195,7 +213,7 @@ Build an Ore Mound and upgrade it (800 ore, 500 wood). Then the mightiest charac
 Gomez                    a hero killer. His "Barons' Strike" upgrade: ore barons hurt everyone around the target.
 Saturas and Lee          come together for one price
 Y'Berion                 a mighty mage who wounds everyone around his target. The guard comes without him too.
-The Sleeper              takes over enemy troops for good, but not heroes. It strikes rarely.
+The Sleeper              hurls a firestorm; his ability takes over up to 8 enemies for good, but not heroes.
 The Nameless Hero is a hero killer with two upgrades: Rune Armour (half damage)
 and Uriziel (+60% strength, even more against heroes).
 
@@ -259,14 +277,14 @@ Golems walk in threes: the stone one has 40% more health, the fire one burns ene
 There are fewer orcs: 9 scouts, 7 crossbowmen, 6 warriors, 5 hounds, 4 elite orcs and 4 shamans.
 In return each of them is more than twice as strong and has 45% more health.
 The Swamp Camp has the largest squads: 22 novices, 17 archers, 15 templars, 13 wolves,
-9 templar masters and 9 gurus. Each warrior is also 7% stronger and healthier.
+9 templar masters and 9 gurus. Each warrior is also 3% stronger and healthier.
 A squad stands and marches in even rows. A leader with the faction banner goes first, has twice
 the health and hits harder. When the leader falls, another soldier picks up the banner.
 Wolf packs are led by a larger grey wolf and orc dogs by a black dog. They carry no banner.
 Mages, gurus and shamans heal on their own when out of combat: about every 8 s each heals the most badly wounded
 ally nearby.
 Near buildings and trees a squad looks for room for the whole formation and narrows if needed.
-New Camp squads hit 20% harder but have 33% less health. Old Camp squads hit 61% harder.
+New Camp squads hit 20% harder but have 24% less health. Old Camp squads hit 61% harder.
 Clicking one soldier selects the whole squad. Several squads line up side by side, with archers
 and mages behind the infantry. The bar above the banner shows the health of the whole squad.
 
@@ -310,7 +328,7 @@ A stronghold can be upgraded too: select it and click the button or press U.
 - New Camp (3 levels): each gives the whole army +10% damage.
 - Old Camp (3 levels): every minute the king sends 200 ore and 130 wood per level,
   and troops train 6% faster per level.
-- Swamp Camp (3 levels): each gives warriors and heroes a barrier worth 10% of their health.
+- Swamp Camp (3 levels): each gives warriors and heroes a barrier worth 13% of their health.
   Hits remove the barrier first (the blue bar). After 6 s without a hit it regenerates.
 - Orcs: once, for 900 ore and 700 wood: 9 diggers instead of 3.
 Your population limit can reach 300, the computer's 100.
@@ -395,16 +413,20 @@ RULES
 - The headquarters of every faction is also a refinery, sets the building zone and trains heroes.
 - Workers are either diggers or foresters. They appear by themselves and for free,
   and take no room in the population limit.
-- "Match rules" before a match let you turn off walls (nobody can build them) and optional objectives (convoys and great beasts). Online, the host decides for everyone.
+- Before a match the "Extra options" button opens a card. There you can turn off walls and optional objectives and set
+  starting resources, the player population limit (100-500) and squad size (×1 to ×5 at the same price).
+  Squads of ×3 and more are heavy on the PC in huge battles. Online, the host decides.
+- Buildings and walls fall apart: below 2/3 and 1/3 of health pieces break off, smoke and fire appear, and finally they collapse.
+  Repairs restore their looks. The first match after installing may load up to 8 seconds longer.
 - Every headquarters and mine has its own zone and 3 diggers, who mine only ore.
   They chip it straight off the boulder of magic ore with pickaxes.
   You can see the zone while placing a mine and after selecting it.
-- A mine has two upgrades: bigger sacks (more ore per trip, 300 ore and 200 wood), then ore crates (twice the gain, 600 ore and 400 wood). Diggers carry them on their backs.
-  Gain from sacks and crates, wood too: Old Camp and orcs +25% per step, Swamp Camp and New Camp +15%.
+- A mine has two upgrades: bigger crates (more ore per trip, 300 ore and 200 wood), then huge crates (twice the gain, 600 ore and 400 wood). Diggers carry them in front of them.
+  Gain from crates, wood too: Old Camp and orcs +25% per step, Swamp Camp and New Camp +15%.
 - A mine has two more upgrades: extra diggers (+2, 600 ore and 400 wood) and better pickaxes (they chip ore twice as fast, 400 ore and 200 wood).
 - Mine and forester's hut upgrades are bought once: they work for all such buildings, including ones built later.
 - The forester's hut has upgrades too: wood crates (two steps) and a tree nursery (saplings grow twice as fast).
-- Each faction has a free mine trait. Old Camp: two guards with crossbows. New Camp: the water mages add 10 ore per minute.
+- Each faction has a free mine trait. Old Camp: two guards with crossbows. New Camp: the water mages add 20 ore per minute.
   Swamp Camp: diggers carry ore faster. Orcs: 2 extra slaves.
 - A house raises the population limit by 10, an upgraded one by 30.
 - Each new house looks different: every faction has 3 variants that take turns.

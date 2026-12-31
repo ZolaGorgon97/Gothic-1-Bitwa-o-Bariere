@@ -37,6 +37,45 @@ static void wyslijWybor(int dr) {
     S.g.wyslij(net::M_WYBOR, z.s);
 }
 
+// karta opcji dodatkowych: lezy na ekranie potyczki; gosc widzi wybor zakladajacego, ale go nie zmienia
+static bool opcKar = 0;
+static void opcjeDod(bool gosc) {
+    static const char*TN[2] = {"tak", "nie"}, *SN[SURN] = {"Skromne", "Zwykłe", "Duże", "Ogromne"},
+        *LN_[LIMN] = {"100", "150", "200", "300", "400", "500"}, *MN_[MNON] = {"×1", "×2", "×3", "×4", "×5"};
+    static const int SI_[SURN] = {1, 0, 2, 3}, LI_[LIMN] = {1, 2, 3, 0, 4, 5};
+    const bool ed = !gosc, obr = trybSel == 2;
+    Opcje o = opcO(gosc ? S.lb.bez : opcSel());
+    float cx = VW*.5f, w = 1080*K, h = 700*K, x = cx-w/2, y = VH*.5f-h/2+16*K, lx = x+54*K, bx = x+400*K, bw = x+w-54*K-bx,
+        ry = y+110*K;
+    board(x, y, w, h);
+    maska(cx, y-44*K, 150*K);
+    naglowek(cx, y+30*K, w-120*K, "Opcje dodatkowe", 38*K, 0xFFFFE0A0);
+    auto wiersz = [&](const char*n, const char*op, const char*const*t, int ile, int v) {
+        rect(lx-14*K, ry, x+w-108*K-x+28*K, 82*K, 0x90000000);
+        frame(lx-14*K, ry, x+w-108*K-x+28*K, 82*K, 0x60A08858, 1.2f*K);
+        text(lx, ry+12*K, n, mies(n, 25*K, bx-lx-16*K), 0xFFFFE8A8);
+        text(lx, ry+48*K, op, mies(op, 17*K, bx-lx-16*K), 0xFFB8A888);
+        wyborR(bx, ry+19*K, bw, t, ile, v, ed);
+        ry += 92*K;
+        return v;
+    };
+    int m = wiersz("Mury", "Twierdze można otoczyć murem", TN, 2, o.bez&1),
+        z = wiersz("Zadania dodatkowe", obr ? "W obronie zadań nie ma" : "Konwoje i wielkie potwory z nagrodą", TN, 2, obr ? 1 : o.bez>>1&1);
+    char b[2][160];
+    sprintf(b[0], TL("Każdy zaczyna z: %d rudy i %d drewna"), SURR[o.sur], SURD[o.sur]);
+    int s = wiersz("Surowce na start", b[0], SN, SURN, int(std::find(SI_, SI_+SURN, o.sur)-SI_)),
+        l = wiersz("Limit populacji", LIMV[o.lim]>300 ? "Najwięcej u gracza; komputer ma trzecią część" : "Najwięcej u gracza; komputer ma 100", LN_, LIMN, int(std::find(LI_, LI_+LIMN, o.lim)-LI_)),
+        n = wiersz("Liczebność oddziałów", o.mno>1 ? "Cena bez zmian. Wymaga mocnego komputera" : "Cena i miejsce w populacji bez zmian", MN_, MNON, o.mno);
+    if (ed) {
+        bezMur = m;
+        if (!obr) bezZad = z;
+        surSel = SI_[s], limSel = LI_[l], mnoSel = n;
+    }
+    float dy = y+h-82*K;
+    if (ed && pozycja(cx+240*K, dy, "Przywróć domyślne", 28*K, 72)) bezMur = bezZad = surSel = limSel = mnoSel = 0;
+    if (pozycja(ed ? cx-240*K : cx, dy, "Gotowe", 32*K, 71) || hit(VK_ESCAPE)) opcKar = 0;
+}
+
 static void lobby(bool siec) {
     if (siec && S.rola == net::GOSC && S.kampM) {
         kampGosc();
@@ -50,6 +89,12 @@ static void lobby(bool siec) {
     K *= std::min(1.f, VW/(1440*K));
     struct KP{float v; ~KP() {K = v;}}kp{K0};
     bool gosc = siec && S.rola == net::GOSC, ed = !gosc;
+    if (opcKar) {
+        if (gosc) trybSel = S.lb.tryb;
+        opcjeDod(gosc);
+        if (siec && !gosc) mpWyslij();
+        return;
+    }
     int np, mapa = mapSel;
     if (gosc) {
         mapa = net::mapaZ(S.lb.mapa);
@@ -136,10 +181,9 @@ static void lobby(bool siec) {
     wyborR(lx+14*K, ly+22*K, lw-28*K, TG, 3, trybSel, ed);
     text(lx+lw/2, ly+74*K, OG[trybSel], mies(OG[trybSel], 19*K, lw-30*K), 0xFFC8B890, 1);
     ly += 130*K;
-    // --- zasady: trudnosc, tempo, mury i zadania dodatkowe
+    // --- zasady: trudnosc, tempo, a reszta na karcie opcji dodatkowych
     sekcja(lx, ly, lw, 126*K, "Zasady meczu");
     {
-        const int bez = gosc ? S.lb.bez : bezMur|bezZad<<1;
         float pw = (lw-38*K)/2;
         auto zas = [&](int i, const char*wz, const char*war) {
             char t[120];
@@ -148,9 +192,8 @@ static void lobby(bool siec) {
         };
         if (zas(0, "Poziom: %s", D[diff])) diffSel = (diffSel+1)%3;
         if (zas(1, "Tempo: %s", TT[tempo])) tempoSel = (tempoSel+1)%3;
-        if (zas(2, "Mury: %s", bez&1 ? "nie" : "tak")) bezMur ^= 1;
-        const bool obr = trybSel == 2;  // w obronie zadan nigdy nie ma
-        if (zas(3, "Zadania dodatkowe: %s", bez&2 || obr ? "nie" : "tak") && !obr) bezZad ^= 1;
+        const int op = gosc ? S.lb.bez : opcSel();
+        if (button(lx+14*K, ly+70*K, lw-28*K, 44*K, op ? "Opcje dodatkowe (zmienione)" : "Opcje dodatkowe", op != 0)) opcKar = 1;
     }
     // --- prawa strona: gracze i frakcja
     float rx = lx+lw+28*K, rw = x+w-44*K-rx, ry = y+104*K;

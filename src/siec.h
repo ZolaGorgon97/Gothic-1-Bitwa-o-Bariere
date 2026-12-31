@@ -578,7 +578,7 @@ struct Sesja {
         z.b(lb.tryb);
         z.b(lb.diff);
         z.b(lb.tempo);
-        z.b(lb.bez);
+        z.i(lb.bez);
         for (auto&m : lb.s) z.b(m.czlowiek), z.b(m.fac), z.b(m.team), z.b(m.kol);
         z.b(zZap);
         z.i(zZap ? zp.p.seed : 0);
@@ -597,7 +597,7 @@ struct Sesja {
         lb.tryb = std::min(o.b(), 2);
         lb.diff = std::min(o.b(), 2);
         lb.tempo = std::min(o.b(), 2);
-        lb.bez = o.b()&3;
+        lb.bez = opcZ(opcO(o.i()));
         for (auto&m : lb.s) m.czlowiek = o.b()&1, m.fac = o.b()&3, m.team = o.b()&7, m.kol = std::min(o.b(), NKOL-1);
         bool z = o.b() != 0;
         u32 sd = o.i(), kr = o.i();

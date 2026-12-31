@@ -16,6 +16,7 @@ static void zasieg() {
         for (auto&q : b.str) f(q);
     for (auto&c : corpses) f(c.npc);
     for (auto&h : HA) f(h.n);
+    for (auto&m : MI) f(m.n);
 }
 
 static void camera() {

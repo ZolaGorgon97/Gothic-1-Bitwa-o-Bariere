@@ -39,7 +39,7 @@ def zmiany(body,j):
             out.append('<p>'+wiersz(n[1:])+'</p>' if n[0]=='\0' else '<h4>'+esc(n)+'</h4>')
     if ul: out.append('</ul>')
     return ''.join(out)
-NAZWY={'v5.4':('Aż runą mury','Until the Walls Fall'),'v5.3':('Aż runą mury','Until the Walls Fall'),'v5.2':('Aż runą mury','Until the Walls Fall'),'v5.1':('Aż runą mury','Until the Walls Fall'),'v5.0':('Stal i Krew','Steel and Blood'),'v4.0':('Wieża Xardasa',"Xardas' Tower")}
+NAZWY={'v5.5':('Aż runą mury','Until the Walls Fall'),'v5.4':('Aż runą mury','Until the Walls Fall'),'v5.3':('Aż runą mury','Until the Walls Fall'),'v5.2':('Aż runą mury','Until the Walls Fall'),'v5.1':('Aż runą mury','Until the Walls Fall'),'v5.0':('Stal i Krew','Steel and Blood'),'v4.0':('Wieża Xardasa',"Xardas' Tower")}
 MIES='stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia'.split()
 MON='January February March April May June July August September October November December'.split()
 def data(s,j):
