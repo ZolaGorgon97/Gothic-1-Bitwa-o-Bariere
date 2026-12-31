@@ -37,6 +37,7 @@ zobacz [Instalacja](README.pl.md#instalacja).
    python ruiny.py
    python zycie.py
    python nosz.py
+   python chomik.py
    python baner.py
    python sniacy.py
    python gniazda.py

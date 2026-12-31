@@ -10,6 +10,7 @@ backup/
 *.mp3
 *.zip
 *.npz
+!src/chomik.npz
 *.pkl
 __pycache__/
 mapy/

@@ -211,3 +211,8 @@
 218|<strong>Die Gedankenkontrolle des Schläfers ist jetzt eine Fähigkeit:</strong> Drücke F8 und wähle den Ort.
 219|<strong>Größere Flächenangriffe</strong> von Magiern, Katapulten und Trollen sowie mehr originale Waffengeräusche.
 220|<strong>Balance:</strong> Das Sumpflager hat eine stärkere Barriere, das Neue Lager mehr Leben und Erz. In unseren Computerpartien gewinnen alle vier Fraktionen nun fast gleich oft.
+221|<strong>Weggesteckte Waffen:</strong> Alle Truppen, auch Bogenschützen und Wachen an Gebäuden, tragen ihre Waffen auf dem Rücken oder am Gürtel, bis ein Feind auftaucht.
+222|<strong>Ziehen und Wegstecken:</strong> Soldaten ziehen Schwerter, Zweihänder, Bögen und Armbrüste mit den originalen Bewegungen aus Gothic 1 und stecken sie auch so weg.
+223|<strong>Der Gang aus Gothic:</strong> Ruhige Einheiten gehen mit den originalen Schritten, Gardisten und Magier haben eigene Gangarten.
+224|<strong>Neuer Code <code>zola</code>:</strong> Gib ihn in der Konsole ein, und bei deiner Festung erscheint eine mächtige Bestie. Sie hat 15.000 Leben und trifft alle um sich herum.
+225|<strong>Faires Netzwerkspiel:</strong> Konsolencodes funktionieren im Mehrspielermodus nicht mehr.

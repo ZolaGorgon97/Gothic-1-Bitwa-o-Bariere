@@ -51,7 +51,7 @@ static void overlay() {
     for (size_t i = 0; i<W.U.size(); i++) {
         Unit&u = W.U[i];
         if (!u.on || !widU(u)) continue;
-        if (!proj(ox+u.p.x, u.zad == 5 ? 720 : u.type == TROLL ? (u.zad ? 600 : 430) : u.type == SNI ? 800 : duzy(u.type) ? 340 : 285, u.p.z, a, b)
+        if (!proj(ox+u.p.x, u.zad == 5 ? 720 : u.ogn == 2 ? 640 : u.type == TROLL ? (u.zad ? 600 : 430) : u.type == SNI ? 800 : duzy(u.type) ? 340 : 285, u.p.z, a, b)
             || a<-40 || a>VW-PW() || b<-20 || b>VH+20)
             continue;
         bool s = 0;
@@ -293,7 +293,7 @@ static void glosStwora(const Unit*u, int t, bool bol, V p) {
     if (t0-o<250) return;
     o = t0;
     const bool dwa = n != "TRO" && n != "GOL" && !(bol && n == "DEM");  // drugie nagranie na zmiane
-    snd((n+(bol ? "_HURT" : "_ATTACK")+(dwa && rand()&1 ? "_A1" : "")).c_str(), p, .8f);
+    snd((n+(bol ? "_HURT" : "_ATTACK")+(dwa && rand()&1 ? "_A1" : "")).c_str(), p, .8f, 0, u && u->ogn == 2 ? ZOLHZ : -1);
 }
 
 // odglos broni zalezy od tego, czym i w co sie bije; wszystko to nagrania z Gothica
@@ -313,7 +313,7 @@ static void dzwBroni(const Unit*kto, int t, bool bl, const Bld*b, const Unit*c, 
         snd(kam ? los({"CS_IHL_ME_ST", "CS_IHL_ST_ST"}) : los({"CS_IHL_ME_WO", "CS_IHO_ME_WO", "CS_IAO_ME_WO"}), p, .6f, 0, hz);
         return;
     }
-    if (c && (c->type == GOLEM || c->type == TROLL)) snd("CS_IHL_ME_ST", p, .6f, 0, hz);
+    if (c && (c->type == GOLEM || c->type == TROLL) && c->ogn != 2) snd("CS_IHL_ME_ST", p, .6f, 0, hz);
     else if (c && (c->type == GUARD || c->type == LORD || c->type == ELITA) && rand()%2)  // cios w pancerz
         snd(los({"CS_IAI_ME_ME", "CS_IHO_ME_ME", "CS_IHL_ME_ME", "CS_IAO_ME_ME"}), p, .6f, 0, hz);
     else snd(palka ? "CS_IAM_WO_FL" : "CS_IAM_ME_FL", p, .65f, 0, ciezka ? hz-7000 : hz);
@@ -714,7 +714,7 @@ static void events() {
                     ? "SKE_DIE" : t == GOBL ? "GOB_DIE" : t == ORKN ? "ORC_DIE" : t == PELZ || t == PELW ? "CRW_DIE"
                     : t == BRZY ? "SNA_DIE" : t == ZOMBI ? "ZOM_DIE" : dziki(t) ? WD[t-WILK] : t == BEAST ? "WOL_DIE"
                     : t == GOLEM ? "GOL_DIE" : t == DEMON ? "DEM_DIE" : f == 3 ? "ORC_DIE" : smierc(glos(f, t).v),
-                    e.p, .8f);
+                    e.p, W.U[e.a].ogn == 2 ? 1 : .8f, 0, W.U[e.a].ogn == 2 ? ZOLHZ : -1);
                 if (t == GOLEM) pfx("GOLEMDUST", e.p, 60, 2);
                 if (t == DEMON) pfx("BFX_DEMON_DEAD", e.p, 120, 2);
             }

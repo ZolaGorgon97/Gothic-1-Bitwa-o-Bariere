@@ -82,8 +82,9 @@ static void*nagranie(const std::string&n) {
 static int glH;
 static DWORD glT;
 static std::string glOst;
-static void powiedz(int f, int t, int k) {
-    if (!sndOk() || t == WORK || !gGlos) return;
+static const int ZOLHZ = 32000;  // bestia ZOLA: ryki trolla (22050 Hz) puszczone szybciej, wiec wyzszym tonem
+static void powiedz(int f, int t, int k, int hz = -1) {
+    if (!sndOk() || t == WORK || (!gGlos && !TST)) return;
     DWORD n = GetTickCount();
     void*s = G(void*, 0x8CEE4C);
     bool gra = glH && T_<int>(0x4E5E90, s, &glH);
@@ -97,8 +98,8 @@ static void powiedz(int f, int t, int k) {
     if (gra) T_<>(0x4E4610, s, &glH);
     glOst = l[i];
     glT = n;
-    glH = T_<int>(0x4E3220, s, q, 0, -1, gGlos*.01f*ODZW, 0.f);
-    if (TST) lg("glos %d/%d/%d %s gra %d", f, t, k, l[i].c_str(), T_<int>(0x4E5E90, s, &glH));
+    glH = T_<int>(0x4E3220, s, q, 0, hz, gGlos*.01f*ODZW, 0.f);
+    if (TST) lg("glos %d/%d/%d %s hz %d gra %d", f, t, k, l[i].c_str(), hz, T_<int>(0x4E5E90, s, &glH));
 }
 
 static void powiedzSel(int k) {
@@ -112,7 +113,7 @@ static void powiedzSel(int k) {
             }
     if (v.empty()) return;
     Unit*u = h && rand()%3 ? h : v[rand()%v.size()];
-    powiedz(W.pl[me].fac, u->type, k);
+    powiedz(W.pl[me].fac, u->type, k, u->ogn == 2 ? ZOLHZ : -1);
 }
 
 static void sprawdzGlosy() {

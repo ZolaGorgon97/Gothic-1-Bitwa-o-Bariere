@@ -28,6 +28,7 @@ N=[
  ('zniszczone budynki', 'ruined buildings', 'zerstörte Gebäude', 'разрушенные здания', 'зруйновані будівлі'),
  ('mieszkańcy obozów', 'camp residents', 'Lagerbewohner', 'жители лагерей', 'мешканці таборів'),
  ('noszenie skrzyń', 'carrying crates', 'Kisten tragen', 'переноска ящиков', 'перенесення скринь'),
+ ('bestia', 'the beast', 'die Bestie', 'зверь', 'звір'),
  ('flagi osad', 'settlement flags', 'Siedlungsfahnen', 'флаги поселений', 'прапори поселень'),
  ('kursory frakcji', 'faction cursors', 'Mauszeiger der Fraktionen', 'курсоры фракций', 'курсори фракцій'),
  ('kajdany trolli', 'troll shackles', 'Trollfesseln', 'кандалы троллей', 'кайдани тролів'),

@@ -417,6 +417,10 @@ static void ui() {
             texI4 = C_<void*>(0x5C8AF0, &c, 0);
         }
         {
+            ZS c("RTS_CHOMI.TGA");
+            texCh = C_<void*>(0x5C8AF0, &c, 0);
+        }
+        {
             struct {
                 void**t;
                 const char*n;

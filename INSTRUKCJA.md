@@ -144,9 +144,9 @@ się wróg. Nie walczą i nie liczą się do populacji.
 
 ## Chód i bieg
 
-Do walki, w odwrocie i na dalszą drogę jednostki biegną, a krótki odcinek i koniec marszu przechodzą krokiem.
-Strażnicy noszą broń na plecach albo przy pasie i dobywają jej dopiero do walki. Kopacze i leśnicy niosą skrzynie
-przed sobą w obu rękach, orkowie szybciej niż ludzie.
+Do walki, w odwrocie i na dalszą drogę jednostki biegną, a krótki odcinek i koniec marszu przechodzą krokiem. Wojsko
+nosi broń na plecach albo przy pasie i dobywa jej dopiero, gdy pojawi się wróg. Kopacze i leśnicy niosą skrzynie przed
+sobą w obu rękach, orkowie szybciej niż ludzie.
 
 ## Pomoc dla słabszego
 
@@ -497,4 +497,7 @@ tego, co stoi daleko od jego oddziałów i budynków, więc zmiana składu armii
 |---|---|
 | `marvin` | +5000 rudy i drewna, albo tyle, ile wpiszesz, np. `marvin 800` |
 | `gomez` | +50 do limitu populacji (najwyżej do 300), albo np. `gomez 20` |
+| `zola` | potężna bestia przy Twojej twierdzy |
 | `pomoc` | Lista komend |
+
+Kody nie działają w grze sieciowej.

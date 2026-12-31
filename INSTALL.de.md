@@ -14,7 +14,7 @@
 
 ## Installation
 
-1. Lade **[Bitwa-o-Bariere-5.5-instalator.exe](../../releases/download/v5.5/Bitwa-o-Bariere-5.5-instalator.exe)** herunter (36 MB).
+1. Lade **[Bitwa-o-Bariere-5.6-instalator.exe](../../releases/download/v5.6/Bitwa-o-Bariere-5.6-instalator.exe)** herunter (36 MB).
 2. Starte die Datei. Sie hat keine kostenpflichtige digitale Signatur, deshalb kann Windows vor einem unbekannten Herausgeber warnen. Wähle dann „Weitere Informationen“ und „Trotzdem ausführen“.
 3. Prüfe den Ordner von Gothic 1. Das Programm findet die Steam-Version selbst, und im Fenster kannst du die Sprache wählen.
 4. Klicke auf **Installieren** und warte. Die Mod wird aus deinem eigenen Spiel gebaut, das dauert einige Minuten.

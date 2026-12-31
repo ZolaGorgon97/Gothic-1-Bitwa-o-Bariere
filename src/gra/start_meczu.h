@@ -629,6 +629,32 @@ static void scenaStart(bool nowy) {
         W.kolDodaj(W.sklad(a), 0, {MOVE, W.freeNear({g.x-1800, g.z+500}, g), 0}, 0);
         if (s) W.kolDodaj(W.sklad(b), 0, {AMOVE, {q.x-900, q.z+500}, 0}, 1);
     }
+    if (cfgWalka == 138) {  // bestia z kodu ZOLA: idzie na dwa oddzialy; BIJ=1 slaba, zeby zobaczyc upadek
+        V c = W.pl[0].start;
+        for (auto&t : W.T) if (dist(t.p, c)<6000) t.wood = 0, t.grow = 1, t.dead = 99;
+        zlecA(net::R_KOD, 4);
+        for (size_t i = 0; i<W.U.size(); i++)
+            if (W.U[i].on && W.U[i].ogn == 2) {
+                Unit&u = W.U[i];
+                u.p = u.goal = u.home = {c.x-300, c.z+2600};
+                if (getenv("BIJ")) u.hp = 1;
+                if (getenv("DIR")) {  // sam model z wybranej strony
+                    u.dir = atof(getenv("DIR"));
+                    break;
+                }
+                for (int k = 0; k<2; k++) W.oddzial(1, k ? GUARD : INF, {c.x-600+k*600, c.z+4300});
+                W.order((int)i, AMOVE, {c.x-300, c.z+4300});
+                SCX = u.p.x, SCZ = u.p.z-500;
+                break;
+            }
+    }
+    if (cfgWalka == 137) {  // chod: wszystkie rodzaje wojska spaceruja tam i z powrotem (rozkazy w syncScene)
+        V c = W.pl[0].start;
+        for (auto&t : W.T) if (dist(t.p, c)<6000) t.wood = 0, t.grow = 1, t.dead = 99;
+        const int T5[5] = {INF, GUARD, LORD, MAGE, ARCH};
+        for (int k = 0; k<5; k++) W.oddzial(0, T5[k], {c.x-1700+k*700, c.z-2600});
+        W.addU(0, HERO0+(W.pl[0].fac == 3 ? 3 : 0), {c.x+100, c.z-1900});
+    }
     if (cfgWalka == 136) {  // ognisty jaszczur: cztery oddzialy ida na niego
         for (auto&u : W.U)
             if (u.on && u.ogn) {

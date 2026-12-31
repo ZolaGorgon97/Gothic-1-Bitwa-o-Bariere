@@ -35,6 +35,100 @@ static void kataV(size_t i, Unit&u, UV&v, float dt) {
     tilt(v.ram, ox+X, y+75*S+wys(ox+v.p.x, v.p.z)-wys(ox+X, Z), Z, v.dir, S, a, v.dir);
 }
 
+// Bestia ZOLA: chomik zlozony z tulowia, dwoch lapek i dwoch stop. Podskakuje w marszu, przed ciosem odchyla sie i wali calym ciezarem.
+static const struct {const char*n; float x, y, z;}CHOM[4] = {{"RTS_CHLP.3DS", 8.9f, 34.4f, 36.6f}, {"RTS_CHLL.3DS", -11.1f, 34, 35.8f},
+    {"RTS_CHSP.3DS", 26.1f, 5.7f, 2.9f}, {"RTS_CHSL.3DS", -24.6f, 5.6f, 1.8f}};
+static const float CHOMS = 5.6f;  // skala przesuniec; same siatki maja juz docelowa wielkosc
+struct Obr {
+    float m[3][3];
+};
+static Obr obr(float py, float px, float pz) {  // obrot: przechyl (z), pochyl (x), kierunek (y)
+    float a = cosf(py), b = sinf(py), c = cosf(px), d = sinf(px), e = cosf(pz), f = sinf(pz);
+    return {{{a*e+b*d*f, -a*f+b*d*e, b*c}, {c*f, c*e, -d}, {-b*e+a*d*f, b*f+a*d*e, a*c}}};
+}
+static V3 obroc(const Obr&o, float x, float y, float z) {
+    return {o.m[0][0]*x+o.m[0][1]*y+o.m[0][2]*z, o.m[1][0]*x+o.m[1][1]*y+o.m[1][2]*z, o.m[2][0]*x+o.m[2][1]*y+o.m[2][2]*z};
+}
+static void ustaw(void*v, const Obr&o, float x, float y, float z) {
+    M4 m{};
+    for (int i = 0; i<3; i++)
+        for (int j = 0; j<3; j++) m.m[i][j] = o.m[i][j];
+    m.m[0][3] = x;
+    m.m[1][3] = y;
+    m.m[2][3] = z;
+    m.m[3][3] = 1;
+    T_<>(0x5EE760, v, &m);
+}
+static void chomU(void*tu, void**lap, V p, float y, float dir, float poch, float prz, float lapy, float krok) {
+    const Obr o = obr(dir, poch, prz);
+    const float X = OX()+p.x, Y = y+wys(OX()+p.x, p.z), Z = p.z;
+    ustaw(tu, o, X, Y, Z);
+    for (int k = 0; k<4; k++) {
+        if (!lap[k]) continue;
+        const bool st = k>1;
+        const float f = st ? krok*(k == 2 ? 1 : -1) : 0;
+        V3 q = obroc(o, CHOM[k].x*CHOMS, (CHOM[k].y+(st ? std::max(0.f, f)*9 : -lapy*9))*CHOMS, (CHOM[k].z+(st ? f*9 : lapy*7))*CHOMS);
+        ustaw(lap[k], obr(dir, poch+(st ? -f*.35f : lapy*.9f), prz), X+q.x, Y+q.y, Z+q.z);
+    }
+}
+static void chomV(Unit&u, UV&v, float dt) {
+    const bool wid = widU(u);
+    if (!v.kat) {
+        if (!wid) return;
+        if (v.npc) rmVob(v.npc), rmVob(v.glaz), rmVob(v.ban);
+        v = UV();
+        v.gen = u.gen;
+        v.p = u.p;
+        v.dir = u.dir;
+        v.kat = vob("RTS_CHOM.3DS", OX()+u.p.x, -4000, u.p.z, 0);
+        for (int k = 0; k<4; k++) v.lap[k] = vob(CHOM[k].n, OX()+u.p.x, -4000, u.p.z, 0);
+    }
+    const float k = 1-expf(-dt*9), ox = v.p.x, oz = v.p.z;
+    v.p.x += (u.p.x-v.p.x)*k;
+    v.p.z += (u.p.z-v.p.z)*k;
+    float d = u.dir-v.dir;
+    while (d>3.1416f) d -= 6.2832f;
+    while (d<-3.1416f) d += 6.2832f;
+    v.dir += d*(1-expf(-dt*5));
+    const float s = len(v.p.x-ox, v.p.z-oz);
+    v.sp += ((dt>0 ? s/dt : 0)-v.sp)*(1-expf(-dt*8));
+    const float ruch = std::min(1.f, v.sp/140), pf = v.run;
+    v.run += s*.0135f;
+    if (ruch>.4f && int(pf/3.1416f) != int(v.run/3.1416f) && wid) snd("GOL_STEPBOOM", v.p, .4f), pfx("STOMPERDUST", v.p, 15, .8f), trzes = std::max(trzes, .05f);
+    float poch = 0, lapy = .12f*sinf(GetTickCount()%3600000*.004f);
+    const float t = 1.96f-u.atk;
+    if (u.atk>0 && t<.14f) poch = -.32f+.78f*t/.14f, lapy = -.8f+2.1f*t/.14f;
+    else if (u.atk>0 && t<1) poch = .46f*(1-(t-.14f)/.86f), lapy = 1.3f*(1-(t-.14f)/.86f);
+    else if (u.tgt && u.kom+u.cd>0 && u.cd<.45f && ruch<.3f) poch = -.32f*(1-u.cd/.45f), lapy = -.8f*(1-u.cd/.45f);
+    v.wal += (poch-v.wal)*(1-expf(-dt*22));
+    if (v.dt<=0 && u.atk>0 && wid) snd("TRO_ATTACK", v.p, 1, 0, ZOLHZ), snd("GOL_FALLDOWN", v.p, .7f), pfx("STOMPERDUST", {v.p.x+sinf(v.dir)*260, v.p.z+cosf(v.dir)*260}, 20, 1.6f), trzes = std::max(trzes, .16f);
+    v.dt = u.atk;
+    if (TST) {
+        static int li = 0;
+        if (li++%60 == 0) lg("bestia p %.0f %.0f dir %.2f wal %.2f run %.2f sp %.0f wid %d wizual %p teren %.0f czas %.4f", v.p.x, v.p.z, v.dir, v.wal, v.run, v.sp, wid, F(v.kat, 0xB8, void*), wys(OX()+v.p.x, v.p.z), dt);
+    }
+    const float oddech = 1+.6f*sinf(GetTickCount()%3600000*.0021f);
+    chomU(v.kat, v.lap, v.p, (wid ? 0 : -4000)+ruch*52*fabsf(sinf(v.run))+oddech, v.dir, v.wal+ruch*.07f, ruch*.11f*sinf(v.run), lapy, ruch*cosf(v.run));
+}
+static void chomPadl(UV&v) {
+    ChTrup c{{v.kat, v.lap[0], v.lap[1], v.lap[2], v.lap[3]}, v.p, v.dir, 0};
+    chT.push_back(c);
+    v = UV();
+}
+static void chomTrupy(float dt) {  // przewraca sie na plecy, lezy i zapada w ziemie
+    for (size_t i = 0; i<chT.size(); i++) {
+        ChTrup&c = chT[i];
+        const float o = c.t;
+        c.t += dt;
+        const float q = std::min(1.f, c.t/.9f);
+        if (o<.85f && c.t >= .85f) snd("GOL_FALLDOWN", c.p, 1), pfx("STOMPERDUST", c.p, 30, 2.5f), trzes = std::max(trzes, .25f);
+        chomU(c.c[0], c.c+1, c.p, q*q*150-std::max(0.f, c.t-4)*130, c.dir, -1.5f*q*q, 0, .6f*sinf(c.t*9)*std::max(0.f, 1-c.t/3), 0);
+        if (c.t<8.5f) continue;
+        for (auto&x : c.c) rmVob(x);
+        chT.erase(chT.begin()+i--);
+    }
+}
+
 // harpie: kraza nad cala mapa jak ptaki; nie sa jednostkami, wiec nikt ich nie atakuje
 static const struct {
     const char*m;
@@ -200,21 +294,54 @@ static float chodG(const UV&v, bool ork) {
     return 1.4f*(ork ? br ? 244 : p == 7 ? 169 : 165 : br ? 195 : 143);
 }
 
-// Straznicy nosza bron na plecach albo przy pasie, dobywaja jej do walki; robotnik ze skrzynia odklada narzedzie na plecy.
+// Wszyscy walczacy wrecz (wojownicy, straznicy, magnaci, bohaterowie, zaloga budynkow) nosza bron na plecach albo przy pasie, dobywaja jej do walki; robotnik ze skrzynia odklada narzedzie na plecy.
+// Dobywanie i chowanie broni oryginalnymi ruchami Gothica (T_MOVE_2_1HMOVE i podobne). Graja tylko gorna polowa ciala,
+// wiec dzialaja tez w marszu, a bron przechodzi miedzy reka i pasem w tej samej klatce co w grze.
 static void rece(Unit&u, UV&v, float dt) {
-    if (u.type == GUARD && (v.pre == 3 || v.pre == 4)) {
-        const char*sch = v.pre == 3 ? "ZS_SWORD" : "ZS_LONGSWORD";
-        bool wal = u.tgt || u.atk>0 || u.walT>0 || u.hurt>0 || u.blok>0 || u.cof || u.okr || u.chw>0;
+    const bool ork = ufac(u) == 3 || (u.type >= HERO0 && HF[u.type-HERO0] == 3), strz = v.pre == 5 || v.pre == 6 || v.pre == 8;
+    const bool wrecz = World::szermierz(u.type) && u.type != SZKIEL && (v.pre == 3 || v.pre == 4);
+    if (wrecz || (World::piechur(u.type) && u.type != WORK && (strz || v.pre == 7))) {
+        const char*sch = v.pre == 3 ? "ZS_SWORD" : v.pre == 4 ? "ZS_LONGSWORD" : v.pre == 5 ? "ZS_BOW" : "ZS_CROSSBOW";
+        const bool wal = u.tgt || u.atk>0 || u.walT>0 || u.hurt>0 || u.blok>0 || u.cof || u.okr || u.chw>0;
+        const bool nowy = v.wal == 0 && !wal;  // swiezo wyszkolony ma bron schowana od razu
         if (wal) v.wal = 3.5f;
         else v.wal -= dt;
-        if (v.scho == (v.wal>0)) {
-            bool ok = v.scho ? przeloz(v.npc, sch, "ZS_RIGHTHAND") : przeloz(v.npc, "ZS_RIGHTHAND", sch);
-            if (TST) {
-                static int li = 0;
-                if (li++%10 == 0) lg("bron %s %s ok=%d frakcja %d", v.scho ? "dobyta z" : "schowana na", sch, ok, ufac(u));
+        const bool chce = v.wal <= 0;
+        char b[40];
+        sprintf(b, v.scho ? "T_MOVE_2_%sMOVE" : "T_%sMOVE_2_MOVE", PRE[v.pre]);
+        if (v.dob>0 && (chce == v.scho || u.atk>0)) {  // zmiana zdania albo cios: konczy ruch od razu
+            if (void*x = gra(v.npc, b)) F(x, 0xC, float) = 60;
+            v.dob = 0;
+        }
+        bool zmien = 0;
+        if (v.dob>0) zmien = (v.dob -= dt) <= 0;
+        else if (chce != v.scho) {
+            zmien = nowy || u.atk>0 || !widac(u.p);
+            if (!zmien) {
+                ani(v.npc, b);
+                const float kl = v.pre == 7 ? 14 : 7, n = ork ? 20 : v.pre == 5 || v.pre == 7 ? 19 : v.pre == 6 ? 39 : 24;
+                v.dob = (v.scho ? kl : n-kl)/25;
+                if (!isAni(v.npc, b)) zmien = 1, v.dob = 0;
+                if (TST) {
+                    static int li[9][2] = {};
+                    if (li[v.pre][v.scho]++%20 == 0) lg("ruch broni %s gra=%d frakcja %d typ %d", b, isAni(v.npc, b), ufac(u), u.type);
+                }
+            }
+        }
+        if (zmien) {
+            bool ok = v.pre == 7;
+            if (v.scho) ok = ok || przeloz(v.npc, sch, v.lewa ? "ZS_LEFTHAND" : "ZS_RIGHTHAND");
+            else if (!ok) {
+                ok = przeloz(v.npc, "ZS_RIGHTHAND", sch);
+                if (!ok) ok = v.lewa = przeloz(v.npc, "ZS_LEFTHAND", sch);
             }
             v.scho = !v.scho;
-            if (ok && !v.scho && widac(u.p)) snd("DRAWSOUND_ME", u.p, .3f);
+            v.dob = 0;
+            if (TST) {
+                static int li[9][2] = {};
+                if (li[v.pre][v.scho]++%20 == 0) lg("bron %s %s ok=%d frakcja %d typ %d dom %d", v.scho ? "schowana na" : "dobyta z", sch, ok, ufac(u), u.type, (int)u.dom);
+            }
+            if (ok && v.pre != 7 && !v.scho && widac(u.p)) snd(strz ? "DRAWSOUND_BOW" : "DRAWSOUND_ME", u.p, .3f);
             v.an = -1;
         }
     }
@@ -230,6 +357,7 @@ static void syncScene(float dt) {
     int ox = OX();
     ozdobyV(dt);
     zycie(dt);
+    chomTrupy(dt);
     harpie(dt);  // fale i blyskawice Bariery
     if (wodV) {
         DWORD n = GetTickCount();
@@ -242,10 +370,38 @@ static void syncScene(float dt) {
                 setPos(barV[k], ox, on[k] ? 0 : -6000, 0, 0);
             }
     }
+    if (cfgWalka == 138) {  // proba bestii
+        static float gt = 0;
+        static int gk = 0;
+        if ((gt += dt)>.8f && gk<3)
+            for (auto&u : W.U) if (u.on && u.ogn == 2 && (gt = 0, 1)) powiedz(W.pl[me].fac, u.type, gk++, ZOLHZ);
+        for (auto&u : W.U) if (u.on && u.ogn == 2) SCX = u.p.x, SCZ = u.p.z-100;
+        zoom = getenv("ZM") ? atof(getenv("ZM")) : 1500;
+    }
+    if (cfgWalka == 137) {  // proba chodu
+        static float t = 1;
+        static int k = 0;
+        if ((t -= dt) <= 0) {
+            t = 2.4f;
+            k++;
+            if (getenv("WROG") && k == 3)
+                for (int q = 0; q<5; q++) {
+                    int w = W.addU(1, GOLEM, {W.pl[0].start.x-1700+q*700, W.pl[0].start.z-3700});
+                    if (w >= 0) W.U[w].hp = W.U[w].maxhp = 700;
+                }
+            if (getenv("WROG") && k>2) k = 100;
+            else
+            for (size_t i = 0; i<W.U.size(); i++)
+                if (Unit&u = W.U[i]; u.on && !u.own && u.type != WORK && !u.dom && u.p.z<W.pl[0].start.z-1000) W.order((int)i, MOVE, {u.p.x+(k%2 ? 520 : -520), u.p.z});
+        }
+        SCX = W.pl[0].start.x-300, SCZ = W.pl[0].start.z-2400;
+        zoom = getenv("ZM") ? atof(getenv("ZM")) : 1500;
+    }
     for (size_t i = 0; i<W.U.size() && i<4100; i++) {
         Unit&u = W.U[i];
         UV&v = uv[i];
-        if (v.kat && (!u.on || v.gen != u.gen || u.type != KATA)) {
+        if (v.kat && v.lap[0] && (!u.on || v.gen != u.gen || u.ogn != 2)) chomPadl(v);
+        if (v.kat && !v.lap[0] && (!u.on || v.gen != u.gen || u.type != KATA)) {
             V q = v.p;
             rmVob(v.kat);
             rmVob(v.ram);
@@ -262,6 +418,10 @@ static void syncScene(float dt) {
             v = UV();
         }
         if (!u.on) continue;
+        if (u.ogn == 2) {
+            chomV(u, v, dt);
+            continue;
+        }
         if (u.type == KATA) {
             kataV(i, u, v, dt);
             continue;
@@ -289,6 +449,8 @@ static void syncScene(float dt) {
                 u.od || u.type == GOLEM ? u.wz : (int)i*3+u.gen);
             if (v.npc && u.type == TROLL && u.own<NEU && !u.fores) zakuj(v.npc);
             if (v.pre == 6 && ufac(u) == 3) v.pre = 8;
+            if (v.npc && World::piechur(u.type) && u.type != WORK && u.type != HERO0 && ufac(u) != 3 && !(u.type >= HERO0 && HF[u.type-HERO0] == 3))
+                nakladka(v.npc, v.pre == 7 ? "HUMANS_MAGE.MDS" : "HUMANS_MILITIA.MDS");  // chod straznikow i magow z Gothica; Bezimienny ma wlasny
             if (v.npc && u.type == WORK) nakladka(v.npc, ufac(u) == 3 ? "ORC_RTSN.MDS" : "HUMANS_RTSN.MDS");
             v.gen = u.gen;
             v.p = u.p;
@@ -508,6 +670,15 @@ static void syncScene(float dt) {
                 ? std::max(.6f, std::min(1.9f, v.sp/World::chod(u.type))) : w == 9 && v.pre == 4 && ufac(u) != 3
                 ? 1.6f*TV[tempoSel] : TV[tempoSel];
             F(m, 0x1D0, float) = u.stan == 1 && u.sen>0 ? .02f : ts;
+            if (TST) {  // proba: kamera przy idacym wojowniku i spis chodow
+                static const char*id = getenv("IDZIE");
+                static int kt = -1;
+                if (id && (kt<0 || !W.U[kt].on) && u.own == 0 && u.type == atoi(id)) kt = (int)i;
+                if (id && kt == (int)i) SCX = u.p.x, SCZ = u.p.z, zoom = 420;
+                static int lc = 0;
+                if (w == 4 && World::piechur(u.type) && u.type != WORK && lc++%90 == 0)
+                    lg("chod typ %d frakcja %d styl %d schowana %d S_WALKL=%d tempo %.2f szybkosc %.0f", u.type, ufac(u), v.pre, v.scho, isAni(v.npc, "S_WALKL"), ts, v.sp);
+            }
             if (TST && w == 1) {
                 v.run += dt;
                 if (void*a = F(m, 0x38, void*)) {

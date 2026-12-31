@@ -14,6 +14,7 @@ static net::Przebieg&prz() {return S.mecz ? S.prz : PRZ;}  // kazdy rozkaz gracz
 static bool zlec(const net::Roz&r) {
     if (powt) return 0;
     if (S.mecz) {
+        if (r.typ == net::R_KOD) return 0;
         S.rozkaz(r);
         return 1;
     }
@@ -53,7 +54,9 @@ struct UV {
     int an = -1;
     int pre = 0;
     bool scho = 0, nies = 0;  // bron schowana poza walka; niesie skrzynie oburacz
-    float wal = 0;
+    void*lap[4] = {};  // lapki i stopy bestii ZOLA
+    float wal = 0, dob = 0;  // czas od walki; ile do przelozenia broni
+    bool lewa = 0;  // luk trzymany w lewej rece
     int kf = -1;
     float chw = 0, traf = 0, trafT = 0;  // zachwianie i lekkie drgniecie po trafieniu
     int st = 0;  // zestaw animacji walki: 0 nowicjusz, 1 wyszkolony, 2 mistrz
@@ -100,6 +103,12 @@ struct TreeV{void*v = 0; int gen = 0; float fall = -1; bool dirty = 0;};
 static std::vector<TreeV>tv;
 struct Corpse{void*npc; float t;};
 static std::vector<Corpse>corpses;
+struct ChTrup {
+    void*c[5];
+    V p;
+    float dir, t;
+};
+static std::vector<ChTrup>chT;
 struct Sel{int r;};
 static std::vector<int>sel;
 static std::vector<int>grp[10];

@@ -364,7 +364,7 @@ struct Unit {
     float walT = 0;  // ile jeszcze sekund jednostka jest w walce (od ostatniego zadanego albo otrzymanego ciosu)
     float spok = 0;  // od ilu sekund nie walczy; bohaterowie i doswiadczone oddzialy lecza sie wtedy same
     int zad = 0;  // zadanie na mapie: 1 tragarz konwoju, 2 jego straz, 3 wielki potwor
-    int ogn = 0;  // ognisty jaszczur pilnujacy zloza
+    int ogn = 0;  // 1 ognisty jaszczur pilnujacy zloza, 2 bestia z kodu ZOLA
     int kol = 0;  // kolejka rozkazow albo patrol, do ktorego nalezy
     // zachwianie po ciosie: ile jeszcze trwa, ile jednostka jest odporna na nastepne, czy cios padl z tylu, dokad ja cofa
     float chw = 0, chwO = 0;
@@ -1157,7 +1157,7 @@ struct World {
     static constexpr float OGNS = 1.5f, OGNR = 240, OGNZ = 330;  // sila wobec zwyklego jaszczura, promien plomieni, zasieg
     bool pilnowane(V p) {
         for (auto&u : U)
-            if (u.on && u.ogn && dist(u.home, p)<1700) return 1;
+            if (u.on && u.ogn == 1 && dist(u.home, p)<1700) return 1;
         return 0;
     }
     void jaszczury() {
@@ -1185,6 +1185,21 @@ struct World {
             U[u].dir = atan2f(dx, dz);
             n++;
         }
+    }
+    static constexpr int ZOLH = 15000;  // bestia z kodu ZOLA: zdrowie i sila wobec trolla
+    static constexpr float ZOLS = 4;
+    int zola(int o) {  // staje przy twierdzy gracza, a bez twierdzy przy jego wojsku
+        V p = pl[o].start;
+        bool jest = 0;
+        for (auto&b : B) if (!jest && b.on && b.own == o && b.type == HQ) p = b.p, jest = 1;
+        for (auto&u : U) if (!jest && u.on && u.own == o) p = u.p, jest = 1;
+        const float dx = S*.5f-p.x, dz = S*.5f-p.z, l = std::max(1.f, len(dx, dz));
+        const int i = addU(o, TROLL, {p.x+dx/l*1500, p.z+dz/l*1500});
+        if (i<0) return -1;
+        U[i].ogn = 2;
+        U[i].hp = U[i].maxhp = ZOLH;
+        U[i].dir = atan2f(dx, dz);
+        return i;
     }
     void natura() {
         static const int T0[4][3] = {{SCIER, ZEB, KRETO}, {KRETO, JASZ, SCIER}, {SCIER, JASZ, CIEN},
@@ -1675,7 +1690,7 @@ struct World {
         for (auto&b : B)
             if (b.on && b.own == i) c += b.type == HQ ? 20 : b.type == DOM ? (b.lvl ? DOMP*3 : DOMP) : 0;
         for (auto&u : U)
-            if (u.on && u.own == i && u.zycie <= 0 && u.type != ELITA && u.type != WORK && !u.dom) p += popW(pl[i].fac, u.type);
+            if (u.on && u.own == i && u.zycie <= 0 && u.type != ELITA && u.type != WORK && !u.dom && u.ogn != 2) p += popW(pl[i].fac, u.type);
         c += pl[i].mo[M_POP];
         /* gracz najwyzej 300, komputer MAXP */
         pl[i].cap = pl[i].human ? std::min(c+pl[i].capB, LIMP) : std::min(c, MAXP)+pl[i].capB;
@@ -3247,7 +3262,7 @@ struct World {
         if (Unit*h = gu(src))
             if (h->type >= HERO0 && h->type == t && h->poz >= POZ2) R = std::max(R, OBSH);
         bool zar = 0;  // ognisty jaszczur zieje: plomien obejmuje wszystkich obok celu
-        if (Unit*h = gu(src)) zar = h->ogn;
+        if (Unit*h = gu(src)) zar = h->ogn == 1;
         if (zar) R = OGNR;
         else if (R>0) ev(EV_OBSZAR, p, t, own);
         if (upMa(own, UP_FURIA))
@@ -3684,7 +3699,7 @@ struct World {
                         if (x.on && x.od == u->od && x.own == u->own) x.rozs = 1;
                 if (src && wr(by, own)) dosw(src, int(wartX(*u)*(1-SLXP*slab(own))+.5f));
                 if (u->zad) zadPadl(*u, by, src);
-                if (u->ogn && by >= 0 && by<np) {
+                if (u->ogn == 1 && by >= 0 && by<np) {
                     pl[by].ore += OGNN;
                     if (src) dosw(src, OGNN/2);
                     ev(EV_OGNJ, p, OGNN, by);
@@ -4071,7 +4086,7 @@ struct World {
         UDef d = UD[u.type];
         if (u.zad >= 4) d.range = u.zad == 4 ? 420 : 300;
         if (u.ogn) d.range = OGNZ;
-        const bool glaz = u.type == TROLL && gb(u.tgt) && upMa(u.own, UP_GLAZY);
+        const bool glaz = u.type == TROLL && !u.ogn && gb(u.tgt) && upMa(u.own, UP_GLAZY);
         if (glaz) d.range = GLAZR;
         V p;
         int o;
@@ -4161,7 +4176,7 @@ struct World {
                     u.kom = kon ? 0 : u.kom+1;
                 } else u.cd = d.cd, u.atk = std::min(d.cd, czasAt(u.type));
                 float bz = d.dmg*silaU(u.type)*hart(u.own, u.type)*ulObr(u.own, u.type)*.6f*(u.dow ? 1.5f
-                    : 1.f)*(1+u.aA*.01f)*(u.szal>0 ? 1.6f : 1.f)*(u.trans>0 ? 1.35f : 1.f)*(1+pozB(u.type)*u.poz)*(u.ogn ? OGNS : u.zad == 5 ? CIES : u.zad >= 3 ? POTS : 1.f)*premia(u.own, u.type, M_SILA)
+                    : 1.f)*(1+u.aA*.01f)*(u.szal>0 ? 1.6f : 1.f)*(u.trans>0 ? 1.35f : 1.f)*(1+pozB(u.type)*u.poz)*(u.ogn == 2 ? ZOLS : u.ogn ? OGNS : u.zad == 5 ? CIES : u.zad >= 3 ? POTS : 1.f)*premia(u.own, u.type, M_SILA)
                     *mk*ulBron(u.own, u.type);
                 {
                     float sk = szKryt(u), ud = udzBroni(u);
@@ -4204,7 +4219,7 @@ struct World {
                         bz *= st<0 ? 1.5f : st ? 1.f : 1.2f;
                     }
                     ev(EV_HIT, p, t, i);
-                    if (t == TROLL || t == ELITA || t == GOLEM) ev(EV_WALNIE, p, t, ow);
+                    if ((t == TROLL || t == ELITA || t == GOLEM) && u.ogn != 2) ev(EV_WALNIE, p, t, ow);
                     cios(c, p, bz, t, ow, ja, s0);
                     kryt = 0;
                 }
@@ -6145,7 +6160,7 @@ struct World {
                 if (time>600) {
                     float jd = 15000;
                     for (size_t i = 0; i<U.size(); i++)
-                        if (U[i].on && U[i].ogn && dist(U[i].home, p.start)<jd) jd = dist(U[i].home, p.start), ja = (int)i;
+                        if (U[i].on && U[i].ogn == 1 && dist(U[i].home, p.start)<jd) jd = dist(U[i].home, p.start), ja = (int)i;
                     std::vector<int>od;
                     for (size_t i = 0; i<U.size() && ja >= 0; i++)
                         if (U[i].on && U[i].own == o && U[i].od && U[i].type != WORK && U[i].ord == IDLE && !U[i].tgt && U[i].zycie <= 0

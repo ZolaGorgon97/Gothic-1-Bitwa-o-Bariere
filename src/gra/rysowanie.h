@@ -22,7 +22,7 @@ static void frame(float x, float y, float w, float h, unsigned c, float t = 1) {
     rect(x+w-t, y, t, h, c);
 }
 
-static void*texI2, *texI3, *texI4, *texB[4], *texKa, *texPo, *texKu;
+static void*texI2, *texI3, *texI4, *texCh, *texB[4], *texKa, *texPo, *texKu;
 // poziom jako znaki z Gothica: gwiazda = 5 poziomow, moneta = 1; oddaje szerokosc, x<0 tylko mierzy
 static float znakiPoz(float x, float y, float s, int poziom) {
     float w = 0;
@@ -34,6 +34,10 @@ static float znakiPoz(float x, float y, float s, int poziom) {
 }
 
 static void icon(int n, float x, float y, float s, unsigned c = 0xFFFFFFFF) {
+    if (n == 950) {  // bestia ZOLA
+        tile(texCh, x, y, s, s, .008f, .008f, .992f, .992f, c);
+        return;
+    }
     if (n >= 940) {  // worek, skrzynia, kilof, sadzonka
         n -= 940;
         tile(texI4, x, y, s, s, (n%4*128+1.f)/512, (n/4*128+1.f)/256, (n%4*128+127.f)/512, (n/4*128+127.f)/256, c);
@@ -400,7 +404,7 @@ static void ziemia() {
 
 static int uiZad();
 static float kolR(const Unit&u) {
-    return u.type == SNI ? 430.f : u.type == KATA || u.type == TROLL ? 205.f : duzy(u.type) ? 125.f : u.type >= HERO0
+    return u.ogn == 2 ? 290.f : u.type == SNI ? 430.f : u.type == KATA || u.type == TROLL ? 205.f : duzy(u.type) ? 125.f : u.type >= HERO0
         ? 115.f : u.od || u.dom ? 72.f : 95.f;
 }
 

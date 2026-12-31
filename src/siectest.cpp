@@ -142,6 +142,12 @@ int main(int c, char**v) {
             st = 1;
         }
         if (st && S.rola != NIC && !S.dogania && !W.over && W.pl[S.slot].alive && !getenv("WYGR") && rand()%(getenv("PORT") ? 60 : 6) == 0) {
+            static int kodN = 0;
+            if (++kodN%40 == 5) {  // oszust wysyla kod z pominieciem konsoli: nikt nie moze go wykonac
+                Roz k;
+                k.typ = R_KOD, k.a = kodN%80 == 5 ? 4 : 1, k.b = 90000;
+                S.rozkaz(k);
+            }
             Roz r;
             int o = S.slot;
             std::vector<int>u, b;
@@ -292,6 +298,12 @@ int main(int c, char**v) {
             }
         }
         Sleep(op ? rand()%8 == 0 ? rand()%op : 1 : 1);
+    }
+    {
+        int be = 0, ru = 0;
+        for (auto&u : W.U) be += u.on && u.ogn == 2;
+        for (int i = 0; i<W.np; i++) ru = std::max(ru, W.pl[i].ore);
+        printf("%c kody w sieci: bestii %d, najwiecej rudy %d %s\n", ro, be, ru, be || ru>80000 ? "ZLE" : "zablokowane");
     }
     printf("%c wiadomosci %d, podsluchane %d\n", ro, wiN, wiS);
     printf("%c m%d t%d s%d slot %d: czas %.1f tura %d odcisk %08x koniec %d wygral %d rozkazy %d nieudane %d jednostek %zu bez %d%d odeszli %zu rozjazd %d\n", ro, mapa, tryb, z, S.slot, W.time, S.tura, W.odcisk(), W.over, W.winner, wyd, nieu, W.U.size(), (int)W.BEZM, (int)W.BEZZ, S.odeszli.size(), S.powod == P_ROZJAZD);

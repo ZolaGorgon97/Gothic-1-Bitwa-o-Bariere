@@ -147,9 +147,9 @@ comes near. They do not fight and do not count towards population.
 
 ## Walking and running
 
-Units run into battle, in retreat and on longer marches, and walk short distances and the end of a march. Guards carry
-their weapon on the back or at the belt and draw it only to fight. Diggers and foresters carry crates in front of them
-with both hands, orcs faster than humans.
+Units run into battle, in retreat and on longer marches, and walk short distances and the end of a march. Troops carry
+their weapons on the back or at the belt and draw them only when an enemy appears. Diggers and foresters carry crates
+in front of them with both hands, orcs faster than humans.
 
 ## Help for the weaker side
 
@@ -503,4 +503,7 @@ what stands far from its squads and buildings, so changing your army will surpri
 |---|---|
 | `marvin` | +5000 ore and wood, or as much as you type, e.g. `marvin 800` |
 | `gomez` | +50 to the population limit (up to 300), or e.g. `gomez 20` |
+| `zola` | a mighty beast by your fortress |
 | `pomoc` | List of commands |
+
+Codes do not work in multiplayer.

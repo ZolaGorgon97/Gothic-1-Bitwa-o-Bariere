@@ -46,6 +46,18 @@ int main(int c, char**v) {
         q.zapisz(0, r);
         wykonaj(W, 0, r);
     };
+    if (getenv("ZOLA")) {
+        Roz r;
+        r.typ = R_KOD, r.a = 4;
+        const int po = A.pl[0].pop;
+        p.zapisz(0, r);
+        bool ok = wykonaj(A, 0, r);
+        int j = -1;
+        for (size_t i = 0; i<A.U.size(); i++) if (A.U[i].on && A.U[i].ogn == 2) j = (int)i;
+        A.recount(0);
+        printf("ZOLA ok=%d zdrowie %d wlasciciel %d populacja %d -> %d\n", ok, j<0 ? 0 : (int)A.U[j].hp, j<0 ? -1 : A.U[j].own, po, A.pl[0].pop);
+        if (!ok || j<0 || A.pl[0].pop != po) zle++, puts("ZLE bestia");
+    }
     for (int k = 0; k<ile/2; k++) gracz(A, p), krokSwiata(A, p);
     std::string t = plikZ(p, &A, "widok");
     Plik f;

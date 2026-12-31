@@ -167,9 +167,9 @@ static void dolPanel(float X, float M, int wy) {
             barS += u->bar;
             barM += W.maxBar(*u);
             cnt++;
-            nm = u->ogn ? "Ognisty jaszczur" : u->zad == 5 ? "Wielki cieniostwór" : u->zad == 4 ? "Królowa pełzaczy" : u->zad == 3 ? "Wielki troll"
+            nm = u->ogn == 2 ? "Bestia ZOLA" : u->ogn ? "Ognisty jaszczur" : u->zad == 5 ? "Wielki cieniostwór" : u->zad == 4 ? "Królowa pełzaczy" : u->zad == 3 ? "Wielki troll"
                 : uname(ufac(*u), u->type);
-            one = ic = u->zad == 4 ? uic(0, PELW) : uic(ufac(*u), u->type);
+            one = ic = u->ogn == 2 ? 950 : u->zad == 4 ? uic(0, PELW) : uic(ufac(*u), u->type);
             bool no = !u->od || std::find(so.begin(), so.end(), u->od) == so.end();
             if (no && u->od) so.push_back(u->od);
             odd += no;

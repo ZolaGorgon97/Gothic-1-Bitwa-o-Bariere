@@ -14,7 +14,7 @@
 
 ## Installation
 
-1. Download **[Bitwa-o-Bariere-5.5-instalator.exe](../../releases/download/v5.5/Bitwa-o-Bariere-5.5-instalator.exe)** (36 MB).
+1. Download **[Bitwa-o-Bariere-5.6-instalator.exe](../../releases/download/v5.6/Bitwa-o-Bariere-5.6-instalator.exe)** (36 MB).
 2. Run it. The file has no paid digital signature, so Windows may warn about an unknown publisher. If it does, choose "More info" and then "Run anyway".
 3. Check the Gothic 1 folder. Setup finds the Steam version by itself, and you can pick the language in the window.
 4. Click **Install** and wait. Setup builds the mod from your own game, which takes a few minutes.

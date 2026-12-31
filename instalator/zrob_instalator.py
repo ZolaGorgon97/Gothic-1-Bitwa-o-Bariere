@@ -1,13 +1,13 @@
 # zrob_instalator.py: robi plik exe z instalatorem, ktory sklada moda u gracza. W srodku nie ma plikow gry. Kod bierze z kopii na GitHub (bez wlasnych map).
 import os,re,shutil,subprocess,sys,tempfile,zipfile,zenkit
-R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='5.5'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
+R='E:/Claude/gothic-rts/'; H=(sys.argv[2].replace('\\','/').rstrip('/') if len(sys.argv)>2 else 'E:/Claude/gothic-rts-github')+'/'; T=R+'instalator/'; WER='5.6'; CZ=sys.argv[1].replace('\\','/').rstrip('/')+'/' # folder czystej budowy: DLL i naglowki
 B=T+'paczka/'; P=B+'program/'
 if os.path.isdir(B): shutil.rmtree(B)
 os.makedirs(P+'skrypty'); os.makedirs(P+'gotowe')
-for m in'wyt orkobj beben art mapa swiat bud teren zbiorka osady baner ikony ikonbud ikonpost czcionka pack czesci gen kaw komnata modele obozy wyglad zamek modele38 kuznia mury ruiny zycie nosz gniazda poziomy ikony38 ikonkop sniacy scena przewodnik znaki_obozow ikonroz ui_frakcje kursory kajdany znaki_kampanii czesci_ed wlasne'.split():
+for m in'wyt orkobj beben art mapa swiat bud teren zbiorka osady baner ikony ikonbud ikonpost czcionka pack czesci gen kaw komnata modele obozy wyglad zamek modele38 kuznia mury ruiny zycie nosz chomik gniazda poziomy ikony38 ikonkop sniacy scena przewodnik znaki_obozow ikonroz ui_frakcje kursory kajdany znaki_kampanii czesci_ed wlasne'.split():
     s=open(H+m+'.py',encoding='utf-8').read()
     open(P+'skrypty/'+m+'.py','w',encoding='utf-8').write(s)
-shutil.copy(T+'voby.py',P+'skrypty/'); shutil.copy(T+'obrazy.py',P+'skrypty/'); from PIL import Image
+shutil.copy(H+'src/chomik.npz',P+'skrypty/'); shutil.copy(T+'voby.py',P+'skrypty/'); shutil.copy(T+'obrazy.py',P+'skrypty/'); from PIL import Image
 for f in('tlo_menu','tlo_ladowanie'): Image.open(CZ+'out/%s.png'%f).convert('RGB').resize((2048,1024),Image.LANCZOS).save(P+'skrypty/%s.jpg'%f,quality=93,subsampling=0) # gotowe obrazy sceny, zeby gracz ich nie liczyl
 for i in range(5): shutil.copy(CZ+'out/tyt%d.png'%i,P+'skrypty/'); shutil.copy(CZ+'out/start%d.jpg'%i,P+'skrypty/')
 import glob; open(P+'skrypty/plugin.cpp','w',encoding='utf-8').write(''.join(open(f,encoding='utf-8').read() for f in [H+'src/plugin.cpp']+sorted(glob.glob(H+'src/gra/*.h')))) # skrypty czytaja z kodu tabele jednostek i kolory

@@ -1,6 +1,6 @@
 BATTLE FOR THE BARRIER (BITWA O BARIERĘ)
 ========================================
-Version 5.5 "Until the Walls Fall"
+Version 5.6 "Until the Walls Fall"
 A mod for Gothic 1 (Steam, version 1.08k_mod). Regular Gothic keeps working next to it, unchanged.
 With any other version of system\GothicMod.exe the mod shows a message and does not run.
 Tested on one Steam installation; nobody has tested other releases and language versions yet.
@@ -113,7 +113,7 @@ They disappear when an enemy comes near. They do not fight and do not count towa
 
 WALKING AND RUNNING
 Units run into battle, in retreat and on longer marches, and walk short distances and the end of a march.
-Guards carry their weapon on the back or at the belt and draw it only to fight. Diggers and foresters carry
+Troops carry their weapons on the back or at the belt and draw them only when an enemy appears. Diggers and foresters carry
 crates in front of them with both hands, orcs faster than humans.
 
 HELP FOR THE WEAKER SIDE
@@ -406,6 +406,8 @@ CONSOLE
 Type a command and press Enter. The up arrow brings back the last one, Esc closes the console.
 marvin                   +5000 ore and wood (or as much as you type: marvin 800)
 gomez                    +50 to the population limit, up to 300 (or e.g. gomez 20)
+zola                     a mighty beast by your fortress
+Codes do not work in multiplayer.
 pomoc                    list of commands
 
 RULES

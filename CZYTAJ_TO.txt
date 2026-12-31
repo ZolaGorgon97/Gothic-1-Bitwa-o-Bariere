@@ -1,6 +1,6 @@
 BITWA O BARIERĘ
 ===============
-Wersja 5.5 "Aż runą mury"
+Wersja 5.6 "Aż runą mury"
 Mod do Gothica 1 (Steam, wersja 1.08k_mod). Zwykły Gothic działa obok bez zmian.
 Przy innej wersji pliku system\GothicMod.exe mod pokaże komunikat (po angielsku) i się nie uruchomi.
 Sprawdzony na jednej instalacji ze Steama, innych wydań i wersji językowych nikt jeszcze nie testował.
@@ -101,7 +101,7 @@ Znikają, gdy zbliża się wróg. Nie walczą i nie liczą się do populacji.
 
 CHÓD I BIEG
 Do walki, w odwrocie i na dalszą drogę jednostki biegną, a krótki odcinek i koniec marszu przechodzą krokiem.
-Strażnicy noszą broń na plecach albo przy pasie i dobywają jej dopiero do walki. Kopacze i leśnicy niosą
+Wojsko nosi broń na plecach albo przy pasie i dobywa jej dopiero, gdy pojawi się wróg. Kopacze i leśnicy niosą
 skrzynie przed sobą w obu rękach, orkowie szybciej niż ludzie.
 
 POMOC DLA SŁABSZEGO
@@ -390,6 +390,8 @@ KONSOLA
 Wpisz komendę i naciśnij Enter. Strzałka w górę przywraca ostatnią, Esc zamyka.
 marvin                   +5000 rudy i drewna (albo tyle, ile wpiszesz: marvin 800)
 gomez                    +50 do limitu populacji, najwyżej do 300 (albo np. gomez 20)
+zola                     potężna bestia przy Twojej twierdzy
+Kody nie działają w grze sieciowej.
 pomoc                    lista komend
 
 ZASADY

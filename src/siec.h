@@ -123,6 +123,7 @@ static bool wykonaj(World&W, int o, const Roz&r) {
         Player&p = W.pl[o];
         if (r.a == 1) p.ore = std::min(999999, p.ore+r.b), p.wood = std::min(999999, p.wood+r.b);
         if (r.a == 2) p.capB += std::max(0, std::min(r.b, 99999-p.capB)), W.recount(o);
+        if (r.a == 4) return W.zola(o) >= 0;
         if (r.a == 3)
             for (size_t i = 0; i<W.U.size(); i++)
                 if (W.U[i].on && W.U[i].own == o && W.U[i].type >= HERO0) W.dosw(W.uref((int)i), r.b);
@@ -510,7 +511,7 @@ struct Sesja {
             for (int k = 0; k<20 && prz.krok<nadK; k++) {
                 for (; nadI<nad.size() && nad[nadI].krok <= prz.krok; nadI++) {
                     prz.zapisz(nad[nadI].kto, nad[nadI].r);
-                    wykonaj(W, nad[nadI].kto, nad[nadI].r);
+                    if (nad[nadI].r.typ != R_KOD) wykonaj(W, nad[nadI].kto, nad[nadI].r);  // kody nie dzialaja w grze sieciowej
                 }
                 krokSwiata(W, prz);
             }
@@ -1112,7 +1113,7 @@ struct Sesja {
             for (auto&x : q.r) {
                 zap |= x.second.typ == R_ZAPIS;
                 prz.zapisz(x.first, x.second);
-                bool ok = wykonaj(W, x.first, x.second);
+                bool ok = x.second.typ != R_KOD && wykonaj(W, x.first, x.second);  // kody nie dzialaja w grze sieciowej
                 if (x.second.typ == R_ODSZEDL) odeszli.push_back(x.first);
                 else if (x.second.typ == R_WROCIL) wrocili.push_back(x.first);
                 else if (!ok && x.first == slot && blad) blad(x.second.typ);

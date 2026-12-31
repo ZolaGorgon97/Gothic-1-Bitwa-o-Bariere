@@ -256,6 +256,7 @@ static void moce() {
 }
 
 static void komenda(std::string t) {
+    if (S.mecz || powt) return;  // kody tylko w grze jednoosobowej
     conL.push_back("> "+t);
     std::string n, l;
     for (char c : t) {
@@ -275,7 +276,9 @@ static void komenda(std::string t) {
         v = std::min(v, 99999-p.capB);
         zlecA(net::R_KOD, 2, v);
         sprintf(b, TL(v ? "Limit populacji +%d, razem %d" : "Limit populacji jest już najwyższy%.0d (%d)"), v, p.cap);
-    } else if (n == "POMOC") strcpy(b, TL("marvin [ile] - ruda i drewno,  gomez [ile] - limit populacji"));
+    } else if (n == "ZOLA") {
+        strcpy(b, TL(zlecA(net::R_KOD, 4) ? "Bestia ZOLA czeka przy Twojej twierdzy" : "Brak miejsca na bestię"));
+    } else if (n == "POMOC") strcpy(b, TL("marvin [ile] - ruda i drewno,  gomez [ile] - limit populacji,  zola - bestia"));
     else strcpy(b, TL("Nieznana komenda. Wpisz: pomoc"));
     conL.push_back(b);
     while (conL.size()>6) conL.erase(conL.begin());

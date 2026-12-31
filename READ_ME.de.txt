@@ -1,6 +1,6 @@
 KAMPF UM DIE BARRIERE (BITWA O BARIERĘ)
 =======================================
-Version 5.5 "Bis die Mauern fallen"
+Version 5.6 "Bis die Mauern fallen"
 Eine Mod für Gothic 1 (Steam, Version 1.08k_mod). Das normale Gothic funktioniert daneben unverändert.
 Bei jeder anderen Version von system\GothicMod.exe zeigt die Mod eine Meldung und startet nicht.
 Getestet mit einer Steam-Installation. Andere Ausgaben und Sprachversionen hat noch niemand getestet.
@@ -116,7 +116,7 @@ Sie verschwinden, wenn sich ein Feind nähert. Sie kämpfen nicht und zählen ni
 
 GEHEN UND LAUFEN
 In den Kampf, auf dem Rückzug und auf langen Wegen laufen Einheiten, kurze Strecken und das Ende eines Marsches
-gehen sie. Gardisten tragen die Waffe auf dem Rücken oder am Gürtel und ziehen sie erst zum Kampf. Buddler und
+gehen sie. Truppen tragen ihre Waffen auf dem Rücken oder am Gürtel und ziehen sie erst, wenn ein Feind auftaucht. Buddler und
 Holzfäller tragen Kisten mit beiden Händen vor sich, Orks schneller als Menschen.
 
 HILFE FÜR DEN SCHWÄCHEREN
@@ -416,6 +416,8 @@ KONSOLE
 Gib einen Befehl ein und drücke die Eingabetaste. Pfeil nach oben holt den letzten zurück, Esc schließt.
 marvin                   +5000 Erz und Holz (oder so viel, wie du eingibst: marvin 800)
 gomez                    +50 zum Bevölkerungslimit, höchstens bis 300 (oder z. B. gomez 20)
+zola                     eine mächtige Bestie bei deiner Festung
+Codes funktionieren nicht im Mehrspielermodus.
 pomoc                    Liste der Befehle
 
 REGELN

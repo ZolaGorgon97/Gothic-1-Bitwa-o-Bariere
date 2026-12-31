@@ -167,7 +167,7 @@ static void input(float dt) {
             rb = rb && prb;
         }
     }
-    if (mode != 1) conO = 0;
+    if (mode != 1 || S.mecz || powt) conO = 0;
     else if (conO) {
         konsolaKlawisze();
         wheel = 0;

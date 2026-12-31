@@ -162,7 +162,7 @@ static void animate(UV&v, int want, int type, bool force) {
     else if (want == 1) anBg(b, preW(v));
     else if (want == 4) {
         if (v.pre>1 && !v.scho) sprintf(b, "S_%sWALKL", v.pre == 8 ? "2H" : p);
-        else strcpy(b, "S_FISTWALKL");
+        else strcpy(b, World::piechur(type) ? "S_WALKL" : "S_FISTWALKL");  // zwykly spokojny chod z Gothica; zwierzeta maja tylko ten drugi
     } else if (want == 5) sprintf(b, "T_%sPARADE_O", p);
     else if (want == 8) sprintf(b, "S_%sWALKBL", p);
     else if (want == 9) sprintf(b, "T_%sJUMPB", p);
@@ -267,6 +267,7 @@ static void clearScene() {
     for (auto&v : uv) {
         rmVob(v.kat);
         rmVob(v.ram);
+        for (auto&l : v.lap) rmVob(l);
         rmVob(v.npc);
         rmVob(v.glaz);
         rmVob(v.ban);
@@ -284,6 +285,9 @@ static void clearScene() {
     for (auto&v : ov) rmVob(v);
     for (auto&c : corpses) rmVob(c.npc);
     corpses.clear();
+    for (auto&c : chT)
+        for (auto&x : c.c) rmVob(x);
+    chT.clear();
     tv.clear();
     ov.clear();
     sel.clear();

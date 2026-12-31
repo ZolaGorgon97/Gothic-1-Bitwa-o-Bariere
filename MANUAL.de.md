@@ -149,8 +149,8 @@ sich ein Feind nähert. Sie kämpfen nicht und zählen nicht zur Bevölkerung.
 ## Gehen und Laufen
 
 In den Kampf, auf dem Rückzug und auf langen Wegen laufen Einheiten, kurze Strecken und das Ende eines Marsches gehen
-sie. Gardisten tragen die Waffe auf dem Rücken oder am Gürtel und ziehen sie erst zum Kampf. Buddler und Holzfäller
-tragen Kisten mit beiden Händen vor sich, Orks schneller als Menschen.
+sie. Truppen tragen ihre Waffen auf dem Rücken oder am Gürtel und ziehen sie erst, wenn ein Feind auftaucht. Buddler
+und Holzfäller tragen Kisten mit beiden Händen vor sich, Orks schneller als Menschen.
 
 ## Hilfe für den Schwächeren
 
@@ -515,4 +515,7 @@ von seinen Trupps und Gebäuden steht, sieht er nicht: Eine neue Armee überrasc
 |---|---|
 | `marvin` | +5000 Erz und Holz, oder so viel, wie du eingibst, z. B. `marvin 800` |
 | `gomez` | +50 zum Bevölkerungslimit (höchstens bis 300), oder z. B. `gomez 20` |
+| `zola` | eine mächtige Bestie bei deiner Festung |
 | `pomoc` | Liste der Befehle |
+
+Codes funktionieren nicht im Mehrspielermodus.

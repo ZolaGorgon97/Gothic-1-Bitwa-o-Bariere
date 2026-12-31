@@ -147,7 +147,7 @@ static void snd(const char*n, V p, float vol, bool ui, int hz) {
     if (vol<.05f) return;
     if (TST) {
         static std::map<std::string, int>gr;
-        if (!gr[n]++) lg("gra dzwiek %s %.3f", n, vol);
+        if (!gr[n+std::to_string(hz>30000 && hz<33000)]++) lg("gra dzwiek %s %.3f hz %d", n, vol, hz);
     }
     if (!gDzw) return;
     vol *= gDzw*.01f*ODZW*(!ui && dzwWalki(n) ? OWAL : 1);
