@@ -96,7 +96,7 @@ def wstaw(h,j): # wszystkie slowa strony w jednym obrazku
 
 # ---------- teksty ----------
 S={
-'en':dict(lang='en',inny='pl/',innyn='Polski',baza='',tytul='Gothic: Battle for the Barrier',pod='Until the Walls Fall',
+'en':dict(lang='en',inny='pl/',innyn='Polski',baza='',tytul='Gothic: Battle for the Barrier',szuk='Battle for the Barrier – Gothic 1 RTS Mod',pod='Until the Walls Fall',
  opis='A free, open-source fan mod that turns Gothic 1 into a real-time strategy game. For 2 to 8 players, alone or online.',
  lead='A free fan mod that turns Gothic 1 into a real-time strategy game. Mine magic ore, build a camp, lead squads and heroes, and tear down the enemy strongholds.',
  nav=[('films','Videos'),('factions','Factions'),('screens','Screenshots'),('versions','Versions'),('install','Install'),('licence','Open source')],
@@ -118,7 +118,7 @@ S={
  kod='Browse the code',lic='Read the licence',bud='Build it yourself',budl=G+'/blob/main/BUILDING.md',blad='Report a problem',
  stopka='An unofficial fan project, not affiliated with the creators or publisher of Gothic. The mod contains no game files from Gothic beyond two finished pictures of scenes.',
  md='Mod page on ModDB',ytn='YouTube channel',gh='Code on GitHub'),
-'pl':dict(lang='pl',inny='../',innyn='English',baza='../',tytul='Gothic: Bitwa o Barierę',pod='Aż runą mury',
+'pl':dict(lang='pl',inny='../',innyn='English',baza='../',tytul='Gothic: Bitwa o Barierę',szuk='Bitwa o Barierę – mod do Gothic 1 (RTS)',pod='Aż runą mury',
  opis='Darmowy fanowski mod z otwartym kodem, który zamienia Gothica 1 w strategię czasu rzeczywistego. Od 2 do 8 graczy, samemu albo przez sieć.',
  lead='Darmowy fanowski mod, który zamienia Gothica 1 w strategię czasu rzeczywistego. Wydobywaj magiczną rudę, buduj obóz, prowadź oddziały i bohaterów, a na końcu zburz twierdze wrogów.',
  nav=[('films','Filmy'),('factions','Frakcje'),('screens','Zrzuty'),('versions','Wersje'),('install','Instalacja'),('licence','Otwarty kod')],
@@ -272,9 +272,9 @@ def strona(j,W,ROZ):
     ja=URL+adres(j)
     S_=f'''<!DOCTYPE html>
 <html lang="{j}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{s['tytul']}</title><meta name="description" content="{esc(s['opis'])}">
+<title>{s['szuk']}</title><meta name="description" content="{esc(s['opis'])}">
 <link rel="canonical" href="{ja}">{''.join(f'<link rel="alternate" hreflang="{a}" href="{URL+adres(a)}">' for a,_ in JEZ)}<link rel="alternate" hreflang="x-default" href="{URL}">
-<meta property="og:type" content="website"><meta property="og:title" content="{s['tytul']} – {s['pod']}"><meta property="og:description" content="{esc(s['opis'])}"><meta property="og:url" content="{ja}"><meta property="og:image" content="{URL}img/udostepnij.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="{s['szuk']}"><meta property="og:description" content="{esc(s['opis'])}"><meta property="og:url" content="{ja}"><meta property="og:image" content="{URL}img/udostepnij.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{I}ikona.png"><link rel="stylesheet" href="{b}styl.css"><style>:root{{--nw:%%NW%%em}}</style></head><body>
 <nav><div class="w"><a class="ico" href="#top" aria-label="{s['tytul']}"><img src="{I}ikona.png" alt="" width="44" height="44"></a><div class="sr">{''.join(f'<a href="#{a}">{N(n)}</a>' for a,n in s['nav'])}</div><details class="jez"><summary aria-label="{s['jw']}: {dict(JEZ)[j]}">{N(dict(JEZ)[j])}</summary><div>{''.join(f'<a href="{b+adres(a) or "./"}" hreflang="{a}" lang="{a}"{" aria-current=page" if a==j else ""}>{N(t)}</a>' for a,t in JEZ)}</div></details></div></nav>
 <main id="top"><header class="hero">{img('hero','',0,' fetchpriority=high')}<h1>{img('tytul-'+j,s['tytul']+' – '+s['pod'],0)}</h1><div class="menu"><a href="{exe}">{N(s['pobierz']%nr)}</a>{''.join(f'<a href="{u}">{N(t)}</a>' for u,t in (('#films',s['zobacz']),('#versions',s['conowego']),('#screens',s['zrh']),(MD,'ModDB'),(YT,'YouTube'),(G,'GitHub')))}</div></header>

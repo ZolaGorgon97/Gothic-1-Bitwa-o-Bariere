@@ -3,7 +3,7 @@ import json,re
 G='https://github.com/ZolaGorgon97/Gothic-1-Bitwa-o-Bariere'
 RAD='<a href="https://www.radmin-vpn.com/">radmin-vpn.com</a>'
 S={
-'de':dict(lang='de',tytul='Gothic: Kampf um die Barriere',pod='Bis die Mauern fallen',
+'de':dict(lang='de',tytul='Gothic: Kampf um die Barriere',szuk='Kampf um die Barriere – Mod für Gothic 1 (RTS)',pod='Bis die Mauern fallen',
  opis='Eine kostenlose Fan-Mod mit offenem Quellcode, die Gothic 1 in ein Echtzeit-Strategiespiel verwandelt. Für 2 bis 8 Spieler, allein oder im Netzwerk.',
  lead='Eine kostenlose Fan-Mod, die Gothic 1 in ein Echtzeit-Strategiespiel verwandelt. Baue magisches Erz ab, errichte ein Lager, führe Trupps und Helden und reiße die Festungen der Gegner nieder.',
  nav=[('films','Videos'),('factions','Fraktionen'),('campaign','Kampagne'),('multiplayer','Multiplayer'),('screens','Bilder'),('versions','Versionen'),('install','Installation'),('licence','Quellcode')],
@@ -33,7 +33,7 @@ S={
  mu=[('Radmin installieren','Jeder Spieler lädt das Programm von '+RAD+' und prüft, dass es auf ON steht. Eine Person, der Gastgeber, öffnet das Menü „Network“ und wählt „Create Network“.'),('Netzwerk erstellen','Der Gastgeber denkt sich Namen und Passwort des Netzwerks aus und gibt sie seinen Freunden.'),('Netzwerk beitreten','Die Freunde wählen „Join Network“ und geben denselben Namen und dasselbe Passwort ein.'),('Spiel erstellen','In der Mod klickt der Gastgeber auf Multiplayer und „Spiel erstellen“. Unten auf dem Bildschirm steht seine Adresse, die er den Freunden schickt.'),('Adresse eingeben','Die Freunde klicken auf Multiplayer, geben die Adresse des Gastgebers ein und klicken auf „Beitreten“.'),('Fraktion wählen','Jeder wählt Fraktion und Farbe, der Gastgeber auch Karte, Modus und Teams. Dann klickt er auf „Starten“.')],
  mpr='Adresse und Netzwerkname auf den Bildern sind Beispiele.',mfi='Als Video ansehen',nieh='Keine Verbindung?',
  nie=['Prüfe, ob Radmin VPN auf ON steht und die Adresse des Gastgebers stimmt.','Fragt Windows wegen der Firewall für GothicRTS.exe, erlaube den Zugriff. Das Spiel nutzt TCP-Port 27610.','Vergleicht die Version der Mod in der Ecke des Hauptmenüs. Sie muss bei allen gleich sein.','Spiele nur mit Leuten, denen du vertraust: Die Verbindung des Spiels hat kein Passwort und keine eigene Verschlüsselung.']),
-'ru':dict(lang='ru',tytul='Gothic: Битва за Барьер',pod='Пока не рухнут стены',
+'ru':dict(lang='ru',tytul='Gothic: Битва за Барьер',szuk='Битва за Барьер – мод для Gothic 1 (RTS)',pod='Пока не рухнут стены',
  opis='Бесплатный фанатский мод с открытым кодом, который превращает Gothic 1 в стратегию в реальном времени. От 2 до 8 игроков, в одиночку или по сети.',
  lead='Бесплатный фанатский мод, который превращает Gothic 1 в стратегию в реальном времени. Добывайте магическую руду, стройте лагерь, ведите отряды и героев и разрушьте крепости врагов.',
  nav=[('films','Видео'),('factions','Фракции'),('campaign','Кампания'),('multiplayer','Multiplayer'),('screens','Скриншоты'),('versions','Версии'),('install','Установка'),('licence','Код')],
@@ -63,7 +63,7 @@ S={
  mu=[('Установите Radmin','Каждый игрок скачивает программу с сайта '+RAD+' и проверяет, что она включена (ON). Один человек, хозяин игры, открывает меню «Network» и выбирает «Create Network».'),('Создайте сеть','Хозяин придумывает название и пароль сети и сообщает их друзьям.'),('Войдите в сеть','Друзья выбирают «Join Network» и вводят то же название и пароль.'),('Создайте игру','В моде хозяин нажимает Multiplayer и «Создать игру». Внизу экрана виден его адрес, который он отправляет друзьям.'),('Введите адрес','Друзья нажимают Multiplayer, вводят адрес хозяина и нажимают «Присоединиться».'),('Выберите фракции','Каждый выбирает фракцию и цвет, а хозяин ещё карту, режим и команды. Затем он нажимает «Начать».')],
  mpr='Адрес и название сети на картинках — примеры.',mfi='Посмотреть на видео',nieh='Не соединяется?',
  nie=['Проверьте, что Radmin VPN включён (ON) и адрес хозяина указан верно.','Если Windows спросит о брандмауэре для GothicRTS.exe, разрешите доступ. Игра использует TCP-порт 27610.','Сравните версию мода в углу главного меню. Она должна быть одинаковой у всех.','Играйте только с теми, кому доверяете: у соединения игры нет пароля и собственного шифрования.']),
-'uk':dict(lang='uk',tytul='Gothic: Битва за Бар’єр',pod='Поки не впадуть мури',
+'uk':dict(lang='uk',tytul='Gothic: Битва за Бар’єр',szuk='Битва за Бар’єр – мод для Gothic 1 (RTS)',pod='Поки не впадуть мури',
  opis='Безкоштовний фанатський мод із відкритим кодом, який перетворює Gothic 1 на стратегію в реальному часі. Від 2 до 8 гравців, наодинці або мережею.',
  lead='Безкоштовний фанатський мод, який перетворює Gothic 1 на стратегію в реальному часі. Добувайте магічну руду, будуйте табір, ведіть загони й героїв і зруйнуйте фортеці ворогів.',
  nav=[('films','Відео'),('factions','Фракції'),('campaign','Кампанія'),('multiplayer','Multiplayer'),('screens','Скриншоти'),('versions','Версії'),('install','Встановлення'),('licence','Код')],
