@@ -10,6 +10,8 @@ Grasz sam albo ze znajomymi, od 2 do 8 graczy, na dziewięciu mapach otoczonych 
 
 ![Bitwa Starego Obozu z orkami przy posterunku](zrzuty/pl/bitwa.jpg)
 
+[![Najważniejsze zmiany od wersji 5.0 do 5.6](zrzuty/pl/zmiany-5.0-5.6.jpg)](../../releases)
+
 **[Zobacz na YouTube, co nowego w wersji 5.0](https://youtu.be/1AQwv8ap0Xs)** (84 sekundy, po angielsku)
 
 [![Nowości wersji 5.0](zrzuty/film50.jpg)](https://youtu.be/1AQwv8ap0Xs)

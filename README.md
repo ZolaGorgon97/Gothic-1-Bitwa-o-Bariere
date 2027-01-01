@@ -10,6 +10,8 @@ or with friends, 2 to 8 players, on nine maps enclosed by the Barrier.
 
 ![Old Camp fighting orcs at an outpost](zrzuty/bitwa.jpg)
 
+[![The most important changes from version 5.0 to 5.6](zrzuty/zmiany-5.0-5.6.jpg)](../../releases)
+
 **[Watch what is new in version 5.0 on YouTube](https://youtu.be/1AQwv8ap0Xs)** (84 seconds)
 
 [![New in version 5.0](zrzuty/film50.jpg)](https://youtu.be/1AQwv8ap0Xs)
