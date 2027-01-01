@@ -117,6 +117,11 @@ Edytor map
 
 Napisy na zrzutach z superbronią są po angielsku.
 
+## Wykorzystanie AI
+
+Mod powstał z pomocą AI. Claude, asystent AI firmy Anthropic, pomagał pisać kod, teksty i tłumaczenia, a pracami
+kierował ZolaGorgon97. Modele, tekstury, dźwięki i muzyka z Gothica są oryginalne i pochodzą z Twojej kopii gry.
+
 ## Licencja i prawa
 
 Kod moda i skrypty są dostępne na licencji [MIT](LICENSE). Licencja nie obejmuje Gothica: jego nazwy,

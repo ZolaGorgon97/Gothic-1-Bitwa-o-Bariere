@@ -118,6 +118,12 @@ them**. If you know Python, there are separate [build instructions](BUILDING.md)
 
 Map editor
 
+## Use of AI
+
+This mod was made with the help of AI. Claude, an AI assistant by Anthropic, helped write the code, the texts and the
+translations, under the direction of ZolaGorgon97. The Gothic models, textures, sounds and music are the original ones
+from your own copy of the game.
+
 ## License and rights
 
 The mod's code and scripts are available under the [MIT](LICENSE) license. The license does not cover Gothic: its name,
